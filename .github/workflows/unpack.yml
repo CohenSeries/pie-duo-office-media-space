@@ -1,0 +1,42 @@
+name: Unpack project zip
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pie-duo-office-media-space-v010.zip'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip contents to repo root
+        run: |
+          python3 - <<'PY'
+          import zipfile, os, shutil, pathlib
+          z='pie-duo-office-media-space-v010.zip'
+          tmp=pathlib.Path('_unpack_tmp')
+          if tmp.exists(): shutil.rmtree(tmp)
+          tmp.mkdir()
+          with zipfile.ZipFile(z) as f:
+              for n in f.namelist(): print(n)
+              f.extractall(tmp)
+          for p in list(tmp.rglob('__MACOSX')): shutil.rmtree(p, ignore_errors=True)
+          for p in list(tmp.rglob('.DS_Store')): p.unlink(missing_ok=True)
+          entries=[p for p in tmp.iterdir()]
+          src=entries[0] if len(entries)==1 and entries[0].is_dir() else tmp
+          for p in list(src.iterdir()):
+              dest=pathlib.Path(p.name)
+              if dest.exists():
+                  shutil.rmtree(dest) if dest.is_dir() else dest.unlink()
+              shutil.move(str(p), str(dest))
+          shutil.rmtree(tmp, ignore_errors=True)
+          pathlib.Path('.nojekyll').touch(exist_ok=True)
+          os.remove(z)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Unpack project zip contents' && git push; fi
