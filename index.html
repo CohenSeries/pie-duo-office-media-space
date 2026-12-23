@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pie Duo Office / Media Space · Cohen Series</title>
+<meta name="description" content="Separate project: Pie Duo on the office desk, media wall behind, clear cartridges ready — Pie OS on its screens. Be a light. Be saved.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div id="stage" aria-label="Pie Duo office and media space — drag the room to look around"></div>
+
+<main id="device" aria-label="Pie Duo — Pie OS live on both screens">
+  <section class="screen screen-left" aria-label="Left screen — menu, clock, office and media">
+    <header class="brand">
+      <span class="emblem" aria-hidden="true">✝</span>
+      <span><strong>Pie Duo</strong><small>Cohen Laban Series · Office / Media Space</small></span>
+      <span class="clock"><strong id="clock-time">--:--</strong><small id="clock-date"></small></span>
+    </header>
+    <p class="motto">Be a light. Be saved. <small>— Cohen Laban</small></p>
+    <div class="earth" aria-hidden="true"><span>🌍</span><span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small></span></div>
+    <nav class="menu" id="menu" aria-label="Pie OS menu"></nav>
+    <div class="panel media-panel">
+      <h2>Office / Media Space</h2>
+      <div class="media-doors" id="media-doors" role="group" aria-label="Media wall doors"></div>
+    </div>
+    <label class="search"><span>Type to search — try “bible”, “movie”, “music”</span>
+      <input id="search" type="search" placeholder="Type here…" autocomplete="off" aria-label="Type to search Pie OS places">
+    </label>
+    <p class="status" id="status" aria-live="polite">Pie Duo on the desk ✝️ Pie OS on both screens — tap a tile or type to search.</p>
+    <div class="device-btns" role="group" aria-label="Pie Duo in your hands">
+      <button type="button" id="btn-flip">↻ Flip</button>
+      <button type="button" id="btn-fold" aria-expanded="true">Fold</button>
+      <button type="button" id="btn-customize" aria-expanded="false" aria-controls="customize">🎨 Customize</button>
+    </div>
+    <nav class="bottombar" aria-label="Left screen — Home, Explore, Play, Store">
+      <button type="button" data-door="home">⌂<strong>Home</strong></button>
+      <button type="button" data-door="game">◎<strong>Explore</strong></button>
+      <button type="button" data-door="game">🎮<strong>Play</strong></button>
+      <button type="button" data-door="store">🛒<strong>Store</strong></button>
+    </nav>
+  </section>
+
+  <button type="button" id="hinge" aria-label="Gold hinge — drag up or down to fold or unfold, tap to toggle" title="Gold hinge — drag to fold/unfold"></button>
+
+  <section class="screen screen-right" aria-label="Right screen — Pie OS tiles and media wall">
+    <p class="kicker">● Pie OS <small>Office / Media Space · v0.1 separate project</small></p>
+    <button type="button" class="hero" id="hero">
+      <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
+      <span class="hero-castle" aria-hidden="true">🏰✝</span>
+      <span class="motto-chip" aria-hidden="true">Be a light.<br>Be saved.</span>
+    </button>
+    <nav class="bottombar" aria-label="Right screen — Learn, Play, Collect, Interact">
+      <button type="button" data-door="learn">📖<strong>Learn</strong></button>
+      <button type="button" data-door="game">🎮<strong>Play</strong></button>
+      <button type="button" data-door="cartridges">🏆<strong>Collect</strong></button>
+      <button type="button" data-door="community">👥<strong>Interact</strong></button>
+    </nav>
+    <div class="tiles" id="tiles" role="group" aria-label="Pie OS tiles"></div>
+    <div class="panel" id="info-panel" aria-live="polite">
+      <h2 id="info-title">Media wall</h2>
+      <p id="info-body">Game, Movies and Music on the wall behind Pie Duo. Tap a media door — everything works from the screens.</p>
+      <div id="info-extra"></div>
+    </div>
+    <div class="gems" aria-label="Letter gems Alef to Tav — living allies" id="gems"></div>
+    <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
+    <p class="hint">Tap to use · pinch screens to zoom/fold · drag room to look · drag gold hinge to fold.</p>
+  </section>
+
+  <div id="closed" hidden>
+    <span class="emblem big" aria-hidden="true">✝</span>
+    <strong>Pie Duo folded</strong><small>Pie OS rests inside.</small>
+    <button type="button" id="btn-unfold">Unfold Pie Duo</button>
+  </div>
+  <div id="back" hidden>
+    <span class="emblem big" aria-hidden="true">✝</span>
+    <strong>Pie Duo</strong><small>Cohen Laban Series · Be a light. Be saved.</small>
+    <button type="button" id="btn-flip-back">Tap to flip back to the screens</button>
+  </div>
+
+  <section id="customize" hidden aria-label="Customize — inside the Pie Duo screens">
+    <header><strong>🎨 Customize</strong><button type="button" id="btn-customize-close">Close</button></header>
+    <div class="cust-group" role="group" aria-label="Views">
+      <span>Views</span><div id="views"></div>
+    </div>
+    <div class="cust-group" role="group" aria-label="Hinge presets">
+      <span>Hinge — <b id="hinge-deg"></b></span><div id="hinge-presets"></div>
+      <input id="hinge-slider" type="range" min="0" max="180" step="1" aria-label="Hinge angle">
+    </div>
+    <div class="cust-group" role="group" aria-label="Glass colour themes">
+      <span>Glass themes</span><div id="glass-themes"></div>
+    </div>
+    <div class="cust-group" role="group" aria-label="Translucent shell colours">
+      <span>Shell colours</span><div id="shell-colors"></div>
+    </div>
+    <div class="cust-group" role="group" aria-label="Options">
+      <span>Options</span><div>
+        <button type="button" id="opt-labels" aria-pressed="true">Labels</button>
+        <button type="button" id="opt-sound" aria-pressed="false">Sound</button>
+        <button type="button" id="opt-starfield" aria-pressed="true">Starfield</button>
+      </div>
+    </div>
+    <div class="cust-group" role="group" aria-label="Blueprint views">
+      <span>Blueprint views</span><div id="blueprint-btns"></div>
+      <figure id="blueprint" aria-label="Pie Duo blueprint"></figure>
+    </div>
+    <p class="credit" id="credit"></p>
+  </section>
+</main>
+<script type="module" src="./dist/app.js"></script>
+</body>
+</html>
