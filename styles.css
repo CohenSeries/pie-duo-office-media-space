@@ -76,3 +76,12 @@ body.no-labels .menu small,body.no-labels .tiles small,body.no-labels .media-doo
 @media (prefers-reduced-motion:reduce){#device{transition:none}}
 @media (prefers-reduced-transparency:reduce){.panel,.bottombar,#customize,button{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a265c}}
 body.high-contrast .panel,body.high-contrast button{background:#000;border-color:#fff;backdrop-filter:none}
+.wall-note{font-size:.85rem;opacity:.9;margin:6px 0 0}
+
+/* Zen Calm: softer light, slower motion, quieter screens. */
+body.zen-calm{background:radial-gradient(900px 600px at 50% 0%,rgba(167,243,208,.28),transparent 62%),radial-gradient(800px 600px at 15% 100%,rgba(242,201,76,.18),transparent 60%),linear-gradient(180deg,#071a16,#0d2b24 55%,#071a16)}
+body.zen-calm #device{transition:transform 1.2s ease;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(167,243,208,.35),inset 0 2px 0 rgba(255,255,255,.8)}
+body.zen-calm .screen{filter:saturate(.82) brightness(.96)}
+body.zen-calm button{transition:border-color .6s ease,background .6s ease}
+@media (prefers-reduced-motion:reduce){body.zen-calm #device{transition:none}}
+body.zen-calm #starfield{display:none!important}

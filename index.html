@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
-<meta name="description" content="Separate project: Pie Duo on the office desk, media wall behind, clear cartridges ready — Pie OS on its screens. Be a light. Be saved.">
+<meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
-<div id="stage" aria-label="Pie Duo office and media space — drag the room to look around"></div>
+<div id="stage" role="img" aria-label="Pie Duo office and cinema space — office one side, giant cinema other side, drag the room to look around"></div>
 
 <main id="device" aria-label="Pie Duo — Pie OS live on both screens">
   <section class="screen screen-left" aria-label="Left screen — menu, clock, office and media">
     <header class="brand">
       <span class="emblem" aria-hidden="true">✝</span>
-      <span><strong>Pie Duo</strong><small>Cohen Laban Series · Office / Media Space</small></span>
+      <span><strong>Pie Duo</strong><small>Cohen Laban Series · Office / Cinema Space</small></span>
       <span class="clock"><strong id="clock-time">--:--</strong><small id="clock-date"></small></span>
     </header>
     <p class="motto">Be a light. Be saved. <small>— Cohen Laban</small></p>
     <div class="earth" aria-hidden="true"><span>🌍</span><span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small></span></div>
     <nav class="menu" id="menu" aria-label="Pie OS menu"></nav>
     <div class="panel media-panel">
-      <h2>Office / Media Space</h2>
-      <div class="media-doors" id="media-doors" role="group" aria-label="Media wall doors"></div>
+      <h2>Office one side · Cinema other side</h2>
+      <div class="media-doors" id="media-doors" role="group" aria-label="Game, Movies, Music and Cartridges doors"></div>
     </div>
     <label class="search"><span>Type to search — try “bible”, “movie”, “music”</span>
       <input id="search" type="search" placeholder="Type here…" autocomplete="off" aria-label="Type to search Pie OS places">
     </label>
-    <p class="status" id="status" aria-live="polite">Pie Duo on the desk ✝️ Pie OS on both screens — tap a tile or type to search.</p>
+    <p class="status" id="status" aria-live="polite">Office left, giant cinema right ✝️ Pie OS on both screens — tap a tile or type to search.</p>
     <div class="device-btns" role="group" aria-label="Pie Duo in your hands">
       <button type="button" id="btn-flip">↻ Flip</button>
       <button type="button" id="btn-fold" aria-expanded="true">Fold</button>
@@ -36,7 +36,7 @@
     </div>
     <nav class="bottombar" aria-label="Left screen — Home, Explore, Play, Store">
       <button type="button" data-door="home">⌂<strong>Home</strong></button>
-      <button type="button" data-door="game">◎<strong>Explore</strong></button>
+      <button type="button" data-door="game">🌍<strong>Explore</strong></button>
       <button type="button" data-door="game">🎮<strong>Play</strong></button>
       <button type="button" data-door="store">🛒<strong>Store</strong></button>
     </nav>
@@ -44,8 +44,8 @@
 
   <button type="button" id="hinge" aria-label="Gold hinge — drag up or down to fold or unfold, tap to toggle" title="Gold hinge — drag to fold/unfold"></button>
 
-  <section class="screen screen-right" aria-label="Right screen — Pie OS tiles and media wall">
-    <p class="kicker">● Pie OS <small>Office / Media Space · v0.1 separate project</small></p>
+  <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
+    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.2 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -59,8 +59,8 @@
     </nav>
     <div class="tiles" id="tiles" role="group" aria-label="Pie OS tiles"></div>
     <div class="panel" id="info-panel" aria-live="polite">
-      <h2 id="info-title">Media wall</h2>
-      <p id="info-body">Game, Movies and Music on the wall behind Pie Duo. Tap a media door — everything works from the screens.</p>
+      <h2 id="info-title">Office · Cinema · Zen Calm</h2>
+      <p id="info-body">Office on one side, IMAX-type giant Pie Cinema Wall on the other. Customize picks the other walls and 3D Zen Calm — everything works from the screens.</p>
       <div id="info-extra"></div>
     </div>
     <div class="gems" aria-label="Letter gems Alef to Tav — living allies" id="gems"></div>
@@ -84,6 +84,17 @@
     <div class="cust-group" role="group" aria-label="Views">
       <span>Views</span><div id="views"></div>
     </div>
+    <div class="cust-group" role="group" aria-label="Other walls — north wall options">
+      <span>North wall — other wall behind Pie Duo</span><div id="wall-north"></div>
+    </div>
+    <div class="cust-group" role="group" aria-label="Other walls — entry wall options">
+      <span>Entry wall — other wall behind you</span><div id="wall-entry"></div>
+      <p class="wall-note">Office stays one side, giant cinema stays the other. Use Views → Other walls to turn around and see the entry wall.</p>
+    </div>
+    <div class="cust-group" role="group" aria-label="Zen Calm quiet garden">
+      <span>🌿 Zen Calm — quiet 3D garden</span>
+      <p class="wall-note">Bamboo, stone lanterns, still pond and raked gravel rings around Pie Duo, with slow breathing gold light. Views → Zen Calm turns you to it. Be a light. Be saved.</p>
+    </div>
     <div class="cust-group" role="group" aria-label="Hinge presets">
       <span>Hinge — <b id="hinge-deg"></b></span><div id="hinge-presets"></div>
       <input id="hinge-slider" type="range" min="0" max="180" step="1" aria-label="Hinge angle">
@@ -99,6 +110,7 @@
         <button type="button" id="opt-labels" aria-pressed="true">Labels</button>
         <button type="button" id="opt-sound" aria-pressed="false">Sound</button>
         <button type="button" id="opt-starfield" aria-pressed="true">Starfield</button>
+        <button type="button" id="opt-zen" aria-pressed="false">🌿 Zen Calm</button>
       </div>
     </div>
     <div class="cust-group" role="group" aria-label="Blueprint views">
