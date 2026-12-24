@@ -31,7 +31,8 @@
     <p class="status" id="status" aria-live="polite">Office left, giant cinema right ✝️ Pie OS on both screens — tap a tile or type to search.</p>
     <div class="device-btns" role="group" aria-label="Pie Duo in your hands">
       <button type="button" id="btn-flip">↻ Flip</button>
-      <button type="button" id="btn-fold" aria-expanded="true">Fold</button>
+      <button type="button" id="btn-fold" aria-expanded="true">Close</button>
+      <button type="button" id="btn-rotate" aria-label="Rotate Pie Duo — tap to turn, options in Customize">⟳ Rotate</button>
       <button type="button" id="btn-customize" aria-expanded="false" aria-controls="customize">🎨 Customize</button>
     </div>
     <nav class="bottombar" aria-label="Left screen — Home, Explore, Play, Store">
@@ -45,7 +46,7 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up or down to fold or unfold, tap to toggle" title="Gold hinge — drag to fold/unfold"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.2 separate project</small></p>
+    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.3 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -63,9 +64,20 @@
       <p id="info-body">Office on one side, IMAX-type giant Pie Cinema Wall on the other. Customize picks the other walls and 3D Zen Calm — everything works from the screens.</p>
       <div id="info-extra"></div>
     </div>
-    <div class="gems" aria-label="Letter gems Alef to Tav — living allies" id="gems"></div>
+    <div class="panel cart-panel">
+      <h2>💎 Digital 3D cartridges</h2>
+      <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
+      <div class="cart-shelf" id="cart-shelf" role="group" aria-label="Cartridge shelf — tap a clear cartridge to load it into the slot"></div>
+      <div class="cart-actions">
+        <button type="button" id="btn-cart-open">▶ Open cartridge</button>
+        <button type="button" id="btn-cart-unload">⏏ Unload</button>
+      </div>
+      <p class="cart-drawer" id="cart-drawer"></p>
+      <p class="cart-stamps" id="cart-stamps"></p>
+    </div>
+    <div class="gems" aria-label="Letter gems Alef to Tav — living allies, tap to learn" id="gems"></div>
     <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
-    <p class="hint">Tap to use · pinch screens to zoom/fold · drag room to look · drag gold hinge to fold.</p>
+    <p class="hint">Tap to use · pinch/twist screens · swipe gold hinge to open, close, rotate · drag space to look · tap a 3D cartridge to load it.</p>
   </section>
 
   <div id="closed" hidden>
@@ -94,6 +106,25 @@
     <div class="cust-group" role="group" aria-label="Zen Calm quiet garden">
       <span>🌿 Zen Calm — quiet 3D garden</span>
       <p class="wall-note">Bamboo, stone lanterns, still pond and raked gravel rings around Pie Duo, with slow breathing gold light. Views → Zen Calm turns you to it. Be a light. Be saved.</p>
+    </div>
+    <div class="cust-group" role="group" aria-label="Open close and rotate Pie Duo">
+      <span>Open · Close · Rotate Pie Duo</span>
+      <div>
+        <button type="button" id="btn-open">◐ Open</button>
+        <button type="button" id="btn-close">● Close</button>
+        <button type="button" id="btn-spin">⟳ Fun spin</button>
+      </div>
+      <div id="rotate-presets"></div>
+      <label class="rotate-label">Rotate left–right <b id="rotate-deg"></b>
+        <input id="rotate-slider" type="range" min="-42" max="42" step="1" aria-label="Rotate Pie Duo left to right"></label>
+      <label class="rotate-label">Tilt <b id="tilt-deg"></b>
+        <input id="tilt-slider" type="range" min="-18" max="18" step="1" aria-label="Tilt Pie Duo up and down"></label>
+    </div>
+    <div class="cust-group" role="group" aria-label="Gesture options">
+      <span>Gesture options — your hands, your way</span>
+      <div id="gesture-modes"></div>
+      <div id="gesture-toggles"></div>
+      <p class="wall-note">Screen taps always belong to Pie OS. Gestures never steal typing or scrolling, and Buttons only needs no gestures at all. Keyboard: O open/close, R rotate, arrows turn.</p>
     </div>
     <div class="cust-group" role="group" aria-label="Hinge presets">
       <span>Hinge — <b id="hinge-deg"></b></span><div id="hinge-presets"></div>

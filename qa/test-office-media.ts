@@ -1,10 +1,10 @@
 // QA — Pie Duo Office / Media Space separate project.
 import { readFileSync, existsSync } from "node:fs";
 import {
-  BLUEPRINT_VIEWS, GLASS_THEMES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
-  PROJECT_NOTE, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
-  blueprintView, clampHinge, glassTheme, inputAction, orbitClamp,
-  sanitizePrefs, shellColor, wallOption, zenBreath,
+  BLUEPRINT_VIEWS, CARTRIDGES, FUN, GESTURES, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
+  PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
+  blueprintView, cartAction, cartridge, clampHinge, clampPitch, clampRotate, gestureMode, glassTheme, hingeState, inputAction, orbitClamp,
+  sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
 } from "../src/logic";
 let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
 const read = (f: string) => readFileSync(f, "utf8");
@@ -58,7 +58,7 @@ ok(inputAction("screen") === "pie-os" && inputAction("hinge") === "fold" && inpu
 ok(orbitClamp(9, -0.32, 0.32) === 0.32 && orbitClamp(NaN, -1, 1) === 0, "orbit clamp");
 
 // Honest merge credit + canon.
-ok(PROJECT_NOTE.includes("v0.2") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
+ok(PROJECT_NOTE.includes("v0.3") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
   && PROJECT_NOTE.includes("Gemini preview blank"), "note honest separate/no-copy");
 ok(SPACE.credit.includes("no code or assets copied") && SPACE.motto === "Be a light. Be saved.", "credit + motto");
 ok(SPACE.office.includes("monitor") && SPACE.office.includes("chair") && SPACE.office.includes("rug")
@@ -109,7 +109,35 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.2.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.2");
+ok(pkg.version === "0.3.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.3");
 
+
+/* v0.3 open/close/rotate/gestures/cartridges/fun */
+ok(hingeState(0)==="closed" && hingeState(19)==="closed" && hingeState(20)==="ajar" && hingeState(69)==="ajar" && hingeState(70)==="open", "hinge closed/ajar/open");
+ok(snapHinge(98)===105 && snapHinge(170)===180 && snapHinge(40,-2)===0 && snapHinge(50)===50, "hinge snap detents/fling");
+ok(clampRotate(999)===42 && clampRotate(-999)===-42 && clampRotate(NaN)===0 && clampPitch(99)===18, "rotate/tilt clamp");
+ok(twistDelta(170,-170)===20 && twistDelta(-170,170)===-20 && twistDelta(NaN,5)===0, "twist wrap-safe");
+ok(GESTURE_MODES.map(m=>m.name).join("|")==="Gentle|Fun for people|Pro hands|Buttons only", "gesture modes");
+ok(gestureMode("junk").id==="gentle" && sanitizeGestures(null,"buttons").pinch===false && sanitizeGestures(null,"fun").twist===true, "gesture presets");
+ok(sanitizeGestures({pinch:false},"fun").pinch===false && sanitizeGestures({pinch:"x"},"fun").pinch===true, "gesture toggles corrupt safe");
+ok(GESTURES.length===5 && ROTATE_PRESETS.length===5, "gestures + rotate presets");
+const vp=sanitizePrefs({gestureMode:"fun",deviceYaw:24,devicePitch:-10,cartLoaded:"movie",cartAdded:["movie","junk","movie"],cartStamps:["game","movie"]});
+ok(vp.gestureMode==="fun" && vp.deviceYaw===24 && vp.cartLoaded==="movie" && vp.cartAdded.join()==="movie" && vp.cartStamps.length===2, "v0.3 prefs round-trip");
+ok(sanitizePrefs({cartLoaded:"junk",deviceYaw:"x"}).cartLoaded===null, "cart corrupt safe");
+ok(CARTRIDGES.length===10 && CARTRIDGES.map(c=>c.id).join(",")==="game,movie,music,bible,hebrew,duel,gallery,store,zen,community", "10 digital cartridges");
+ok(CARTRIDGES.every(c=>c.letter && c.color.startsWith("#") && c.integration.length>20 && c.plain.length>15), "cartridge integrations all around");
+ok(cartridge("zen")?.place==="zen" && cartridge("movie")?.place==="cinema" && cartridge("junk")===null, "cartridge places");
+ok(cartAction(null,"game")==="load" && cartAction("game","movie")==="swap" && cartAction("game","game")==="already" && cartAction(null,"junk")==="refuse", "cart load/swap/already/refuse");
+ok(FUN.stampsTotal===10 && FUN.plain.includes("no losing"), "fun stamps no punishment");
+ok(html.includes('id="cart-shelf"') && html.includes('id="cart-slot"') && html.includes('id="gesture-modes"') && html.includes('id="rotate-slider"') && html.includes('id="btn-spin"'), "v0.3 controls on screens");
+ok(main.includes("applyRotate") && main.includes("funSpin") && main.includes("loadCartridge") && main.includes("setCart3D") && main.includes("paintCinemaCart") && main.includes("paintMonitorCart"), "rotate/cartridge integration wired");
+ok(main.includes("Raycaster") && main.includes("tapCart3d") && main.includes("slotCart") && main.includes("cartMeshes"), "tap 3D cartridges + slot pedestal");
+ok(css.includes("--device-yaw") && css.includes("rotateY(var(--device-yaw))") && css.includes(".cart-shelf") && css.includes(".sparkle"), "rotate/cartridge/fun CSS");
+ok(!css.includes("rgba(10,28,63,.96)"), "closed Duo translucent not slab");
+ok(main.includes("hingeEl.addEventListener(\"keydown\"") && main.includes("btn-unfold\").focus()"), "hinge keyboard + focus");
+ok(main.includes("no idle re-render") && main.includes("saveTimer"), "idle render + save debounce");
+ok(main.includes("GEM_TEACH") && main.includes("living ally"), "letter gems tap to learn");
+ok(!/\\$\\d/.test(html+main) && main.includes("concept only, not made or sold"), "cartridges no price concept honest");
+ok(read("dist/app.js").includes("cart-shelf") && read("dist/app.js").includes("gesture-modes"), "bundle contains v0.3");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);

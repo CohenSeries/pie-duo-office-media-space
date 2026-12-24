@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.2 — separate project. Office space on one side, IMAX-type giant Pie Cinema Wall on the other (original design, not IMAX), options for the other walls (north + entry), plus 3D Zen Calm quiet garden mode. Claude working 3D office + Gemini translucent glass merged: clear cartridges on the desk, speakers, glass colour themes, starfield, SVG blueprint views, Look at office/cinema/other walls, labels/sound options. Original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.3 — separate project. Open/close, rotate and gesture options for Pie Duo, fun space, actual digital 3D cartridges integrated all around (slot, shelf, screens, cinema, monitor, lights). Office space on one side, IMAX-type giant Pie Cinema Wall on the other (original design, not IMAX), options for the other walls (north + entry), plus 3D Zen Calm quiet garden mode. Claude working 3D office + Gemini translucent glass merged: clear cartridges on the desk, speakers, glass colour themes, starfield, SVG blueprint views, Look at office/cinema/other walls, labels/sound options. Original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -98,6 +98,9 @@ export interface Prefs {
   glass: string; shell: string; labels: boolean; sound: boolean;
   starfield: boolean; hingeDeg: number; wallNorth: string; wallEntry: string;
   zenCalm: boolean;
+  gestureMode: GestureModeId; gestures: Record<GestureId, boolean>;
+  deviceYaw: number; devicePitch: number;
+  cartLoaded: string | null; cartAdded: string[]; cartStamps: string[];
 }
 export function clampHinge(deg: unknown): number {
   const d = typeof deg === "number" && Number.isFinite(deg) ? deg : 174;
@@ -115,6 +118,13 @@ export function sanitizePrefs(raw: unknown): Prefs {
     wallNorth: WALL_OPTIONS.some((w) => w.id === o.wallNorth) ? String(o.wallNorth) : "library",
     wallEntry: WALL_OPTIONS.some((w) => w.id === o.wallEntry) ? String(o.wallEntry) : "gallery",
     zenCalm: o.zenCalm === true,
+    gestureMode: gestureMode(o.gestureMode).id,
+    gestures: sanitizeGestures(o.gestures, gestureMode(o.gestureMode).id),
+    deviceYaw: clampRotate(o.deviceYaw),
+    devicePitch: clampPitch(o.devicePitch),
+    cartLoaded: CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null,
+    cartAdded: sanitizeCartIds(o.cartAdded),
+    cartStamps: sanitizeCartIds(o.cartStamps),
   };
 }
 
@@ -179,4 +189,113 @@ export function inputAction(zone: InputZone): "pie-os" | "fold" | "orbit" {
 }
 export function orbitClamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, Number.isFinite(v) ? v : 0));
+}
+
+
+/** v0.3 gestures (Cohen 2026-12-23: "Open close and rotate and
+ *  options for gestures for the Pie Duo. Space too. Fun for
+ *  people."). Screen taps always belong to Pie OS; gestures never
+ *  steal typing or scrolling, never double click. */
+export const GESTURES = [
+  { id: "pinch", name: "Pinch screens", plain: "Two fingers pinch — zoom Pie Duo, slide to fold/open" },
+  { id: "twist", name: "Twist rotate", plain: "Two fingers twist — rotate Pie Duo in your hands" },
+  { id: "hingeSwipe", name: "Hinge swipe", plain: "Swipe gold hinge up/down to open/close, left/right to rotate" },
+  { id: "roomFlick", name: "Room flick", plain: "Drag the space to look around, flick and it glides" },
+  { id: "tapCart3d", name: "Tap 3D cartridges", plain: "Tap a clear cartridge in the 3D space to load it" },
+] as const;
+export type GestureId = (typeof GESTURES)[number]["id"];
+export const GESTURE_MODES = [
+  { id: "gentle", name: "Gentle", plain: "Calm default — pinch, hinge swipe and room drag, no flick spin", on: ["pinch", "hingeSwipe", "tapCart3d"] },
+  { id: "fun", name: "Fun for people", plain: "Everything on — twist rotate, room flick, sparkles and stamps", on: ["pinch", "twist", "hingeSwipe", "roomFlick", "tapCart3d"] },
+  { id: "pro", name: "Pro hands", plain: "Faster rotate and fold for confident hands", on: ["pinch", "twist", "hingeSwipe", "roomFlick", "tapCart3d"] },
+  { id: "buttons", name: "Buttons only", plain: "No gestures needed — every move has a plain button", on: [] },
+] as const;
+export type GestureModeId = (typeof GESTURE_MODES)[number]["id"];
+export function gestureMode(id: unknown): (typeof GESTURE_MODES)[number] {
+  return GESTURE_MODES.find((m) => m.id === id) ?? GESTURE_MODES[0];
+}
+export function sanitizeGestures(raw: unknown, mode: GestureModeId): Record<GestureId, boolean> {
+  const o = (raw && typeof raw === "object") ? raw as Record<string, unknown> : null;
+  const preset = gestureMode(mode).on as readonly string[];
+  const out = {} as Record<GestureId, boolean>;
+  for (const g of GESTURES) out[g.id] = o && typeof o[g.id] === "boolean" ? Boolean(o[g.id]) : preset.includes(g.id);
+  return out;
+}
+export function clampRotate(v: unknown): number {
+  const d = typeof v === "number" && Number.isFinite(v) ? v : 0;
+  return Math.round(Math.max(-42, Math.min(42, d)));
+}
+export function clampPitch(v: unknown): number {
+  const d = typeof v === "number" && Number.isFinite(v) ? v : 0;
+  return Math.round(Math.max(-18, Math.min(18, d)));
+}
+/** Twist angle delta in degrees, wrap-safe, clamped per move. */
+export function twistDelta(a0: number, a1: number): number {
+  if (!Number.isFinite(a0) || !Number.isFinite(a1)) return 0;
+  let d = a1 - a0;
+  while (d > 180) d -= 360;
+  while (d < -180) d += 360;
+  return Math.max(-24, Math.min(24, d));
+}
+export const ROTATE_PRESETS = [
+  { id: "left", label: "◀ Rotate left", yaw: -24, pitch: 0 },
+  { id: "front", label: "Front", yaw: 0, pitch: 0 },
+  { id: "right", label: "Rotate right ▶", yaw: 24, pitch: 0 },
+  { id: "tilt", label: "Tilt up", yaw: 0, pitch: -10 },
+  { id: "desk", label: "Desk tilt", yaw: -14, pitch: 10 },
+] as const;
+
+/** v0.3 actual digital 3D cartridges (Cohen: "actual digital 3D
+ *  Pie Duo cartridges intellectual integrations all around").
+ *  Digital here: load into the slot, the 3D cartridge rises and
+ *  glows, screens + cinema wall + office monitor + room light all
+ *  answer, app joins the Added drawer, stamp collected. Nothing
+ *  downloaded, no unknown code; physical cartridges concept only. */
+export interface Cartridge {
+  id: string; name: string; letter: string; color: string; icon: string;
+  plain: string; door: string; place: string; integration: string;
+}
+export const CARTRIDGES: Cartridge[] = [
+  { id: "game", name: "Game Pie", letter: "א", color: "#38bdf8", icon: "🎮", plain: "Cohen Laban Universe — info here, full 23-level game in Pie Duo", door: "game", place: "office", integration: "Office monitor and screens show the Universe; Alef light in the slot" },
+  { id: "movie", name: "Movie Pie", letter: "ת", color: "#f472b6", icon: "🎬", plain: "COHEN LABAN journey panels here — not a finished feature, original not IMAX", door: "movies", place: "cinema", integration: "Giant Pie Cinema Wall and projector answer; view turns to cinema" },
+  { id: "music", name: "Shalom Sound Pie", letter: "ש", color: "#2dd4bf", icon: "🎵", plain: "Your own music files, on this device only", door: "music", place: "cinema", integration: "Speakers and screens open your music picker; nothing uploaded" },
+  { id: "bible", name: "Bible Pie", letter: "ב", color: "#f5b841", icon: "📖", plain: "Bible opened and studied — interlinear reader in Pie Duo", door: "bible", place: "office", integration: "Monitor and north light warm gold; study panel opens" },
+  { id: "hebrew", name: "Hebrew Pie", letter: "ל", color: "#a3e635", icon: "🎓", plain: "Learn letters with Ren — sound, meaning, one word", door: "learn", place: "office", integration: "Letter gems light up; Academy panel opens" },
+  { id: "duel", name: "Cluster Dual Pie", letter: "ז", color: "#ef4444", icon: "⚔️", plain: "Cluster Dual info here — letters are allies, never attacked", door: "game", place: "cinema", integration: "Cinema wall shows the duel arena colours; Zayin in the slot" },
+  { id: "gallery", name: "Gallery Pie", letter: "ה", color: "#a855f7", icon: "🖼️", plain: "Journey panels and Christian art", door: "movies", place: "walls", integration: "Other walls turn to you; gallery light in the room" },
+  { id: "store", name: "Storehouse Pie", letter: "מ", color: "#fbbf24", icon: "🛒", plain: "Cards and clear designs — enquiries only, no fake checkout", door: "store", place: "walls", integration: "Storehouse panel opens; Mem water light in the slot" },
+  { id: "zen", name: "Zen Calm Pie", letter: "ו", color: "#34d399", icon: "🌿", plain: "Quiet 3D garden — bamboo, pond, breathing light", door: "zen", place: "zen", integration: "Zen Calm garden grows around Pie Duo" },
+  { id: "community", name: "Community Pie", letter: "ח", color: "#60a5fa", icon: "👥", plain: "AI helpers and community — no chat yet, nothing faked", door: "community", place: "desk", integration: "Whole space view; community panel opens" },
+];
+export function cartridge(id: unknown): Cartridge | null {
+  return CARTRIDGES.find((c) => c.id === id) ?? null;
+}
+export function sanitizeCartIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.filter((x): x is string => typeof x === "string" && CARTRIDGES.some((c) => c.id === x)))];
+}
+/** Load / unload / swap state machine — nothing is ever lost. */
+export function cartAction(loaded: string | null, tap: string): "load" | "swap" | "already" | "refuse" {
+  if (!cartridge(tap)) return "refuse";
+  if (!loaded) return "load";
+  return loaded === tap ? "already" : "swap";
+}
+export const FUN = {
+  name: "Fun for people",
+  plain: "Spin Pie Duo, tap letter gems to learn, collect a stamp for every cartridge you load, sparkles when a cartridge clicks in. Pass and play — no losing, nothing punished.",
+  stampsTotal: CARTRIDGES.length,
+} as const;
+
+export function hingeState(deg: number): "closed" | "ajar" | "open" {
+  const d = clampHinge(deg);
+  return d < 20 ? "closed" : d < 70 ? "ajar" : "open";
+}
+/** Snap to a friendly detent on release; fling picks direction. */
+export function snapHinge(deg: number, velocity = 0): number {
+  const d = clampHinge(deg);
+  if (velocity > 0.9) return d < 90 ? 105 : 180;
+  if (velocity < -0.9) return d > 90 ? 105 : 0;
+  const detents = [0, 105, 135, 180];
+  const near = detents.find((x) => Math.abs(x - d) <= 16);
+  return near ?? d;
 }

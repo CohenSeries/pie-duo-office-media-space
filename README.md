@@ -5,9 +5,16 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
-**v0.2** — office one side, IMAX-type giant Pie Cinema Wall the
-other (original design, not IMAX), options for the other walls,
-plus 3D Zen Calm quiet garden mode.
+**v0.3** — agents upgrade (Cohen 2026-12-23: "Send to agents for
+upgrade. Open close and rotate and options for gestures for the
+Pie Duo. Space too. Fun for people. And actual digital 3D Pie Duo
+cartridges intellectual integrations all around."): real
+open/ajar/close with detent snap, rotate/tilt/fun-spin Pie Duo in
+your hands, gesture options (Gentle / Fun for people / Pro hands /
+Buttons only + per-gesture toggles), and 10 actual digital 3D
+cartridges integrated all around. Office one side, IMAX-type
+giant Pie Cinema Wall the other (original, not IMAX), other-wall
+options and 3D Zen Calm kept.
 
 This is a **standalone project**. It does not change Pie Duo v4.8 live
 at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
@@ -41,8 +48,22 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
   Drag the room to look around.
 - Visible Pie Duo centre, Pie OS live on both screens: menu, clock,
   search, tiles, media doors, letter gems, holy-water capsule.
-- Fold/unfold, gold hinge drag, hinge presets 0/105/135/180, pinch
-  screens to zoom/fold, flip to gold cross emblem.
+- Open / ajar / close: gold hinge drag with detent snap, presets
+  0/105/135/180, slider, keyboard arrows, translucent closed shell.
+- Rotate Pie Duo: Rotate button, presets, sliders, two-finger
+  twist, hinge swipe left/right, fun spin — OS stays on screens.
+- Gesture options in Customize: Gentle / Fun for people / Pro
+  hands / Buttons only, toggles for pinch, twist, hinge swipe,
+  room flick, tap 3D cartridges. Screen taps always Pie OS.
+- Digital 3D cartridges x10 (Game, Movie, Music, Bible, Hebrew,
+  Cluster Dual, Gallery, Storehouse, Zen Calm, Community): tap
+  shelf or the 3D cartridge in the space to load — slot pedestal
+  cartridge rises and glows, screens + cinema wall + office
+  monitor + room light answer, app joins Added-by-cartridge
+  drawer, stamp collected. Open / unload / swap, nothing lost.
+  Physical cartridges concept only, not made/sold, no price.
+- Fun for people: sparkles, stamps, tap letter gems to learn,
+  pass and play, no losing.
 - Customize inside the screens: Views (screen / desk / office side /
   cinema side / other walls / Zen Calm / Home), north + entry wall
   options,

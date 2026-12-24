@@ -5,16 +5,20 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  BLUEPRINT_VIEWS, GLASS_THEMES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
-  PREFS_KEY, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, clampHinge, glassTheme,
-  ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type OfficeViewId, type Prefs,
+  BLUEPRINT_VIEWS, CARTRIDGES, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
+  PREFS_KEY, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge,
+  clampHinge, clampPitch, clampRotate, gestureMode, glassTheme, hingeState, sanitizeGestures, snapHinge, twistDelta,
+  ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type OfficeViewId, type Prefs,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const statusEl = $("status"), infoTitle = $("info-title"), infoBody = $("info-body"), infoExtra = $("info-extra");
 let prefs: Prefs = sanitizePrefs(null);
 try { prefs = sanitizePrefs(JSON.parse(window.localStorage.getItem(PREFS_KEY) ?? "null")); } catch { /* private mode */ }
-const save = () => { try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* private mode */ } };
+let saveTimer = 0;
+const save = () => { window.clearTimeout(saveTimer); saveTimer = window.setTimeout(() => {
+  try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* private mode */ }
+}, 180); };
 const setStatus = (t: string) => { statusEl.textContent = t; };
 /* 3D registrars declared up top so no call order can hit TDZ. */
 let paintWallNorth: ((id: string) => void) | null = null;
@@ -23,6 +27,14 @@ let setZen3D: ((on: boolean) => void) | null = null;
 let shellMatRef: THREE.MeshStandardMaterial | null = null;
 let markRoomDirty: (() => void) | null = null;
 let setStar3D: ((on: boolean) => void) | null = null;
+let setCart3D: ((cart: Cartridge | null) => void) | null = null;
+let paintCinemaCart: ((cart: Cartridge | null) => void) | null = null;
+let paintMonitorCart: ((cart: Cartridge | null) => void) | null = null;
+const musicEls: { el: HTMLAudioElement; url: string }[] = [];
+function stopMusic() {
+  musicEls.forEach(({ el, url }) => { el.pause(); el.remove(); URL.revokeObjectURL(url); });
+  musicEls.length = 0;
+}
 
 /* Optional generated sound cues, off by default (Claude Options). */
 let audio: AudioContext | null = null;
@@ -64,7 +76,7 @@ const INFO: Record<string, [string, string]> = {
   game: ["🎮 Game — Cohen Laban Universe", "Shalom Town, 23 levels Alef to Tav, living letter companions, Cluster Dual. The full game lives in Pie Duo; this separate space is its office/media home."],
   movies: ["🎬 Giant Pie Cinema Wall", "IMAX-type giant screen on the cinema side — original Pie design, not IMAX. COHEN LABAN trailer and journey panels, honestly not a finished feature film. Customize → Views → Cinema side to turn to it."],
   music: ["🎵 Music — Shalom Sound Pie", "Pick your own music files and listen here on this device. Nothing is uploaded, no streaming claimed."],
-  cartridges: ["💎 Clear cartridges", "Game, Movie, Music and app cartridges: load in, open, unload out, swap — nothing lost. Physical cartridges are a concept only, not made or sold."],
+  cartridges: ["💎 Digital 3D cartridges", "Tap a clear cartridge on the shelf below to load it into the slot — 3D cartridge, screens, cinema wall, monitor and room light all answer. Open, unload or swap any time, nothing lost. Physical cartridges are a concept only, not made or sold, no price."],
   learn: ["🎓 Cohen Academy", "Learn Biblical Hebrew with Ren — letters, sounds, meanings, one word at a time."],
   bible: ["📖 Bible Hub", "Interlinear KJV reader lives in Pie Duo. The Bible is opened and studied, never a weapon."],
   store: ["🛒 Storehouse", "Real designs, honest labels, enquiries only — no fake checkout, no invented prices."],
@@ -89,7 +101,7 @@ function openInfo(id: string) {
         const play = document.createElement("button");
         play.type = "button"; play.textContent = `▶ ${f.name.replace(/\.[a-z0-9]+$/i, "")}`;
         const url = URL.createObjectURL(f);
-        const el = new Audio(url);
+        const el = new Audio(url); musicEls.push({ el, url });
         play.addEventListener("click", () => {
           document.querySelectorAll("audio").forEach((a) => a.pause());
           el.dataset.keep = "1"; document.body.append(el); el.hidden = true;
@@ -103,8 +115,7 @@ function openInfo(id: string) {
     label.append(input); infoExtra.append(label, list);
   }
   if (id === "cartridges") {
-    infoExtra.innerHTML = MEDIA_DOORS.slice(0, 3).map((d) =>
-      `<p>💎 <strong>${d.label} Pie Cartridge</strong> — clear translucent, gold letter light. Insert in Pie OS, open, eject any time.</p>`).join("");
+    infoExtra.innerHTML = `<p>💎 ${CARTRIDGES.length} digital cartridges on the shelf — tap one to load, collect its stamp. ${FUN.plain}</p>`;
   }
   setStatus(`${title} — on the Pie Duo screens.`);
   chime(); buzz();
@@ -135,8 +146,28 @@ document.querySelectorAll<HTMLButtonElement>("[data-door]").forEach((b) =>
 $("hero").addEventListener("click", () => openInfo("game"));
 const GEMS = [["א", "Alef", "#e8edf2"], ["ב", "Bet", "#f5b841"], ["ג", "Gimel", "#d97706"], ["ד", "Dalet", "#cbd5e1"],
   ["ה", "He", "#14b8a6"], ["ו", "Vav", "#2563eb"], ["ז", "Zayin", "#dc2626"], ["ת", "Tav 👑", "#7c3aed"]] as const;
-$("gems").innerHTML = GEMS.map(([h, n, c]) =>
-  `<span class="gem" style="--gem:${c}" title="${n} — living ally"><strong lang="he">${h}</strong><small>${n}</small></span>`).join("");
+const GEM_TEACH: Record<string, string> = {
+  Alef: "Alef א — silent letter, number 1, ox / beginning. A living ally.",
+  Bet: "Bet ב — sound b, number 2, house. A living ally.",
+  Gimel: "Gimel ג — sound g, number 3, camel. A living ally.",
+  Dalet: "Dalet ד — sound d, number 4, door. A living ally.",
+  He: "He ה — sound h, number 5, window / behold. A living ally.",
+  Vav: "Vav ו — sound v, number 6, hook / and. A living ally.",
+  Zayin: "Zayin ז — sound z, number 7, sword — verse light, never against letters. A living ally.",
+  "Tav 👑": "Tav ת — sound t, number 400, mark / final gate. A living ally, standalone Gate Card when buying.",
+};
+GEMS.forEach(([h, n, c]) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "gem";
+  b.style.setProperty("--gem", c); b.title = `${n} — living ally, tap to learn`;
+  b.setAttribute("aria-label", GEM_TEACH[n]);
+  b.innerHTML = `<strong lang="he">${h}</strong><small>${n}</small>`;
+  b.addEventListener("click", () => {
+    infoTitle.textContent = `${h} ${n} — living ally`;
+    infoBody.textContent = GEM_TEACH[n]; infoExtra.innerHTML = "";
+    setStatus(GEM_TEACH[n]); chime(); buzz();
+  });
+  $("gems").append(b);
+});
 
 /* Live clock (Claude live screen). */
 function tickClock() {
@@ -165,41 +196,56 @@ function syncOverlayInert() {
 let hingeDeg = prefs.hingeDeg;
 function applyHinge(deg: number, announce = true) {
   hingeDeg = clampHinge(deg); prefs.hingeDeg = hingeDeg; save();
-  const fold = Math.min(14, Math.max(0, (180 - hingeDeg) / 2 * 0.22));
+  const fold = Math.min(24, Math.max(0, (180 - hingeDeg) / 2 * 0.34));
   document.documentElement.style.setProperty("--fold", `${fold}deg`);
   $("hinge-deg").textContent = `${hingeDeg}°`;
   ($("hinge-slider") as HTMLInputElement).value = String(hingeDeg);
   document.querySelectorAll<HTMLButtonElement>("#hinge-presets button")
     .forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.deg) === hingeDeg)));
-  const open = hingeDeg >= 70;
-  closedEl.hidden = open; backEl.hidden = true; if (!open) $("customize").hidden = true; syncOverlayInert();
-  $("btn-fold").textContent = open ? "Fold" : "◐ Unfold";
+  const state = hingeState(hingeDeg);
+  const open = state !== "closed";
+  closedEl.hidden = open; if (!open) { backEl.hidden = true; $("customize").hidden = true; } syncOverlayInert();
+  $("btn-fold").textContent = open ? "Close" : "◐ Open";
+  if (announce && !open) $("btn-unfold").focus();
   $("btn-fold").setAttribute("aria-expanded", String(open));
-  if (announce) setStatus(open
-    ? `Hinge ${hingeDeg}° — Pie Duo open on the desk, Pie OS on the screens.`
-    : "Pie Duo folded — Pie OS rests inside. Unfold any time.");
+  if (announce) setStatus(state === "open"
+    ? `Hinge ${hingeDeg}° — Pie Duo open, Pie OS on the screens. Rotate it, it stays yours.`
+    : state === "ajar"
+      ? `Hinge ${hingeDeg}° — ajar, peek inside. Keep opening, Pie OS is waking.`
+      : "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time.");
 }
 $("btn-fold").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(hingeDeg >= 70 ? 0 : 174); });
 $("btn-unfold").addEventListener("click", () => applyHinge(174));
 $("btn-flip").addEventListener("click", () => { backEl.hidden = false; syncOverlayInert(); buzz(); setStatus("Gold cross book lamp emblem — tap to flip back."); });
 $("btn-flip-back").addEventListener("click", () => { backEl.hidden = true; syncOverlayInert(); setStatus("Screens to you — Pie OS live."); });
 const hingeEl = $("hinge");
-let hingeDrag: { y: number; deg: number; moved: number } | null = null;
-hingeEl.addEventListener("pointerdown", (e) => { hingeDrag = { y: e.clientY, deg: hingeDeg, moved: 0 }; hingeEl.setPointerCapture(e.pointerId); });
+let hingeDrag: { x: number; y: number; deg: number; yaw: number; moved: number; t: number } | null = null;
+hingeEl.addEventListener("pointerdown", (e) => { hingeDrag = { x: e.clientX, y: e.clientY, deg: hingeDeg, yaw: prefs.deviceYaw, moved: 0, t: performance.now() }; hingeEl.setPointerCapture(e.pointerId); });
 hingeEl.addEventListener("pointermove", (e) => {
-  if (!hingeDrag) return;
-  hingeDrag.moved = Math.max(hingeDrag.moved, Math.abs(e.clientY - hingeDrag.y));
-  if (hingeDrag.moved > 6) applyHinge(hingeDrag.deg - (e.clientY - hingeDrag.y) * 0.6, false);
+  if (!hingeDrag || !prefs.gestures.hingeSwipe) return;
+  const dx = e.clientX - hingeDrag.x, dy = e.clientY - hingeDrag.y;
+  hingeDrag.moved = Math.max(hingeDrag.moved, Math.hypot(dx, dy));
+  if (hingeDrag.moved <= 6) return;
+  if (Math.abs(dx) > Math.abs(dy) * 1.4) applyRotate(hingeDrag.yaw + dx * 0.22, prefs.devicePitch, false);
+  else applyHinge(hingeDrag.deg - dy * 0.6, false);
 });
-hingeEl.addEventListener("pointerup", () => {
-  if (hingeDrag && hingeDrag.moved <= 6) applyHinge(hingeDeg >= 70 ? 0 : 174);
-  else if (hingeDrag) { buzz(); applyHinge(hingeDeg); }
+hingeEl.addEventListener("pointerup", (e) => {
+  if (!hingeDrag) return;
+  const dt = Math.max(1, performance.now() - hingeDrag.t);
+  if (hingeDrag.moved <= 6) applyHinge(hingeDeg >= 70 ? 0 : 174);
+  else { buzz(); applyHinge(snapHinge(hingeDeg, -(e.clientY - hingeDrag.y) / dt)); }
   hingeDrag = null;
+});
+hingeEl.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") { e.preventDefault(); applyHinge(snapHinge(hingeDeg + 17)); }
+  if (e.key === "ArrowDown") { e.preventDefault(); applyHinge(snapHinge(hingeDeg - 17)); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); applyRotate(prefs.deviceYaw - 8, prefs.devicePitch); }
+  if (e.key === "ArrowRight") { e.preventDefault(); applyRotate(prefs.deviceYaw + 8, prefs.devicePitch); }
 });
 
 /* Pinch on the screens: distance zooms device, centroid folds. */
 const pointers = new Map<number, { x: number; y: number }>();
-let pinchDist = 0, pinchY = 0, deviceScale = 1;
+let pinchDist = 0, pinchY = 0, pinchAngle = 0, deviceScale = 1;
 device.addEventListener("pointerdown", (e) => { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
 device.addEventListener("pointermove", (e) => {
   if (!pointers.has(e.pointerId)) return;
@@ -207,16 +253,188 @@ device.addEventListener("pointermove", (e) => {
   if (pointers.size !== 2) return;
   const [a, b] = [...pointers.values()];
   const dist = Math.hypot(a.x - b.x, a.y - b.y), cy = (a.y + b.y) / 2;
+  const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
   if (pinchDist > 0) {
-    deviceScale = orbitClamp(deviceScale * dist / pinchDist, 0.72, 1.06);
-    document.documentElement.style.setProperty("--device-scale", String(deviceScale));
-    if (Math.abs(cy - pinchY) > 2) applyHinge(hingeDeg - (cy - pinchY) * 0.25, false);
+    if (prefs.gestures.twist) {
+      const d = twistDelta(pinchAngle, angle);
+      if (Math.abs(d) > 0.4) applyRotate(prefs.deviceYaw + d * (prefs.gestureMode === "pro" ? 1.4 : 0.9), prefs.devicePitch, false);
+    }
+    if (prefs.gestures.pinch) {
+      deviceScale = orbitClamp(deviceScale * dist / pinchDist, 0.72, 1.06);
+      document.documentElement.style.setProperty("--device-scale", String(deviceScale));
+      if (Math.abs(cy - pinchY) > 6) applyHinge(hingeDeg - (cy - pinchY) * 0.25, false);
+    }
   }
-  pinchDist = dist; pinchY = cy;
+  pinchDist = dist; pinchY = cy; pinchAngle = angle;
 });
 const endPointer = (e: PointerEvent) => { pointers.delete(e.pointerId); if (pointers.size < 2) pinchDist = 0; };
 device.addEventListener("pointerup", endPointer);
 device.addEventListener("pointercancel", endPointer);
+
+
+/* ---------- v0.3 rotate Pie Duo + gesture options + cartridges ---------- */
+function applyRotate(yaw: number, pitch: number, announce = true) {
+  prefs.deviceYaw = clampRotate(yaw); prefs.devicePitch = clampPitch(pitch); save();
+  const r = document.documentElement.style;
+  r.setProperty("--device-yaw", `${prefs.deviceYaw}deg`);
+  r.setProperty("--device-pitch", `${prefs.devicePitch}deg`);
+  $("rotate-deg").textContent = `${prefs.deviceYaw}°`;
+  $("tilt-deg").textContent = `${prefs.devicePitch}°`;
+  ($("rotate-slider") as HTMLInputElement).value = String(prefs.deviceYaw);
+  ($("tilt-slider") as HTMLInputElement).value = String(prefs.devicePitch);
+  document.querySelectorAll<HTMLButtonElement>("#rotate-presets button")
+    .forEach((b) => b.setAttribute("aria-pressed",
+      String(Number(b.dataset.yaw) === prefs.deviceYaw && Number(b.dataset.pitch) === prefs.devicePitch)));
+  if (announce) setStatus(prefs.deviceYaw === 0 && prefs.devicePitch === 0
+    ? "Pie Duo front — both screens to you, Pie OS live."
+    : `Pie Duo rotated ${prefs.deviceYaw}°, tilt ${prefs.devicePitch}° — pick it up, OS stays on its screens.`);
+}
+function funSpin() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) { applyRotate(0, 0); setStatus("Fun spin rests under Reduced Motion — Pie Duo front, calm."); return; }
+  device.classList.add("spinning");
+  document.documentElement.style.setProperty("--device-yaw", `${prefs.deviceYaw + 360}deg`);
+  buzz([10, 40, 10, 40, 18]); chime(); sparkles();
+  setStatus("⟳ Fun spin — Pie Duo turns in your hands and lands back with Pie OS live.");
+  window.setTimeout(() => { device.classList.remove("spinning"); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); }, 1150);
+}
+$("btn-rotate").addEventListener("click", () => {
+  const next = prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24;
+  buzz(); applyRotate(next, prefs.devicePitch);
+});
+$("btn-open").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(174); });
+$("btn-close").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(0); });
+$("btn-spin").addEventListener("click", funSpin);
+ROTATE_PRESETS.forEach((r) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = r.label;
+  b.dataset.yaw = String(r.yaw); b.dataset.pitch = String(r.pitch);
+  b.setAttribute("aria-label", `${r.label} — rotate ${r.yaw} degrees, tilt ${r.pitch} degrees`);
+  b.addEventListener("click", () => { buzz(); applyRotate(r.yaw, r.pitch); });
+  $("rotate-presets").append(b);
+});
+$("rotate-slider").addEventListener("input", (e) => applyRotate(Number((e.target as HTMLInputElement).value), prefs.devicePitch, false));
+$("tilt-slider").addEventListener("input", (e) => applyRotate(prefs.deviceYaw, Number((e.target as HTMLInputElement).value), false));
+
+function applyGestureMode(id: string, announce = true) {
+  const m = gestureMode(id); prefs.gestureMode = m.id;
+  prefs.gestures = sanitizeGestures(null, m.id); save(); syncGestureUi();
+  if (announce) setStatus(`${m.name} gestures — ${m.plain}. Screen taps always belong to Pie OS.`);
+}
+function syncGestureUi() {
+  document.querySelectorAll<HTMLButtonElement>("#gesture-modes button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === prefs.gestureMode)));
+  document.querySelectorAll<HTMLButtonElement>("#gesture-toggles button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(prefs.gestures[b.dataset.gesture as GestureId])));
+}
+GESTURE_MODES.forEach((m) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = m.name;
+  b.dataset.mode = m.id; b.title = m.plain;
+  b.setAttribute("aria-label", `${m.name} gesture mode — ${m.plain}`);
+  b.addEventListener("click", () => { buzz(); applyGestureMode(m.id); });
+  $("gesture-modes").append(b);
+});
+GESTURES.forEach((g) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = g.name;
+  b.dataset.gesture = g.id; b.title = g.plain;
+  b.setAttribute("aria-label", `${g.name} — ${g.plain}`);
+  b.addEventListener("click", () => {
+    prefs.gestures[g.id] = !prefs.gestures[g.id]; save(); syncGestureUi(); buzz();
+    setStatus(`${g.name} ${prefs.gestures[g.id] ? "on" : "off"} — ${g.plain}.`);
+  });
+  $("gesture-toggles").append(b);
+});
+document.addEventListener("keydown", (e) => {
+  const t = e.target as HTMLElement;
+  if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key.toLowerCase() === "o") applyHinge(hingeDeg >= 70 ? 0 : 174);
+  else if (e.key.toLowerCase() === "r") applyRotate(prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24, prefs.devicePitch);
+  else if (e.key === "ArrowLeft" && t === document.body) applyRotate(prefs.deviceYaw - 8, prefs.devicePitch);
+  else if (e.key === "ArrowRight" && t === document.body) applyRotate(prefs.deviceYaw + 8, prefs.devicePitch);
+});
+
+/* Sparkles: fun, never punishment, off under Reduced Motion. */
+function sparkles() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rect = device.getBoundingClientRect();
+  for (let i = 0; i < 10; i++) {
+    const el = document.createElement("span"); el.className = "sparkle"; el.textContent = i % 3 ? "✦" : "✝";
+    el.style.left = `${rect.left + rect.width * (0.2 + (i % 5) * 0.15)}px`;
+    el.style.top = `${rect.top + rect.height * 0.72}px`;
+    el.style.color = cartridge(prefs.cartLoaded)?.color ?? "#ffe9a8";
+    document.body.append(el); window.setTimeout(() => el.remove(), 950);
+  }
+}
+
+/* Digital 3D cartridges: shelf -> slot -> screens/cinema/monitor/light. */
+function syncCartridgeUi() {
+  const loaded = cartridge(prefs.cartLoaded);
+  const slot = $("cart-slot");
+  slot.classList.toggle("loaded", Boolean(loaded));
+  if (loaded) slot.style.setProperty("--cart", loaded.color); else slot.style.removeProperty("--cart");
+  slot.innerHTML = loaded
+    ? `<span class="slot-cart" lang="he">${loaded.letter}</span><span><strong>${loaded.icon} ${loaded.name} — in the slot</strong><small>${loaded.integration}</small></span>`
+    : `<span class="slot-cart">💎</span><span><strong>Cartridge slot empty</strong><small>Tap a clear cartridge below — it loads in 3D, nothing lost.</small></span>`;
+  document.querySelectorAll<HTMLButtonElement>("#cart-shelf button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cart === prefs.cartLoaded)));
+  $("cart-drawer").textContent = prefs.cartAdded.length
+    ? `✝ Added by cartridge: ${prefs.cartAdded.map((id) => cartridge(id)?.name).filter(Boolean).join(" · ")}`
+    : "✝ Added by cartridge: load one and its app joins here — progress always kept.";
+  $("cart-stamps").textContent = `🏆 Stamps ${prefs.cartStamps.length}/${FUN.stampsTotal} — ${FUN.plain}`;
+  ($("btn-cart-open") as HTMLButtonElement).disabled = !loaded;
+  ($("btn-cart-unload") as HTMLButtonElement).disabled = !loaded;
+}
+function loadCartridge(id: string, announce = true) {
+  const action = cartAction(prefs.cartLoaded, id);
+  const cart = cartridge(id);
+  if (!cart || action === "refuse") { setStatus("That cartridge is not in this space yet — nothing loaded, nothing lost."); return; }
+  if (action === "already") { if (announce) openCartridge(); else { const c = cartridge(id); setCart3D?.(c); paintCinemaCart?.(c); paintMonitorCart?.(c); syncCartridgeUi(); } return; }
+  if (prefs.cartLoaded === "music" && cart.id !== "music") stopMusic();
+  prefs.cartLoaded = cart.id;
+  if (!prefs.cartAdded.includes(cart.id)) prefs.cartAdded.push(cart.id);
+  const newStamp = !prefs.cartStamps.includes(cart.id);
+  if (newStamp) prefs.cartStamps.push(cart.id);
+  save(); syncCartridgeUi();
+  setCart3D?.(cart); paintCinemaCart?.(cart); paintMonitorCart?.(cart);
+  if (announce) {
+    buzz([14, 35, 14, 35, 22]); chime(); sparkles();
+    setStatus(`${action === "swap" ? "Swapped" : "Loaded"} ${cart.icon} ${cart.name} ${cart.letter} — ${cart.integration}.${newStamp ? ` Stamp ${prefs.cartStamps.length}/${FUN.stampsTotal}!` : ""} Tap Open cartridge.`);
+    infoTitle.textContent = `${cart.icon} ${cart.name} — in the slot`;
+    infoBody.textContent = `${cart.plain}. ${cart.integration}. Digital cartridge here; physical is concept only, not made or sold.`;
+    infoExtra.innerHTML = "";
+  }
+}
+function unloadCartridge() {
+  const loaded = cartridge(prefs.cartLoaded);
+  if (!loaded) return;
+  if (loaded.id === "music") stopMusic();
+  prefs.cartLoaded = null; save(); syncCartridgeUi();
+  setCart3D?.(null); paintCinemaCart?.(null); paintMonitorCart?.(null);
+  buzz([18, 30, 10]);
+  setStatus(`Unloaded ${loaded.name} — back on the shelf, app and stamp kept. Nothing lost.`);
+}
+function openCartridge() {
+  const cart = cartridge(prefs.cartLoaded);
+  if (!cart) { setStatus("Slot empty — tap a clear cartridge to load it first."); return; }
+  buzz(); chime(); sparkles();
+  if (cart.id === "zen") { applyZen(true, false); applyView("zen"); }
+  else if (cart.place === "cinema") applyView("cinema");
+  else if (cart.place === "office") applyView("office");
+  else if (cart.place === "walls") applyView("walls");
+  else if (cart.place === "desk") applyView("desk");
+  openInfo(cart.door);
+  setStatus(`▶ ${cart.name} open — ${cart.integration}.`);
+}
+CARTRIDGES.forEach((c) => {
+  const b = document.createElement("button"); b.type = "button";
+  b.dataset.cart = c.id; b.style.setProperty("--cart", c.color);
+  b.setAttribute("aria-label", `Load ${c.name} cartridge — ${c.plain}`);
+  b.title = `${c.name} — ${c.plain}`;
+  b.innerHTML = `<span class="cart-letter" lang="he">${c.letter}</span><small>${c.icon} ${c.name.replace(" Pie", "")}</small>`;
+  b.addEventListener("click", () => loadCartridge(c.id));
+  $("cart-shelf").append(b);
+});
+$("btn-cart-open").addEventListener("click", openCartridge);
+$("btn-cart-unload").addEventListener("click", unloadCartridge);
 
 /* ---------- Customize: views, glass, shell, options, blueprint ---------- */
 const customizeEl = $("customize");
@@ -548,7 +766,8 @@ try {
   // Cinema side (right): IMAX-type giant Pie Cinema Wall —
   // original design, not IMAX. Curved-feel screen, gold curtains,
   // speakers, seats, projector beam.
-  const cinemaTex = canvasTexture(1024, 640, (g) => {
+  const cinemaCanvas = document.createElement("canvas"); cinemaCanvas.width = 1024; cinemaCanvas.height = 640;
+  const paintCinema = (cart: Cartridge | null) => { const g = cinemaCanvas.getContext("2d")!;
     const grad = g.createLinearGradient(0, 0, 0, 640);
     grad.addColorStop(0, "#0b1e5c"); grad.addColorStop(0.55, "#1646b8"); grad.addColorStop(1, "#7c3aed");
     g.fillStyle = grad; g.fillRect(0, 0, 1024, 640);
@@ -567,7 +786,16 @@ try {
     g.fillText("COHEN LABAN", 512, 540);
     g.font = "800 38px system-ui,sans-serif"; g.fillStyle = "#ffe9a8";
     g.fillText("The Journey Continues · Giant Pie Cinema", 512, 595);
-  });
+    if (cart) {
+      g.fillStyle = "rgba(4,16,44,.88)"; g.fillRect(112, 452, 800, 92);
+      g.strokeStyle = cart.color; g.lineWidth = 6; g.strokeRect(112, 452, 800, 92);
+      g.fillStyle = cart.color; g.font = "900 54px system-ui,sans-serif";
+      g.fillText(`${cart.letter}  ${cart.name} — in the slot`, 512, 514);
+    }
+  };
+  paintCinema(cartridge(prefs.cartLoaded));
+  const cinemaTex = new THREE.CanvasTexture(cinemaCanvas); cinemaTex.colorSpace = THREE.SRGBColorSpace;
+  paintCinemaCart = (cart) => { paintCinema(cart); cinemaTex.needsUpdate = true; dirty = true; };
   const cinema = new THREE.Group();
   cinema.position.set(4.65, 2.15, -4.15); cinema.rotation.y = -0.30; room.add(cinema);
   const cFrame = box(5.9, 3.95, 0.16, std("#0b1226", 0.35, 0.5)); cinema.add(cFrame);
@@ -650,7 +878,8 @@ try {
   add(box(2.6, 0.18, 0.4, gold), -3.6, -2.15, 4.6);
 
   // Monitor left, floor lamp right, desk lamp, plant, books
-  const monitorTex = canvasTexture(384, 256, (g) => {
+  const monitorCanvas = document.createElement("canvas"); monitorCanvas.width = 384; monitorCanvas.height = 256;
+  const paintMonitor = (cart: Cartridge | null) => { const g = monitorCanvas.getContext("2d")!;
     const grad = g.createLinearGradient(0, 0, 384, 256);
     grad.addColorStop(0, "#1646b8"); grad.addColorStop(1, "#7c3aed");
     g.fillStyle = grad; g.fillRect(0, 0, 384, 256);
@@ -659,7 +888,16 @@ try {
     g.fillStyle = "#fff"; g.font = "800 30px system-ui,sans-serif";
     g.fillText("Pie Duo", 192, 165); g.font = "700 20px system-ui,sans-serif";
     g.fillText("Be a light. Be saved.", 192, 205);
-  });
+    if (cart) {
+      g.fillStyle = "rgba(4,16,44,.9)"; g.fillRect(22, 196, 340, 46);
+      g.strokeStyle = cart.color; g.lineWidth = 4; g.strokeRect(22, 196, 340, 46);
+      g.fillStyle = cart.color; g.font = "900 26px system-ui,sans-serif";
+      g.fillText(`${cart.letter} ${cart.name}`, 192, 228);
+    }
+  };
+  paintMonitor(cartridge(prefs.cartLoaded));
+  const monitorTex = new THREE.CanvasTexture(monitorCanvas); monitorTex.colorSpace = THREE.SRGBColorSpace;
+  paintMonitorCart = (cart) => { paintMonitor(cart); monitorTex.needsUpdate = true; dirty = true; };
   const monitor = new THREE.Group(); monitor.position.set(-4.9, -0.4, -1.6); monitor.rotation.y = 0.35; room.add(monitor);
   monitor.add(box(2.7, 1.8, 0.1, std("#111827", 0.4, 0.5)));
   const monitorMat = new THREE.MeshBasicMaterial({ map: monitorTex, toneMapped: false }); dimMats.push(monitorMat);
@@ -701,21 +939,62 @@ try {
     const panel = box(1.1, 6.4, 0.09, mat); panel.rotation.y = x < 0 ? 0.3 : -0.3; add(panel, x, 1.2, -3.4);
   });
 
-  // Clear cartridges on the desk, gold letters, shell material shared
+  // Actual digital 3D cartridges: clear shelf of all ten on the
+  // office desk (tap one in the space to load it) + a glowing slot
+  // pedestal centre-front where the loaded cartridge rises.
   const shellC = shellColor(prefs.shell);
   shellMatRef = std(shellC.hex, 0.08, 0.18, shellC.opacity);
-  [["א", -5.9, "#38bdf8"], ["ת", -5.05, "#f472b6"], ["ש", -1.15, "#2dd4bf"]].forEach(([letter, x, c]) => {
-    const cart = new THREE.Group(); cart.position.set(x as number, -1.72, 2.9); cart.rotation.y = (x as number) * 0.08; room.add(cart);
-    cart.add(box(0.62, 0.85, 0.1, shellMatRef!));
-    const face = canvasTexture(128, 176, (g) => {
-      g.clearRect(0, 0, 128, 176); g.strokeStyle = c as string; g.lineWidth = 6; g.strokeRect(6, 6, 116, 164);
-      g.fillStyle = "#f2c94c"; g.font = "900 72px system-ui,sans-serif"; g.textAlign = "center";
-      g.fillText(letter as string, 64, 105); g.font = "800 22px system-ui,sans-serif"; g.fillText("✝ Pie", 64, 150);
-    });
-    const faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.78),
-      new THREE.MeshBasicMaterial({ map: face, transparent: true, toneMapped: false }));
-    faceMesh.position.z = 0.06; cart.add(faceMesh);
+  const cartMeshes: THREE.Object3D[] = [];
+  const cartFace = (cart: Cartridge) => canvasTexture(128, 176, (g) => {
+    g.clearRect(0, 0, 128, 176); g.strokeStyle = cart.color; g.lineWidth = 7; g.strokeRect(6, 6, 116, 164);
+    g.fillStyle = cart.color; g.globalAlpha = 0.22; g.fillRect(6, 6, 116, 164); g.globalAlpha = 1;
+    g.fillStyle = "#f2c94c"; g.font = "900 68px system-ui,sans-serif"; g.textAlign = "center";
+    g.fillText(cart.letter, 64, 100); g.font = "800 20px system-ui,sans-serif";
+    g.fillText("✝ Pie", 64, 140); g.font = "700 15px system-ui,sans-serif";
+    g.fillText(cart.name.replace(" Pie", ""), 64, 163);
   });
+  add(box(5.6, 0.12, 0.55, gold), -3.55, -2.14, 3.15); // shelf rail
+  CARTRIDGES.forEach((cart, i) => {
+    const x = -6.05 + i * 0.56;
+    const grp = new THREE.Group(); grp.position.set(x, -1.68, 3.15); grp.rotation.y = 0.1; room.add(grp);
+    const body = box(0.46, 0.78, 0.09, shellMatRef!); body.userData.cartId = cart.id; grp.add(body);
+    const faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.72),
+      new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false }));
+    faceMesh.position.z = 0.055; faceMesh.userData.cartId = cart.id; grp.add(faceMesh);
+    cartMeshes.push(body, faceMesh);
+  });
+  // Slot pedestal: loaded cartridge rises and glows, room light answers.
+  const slotGroup = new THREE.Group(); slotGroup.position.set(0, -3.05, 3.35); room.add(slotGroup);
+  const slotBase = box(1.25, 0.22, 0.7, std("#141a2a", 0.35, 0.6)); slotBase.position.y = 0.1; slotGroup.add(slotBase);
+  const slotTrim = box(1.3, 0.07, 0.74, gold); slotTrim.position.y = 0.24; slotGroup.add(slotTrim);
+  const slotGlowMat = new THREE.MeshBasicMaterial({ color: 0xf2c94c, transparent: true, opacity: 0.35 });
+  const slotGlow = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.045, 8, 48), slotGlowMat);
+  slotGlow.rotation.x = Math.PI / 2; slotGlow.position.y = 0.3; slotGroup.add(slotGlow);
+  const slotCart = new THREE.Group(); slotGroup.add(slotCart);
+  const slotBody = box(0.72, 1.18, 0.13, shellMatRef); slotCart.add(slotBody);
+  let slotFaceMat: THREE.MeshBasicMaterial | null = null;
+  let slotTargetY = -0.75, slotY = -0.75;
+  const setSlotCart = (cart: Cartridge | null) => {
+    if (slotFaceMat) { slotFaceMat.map?.dispose(); slotFaceMat.dispose(); slotFaceMat = null; }
+    slotCart.children.filter((c) => c !== slotBody).forEach((c) => slotCart.remove(c));
+    slotTargetY = cart ? 0.92 : -0.75;
+    slotGlowMat.color.set(cart?.color ?? "#f2c94c");
+    slotGlowMat.opacity = cart ? 0.9 : 0.35;
+    warm.color.set(cart?.color ?? "#ffc46b");
+    if (cart) {
+      slotFaceMat = new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false });
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.1), slotFaceMat);
+      face.position.z = 0.075; slotCart.add(face);
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.03, 8, 48),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(cart.color), transparent: true, opacity: 0.85 }));
+      halo.position.z = 0.02; slotCart.add(halo);
+    }
+    dirty = true;
+  };
+  setCart3D = setSlotCart;
+  slotCart.position.y = slotY;
+  setSlotCart(cartridge(prefs.cartLoaded));
+  slotY = slotTargetY; slotCart.position.y = slotY;
 
   // 3D Zen Calm quiet garden around Pie Duo (Cohen directive).
   // Portrait-first: garden lives in the bottom foreground band and
@@ -811,17 +1090,27 @@ try {
   starPoints.visible = prefs.starfield && !prefs.zenCalm;
 
   // Orbit: drag room only (desk zone), clamped, damped, no idle spin.
-  let yaw = 0, pitch = 0, velYaw = 0, dragging = false, lastX = 0, lastY = 0;
-  stage.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; stage.setPointerCapture(e.pointerId); });
+  let yaw = 0, pitch = 0, velYaw = 0, dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
+  stage.addEventListener("pointerdown", (e) => { dragging = true; lastX = downX = e.clientX; lastY = downY = e.clientY; stage.setPointerCapture(e.pointerId); });
   stage.addEventListener("pointermove", (e) => {
     if (!dragging) return;
-    velYaw = (e.clientX - lastX) * 0.00035;
+    velYaw = prefs.gestures.roomFlick ? (e.clientX - lastX) * 0.00035 : 0;
     yaw = orbitClamp(yaw + (e.clientX - lastX) * 0.0035, -0.3, 0.3);
     pitch = orbitClamp(pitch + (e.clientY - lastY) * 0.002, -0.1, 0.14);
     lastX = e.clientX; lastY = e.clientY; dirty = true;
   });
   const stopDrag = () => { dragging = false; };
-  stage.addEventListener("pointerup", stopDrag); stage.addEventListener("pointercancel", stopDrag);
+  stage.addEventListener("pointerup", (e) => {
+    stopDrag();
+    // Tap (not drag) a clear 3D cartridge in the space to load it.
+    if (!prefs.gestures.tapCart3d || Math.hypot(e.clientX - downX, e.clientY - downY) > 7) return;
+    const ndc = new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(cartMeshes, false)[0];
+    const id = hit?.object.userData.cartId as string | undefined;
+    if (id) loadCartridge(id);
+  });
+  stage.addEventListener("pointercancel", stopDrag);
   renderer.domElement.addEventListener("webglcontextlost", (e) => {
     e.preventDefault(); setStatus("3D room paused to protect memory — Pie OS on the screens still works.");
   });
@@ -870,6 +1159,15 @@ try {
       // ~15fps is plenty for an 8s breath — kinder to phone battery.
       if (!reduced && now - lastZenRender > 66) { lastZenRender = now; dirty = true; }
     } else if (warm.intensity !== 18) { warm.intensity = 18; dirty = true; }
+    if (Math.abs(slotTargetY - slotY) > 0.005) {
+      slotY += (slotTargetY - slotY) * Math.min(1, dt * (reduced ? 14 : 5));
+      slotCart.position.y = slotY; dirty = true;
+    }
+    if (prefs.cartLoaded && !reduced && !prefs.zenCalm) {
+      slotCart.rotation.y = Math.sin(now / 900) * 0.16;
+      slotGlowMat.opacity = 0.72 + Math.sin(now / 500) * 0.2;
+      if (now - lastZenRender > 66) { lastZenRender = now; dirty = true; }
+    }
     const totalYaw = yaw + baseYaw;
     camera.position.set(Math.sin(totalYaw) * camDist, 0.6 + pitch * 8, Math.cos(totalYaw) * camDist);
     camera.lookAt(0, 0.4, 0);
@@ -878,8 +1176,11 @@ try {
   };
   requestAnimationFrame(tick);
   // Glass panels follow theme accent
+  let lastAccent = "";
   window.setInterval(() => {
     const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    if (accent === lastAccent) return; // no idle re-render
+    lastAccent = accent;
     glassPanels.forEach((m) => m.color.set(accent || "#38bdf8"));
     dirty = true;
   }, 600);
@@ -891,6 +1192,12 @@ try {
 applyGlass(prefs.glass); applyShell(prefs.shell); applyOptions(); applyBlueprint("front");
 applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false);
 applyZen(prefs.zenCalm, false);
+applyRotate(prefs.deviceYaw, prefs.devicePitch, false);
+syncGestureUi(); syncCartridgeUi();
+if (prefs.cartLoaded) loadCartridge(prefs.cartLoaded, false);
 if (prefs.zenCalm) applyView("zen"); // garden framing, not hidden behind device
 applyHinge(prefs.hingeDeg, false);
-setStatus(prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved." : "Pie Duo Office / Cinema Space v0.2 ✝️ Office one side, giant cinema the other, Zen Calm and other walls in Customize.");
+setStatus(hingeState(prefs.hingeDeg) === "closed"
+  ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
+  : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
+  : "Pie Duo Office / Cinema Space v0.3 ✝️ Open, close, rotate, gestures your way — tap a digital 3D cartridge, fun for people.");
