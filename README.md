@@ -5,6 +5,29 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.4** — fully functional reference home (Cohen 2026-12-24:
+"Fully functional 3D Pie Duo better than PlayStation", "Better
+iPhone Duo aim", reference image). Aim is ambition, not a claim;
+original design, no console/phone branding copied. Reference
+home: gold cross-and-book emblem, Earth and stone city, menu
+Home / Cohen Laban Universe / Academy / Gallery / Store /
+Settings, tiles Bible / Hebrew Learning / Games / Movies /
+Achievements / Community / Cloud Sync / Charity, motto bar,
+dock, lit pedestal, chrome-gold frame. Every tile opens a real
+app on the screens with an honesty badge before the tap:
+playable Cluster Dual (Alef vs Tav draw replays, Pure Shekels
+in-game only), Hebrew quiz with Ren (22 letters), Bible study
+references + journal (no verse text generated; interlinear
+reader in Pie Duo), movie/gallery panel players, music from
+your files with pause/stop, achievements/XP/level, library +
+favourites + recents + quick resume, local profile, save
+export/import (Cloud Sync honestly: no account cloud yet),
+store/charity enquiries only (no fake checkout or donation),
+pass-and-play scoreboard, global search with Enter, gamepad +
+keyboard focus control, real battery where the browser offers
+it. v0.3.2 gesture fixes kept. Agents audited function and
+reference; findings applied. Cohen phone proof pending.
+
 **v0.3.2** — gestures fixed (Cohen phone 2026-12-24: "It
 doesn't work"). Root causes: Gentle default silently had twist +
 room flick OFF while the hint promised them; pinch zoom range was

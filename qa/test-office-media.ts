@@ -1,9 +1,9 @@
 // QA — Pie Duo Office / Media Space separate project.
 import { readFileSync, existsSync } from "node:fs";
 import {
-  BLUEPRINT_VIEWS, CARTRIDGES, FUN, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
+  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, FUN, GALLERY_PANELS, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
-  blueprintView, cartAction, cartridge, clampHinge, clampPitch, clampRotate, flickVelocity, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, orbitClamp, pinchFoldDelta,
+  appBadge, appInfo, avatar, blueprintView, cartAction, cartridge, clampHinge, clampIndex, clampPitch, clampRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, levelFromXp, makeQuiz, orbitClamp, pinchFoldDelta, pushNotice, recordRecent, searchApps, toggleId, xpTotal,
   dragRotate, pinchScale, sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
 } from "../src/logic";
 let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
@@ -34,8 +34,8 @@ ok(HINGE_PRESETS.map((h) => h.deg).join(",") === "0,105,135,180", "hinge presets
 
 // Media doors + views + blueprint.
 ok(MEDIA_DOORS.map((d) => d.label).join(",") === "Game,Movies,Music,Cartridges"
-  && MEDIA_DOORS.filter((d) => d.live).map((d) => d.id).join() === "music",
-  "media doors honest — only Music live here, rest info");
+  && MEDIA_DOORS.every((d) => d.live),
+  "media doors all live here v0.4 — duel, panel player, music, cartridges");
 ok(OFFICE_VIEWS.map((v) => v.label).join("|") ===
   "Look at screen|Look at desk|Office side|Cinema side|Other walls|Zen Calm|Home view", "views office/cinema/walls/zen");
 
@@ -43,7 +43,7 @@ ok(OFFICE_VIEWS.map((v) => v.label).join("|") ===
 ok(WALL_SIDES.map((w) => w.id).join(",") === "office,cinema,north,entry", "four sides named");
 ok(WALL_SIDES[1].plain.includes("IMAX-type") && WALL_SIDES[1].plain.includes("not IMAX"), "cinema honest not IMAX");
 ok(WALL_OPTIONS.map((w) => w.name).join("|") ===
-  "Library|Gallery|Academy Board|Storehouse Shelf|Garden Window|Starfield Glass|Quiet Plain|Zen Calm", "other wall options");
+  "Library|Gallery|Academy Board|Storehouse Shelf|Garden Window|Starfield Glass|Quiet Plain|Zen Calm|Jerusalem Sunset", "other wall options + reference sunset");
 ok(wallOption("zen-calm").pattern === "zen" && wallOption("junk").id === "library", "wall sanitize");
 ok(SPACE.cinema.some((c) => c.includes("not IMAX")) && SPACE.walls.includes("Zen Calm"), "space cinema + walls");
 
@@ -58,7 +58,7 @@ ok(inputAction("screen") === "pie-os" && inputAction("hinge") === "fold" && inpu
 ok(orbitClamp(9, -0.32, 0.32) === 0.32 && orbitClamp(NaN, -1, 1) === 0, "orbit clamp");
 
 // Honest merge credit + canon.
-ok(PROJECT_NOTE.includes("v0.3.2") && PROJECT_NOTE.includes("all gestures on by default") && PROJECT_NOTE.includes("gestures guide inside Customize") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
+ok(PROJECT_NOTE.includes("v0.4") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
   && PROJECT_NOTE.includes("Gemini preview blank"), "note honest separate/no-copy");
 ok(SPACE.credit.includes("no code or assets copied") && SPACE.motto === "Be a light. Be saved.", "credit + motto");
 ok(SPACE.office.includes("monitor") && SPACE.office.includes("chair") && SPACE.office.includes("rug")
@@ -109,7 +109,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.3.2" && pkg.name === "pie-duo-office-media-space", "package separate v0.3.2");
+ok(pkg.version === "0.4.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.4.0");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -200,13 +200,59 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag Pie Duo") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=032") && html.includes("dist/app.js?v=032") && html.includes("v0.3.2 separate project"), "cache-busted v0.3.2 assets");
+ok(html.includes("styles.css?v=040") && html.includes("dist/app.js?v=040") && html.includes("v0.4 separate project"), "cache-busted v0.4 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
-ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.3.2"), "bundle contains v0.3.2 fix");
+ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.4"), "bundle contains v0.3.2 fix + v0.4");
 ok(main.includes('setCustomize(false); showGesture("✋ Try it now') && main.includes("applyView(v.id); setCustomize(false)"),
   "customize closes so gestures can be tried at once");
 ok(main.includes("pagehide") && css.includes("body,#device{touch-action:none}"), "no stale gesture state, browser cannot steal frame");
+
+/* v0.4 fully functional reference home — agents audit applied */
+ok(APPS.length===17 && appInfo("sync").label==="Cloud Sync" && appInfo("junk").id==="home", "app registry + sanitize");
+ok(searchApps("cloud")[0]?.id==="sync" && searchApps("hebrew").some(a=>a.id==="learn") && searchApps("zzzz").length===0, "search finds apps, empty honest");
+ok(appBadge("game")==="Play here" && appBadge("sync")==="On this device" && appBadge("store")==="Enquiries only" && appBadge("charity")==="Enquiries only", "honesty badges before tap");
+ok(LETTERS.length===22 && LETTERS[0].name==="Alef" && LETTERS[0].value===1 && LETTERS[21].name==="Tav" && LETTERS[21].value===400
+  && new Set(LETTERS.map(l=>l.value)).size===22 && LETTERS[12].word==="מַיִם" && LETTERS[13].translit==="ner", "22 letters canon values + words");
+const quiz=makeQuiz(12,1);
+ok(quiz.letter.name==="Mem" && quiz.choices.length===4 && quiz.choices[quiz.answer].name==="Mem"
+  && new Set(quiz.choices.map(c=>c.name)).size===4, "quiz 4 choices answer placed");
+ok(duelOutcome(LETTERS[0],LETTERS[21])==="draw" && duelOutcome(LETTERS[21],LETTERS[0])==="draw"
+  && duelOutcome(LETTERS[21],LETTERS[20])==="win" && duelOutcome(LETTERS[1],LETTERS[2])==="lose", "duel Alef-Tav draw replay, higher wins");
+ok(VERSES.length===8 && VERSES[1].ref==="Psalm 119:105" && !("text" in VERSES[0]), "bible refs only, no generated verse text");
+ok(MOVIE_PANELS.length===4 && GALLERY_PANELS.length===4 && STORE_ITEMS.length===4 && CHARITY_ACTS.length===5, "panels/store/charity content");
+ok(ACHIEVEMENTS.length===10 && earnedAchievements({cartStamps:[],quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).join()==="first-light"
+  && earnedAchievements({cartStamps:Array(10).fill("x"),quizRight:9,quizBest:6,duelWins:5,gemsSeen:Array(8).fill("x"),bibleMarks:[0],zenCalm:true}).length===10, "achievements earned by real play");
+ok(xpTotal({cartStamps:["a"],quizRight:2,duelWins:1,gemsSeen:["Alef"],bibleMarks:[]})===70
+  && levelFromXp(0).level===1 && levelFromXp(200).level===3, "xp + level");
+ok(recordRecent(["game","learn"],"game").join()==="game,learn" && recordRecent([],"junk").length===0
+  && toggleId(["game"],"game").length===0 && pushNotice(Array(25).fill("x"),"hi").length===20, "recents/favourites/notices capped");
+ok(gamepadAction([true])==="activate" && gamepadAction([false,true])==="back"
+  && gamepadAction([false,false,false,false,false,true])==="next" && gamepadAction([])===null, "gamepad mapping A/B/LB-RB");
+ok(AVATARS.length===6 && avatar("junk").id==="cross", "avatars sanitize");
+const v4=sanitizePrefs({gestureFix032:true,profileName:"  Cohen  ",avatar:"tav",lastApp:"learn",quizBest:7,duelWins:3,shekels:40,gemsSeen:["Alef","junk"],bibleAt:99,bibleMarks:[1,99,1],favourites:["game","junk"],recents:["learn","game"],enquiry:[STORE_ITEMS[0].name,"junk"],charityDone:["pray","junk"]});
+ok(v4.profileName==="Cohen" && v4.avatar==="tav" && v4.lastApp==="learn" && v4.quizBest===7 && v4.shekels===40
+  && v4.gemsSeen.join()==="Alef" && v4.bibleAt===3 && v4.bibleMarks.join()==="1"
+  && v4.favourites.join()==="game" && v4.enquiry.length===1 && v4.charityDone.join()==="pray", "v0.4 prefs round-trip corrupt safe");
+ok(sanitizePrefs({profileName:"",shekels:-5,quizBest:"x"}).profileName==="Player 1" && sanitizePrefs({shekels:-5}).shekels===0, "profile/shekels corrupt safe");
+ok(main.includes('"Cohen Laban Universe"') && main.includes('"Hebrew Learning"') && main.includes('"Achievements"')
+  && main.includes('"Cloud Sync"') && main.includes('"Charity"') && main.includes('"Settings"'), "reference menu + tiles exact");
+ok(main.includes("renderApp") && main.includes("makeQuiz") && main.includes("duelOutcome") && main.includes("earnedAchievements")
+  && main.includes("Export save") && main.includes("Import a Pie Duo save") && main.includes("no account cloud yet"), "every tile real app + honest sync");
+ok(main.includes("gamepadconnected") && main.includes("moveFocus") && main.includes("getBattery")
+  && main.includes("searchApps") && html.includes('id="profile-bar"') && html.includes('id="btn-continue"')
+  && html.includes('class="dock"') && html.includes("motto-bar") && html.includes("emblem-book"), "profile/continue/dock/controller/battery/search");
+ok(main.includes("const pedestal") && main.includes("pedRing") && css.includes("#device::after") && css.includes(".motto-bar")
+  && css.includes(".tiles .badge") && css.includes(".profile-bar"), "reference pedestal + chrome-gold look");
+ok(!/PlayStation|iPhone/.test(html) && main.includes("ambition, never a claim") && logic.includes("no PlayStation or iPhone branding copied"), "aim honest, no copied branding in UI");
+ok(main.includes("No donation is taken") && main.includes("awaiting confirmation") && main.includes("Pure Shekels (in-game")
+  && !main.includes("lamp unto my feet"), "charity/store/shekels honest, no verse text");
+ok(read("dist/app.js").includes("Cluster Dual quick match") && read("dist/app.js").includes("Hebrew Learning")
+  && read("dist/app.js").includes("Cloud Sync"), "bundle contains v0.4 apps");
+ok(html.includes('id="pedestal"') && html.includes("Pie Duo — Cohen Laban Series") && css.includes("#pedestal")
+  && css.includes("repeat(2,1fr)") && main.includes("Jerusalem Sunset") && main.includes("PMREMGenerator")
+  && main.includes("ACESFilmicToneMapping") && main.includes("scrollIntoView"), "visual audit: pedestal/portrait/env/city/scroll");
+ok(!html.includes("📶") && html.includes('id="battery"></span>'), "no fake signal/battery icons");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);

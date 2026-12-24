@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.3.2 — separate project. Gestures fixed after Cohen phone said it does not work: all gestures on by default, big drag handle, pinch/twist anywhere, live feedback. Plain-words Pie Duo gestures guide inside Customize, open/close, rotate and gesture options for Pie Duo, fun space, actual digital 3D cartridges integrated all around (slot, shelf, screens, cinema, monitor, lights). Office space on one side, IMAX-type giant Pie Cinema Wall on the other (original design, not IMAX), options for the other walls (north + entry), plus 3D Zen Calm quiet garden mode. Claude working 3D office + Gemini translucent glass merged: clear cartridges on the desk, speakers, glass colour themes, starfield, SVG blueprint views, Look at office/cinema/other walls, labels/sound options. Original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.4 — separate project. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -69,6 +69,7 @@ export const WALL_OPTIONS: WallOption[] = [
   { id: "starfield", name: "Starfield Glass", plain: "Translucent glass to the stars — Gemini sky", bg: "#070d24", panel: "#16265c", accent: "#7dd3fc", pattern: "stars" },
   { id: "quiet", name: "Quiet Plain", plain: "Calm plain wall, one gold cross — nothing shouting", bg: "#232c42", panel: "#2e3a58", accent: "#f2c94c", pattern: "cross" },
   { id: "zen-calm", name: "Zen Calm", plain: "Quiet garden wall — bamboo, stones, still water, gold cross light", bg: "#10241f", panel: "#1d3d33", accent: "#f2c94c", pattern: "zen" },
+  { id: "jerusalem-sunset", name: "Jerusalem Sunset", plain: "Stone city at sunset, golden dome, lit windows — reference backdrop", bg: "#2a1c3e", panel: "#6b4a3a", accent: "#f2c94c", pattern: "city" },
 ];
 export function wallOption(id: unknown): WallOption {
   return WALL_OPTIONS.find((w) => w.id === id) ?? WALL_OPTIONS[0];
@@ -102,6 +103,12 @@ export interface Prefs {
   deviceYaw: number; devicePitch: number;
   cartLoaded: string | null; cartAdded: string[]; cartStamps: string[];
   gestureFix032: boolean;
+  /* v0.4 console/phone home: profile, progress, quick resume. */
+  profileName: string; avatar: string; lastApp: string;
+  quizBest: number; quizRight: number; duelWins: number; duelPlayed: number;
+  shekels: number; gemsSeen: string[]; bibleAt: number; bibleMarks: number[];
+  movieAt: number; galleryAt: number; achievementsSeen: string[];
+  favourites: string[]; recents: string[]; notices: string[]; bibleNote: string; charityDone: string[]; enquiry: string[];
 }
 export function clampHinge(deg: unknown): number {
   const d = typeof deg === "number" && Number.isFinite(deg) ? deg : 174;
@@ -133,6 +140,24 @@ export function sanitizePrefs(raw: unknown): Prefs {
     cartLoaded: CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null,
     cartAdded: sanitizeCartIds(o.cartAdded),
     cartStamps: sanitizeCartIds(o.cartStamps),
+    profileName: typeof o.profileName === "string" && o.profileName.trim() ? o.profileName.trim().slice(0, 24) : "Player 1",
+    avatar: AVATARS.some((a) => a.id === o.avatar) ? String(o.avatar) : "cross",
+    lastApp: APPS.some((a) => a.id === o.lastApp) ? String(o.lastApp) : "home",
+    quizBest: clampCount(o.quizBest, 999), quizRight: clampCount(o.quizRight, 99999),
+    duelWins: clampCount(o.duelWins, 99999), duelPlayed: clampCount(o.duelPlayed, 99999),
+    shekels: clampCount(o.shekels, 999999),
+    gemsSeen: sanitizeIds(o.gemsSeen, LETTERS.map((l) => l.name)),
+    bibleAt: clampIndex(o.bibleAt, VERSES.length),
+    bibleMarks: sanitizeIndexes(o.bibleMarks, VERSES.length),
+    movieAt: clampIndex(o.movieAt, MOVIE_PANELS.length),
+    galleryAt: clampIndex(o.galleryAt, GALLERY_PANELS.length),
+    achievementsSeen: sanitizeIds(o.achievementsSeen, ACHIEVEMENTS.map((a) => a.id)),
+    favourites: sanitizeIds(o.favourites, APPS.map((a) => a.id)),
+    recents: sanitizeIds(o.recents, APPS.map((a) => a.id)).slice(0, 6),
+    notices: Array.isArray(o.notices) ? o.notices.filter((x): x is string => typeof x === "string").slice(0, 20) : [],
+    bibleNote: typeof o.bibleNote === "string" ? o.bibleNote.slice(0, 500) : "",
+    charityDone: sanitizeIds(o.charityDone, CHARITY_ACTS.map((a) => a.id)),
+    enquiry: sanitizeIds(o.enquiry, STORE_ITEMS.map((a) => a.name)),
   };
 }
 
@@ -146,10 +171,10 @@ export const HINGE_PRESETS = [
 /** Media doors (cinema side). In this separate space they open honest local
  *  panels; the full experiences live in Pie Duo / Pie OS. */
 export const MEDIA_DOORS = [
-  { id: "game", label: "Game", icon: "🎮", plain: "Cohen Laban Universe — Shalom Town, 23 levels Alef to Tav (info here, full game in Pie Duo)", live: false },
-  { id: "movies", label: "Movies", icon: "🎬", plain: "Giant Pie Cinema Wall — COHEN LABAN trailer panels, not a finished feature (info here)", live: false },
+  { id: "game", label: "Game", icon: "🎮", plain: "Play Cluster Dual here now — full Shalom Town 23 levels in Pie Duo", live: true },
+  { id: "movies", label: "Movies", icon: "🎬", plain: "Giant Pie Cinema Wall panel player here — not a finished feature", live: true },
   { id: "music", label: "Music", icon: "🎵", plain: "Shalom Sound Pie — your own music files, on this device, nothing uploaded", live: true },
-  { id: "cartridges", label: "Cartridges", icon: "💎", plain: "Clear cartridges — game, movie, music, apps. Concept physical, info here", live: false },
+  { id: "cartridges", label: "Cartridges", icon: "💎", plain: "Clear digital cartridges — load and open here. Physical concept only", live: true },
 ] as const;
 
 export const OFFICE_VIEWS = [
@@ -351,4 +376,227 @@ export function snapHinge(deg: number, velocity = 0): number {
   const detents = [0, 105, 135, 180];
   const near = detents.find((x) => Math.abs(x - d) <= 16);
   return near ?? d;
+}
+
+/** v0.4 fully functional Pie Duo (Cohen 2026-12-24: "Fully
+ *  functional 3D Pie Duo better than PlayStation", "Better iPhone
+ *  Duo aim", reference home image). Aim = ambition, never a claim,
+ *  original design, no copied console/phone branding. Every app
+ *  below really works on the screens in this standalone space, or
+ *  is honestly labelled enquiries/info/no-account-yet. */
+export const APPS = [
+  { id: "home", label: "Home", icon: "⌂", plain: "Pie OS home — continue, profile, both screens yours" },
+  { id: "game", label: "Cohen Laban Universe", icon: "🌍", plain: "Play Cluster Dual here — full Shalom Town game in Pie Duo" },
+  { id: "learn", label: "Academy", icon: "🎓", plain: "Hebrew Learning quiz with Ren — letters, sounds, one word" },
+  { id: "bible", label: "Bible", icon: "📖", plain: "Bible study reader — opened and studied, never a weapon" },
+  { id: "movies", label: "Movies", icon: "🎬", plain: "Giant Pie Cinema Wall panel player — not a finished feature" },
+  { id: "music", label: "Music", icon: "🎵", plain: "Your own music files, on this device, nothing uploaded" },
+  { id: "gallery", label: "Gallery", icon: "🖼️", plain: "Journey panels viewer — Christian art scenes" },
+  { id: "achievements", label: "Achievements", icon: "🏆", plain: "Stamps, trophies and progress — earned by playing" },
+  { id: "library", label: "Library", icon: "💎", plain: "Digital cartridges, added apps and quick resume" },
+  { id: "store", label: "Store", icon: "🛒", plain: "Storehouse designs — enquiries only, no fake checkout" },
+  { id: "community", label: "Community", icon: "👥", plain: "Pass and play, AI helpers — no chat yet, nothing faked" },
+  { id: "sync", label: "Cloud Sync", icon: "☁️", plain: "Save export and import — no account cloud yet, honest" },
+  { id: "charity", label: "Charity", icon: "❤️", plain: "Give with a pure heart — enquiries only, no fake donation" },
+  { id: "settings", label: "Settings", icon: "⚙️", plain: "Customize Pie Duo — gestures, walls, glass, shell, views" },
+  { id: "cartridges", label: "Cartridges", icon: "💎", plain: "Clear digital 3D cartridges — load, open, swap" },
+  { id: "zen", label: "Zen Calm", icon: "🌿", plain: "Quiet 3D garden around Pie Duo" },
+  { id: "walls", label: "Other walls", icon: "🧱", plain: "North and entry wall options" },
+] as const;
+export type AppId = (typeof APPS)[number]["id"];
+export function appInfo(id: unknown): (typeof APPS)[number] {
+  return APPS.find((a) => a.id === id) ?? APPS[0];
+}
+export function searchApps(query: unknown): (typeof APPS)[number][] {
+  const q = typeof query === "string" ? query.trim().toLowerCase() : "";
+  if (!q) return [...APPS];
+  return APPS.filter((a) => `${a.label} ${a.plain}`.toLowerCase().includes(q));
+}
+export const AVATARS = [
+  { id: "cross", icon: "✝️", name: "Gold Cross" },
+  { id: "alef", icon: "א", name: "Alef Ally" },
+  { id: "tav", icon: "ת", name: "Tav Gate" },
+  { id: "lamp", icon: "🪔", name: "Lamp" },
+  { id: "earth", icon: "🌍", name: "Earth" },
+  { id: "dove", icon: "🕊️", name: "Dove" },
+] as const;
+export function avatar(id: unknown): (typeof AVATARS)[number] {
+  return AVATARS.find((a) => a.id === id) ?? AVATARS[0];
+}
+export function clampCount(v: unknown, max: number): number {
+  const n = typeof v === "number" && Number.isFinite(v) ? Math.floor(v) : 0;
+  return Math.max(0, Math.min(max, n));
+}
+export function clampIndex(v: unknown, len: number): number {
+  if (!len) return 0;
+  const n = typeof v === "number" && Number.isFinite(v) ? Math.floor(v) : 0;
+  return ((n % len) + len) % len;
+}
+export function sanitizeIds(raw: unknown, allowed: readonly string[]): string[] {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.filter((x): x is string => typeof x === "string" && allowed.includes(x)))];
+}
+export function sanitizeIndexes(raw: unknown, len: number): number[] {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.filter((x): x is number => typeof x === "number" && Number.isInteger(x) && x >= 0 && x < len))];
+}
+
+/** 22 Hebrew letters — living allies. Cohen 5: letter, sound,
+ *  meaning, number, picture-word. */
+export interface LetterInfo {
+  glyph: string; name: string; sound: string; meaning: string;
+  value: number; word: string; translit: string; gloss: string; color: string;
+}
+export const LETTERS: LetterInfo[] = [
+  { glyph: "א", name: "Alef", sound: "silent", meaning: "ox, beginning", value: 1, word: "אָב", translit: "av", gloss: "father", color: "#e8edf2" },
+  { glyph: "ב", name: "Bet", sound: "b", meaning: "house", value: 2, word: "בַּיִת", translit: "bayit", gloss: "house", color: "#a9744f" },
+  { glyph: "ג", name: "Gimel", sound: "g", meaning: "camel", value: 3, word: "גָּמָל", translit: "gamal", gloss: "camel", color: "#a9744f" },
+  { glyph: "ד", name: "Dalet", sound: "d", meaning: "door", value: 4, word: "דֶּלֶת", translit: "delet", gloss: "door", color: "#22c55e" },
+  { glyph: "ה", name: "He", sound: "h", meaning: "window, behold", value: 5, word: "הַר", translit: "har", gloss: "mountain", color: "#22c55e" },
+  { glyph: "ו", name: "Vav", sound: "v", meaning: "hook, and", value: 6, word: "וָו", translit: "vav", gloss: "hook", color: "#22c55e" },
+  { glyph: "ז", name: "Zayin", sound: "z", meaning: "sword", value: 7, word: "זָהָב", translit: "zahav", gloss: "gold", color: "#ef4444" },
+  { glyph: "ח", name: "Chet", sound: "ch", meaning: "fence, wall", value: 8, word: "חַיִּים", translit: "chayyim", gloss: "life", color: "#ef4444" },
+  { glyph: "ט", name: "Tet", sound: "t", meaning: "good", value: 9, word: "טוֹב", translit: "tov", gloss: "good", color: "#ef4444" },
+  { glyph: "י", name: "Yod", sound: "y", meaning: "hand", value: 10, word: "יָד", translit: "yad", gloss: "hand", color: "#facc15" },
+  { glyph: "כ", name: "Kaf", sound: "k", meaning: "palm", value: 20, word: "כַּף", translit: "kaf", gloss: "palm", color: "#facc15" },
+  { glyph: "ל", name: "Lamed", sound: "l", meaning: "goad, learn", value: 30, word: "לָמַד", translit: "lamad", gloss: "he learned", color: "#facc15" },
+  { glyph: "מ", name: "Mem", sound: "m", meaning: "water", value: 40, word: "מַיִם", translit: "mayim", gloss: "water", color: "#14b8a6" },
+  { glyph: "נ", name: "Nun", sound: "n", meaning: "fish", value: 50, word: "נֵר", translit: "ner", gloss: "lamp", color: "#14b8a6" },
+  { glyph: "ס", name: "Samekh", sound: "s", meaning: "support", value: 60, word: "סֵפֶר", translit: "sefer", gloss: "book, scroll", color: "#14b8a6" },
+  { glyph: "ע", name: "Ayin", sound: "ʿ (deep throat)", meaning: "spring, fountain", value: 70, word: "עַיִן", translit: "ayin", gloss: "spring, fountain", color: "#a855f7" },
+  { glyph: "פ", name: "Pe", sound: "p", meaning: "mouth", value: 80, word: "פֶּה", translit: "peh", gloss: "mouth", color: "#a855f7" },
+  { glyph: "צ", name: "Tsadi", sound: "ts", meaning: "righteous", value: 90, word: "צַדִּיק", translit: "tzaddik", gloss: "righteous one", color: "#a855f7" },
+  { glyph: "ק", name: "Qof", sound: "q", meaning: "back of the head", value: 100, word: "קוֹל", translit: "qol", gloss: "voice", color: "#f97316" },
+  { glyph: "ר", name: "Resh", sound: "r", meaning: "head", value: 200, word: "רֹאשׁ", translit: "rosh", gloss: "head", color: "#f97316" },
+  { glyph: "ש", name: "Shin", sound: "sh", meaning: "tooth, fire", value: 300, word: "שָׁלוֹם", translit: "shalom", gloss: "peace", color: "#f97316" },
+  { glyph: "ת", name: "Tav", sound: "t", meaning: "mark, final gate", value: 400, word: "תּוֹרָה", translit: "Torah", gloss: "teaching", color: "#e8edf2" },
+];
+/** Deterministic quiz: 4 choices, answer placed by seed. Ren
+ *  quizzes, then teaches the answer — retrieval first. */
+export function makeQuiz(letterIndex: number, seed: number): { letter: LetterInfo; choices: LetterInfo[]; answer: number } {
+  const i = clampIndex(letterIndex, LETTERS.length);
+  const picks = [i, (i + 5) % 22, (i + 11) % 22, (i + 17) % 22];
+  const rot = clampIndex(seed, 4);
+  const order = [...picks.slice(rot), ...picks.slice(0, rot)];
+  return { letter: LETTERS[i], choices: order.map((x) => LETTERS[x]), answer: order.indexOf(i) };
+}
+/** Cluster Dual: higher value wins; Alef vs Tav is a draw and the
+ *  round replays (canon). Letters deliver light, never attacked. */
+export function duelOutcome(a: LetterInfo, b: LetterInfo): "win" | "lose" | "draw" {
+  if ((a.name === "Alef" && b.name === "Tav") || (a.name === "Tav" && b.name === "Alef")) return "draw";
+  return a.value > b.value ? "win" : a.value < b.value ? "lose" : "draw";
+}
+
+/** Bible study reader — references and study themes only here;
+ *  no verse text is generated in this space. The full interlinear
+ *  KJV reader lives in Pie Duo. Bible opened and studied. */
+export const VERSES = [
+  { ref: "Genesis 1:1", theme: "In the beginning — God creates" },
+  { ref: "Psalm 119:105", theme: "A lamp and a light for the path" },
+  { ref: "Joshua 1:9", theme: "Be strong and of good courage" },
+  { ref: "Proverbs 3:5", theme: "Trust in the LORD with all thine heart" },
+  { ref: "Isaiah 40:31", theme: "Wait upon the LORD, renew strength" },
+  { ref: "Matthew 5:14", theme: "Ye are the light of the world" },
+  { ref: "John 1:1", theme: "In the beginning was the Word" },
+  { ref: "John 8:12", theme: "I am the light of the world" },
+] as const;
+
+export const MOVIE_PANELS = [
+  { title: "The Journey Begins", icon: "🌅", plain: "Young Cohen, Bible and backpack, morning light — claymation panel, honestly a panel player here, not a finished feature." },
+  { title: "Letters Come Alive", icon: "א", plain: "Alef to Tav, living allies of light — never attacked, always helping." },
+  { title: "Shalom Town", icon: "🏰", plain: "Plaza, fountain, Bethel Chapel and neighbours learning together." },
+  { title: "Be a light. Be saved.", icon: "✝️", plain: "The motto over the stone city at sunset. Full film in the making, stepwise." },
+] as const;
+export const GALLERY_PANELS = [
+  { title: "Earth and Stone City", icon: "🌍", plain: "Reference home — Earth, stone city, gold light, Pie Duo centre." },
+  { title: "Clear Cartridges", icon: "💎", plain: "Translucent colour-coded digital cartridges, gold letters." },
+  { title: "Zen Calm Garden", icon: "🌿", plain: "Bamboo, stone lanterns, still pond, raked gravel rings." },
+  { title: "Holy Water Capsule", icon: "💧", plain: "Shores of Sharon and Jordan holy water — never Jerusalem sand." },
+] as const;
+export const STORE_ITEMS = [
+  { name: "Letter Cards — clusters of three", plain: "63×88 translucent gold-lettered, one Zero Card introduces the colour code. Enquiry only." },
+  { name: "Tav Gate Card — standalone", plain: "Bought on its own, never in a cluster, with one clear Zero Card. Enquiry only." },
+  { name: "White Moccasins", plain: "White ankle moccasins, gold and blue beads. Enquiry only." },
+  { name: "Translucent Notebook", plain: "Colour-coded EDC notebook with achievement slots. Enquiry only." },
+] as const;
+
+/** Achievements — earned by real play in this space. */
+export const ACHIEVEMENTS = [
+  { id: "first-light", icon: "✝️", name: "First Light", plain: "Open Pie Duo home" },
+  { id: "cart-1", icon: "💎", name: "Cartridge Click", plain: "Load your first digital cartridge" },
+  { id: "cart-10", icon: "🏆", name: "Full Shelf", plain: "Collect all 10 cartridge stamps" },
+  { id: "quiz-5", icon: "🎓", name: "Ren's Student", plain: "Answer 5 Hebrew quiz questions right" },
+  { id: "quiz-best-5", icon: "🔥", name: "Letter Streak", plain: "Best quiz streak of 5" },
+  { id: "duel-1", icon: "⚔️", name: "Cluster Dual Win", plain: "Win a Cluster Dual round — bots go home righteous" },
+  { id: "duel-5", icon: "👑", name: "Dual Champion", plain: "Win 5 Cluster Dual rounds" },
+  { id: "gems-8", icon: "א", name: "Letter Friends", plain: "Meet 8 letter gems" },
+  { id: "bible-mark", icon: "📖", name: "Lamp Bookmark", plain: "Bookmark a Bible verse" },
+  { id: "zen", icon: "🌿", name: "Zen Calm", plain: "Rest in the quiet garden" },
+] as const;
+export interface ProgressState {
+  cartStamps: string[]; quizRight: number; quizBest: number;
+  duelWins: number; gemsSeen: string[]; bibleMarks: number[]; zenCalm: boolean;
+}
+export function earnedAchievements(s: ProgressState): string[] {
+  const out = ["first-light"];
+  if (s.cartStamps.length >= 1) out.push("cart-1");
+  if (s.cartStamps.length >= 10) out.push("cart-10");
+  if (s.quizRight >= 5) out.push("quiz-5");
+  if (s.quizBest >= 5) out.push("quiz-best-5");
+  if (s.duelWins >= 1) out.push("duel-1");
+  if (s.duelWins >= 5) out.push("duel-5");
+  if (s.gemsSeen.length >= 8) out.push("gems-8");
+  if (s.bibleMarks.length >= 1) out.push("bible-mark");
+  if (s.zenCalm) out.push("zen");
+  return out;
+}
+export function xpTotal(s: ProgressState): number {
+  return s.cartStamps.length * 20 + s.quizRight * 10 + s.duelWins * 25
+    + s.gemsSeen.length * 5 + s.bibleMarks.length * 10;
+}
+export function levelFromXp(xp: number): { level: number; into: number; need: number } {
+  const x = clampCount(xp, 999999);
+  const level = Math.floor(Math.sqrt(x / 50)) + 1;
+  const base = (level - 1) * (level - 1) * 50;
+  const next = level * level * 50;
+  return { level, into: x - base, need: next - base };
+}
+
+export const CHARITY_ACTS = [
+  { id: "pray", name: "Pray for someone today" },
+  { id: "kind-word", name: "Speak a kind word" },
+  { id: "share", name: "Share food or help a neighbour" },
+  { id: "learn", name: "Learn a Hebrew letter and teach it" },
+  { id: "light", name: "Be a light — one good work" },
+] as const;
+/** Recents: newest first, deduped, capped. Favourites toggle. */
+export function recordRecent(recents: string[], id: string): string[] {
+  if (!APPS.some((a) => a.id === id)) return recents.slice(0, 6);
+  return [id, ...recents.filter((x) => x !== id)].slice(0, 6);
+}
+export function toggleId(list: string[], id: string): string[] {
+  return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+}
+export function pushNotice(notices: string[], text: string): string[] {
+  return [text.slice(0, 140), ...notices].slice(0, 20);
+}
+/** Honesty badge per app — shown BEFORE the tap. */
+export function appBadge(id: string): string {
+  if (["game", "learn", "movies", "gallery", "achievements", "library", "cartridges", "zen", "home", "settings", "walls"].includes(id)) return "Play here";
+  if (["music", "sync", "bible", "community"].includes(id)) return "On this device";
+  return "Enquiries only";
+}
+/** Gamepad mapping (standard): A activate, B back, LB/RB switch,
+ *  Start settings, D-pad move. Pure for QA. */
+export function gamepadAction(pressed: readonly boolean[]): string | null {
+  if (pressed[0]) return "activate";
+  if (pressed[1]) return "back";
+  if (pressed[4]) return "prev";
+  if (pressed[5]) return "next";
+  if (pressed[9]) return "settings";
+  if (pressed[12]) return "up";
+  if (pressed[13]) return "down";
+  if (pressed[14]) return "left";
+  if (pressed[15]) return "right";
+  return null;
 }

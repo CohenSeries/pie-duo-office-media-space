@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
-<link rel="stylesheet" href="./styles.css?v=032">
+<link rel="stylesheet" href="./styles.css?v=040">
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
@@ -14,12 +14,14 @@
 <main id="device" aria-label="Pie Duo — Pie OS live on both screens">
   <section class="screen screen-left" aria-label="Left screen — menu, clock, office and media">
     <header class="brand">
-      <span class="emblem" aria-hidden="true">✝</span>
-      <span><strong>Pie Duo</strong><small>Cohen Laban Series · Office / Cinema Space</small></span>
+      <span class="emblem emblem-book" aria-hidden="true"><span class="emblem-cross">✝</span><span class="emblem-book-icon">📖</span></span>
+      <span><strong>Pie Duo</strong><small>Cohen Laban Series</small></span>
       <span class="clock"><strong id="clock-time">--:--</strong><small id="clock-date"></small></span>
     </header>
     <p class="motto">Be a light. Be saved. <small>— Cohen Laban</small></p>
-    <div class="earth" aria-hidden="true"><span>🌍</span><span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small></span></div>
+    <div class="earth" aria-hidden="true"><span class="earth-globe">🌍</span><span class="earth-city">🏰✝</span><span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small></span></div>
+    <div class="profile-bar" id="profile-bar" aria-live="polite"></div>
+    <button type="button" class="continue-btn" id="btn-continue">▶ Continue</button>
     <nav class="menu" id="menu" aria-label="Pie OS menu"></nav>
     <div class="panel media-panel">
       <h2>Office one side · Cinema other side</h2>
@@ -41,12 +43,19 @@
       <button type="button" data-door="game">🎮<strong>Play</strong></button>
       <button type="button" data-door="store">🛒<strong>Store</strong></button>
     </nav>
+    <nav class="dock" aria-label="Pie OS dock — Library, Explore, Enquiry, Movies, Blueprint">
+      <button type="button" data-door="library" aria-label="Library — cartridges and quick resume">▦</button>
+      <button type="button" data-door="game" aria-label="Explore — Cohen Laban Universe">🌐</button>
+      <a class="dock-link" href="mailto:cohenseries@gmail.com?subject=Pie%20Duo%20enquiry" aria-label="Email enquiry to Cohen Series">✉️</a>
+      <button type="button" data-door="movies" aria-label="Movies — giant Pie Cinema Wall">▶️</button>
+      <button type="button" id="btn-blueprint-dock" aria-label="Blueprint views in Customize">📐</button>
+    </nav>
   </section>
 
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.3.2 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v0.4 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -60,8 +69,8 @@
     </nav>
     <div class="tiles" id="tiles" role="group" aria-label="Pie OS tiles"></div>
     <div class="panel" id="info-panel" aria-live="polite">
-      <h2 id="info-title">Office · Cinema · Zen Calm</h2>
-      <p id="info-body">Office on one side, IMAX-type giant Pie Cinema Wall on the other. Customize picks the other walls and 3D Zen Calm — everything works from the screens.</p>
+      <h2 id="info-title">Pie OS Home</h2>
+      <p id="info-body">Fully functional Pie Duo home — every tile opens a real app on the screens. Office one side, giant cinema other, your walls, Zen Calm. Be a light. Be saved.</p>
       <div id="info-extra"></div>
     </div>
     <div class="panel cart-panel">
@@ -77,9 +86,11 @@
     </div>
     <div class="gems" aria-label="Letter gems Alef to Tav — living allies, tap to learn" id="gems"></div>
     <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
+    <div class="motto-bar"><span><em>Be a light. Be saved.</em><small>— Cohen Laban</small></span><span class="emblem emblem-book" aria-hidden="true"><span class="emblem-cross">✝</span><span class="emblem-book-icon">📖</span></span></div>
     <p class="hint" id="gesture-hint">✋ Hold the gold handle and move — Pie Duo turns · pinch anywhere bigger/smaller · twist to turn · drag space to look.</p>
   </section>
 
+  <div id="pedestal" aria-hidden="true"><span>Pie Duo — Cohen Laban Series</span></div>
   <div id="gesture-toast" aria-live="polite"></div>
   <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag Pie Duo</button>
   <div id="closed" hidden>
@@ -159,6 +170,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=032"></script>
+<script type="module" src="./dist/app.js?v=040"></script>
 </body>
 </html>
