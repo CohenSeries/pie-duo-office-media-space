@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v0.5 \u2014 larger screens, 3D idle with colour options, open close rotate flip, OS fixes, graphics aim. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v0.5.1 \u2014 wide screens similar to reference, flip clean smooth, laptop mode. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "0.5.0"
+  "version": "0.5.1"
 }

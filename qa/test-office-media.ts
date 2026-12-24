@@ -5,7 +5,7 @@ import {
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
   appBadge, appInfo, avatar, blueprintView, cartAction, cartridge, clampHinge, clampIndex, clampPitch, clampRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, levelFromXp, makeQuiz, orbitClamp, pushNotice, recordRecent, searchApps, toggleId, xpTotal,
   dragRotate, foldAngle, pinchScale, sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
-  IDLE_STYLES, SCREEN_SIZES, idlePose, idleStyle, screenSize,
+  IDLE_STYLES, SCREEN_SIZES, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
 } from "../src/logic";
 let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
 const read = (f: string) => readFileSync(f, "utf8");
@@ -59,7 +59,7 @@ ok(inputAction("screen") === "pie-os" && inputAction("hinge") === "fold" && inpu
 ok(orbitClamp(9, -0.32, 0.32) === 0.32 && orbitClamp(NaN, -1, 1) === 0, "orbit clamp");
 
 // Honest merge credit + canon.
-ok(PROJECT_NOTE.includes("v0.5") && PROJECT_NOTE.includes("larger screens") && PROJECT_NOTE.includes("graphics 1000x aim") && PROJECT_NOTE.includes("did not build this") && PROJECT_NOTE.includes("v0.4.1") && PROJECT_NOTE.includes("totally fix open close rotate") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
+ok(PROJECT_NOTE.includes("v0.5.1") && PROJECT_NOTE.includes("wide screens match similar specs") && PROJECT_NOTE.includes("not hardware specs") && PROJECT_NOTE.includes("flip clean smooth laptop mode") && PROJECT_NOTE.includes("larger screens") && PROJECT_NOTE.includes("graphics 1000x aim") && PROJECT_NOTE.includes("did not build this") && PROJECT_NOTE.includes("v0.4.1") && PROJECT_NOTE.includes("totally fix open close rotate") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
   && PROJECT_NOTE.includes("Gemini preview blank"), "note honest separate/no-copy");
 ok(SPACE.credit.includes("no code or assets copied") && SPACE.motto === "Be a light. Be saved.", "credit + motto");
 ok(SPACE.office.includes("monitor") && SPACE.office.includes("chair") && SPACE.office.includes("rug")
@@ -110,7 +110,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.5.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.5");
+ok(pkg.version === "0.5.1" && pkg.name === "pie-duo-office-media-space", "package separate v0.5.1");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -199,11 +199,11 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=050") && html.includes("dist/app.js?v=050") && html.includes("v0.5 separate project"), "cache-busted v0.5 assets");
+ok(html.includes("styles.css?v=051") && html.includes("dist/app.js?v=051") && html.includes("v0.5.1 separate project"), "cache-busted v0.5.1 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
-ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.5"), "bundle contains v0.3.2 fix + v0.5");
+ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.5.1"), "bundle contains v0.3.2 fix + v0.5.1");
 ok(main.includes('setCustomize(false); showGesture("✋ Try it now') && main.includes("applyView(v.id); setCustomize(false)"),
   "customize closes so gestures can be tried at once");
 ok(main.includes("pagehide") && css.includes("body,#device{touch-action:none}"), "no stale gesture state, browser cannot steal frame");
@@ -273,20 +273,20 @@ ok(main.includes("lostpointercapture") && main.includes("e.pointerId !== hingeDr
   "pointer ownership: second finger never steals hinge/handle");
 ok(main.includes("hold-then-release never taps tile") && logic.includes("release never sticks half-open"),
   "release snap + click suppression at pointerup");
-ok(read("dist/app.js").includes("v0.5") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
+ok(read("dist/app.js").includes("v0.5.1") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
 
 /* v0.5 larger screens + idle + colours + flip + OS fixed + graphics aim */
-ok(SCREEN_SIZES.map(z=>z.id).join(",")==="cozy,large,max" && screenSize(null).id==="large" && screenSize("huge").id==="large" && screenSize("max").name==="Max", "screen sizes, Large default");
+ok(SCREEN_SIZES.map(z=>z.id).join(",")==="cozy,wide,large,max" && screenSize(null).id==="wide" && screenSize("huge").id==="wide" && screenSize("max").name==="Max", "screen sizes, Wide default v0.5.1");
 ok(IDLE_STYLES.map(m=>m.id).join(",")==="float,glow,still" && idleStyle(null).id==="float" && idleStyle("junk").id==="float", "idle styles, Float default");
 ok(idlePose(5000,"still",false).y===0 && idlePose(5000,"float",true).yaw===0 && idlePose(NaN,"float",false).glow===0.5, "idle still under Still/Reduced Motion/corrupt");
 ok(Math.abs(idlePose(1750,"float",false).y)<=5 && Math.abs(idlePose(2750,"float",false).yaw)<=2.4 && idlePose(3000,"glow",false).y===0 && idlePose(1500,"glow",false).glow>0.9, "idle bounded float, glow breathes without moving");
 const v5fresh=sanitizePrefs(null);
-ok(v5fresh.idleStyle==="float" && v5fresh.screenSize==="large" && v5fresh.gestureMode==="fun", "fresh v0.5: idle float, larger screens, gestures on");
+ok(v5fresh.idleStyle==="float" && v5fresh.screenSize==="wide" && v5fresh.gestureMode==="fun", "fresh v0.5.1: idle float, wide screens, gestures on");
 const v5kept=sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"buttons",hingeDeg:105,deviceYaw:12,shell:"ember-red",shekels:77,idleStyle:"still",screenSize:"cozy"});
 ok(v5kept.idleStyle==="still" && v5kept.screenSize==="cozy" && v5kept.gestureMode==="buttons" && v5kept.hingeDeg===105 && v5kept.shell==="ember-red" && v5kept.shekels===77, "v0.5 choices kept, no new rescue resets Cohen");
 const v5old=sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"pro",hingeDeg:135,shell:"sky-blue",glass:"emerald-abyss",shekels:40});
-ok(v5old.idleStyle==="float" && v5old.screenSize==="large" && v5old.gestureMode==="pro" && v5old.hingeDeg===135 && v5old.shekels===40, "v0.4.1 save migrates: new defaults, progress untouched");
-ok(sanitizePrefs({idleStyle:"yes",screenSize:"huge"}).idleStyle==="float" && sanitizePrefs({screenSize:"huge"}).screenSize==="large", "idle/size corrupt safe");
+ok(v5old.idleStyle==="float" && v5old.screenSize==="wide" && v5old.gestureMode==="pro" && v5old.hingeDeg===135 && v5old.shekels===40, "v0.4.1 save migrates: new defaults, progress untouched");
+ok(sanitizePrefs({idleStyle:"yes",screenSize:"huge"}).idleStyle==="float" && sanitizePrefs({screenSize:"huge"}).screenSize==="wide", "idle/size corrupt safe");
 ok(html.includes('id="duo-body"') && html.includes('id="dock-flip"') && html.indexOf('id="control-dock"') > html.indexOf('id="duo-body"')
   && html.includes('id="screen-sizes"') && html.includes('id="idle-styles"') && html.includes('id="shell-name"') && html.includes('id="back-color"'),
   "flip body + dock flip + size/idle/colour controls on screens");
@@ -315,6 +315,32 @@ ok(read("dist/app.js").includes("dock-flip") && read("dist/app.js").includes("sc
 ok(main.includes("panelPlaying") && main.includes("locked till re-render") && main.includes("clear filter so Home never looks broken"), "OS audit: autoplay re-arms, duel locked, search hygiene");
 ok(main.includes("setCustomize(true, \"blueprint\")") && main.includes("Flip back first") && css.includes("position:sticky") && css.includes(".menu button[aria-current=\"page\"]{background:linear-gradient(120deg,#b8860b"), "OS audit: customize deep-link/guard/sticky, gold=current only");
 ok(main.includes("renderApp(currentApp)") && main.includes("Recent — tap to resume") && main.includes("b.dataset.app = b.dataset.door") && main.includes("e.stopPropagation()"), "OS audit: favourite/recents/doors/hinge keys");
-ok(css.includes("88dvh") && css.includes("flex-basis:18px") && css.includes("inset:0 -13px") && main.includes('id === "screen" ? 1 :'), "layout audit: safe larger cap, hinge hit kept, screen view no overflow");
+ok(css.includes("88dvh") && css.includes("flex-basis:18px") && css.includes("inset:0 -13px") && main.includes('id === "screen" || id === "home" ? 1'), "layout audit: safe larger cap, hinge hit kept, screen view no overflow");
+/* v0.5.1 wide screens + flip clean smooth + laptop mode */
+ok(sanitizePrefs({screenSize:"large"}).screenSize==="wide" && sanitizePrefs({screenSize:"large",screenWide051:true}).screenSize==="large"
+  && sanitizePrefs({screenSize:"cozy"}).screenSize==="cozy" && sanitizePrefs({screenSize:"max"}).screenSize==="max"
+  && sanitizePrefs({screenSize:"wide"}).screenWide051===true, "wide migration once: auto Large moves, explicit kept, flag stops repeat");
+const mig=sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"buttons",hingeDeg:105,shell:"ember-red",shekels:77,screenSize:"large"});
+ok(mig.screenSize==="wide" && mig.gestureMode==="buttons" && mig.hingeDeg===105 && mig.shell==="ember-red" && mig.shekels===77,
+  "wide migration touches size only, progress/gestures kept");
+ok(screenLayout("wide",390,844).eachAspect>=1.2 && screenLayout("wide",390,844).width<=383 && screenLayout("wide",844,390).eachAspect>=1.2
+  && screenLayout("wide",1280,800).eachAspect>screenLayout("large",1280,800).eachAspect
+  && Number.isFinite(screenLayout("wide",NaN,0).eachAspect), "wide geometry: each screen wide aspect, corrupt safe");
+ok(html.includes('id="duo-deck"') && html.includes('id="btn-laptop"') && html.includes('id="rotate-hint"')
+  && html.indexOf('id="duo-deck"') > html.indexOf('id="duo-body"') && html.includes("Wide screens"),
+  "deck + laptop + rotate hint on Duo");
+ok(css.includes('data-layout="wide"') && css.includes("aspect-ratio:8/3") && css.includes("#duo-deck")
+  && css.includes("cubic-bezier(.22,.61,.21,1)") && !css.includes("#duo-body{transition:transform .72s"),
+  "wide band CSS, flip easing no overshoot");
+ok(main.includes("syncLayoutPose") && main.includes("searchExpanded = true") && main.includes("lbl-short")
+  && main.includes("back always rendered") && !main.includes("midpoint swap") && main.includes("flipping"),
+  "wide home/use expand, short labels, flip no blank swap");
+ok(isLaptopMode(105) && isLaptopMode(100) && isLaptopMode(110) && !isLaptopMode(135) && !isLaptopMode(NaN)
+  && foldAngle(105)>20 && hingeState(105)==="open" && snapHinge(98)===105, "laptop mode derived from hinge band");
+ok(main.includes("applyLaptopMode") && main.includes("applyHinge(105, false)") && main.includes("applyRotate(0, -9, false)")
+  && main.includes("no fake keyboard") && !logic.includes("laptopMode:"), "laptop mode button, no drift pref, honest pose");
+ok(!("flipped" in sanitizePrefs({flipped:true} as never)) && !main.includes("prefs.flipped"), "flip session-only, never persisted");
+ok(!/\b(resolution|inches|nits|mAh)\b/.test(html) && logic.includes("not hardware specs"), "wide similar look, no fake hardware specs");
+ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v0.5.1"), "bundle contains v0.5.1");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);

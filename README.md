@@ -5,6 +5,28 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.5.1** — wide screens, clean flip, laptop mode
+(Cohen 2026-12-24: "Wide screens match similar specs" +
+"Flip clean smooth laptop mode"). Wide is the new default:
+two wide screens in a reference-like band (about 8:3 together,
+each about 1.3:1) on an attached deck carrying the gold dock,
+slim blue-lit hinge, short labels in portrait Wide. Similar
+look/shape only — not hardware specs, no claimed resolution,
+inches, refresh rate or battery. Opening an app, Customize or
+search smoothly expands the same Duo taller so taps stay real;
+Home returns Wide; turn phone sideways for widest screens
+(dismissible hint, never locked). One-time migration moves
+auto-default Large to Wide; explicit Cozy/Max kept, and after
+that explicit Large is kept too. Flip clean smooth: back
+always rendered, no blank swap or mirrored screens, one
+no-overshoot easing, screens inert while turning, session-only.
+Laptop mode (Customize or Laptop hinge preset): hinge 105°,
+wide screens tilted up on the deck, both Pie OS screens live —
+a laptop angle pose, no fake keyboard. Agents audited layout
+and state/QA; findings applied. Cohen phone proof pending:
+wide band fit, tile width in portrait (under 44px wide at
+360-390px, disclosed), flip smoothness, laptop feel.
+
 **v0.5** — larger screens, idle, colours, flip, OS fixed
 (Cohen 2026-12-24: "Larger screens and make the Pie Duo better.
 3D digital idle with color options. Open close rotate flip etc."
@@ -135,7 +157,7 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
   0/105/135/180, slider, keyboard arrows, translucent closed shell.
 - Rotate Pie Duo: Rotate button, presets, sliders, two-finger
   twist, hinge swipe left/right, fun spin — OS stays on screens.
-- Larger screens (Cozy / Large / Max), gentle 3D idle Float or
+- Wide screens (Wide default / Cozy / Large / Max), gentle 3D idle Float or
   Glow when untouched (stops on touch, still under Reduced
   Motion), colour options named with shell glow following your
   colour, real 3D flip to the translucent cross-emblem back —

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
-<link rel="stylesheet" href="./styles.css?v=050">
+<link rel="stylesheet" href="./styles.css?v=051">
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
@@ -56,7 +56,7 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v0.5 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v0.5.1 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -96,7 +96,7 @@
     <strong>Pie Duo folded</strong><small>Pie OS rests inside.</small>
     <button type="button" id="btn-unfold">Unfold Pie Duo</button>
   </div>
-  <div id="back" hidden>
+  <div id="back" aria-hidden="true">
     <span class="emblem big" aria-hidden="true">✝</span>
     <strong>Pie Duo</strong><small>Cohen Laban Series · Be a light. Be saved.</small>
     <button type="button" id="btn-flip-back">Tap to flip back to the screens</button>
@@ -105,11 +105,15 @@
   </div>
   <div id="pedestal" aria-hidden="true"><span>Pie Duo — Cohen Laban Series</span></div>
   <div id="gesture-toast" aria-live="polite"></div>
+  <button type="button" id="rotate-hint" hidden>↻ Turn phone sideways — widest screens ✕</button>
+  <div id="duo-deck">
+  <span id="deck-name" aria-hidden="true">✝ Pie Duo</span>
   <div id="control-dock" role="group" aria-label="Pie Duo controls — open close, drag to rotate, rotate step, flip over">
     <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
     <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
+  </div>
   </div>
 
   <section id="customize" hidden aria-label="Customize — inside the Pie Duo screens">
@@ -118,8 +122,8 @@
       <span>Views</span><div id="views"></div>
     </div>
     <div class="cust-group" role="group" aria-label="Screen size and idle">
-      <span>Larger screens · 3D idle</span>
-      <div id="screen-sizes" role="group" aria-label="Pie Duo screen size"></div>
+      <span>Wide screens · 3D idle</span>
+      <div id="screen-sizes" role="group" aria-label="Pie Duo screen size — Wide similar to reference, Cozy Large Max taller"></div>
       <div id="idle-styles" role="group" aria-label="Pie Duo idle style"></div>
       <p class="wall-note">Idle is gentle when untouched and stops the moment you touch. Still under Reduced Motion. Your shell colour lights the idle glow.</p>
     </div>
@@ -147,6 +151,7 @@
     <div class="cust-group" role="group" aria-label="Open close and rotate Pie Duo">
       <span>Open · Close · Rotate Pie Duo</span>
       <div>
+        <button type="button" id="btn-laptop" aria-pressed="false">💻 Laptop mode</button>
         <button type="button" id="btn-open">◐ Open</button>
         <button type="button" id="btn-close">● Close</button>
         <button type="button" id="btn-spin">⟳ Fun spin</button>
@@ -184,6 +189,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=050"></script>
+<script type="module" src="./dist/app.js?v=051"></script>
 </body>
 </html>

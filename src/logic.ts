@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -107,6 +107,9 @@ export interface Prefs {
    * Flip is session-only on purpose: a persisted flipped Duo reads
    * as "it doesn't work" on reopen. */
   idleStyle: IdleStyleId; screenSize: ScreenSizeId;
+  /* v0.5.1 wide screens: one-time move auto-default Large -> Wide.
+   * Explicit Cozy/Max kept; after the flag, explicit Large kept. */
+  screenWide051: boolean;
   /* v0.4 console/phone home: profile, progress, quick resume. */
   profileName: string; avatar: string; lastApp: string;
   quizBest: number; quizRight: number; duelWins: number; duelPlayed: number;
@@ -155,7 +158,12 @@ export function sanitizePrefs(raw: unknown): Prefs {
     devicePitch: rescued ? 0 : clampPitch(o.devicePitch),
     gestureFix032: true, gestureFix041: true,
     idleStyle: idleStyle(o.idleStyle).id,
-    screenSize: screenSize(o.screenSize).id,
+    // v0.5.1: v0.5 auto-saved "large" on boot, indistinguishable
+    // from explicit Large — move missing/large/invalid to Wide
+    // once; explicit Cozy/Max/Wide kept, flag stops any repeat.
+    screenSize: o.screenWide051 === true ? screenSize(o.screenSize).id
+      : (o.screenSize === "cozy" || o.screenSize === "max" || o.screenSize === "wide" ? o.screenSize : "wide"),
+    screenWide051: true,
     cartLoaded: CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null,
     cartAdded: sanitizeCartIds(o.cartAdded),
     cartStamps: sanitizeCartIds(o.cartStamps),
@@ -399,13 +407,41 @@ export function snapHinge(deg: number, velocity = 0): number {
  * Open close rotate flip etc." + "Graphics 1000x aim" — aim is
  * ambition, not a claim; honest web graphics, original code). */
 export const SCREEN_SIZES = [
-  { id: "cozy", name: "Cozy", plain: "More office and cinema space around Pie Duo" },
-  { id: "large", name: "Large", plain: "Larger Pie Duo screens — Cohen default" },
-  { id: "max", name: "Max", plain: "Biggest screens, space peeks around the edges" },
+  { id: "cozy", name: "Cozy", plain: "Taller use pose, more office and cinema space around Pie Duo" },
+  { id: "wide", name: "Wide", plain: "Two wide screens, similar look to Cohen's reference image — screen shape only, not hardware specs. Apps open taller so taps stay real; turn phone sideways for widest screens" },
+  { id: "large", name: "Large", plain: "Taller larger Pie Duo screens" },
+  { id: "max", name: "Max", plain: "Biggest taller screens, space peeks around the edges" },
 ] as const;
 export type ScreenSizeId = (typeof SCREEN_SIZES)[number]["id"];
 export function screenSize(id: unknown): (typeof SCREEN_SIZES)[number] {
-  return SCREEN_SIZES.find((x) => x.id === id) ?? SCREEN_SIZES[1]; // Large default
+  return SCREEN_SIZES.find((x) => x.id === id) ?? SCREEN_SIZES[1]; // Wide default v0.5.1
+}
+/** v0.5.1 wide geometry, pure + QA-pinned. Reference band is
+ *  about 8:3 for both screens together, each screen about
+ *  1.3 wide-to-tall; deck under it carries the gold dock.
+ *  Similar look/shape only — not hardware specs. */
+export function screenLayout(id: unknown, viewportW: unknown, viewportH: unknown):
+  { width: number; height: number; bodyHeight: number; eachAspect: number } {
+  const vw = typeof viewportW === "number" && Number.isFinite(viewportW) && viewportW > 0 ? viewportW : 390;
+  const vh = typeof viewportH === "number" && Number.isFinite(viewportH) && viewportH > 0 ? viewportH : 844;
+  const size = screenSize(id).id;
+  if (size === "wide") {
+    const width = Math.round(Math.min(vw * 0.98, 1180, Math.max(280, (vh - 92) * 2.667)));
+    const bodyHeight = Math.round(width / 2.667);
+    const eachAspect = Math.round(((width - 28) / 2) / Math.max(1, bodyHeight - 10) * 100) / 100;
+    return { width, height: bodyHeight + 59, bodyHeight, eachAspect };
+  }
+  const frac = size === "cozy" ? [0.9, 0.82, 820, 700] : size === "max" ? [0.985, 0.94, 1240, 880] : [0.96, 0.88, 980, 820];
+  const width = Math.round(Math.min(vw * frac[0], frac[2]));
+  const height = Math.round(Math.min(vh * frac[1], frac[3]));
+  const eachAspect = Math.round(((width - 42) / 2) / Math.max(1, height - 70) * 100) / 100;
+  return { width, height, bodyHeight: height - 54, eachAspect };
+}
+/** Laptop mode is derived from the hinge, never a second pref
+ *  that can drift: 100-110 degrees is the laptop angle band,
+ *  105 is the preset. Both Pie OS screens stay live. */
+export function isLaptopMode(hingeDeg: unknown): boolean {
+  return typeof hingeDeg === "number" && Number.isFinite(hingeDeg) && hingeDeg >= 100 && hingeDeg <= 110;
 }
 export const IDLE_STYLES = [
   { id: "float", name: "Float", plain: "Gentle 3D float and sway when untouched — stops on touch" },

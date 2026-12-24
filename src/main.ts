@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
-  IDLE_STYLES, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge, idlePose, idleStyle, screenSize,
+  IDLE_STYLES, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, avatar, clampHinge, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
@@ -73,19 +73,37 @@ function buzz(pattern: number | number[] = 12) {
  * honesty badge BEFORE the tap. Aim better than console/phone is
  * ambition, never a claim; original design. */
 const MENU = [
-  ["⌂", "Home", "Pie OS home — continue and profile", "home"],
-  ["🌍", "Cohen Laban Universe", "Play Cluster Dual here", "game"],
-  ["🎓", "Academy", "Hebrew Learning quiz with Ren", "learn"],
-  ["🖼️", "Gallery", "Journey panels viewer", "gallery"],
-  ["🛒", "Store", "Storehouse — enquiries only", "store"],
-  ["⚙️", "Settings", "Customize Pie Duo your way", "settings"],
+  ["⌂", "Home", "Pie OS home — continue and profile", "home", "Home"],
+  ["🌍", "Cohen Laban Universe", "Play Cluster Dual here", "game", "Universe"],
+  ["🎓", "Academy", "Hebrew Learning quiz with Ren", "learn", "Academy"],
+  ["🖼️", "Gallery", "Journey panels viewer", "gallery", "Gallery"],
+  ["🛒", "Store", "Storehouse — enquiries only", "store", "Store"],
+  ["⚙️", "Settings", "Customize Pie Duo your way", "settings", "Settings"],
 ] as const;
 const TILES = [
-  ["📖", "Bible", "Study", "bible"], ["א", "Hebrew Learning", "Quiz", "learn"],
-  ["🎮", "Games", "Play here", "game"], ["🎬", "Movies", "Panel player", "movies"],
-  ["🏆", "Achievements", "Stamps", "achievements"], ["👥", "Community", "Pass and play", "community"],
-  ["☁️", "Cloud Sync", "Save backup", "sync"], ["❤️", "Charity", "Kind acts", "charity"],
+  ["📖", "Bible", "Study", "bible", "Bible"], ["א", "Hebrew Learning", "Quiz", "learn", "Hebrew"],
+  ["🎮", "Games", "Play here", "game", "Games"], ["🎬", "Movies", "Panel player", "movies", "Movies"],
+  ["🏆", "Achievements", "Stamps", "achievements", "Awards"], ["👥", "Community", "Pass and play", "community", "People"],
+  ["☁️", "Cloud Sync", "Save backup", "sync", "Cloud"], ["❤️", "Charity", "Kind acts", "charity", "Charity"],
 ] as const;
+/* v0.5.1 wide screens: Wide is the reference band at Home;
+ * opening an app / Customize / search smoothly expands the
+ * same Duo to a taller use pose so taps stay real. Pose is
+ * session-only, derived — never a pref that can drift. */
+let searchExpanded = false, laptopPose = false, rotateHintDismissed = false;
+function syncLayoutPose() {
+  const dev = document.getElementById("device"); if (!dev) return;
+  const cust = document.getElementById("customize");
+  const wide = laptopPose || (prefs.screenSize === "wide" && currentApp === "home"
+    && (!cust || cust.hidden) && !searchExpanded);
+  dev.dataset.layout = wide ? "wide" : "use";
+  dev.dataset.pose = laptopPose ? "laptop" : "";
+  const lay = screenLayout(prefs.screenSize, window.innerWidth, window.innerHeight);
+  dev.dataset.eachAspect = String(lay.eachAspect);
+  const hint = document.getElementById("rotate-hint") as HTMLButtonElement | null;
+  if (hint) hint.hidden = !(wide && !rotateHintDismissed
+    && window.matchMedia("(max-width: 640px) and (orientation: portrait)").matches);
+}
 const INFO: Record<string, [string, string]> = {
   home: ["Pie OS Home", "Office on one side, giant cinema on the other, your choice on the other walls. Both screens are yours — continue where you left off."],
   game: ["🎮 Games — Cluster Dual", "Play here now: pick a letter card, higher value wins the battle, Alef vs Tav is a draw and replays. Letters are allies delivering verse light; bad bots go home righteous, never killed. Full Shalom Town 23-level Universe lives in Pie Duo."],
@@ -342,7 +360,8 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           if (!parsed || typeof parsed !== "object" || !("gestureMode" in parsed)) throw new Error("not a save");
           prefs = sanitizePrefs(parsed); // stale imported save gets rescued too
-          save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false); applyGlass(prefs.glass); applyShell(prefs.shell);
+          save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false); syncLayoutPose(); syncOverlayInert();
+window.addEventListener("resize", syncLayoutPose); applyGlass(prefs.glass); applyShell(prefs.shell);
           applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false); applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false); applyIdleStyle(prefs.idleStyle, false); setFlipped(false, false);
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -391,28 +410,32 @@ function openInfo(id: string) {
   if (app.id !== "home") prefs.lastApp = app.id;
   prefs.recents = recordRecent(prefs.recents, app.id);
   save(); syncProfile();
+  if (app.id !== "home") laptopPose = false;
   renderApp(app.id);
+  syncLayoutPose(); // wide home band, taller use pose for apps
   setStatus(`${title} — ${appBadge(app.id)}. On the Pie Duo screens.`);
   document.querySelectorAll<HTMLButtonElement>("[data-app]").forEach((b) => {
     if (b.dataset.app === app.id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
+  if (app.id === "home") document.querySelectorAll<HTMLElement>(".screen")
+    .forEach((s) => s.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   const panel = document.getElementById("info-panel"), scroller = panel?.closest<HTMLElement>(".screen");
-  if (panel && scroller) scroller.scrollTo({ top: Math.max(0, panel.offsetTop - 12),
+  if (app.id !== "home" && panel && scroller) scroller.scrollTo({ top: Math.max(0, panel.offsetTop - 12),
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   chime(); buzz();
 }
 const menuEl = $("menu");
-MENU.forEach(([icon, label, plain, id]) => {
+MENU.forEach(([icon, label, plain, id, short]) => {
   const b = document.createElement("button"); b.type = "button";
-  b.innerHTML = `<span aria-hidden="true">${icon}</span> ${label}<small>${plain} · ${appBadge(id)}</small>`;
+  b.innerHTML = `<span aria-hidden="true">${icon}</span><strong class="lbl-full">${label}</strong><strong class="lbl-short">${short}</strong><small>${plain} · ${appBadge(id)}</small>`;
   b.dataset.app = id;
   b.setAttribute("aria-label", `${label} — ${plain}. ${appBadge(id)}`);
   b.addEventListener("click", () => openInfo(id)); menuEl.append(b);
 });
 const tilesEl = $("tiles");
-TILES.forEach(([icon, label, plain, id]) => {
+TILES.forEach(([icon, label, plain, id, short]) => {
   const b = document.createElement("button"); b.type = "button";
-  b.innerHTML = `<span class="ic" aria-hidden="true">${icon}</span><strong>${label}</strong><small>${plain}</small><small class="badge">${appBadge(id)}</small>`;
+  b.innerHTML = `<span class="ic" aria-hidden="true">${icon}</span><strong class="lbl-full">${label}</strong><strong class="lbl-short">${short}</strong><small>${plain}</small><small class="badge">${appBadge(id)}</small>`;
   b.dataset.app = id;
   b.setAttribute("aria-label", `${label} — ${plain}. ${appBadge(id)}`);
   b.addEventListener("click", () => openInfo(id)); tilesEl.append(b);
@@ -492,6 +515,7 @@ $("search").addEventListener("keydown", (e) => {
   if (hits.length) openInfo(hits[0].id);
 });
 $("search").addEventListener("focus", (e) => {
+  searchExpanded = true; syncLayoutPose(); // typing gets the taller use pose
   const input = e.target as HTMLElement, scroller = input.closest<HTMLElement>(".screen");
   if (scroller) scroller.scrollTo({ top: Math.max(0, input.offsetTop - 70), behavior: "smooth" });
 });
@@ -551,9 +575,13 @@ document.addEventListener("keydown", (e) => {
 const device = $("device"), closedEl = $("closed"), backEl = $("back");
 /* Overlays inert the screens beneath (keyboard/screen-reader safe). */
 function syncOverlayInert() {
-  const overlay = !closedEl.hidden || !backEl.hidden || !$("customize").hidden;
+  // v0.5.1 clean flip: screens inert from flip start (never
+  // focusable while turning/mirrored), back inert when front.
+  const overlay = !closedEl.hidden || flipped || !$("customize").hidden;
   document.querySelectorAll<HTMLElement>(".screen, #hinge")
     .forEach((el) => { el.inert = overlay; });
+  backEl.inert = !flipped;
+  backEl.setAttribute("aria-hidden", String(!flipped));
 }
 let hingeDeg = prefs.hingeDeg;
 function applyHinge(deg: number, announce = true) {
@@ -561,7 +589,10 @@ function applyHinge(deg: number, announce = true) {
   device.dataset.hinge = String(Math.round(hingeDeg)); device.dataset.state = hingeState(hingeDeg);
   const fold = foldAngle(hingeDeg); // v0.4.1: fold you can SEE
   document.documentElement.style.setProperty("--fold", `${fold}deg`);
+  if (!isLaptopMode(hingeDeg)) laptopPose = false;
   $("hinge-deg").textContent = `${Math.round(hingeDeg)}°`;
+  const lapBtn = document.getElementById("btn-laptop");
+  if (lapBtn) lapBtn.setAttribute("aria-pressed", String(isLaptopMode(hingeDeg)));
   ($("hinge-slider") as HTMLInputElement).value = String(hingeDeg);
   document.querySelectorAll<HTMLButtonElement>("#hinge-presets button")
     .forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.deg) === hingeDeg)));
@@ -579,7 +610,9 @@ function applyHinge(deg: number, announce = true) {
       ? `Hinge ${Math.round(hingeDeg)}° — ajar, peek inside. Keep opening, Pie OS is waking.`
       : "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time.");
 }
-const toggleFold = () => { buzz([10, 30, 10]); applyHinge(hingeDeg >= 70 ? 0 : 174);
+const toggleFold = () => {
+  if (flipped) { showGesture("↻ Flip back first — gold dock"); setStatus("Pie Duo is flipped — tap ↻ Flip in the gold dock, then open or close."); return; }
+  buzz([10, 30, 10]); applyHinge(hingeDeg >= 70 ? 0 : 174);
   showGesture(hingeDeg >= 70 ? `🥧 Pie Duo open ${Math.round(hingeDeg)}°` : "🥧 Pie Duo closed — tap ◐ Open"); };
 $("btn-fold").addEventListener("click", toggleFold);
 $("dock-fold").addEventListener("click", toggleFold); // v0.4.1 always-visible dock
@@ -590,14 +623,24 @@ $("btn-unfold").addEventListener("click", () => applyHinge(174));
  * always lands on the screens, never stuck flipped. */
 let flipped = false, flipTimer = 0;
 function setFlipped(on: boolean, announce = true) {
+  // v0.5.1 flip clean smooth: back always rendered pre-rotated,
+  // backface-hidden — no hidden swap, no blank gap, no mirrored
+  // screens, one no-overshoot easing in CSS. Session-only.
+  if (on && !$("customize").hidden) { $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false"); }
+  const focusWasInside = !!(document.activeElement as HTMLElement | null)?.closest?.(".screen, #back");
   flipped = on;
   device.classList.toggle("flipped", on);
+  device.classList.add("flipping");
   device.dataset.flipped = String(on);
   window.clearTimeout(flipTimer);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced || !announce) backEl.hidden = !on;
-  else flipTimer = window.setTimeout(() => { backEl.hidden = !flipped; syncOverlayInert();
-    if (flipped) $("btn-flip-back").focus(); else $("dock-flip").focus(); }, 340); // midpoint swap: no mirrored screens
+  backEl.hidden = false; // always rendered, backface does the work
+  syncOverlayInert();
+  syncLayoutPose();
+  flipTimer = window.setTimeout(() => {
+    device.classList.remove("flipping"); syncOverlayInert();
+    if (focusWasInside) { if (flipped) $("btn-flip-back").focus(); else $("dock-flip").focus(); }
+  }, reduced || !announce ? 0 : 660);
   $("dock-flip").setAttribute("aria-pressed", String(on));
   $("btn-flip").setAttribute("aria-pressed", String(on));
   const c = shellColor(prefs.shell);
@@ -869,6 +912,25 @@ $("dock-rotate").addEventListener("click", rotateStep); // v0.4.1 dock
 $("btn-open").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(174); setCustomize(false); });
 $("btn-close").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(0); });
 $("btn-spin").addEventListener("click", funSpin);
+/* v0.5.1 laptop mode: wide screens tilted up on the deck,
+ * hinge 105 laptop angle, both Pie OS screens live — honest
+ * pose, no fake keyboard. Derived from hinge, no extra pref. */
+function applyLaptopMode() {
+  if (flipped) setFlipped(false, false);
+  $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false");
+  if (prefs.screenSize !== "wide") applyScreenSize("wide", false);
+  laptopPose = true;
+  applyHinge(105, false);
+  laptopPose = true; // applyHinge keeps band; pose after for clarity
+  applyRotate(0, -9, false);
+  viewScale = 1; applyDeviceScale();
+  syncLayoutPose(); syncOverlayInert();
+  buzz([10, 30, 10]); chime();
+  showGesture("💻 Laptop mode — wide screens on the deck");
+  setStatus("Laptop mode — hinge 105°, wide Pie OS screens tilted up on the Pie Duo deck. Both screens live. Home or Flat returns.");
+}
+$("btn-laptop").addEventListener("click", applyLaptopMode);
+$("rotate-hint").addEventListener("click", () => { rotateHintDismissed = true; syncLayoutPose(); });
 const zoomBy = (f: number) => {
   deviceScale = pinchScale(deviceScale, f); applyDeviceScale(); buzz(); showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`);
   setStatus(`Pie Duo ${Math.round(deviceScale * 100)}% size — pinch does this too, buttons always work.`);
@@ -1085,7 +1147,7 @@ const setCustomize = (open: boolean, targetId?: string) => {
     setStatus(flipped ? "Pie Duo is flipped — tap ↻ Flip in the gold dock, then Customize." : "Pie Duo is closed — tap ◐ Open in the gold dock, then Customize.");
     return;
   }
-  customizeEl.hidden = !open; syncOverlayInert();
+  customizeEl.hidden = !open; if (open) laptopPose = false; syncOverlayInert(); syncLayoutPose();
   $("btn-customize").setAttribute("aria-expanded", String(open));
   if (open) {
     const target = targetId ? document.getElementById(targetId) : null;
@@ -1112,7 +1174,10 @@ function applyView(id: OfficeViewId) {
   while (turn > Math.PI) turn -= Math.PI * 2;
   while (turn < -Math.PI) turn += Math.PI * 2;
   targetBaseYaw = baseYaw + turn;
-  viewScale = id === "screen" ? 1 : id === "desk" || id === "walls" || id === "zen" ? 0.68
+  const widePose = device.dataset.layout === "wide";
+  viewScale = id === "screen" || id === "home" ? 1
+    : widePose ? (id === "office" || id === "cinema" ? 0.92 : 0.88)
+    : id === "desk" || id === "walls" || id === "zen" ? 0.68
     : id === "office" || id === "cinema" ? 0.8 : 1;
   applyDeviceScale(); // user pinch zoom survives view changes
   document.querySelectorAll<HTMLButtonElement>("#views button")
@@ -1156,7 +1221,7 @@ HINGE_PRESETS.forEach((p) => {
   const b = document.createElement("button"); b.type = "button";
   b.textContent = `${p.label} ${p.deg}°`; b.dataset.deg = String(p.deg);
   b.setAttribute("aria-label", `Hinge ${p.label} ${p.deg} degrees`);
-  b.addEventListener("click", () => { buzz(); applyHinge(p.deg); });
+  b.addEventListener("click", () => { if (p.id === "laptop") applyLaptopMode(); else { buzz(); applyHinge(p.deg); } });
   $("hinge-presets").append(b);
 });
 $("hinge-slider").addEventListener("input", (e) => { device.classList.add("gesturing"); applyHinge(Number((e.target as HTMLInputElement).value), false); showGesture(`🥧 Hinge ${Math.round(hingeDeg)}°`); });
@@ -1201,7 +1266,8 @@ function applyScreenSize(id: string, announce = true) {
   device.dataset.screenSize = z.id;
   document.querySelectorAll<HTMLButtonElement>("#screen-sizes button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === z.id)));
-  if (announce) { buzz(); showGesture(`🥧 Screens ${z.name}`); setStatus(`Pie Duo screens ${z.name} — ${z.plain}.`); }
+  syncLayoutPose();
+  if (announce) { buzz(); showGesture(`🥧 Screens ${z.name}`); setStatus(`Pie Duo screens ${z.name} — ${z.plain}.${z.id === "wide" && currentApp !== "home" ? " Home shows the wide band." : ""}`); }
 }
 SCREEN_SIZES.forEach((z) => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = `🥧 ${z.name}`;
@@ -1237,7 +1303,7 @@ function idleTick(now: number) {
   idleRaf = requestAnimationFrame(idleTick);
   if (now - lastIdleAt < 50) return; lastIdleAt = now;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const busy = document.hidden || !customizeEl.hidden || !closedEl.hidden || flipped
+  const busy = document.hidden || !customizeEl.hidden || !closedEl.hidden || flipped || laptopPose
     || device.classList.contains("gesturing") || device.classList.contains("spinning")
     || now - lastTouchAt < 2600;
   const pose = busy ? idlePose(0, "still", true) : idlePose(now, prefs.idleStyle, reduced);
@@ -1283,7 +1349,7 @@ function blueprintSvg(id: BlueprintViewId): string {
   const stroke = "var(--glow)", gold = "var(--accent)";
   if (id === "side") return `<svg viewBox="0 0 320 180" role="img" aria-label="Side blueprint — hinge fold"><path d="M60 150 L160 60 L260 150" fill="none" stroke="${stroke}" stroke-width="10" stroke-linecap="round"/><circle cx="160" cy="60" r="12" fill="${gold}"/><path d="M30 160 H290" stroke="${gold}" stroke-width="3" stroke-dasharray="8 6"/><text x="160" y="40" fill="#fff" text-anchor="middle" font-size="13">gold hinge 0–180°</text></svg>`;
   if (id === "top") return `<svg viewBox="0 0 320 180" role="img" aria-label="Top blueprint — cartridge slot"><rect x="40" y="45" width="240" height="90" rx="24" fill="none" stroke="${stroke}" stroke-width="5"/><rect x="150" y="45" width="20" height="90" fill="${gold}"/><rect x="205" y="70" width="52" height="14" rx="7" fill="none" stroke="${gold}" stroke-width="4"/><text x="160" y="160" fill="#fff" text-anchor="middle" font-size="13">cartridge slot · gold spine</text></svg>`;
-  return `<svg viewBox="0 0 320 180" role="img" aria-label="Front blueprint — both screens"><rect x="35" y="25" width="118" height="130" rx="16" fill="none" stroke="${stroke}" stroke-width="5"/><rect x="167" y="25" width="118" height="130" rx="16" fill="none" stroke="${stroke}" stroke-width="5"/><rect x="153" y="25" width="14" height="130" fill="${gold}"/><text x="160" y="95" fill="${gold}" text-anchor="middle" font-size="26">✝</text><text x="160" y="175" fill="#fff" text-anchor="middle" font-size="13">both screens · Pie OS live</text></svg>`;
+  return `<svg viewBox="0 0 320 180" role="img" aria-label="Front blueprint — two wide screens on deck"><rect x="18" y="42" width="136" height="104" rx="16" fill="none" stroke="${stroke}" stroke-width="5"/><rect x="166" y="42" width="136" height="104" rx="16" fill="none" stroke="${stroke}" stroke-width="5"/><rect x="154" y="42" width="12" height="104" fill="${gold}"/><rect x="28" y="150" width="264" height="14" rx="7" fill="${gold}"/><text x="160" y="100" fill="${gold}" text-anchor="middle" font-size="26">✝</text><text x="160" y="178" fill="#fff" text-anchor="middle" font-size="13">two wide screens · deck · Pie OS live</text></svg>`;
 }
 function applyBlueprint(id: BlueprintViewId) {
   const v = blueprintView(id);
@@ -1986,4 +2052,4 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v0.5 ✝️ Larger screens, gentle idle, colour options, open close rotate flip — gold dock at the bottom. Every tile opens a real app. Hold the gold ✋ handle and move, pinch anywhere, twist, drag the space. Be a light. Be saved.");
+  : "Pie Duo v0.5.1 ✝️ Wide screens like the reference, clean smooth flip, laptop mode in Customize — gold dock on the deck. Every tile opens a real app, taller so taps stay real. Turn phone sideways for widest screens. Be a light. Be saved.");
