@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=032">
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
@@ -43,10 +43,10 @@
     </nav>
   </section>
 
-  <button type="button" id="hinge" aria-label="Gold hinge — tap to open or close, drag up to open, down to close, sideways to rotate. Arrow keys work too." title="Gold hinge — tap or drag"></button>
+  <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.3.1 separate project</small></p>
+    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.3.2 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -77,9 +77,11 @@
     </div>
     <div class="gems" aria-label="Letter gems Alef to Tav — living allies, tap to learn" id="gems"></div>
     <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
-    <p class="hint" id="gesture-hint">Tap to use · pinch/twist screens · swipe gold hinge to open, close, rotate · drag space to look · tap a 3D cartridge to load it.</p>
+    <p class="hint" id="gesture-hint">✋ Hold the gold handle and move — Pie Duo turns · pinch anywhere bigger/smaller · twist to turn · drag space to look.</p>
   </section>
 
+  <div id="gesture-toast" aria-live="polite"></div>
+  <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag Pie Duo</button>
   <div id="closed" hidden>
     <span class="emblem big" aria-hidden="true">✝</span>
     <strong>Pie Duo folded</strong><small>Pie OS rests inside.</small>
@@ -157,6 +159,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js"></script>
+<script type="module" src="./dist/app.js?v=032"></script>
 </body>
 </html>

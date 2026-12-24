@@ -7,7 +7,7 @@ import * as THREE from "three";
 import {
   BLUEPRINT_VIEWS, CARTRIDGES, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
   PREFS_KEY, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge,
-  clampHinge, clampPitch, clampRotate, flickVelocity, gestureAxis, gestureMode, glassTheme, hingeState, pinchFoldDelta, sanitizeGestures, snapHinge, twistDelta,
+  clampHinge, clampPitch, clampRotate, dragRotate, flickVelocity, gestureAxis, gestureMode, glassTheme, hingeState, pinchFoldDelta, pinchScale, sanitizeGestures, snapHinge, twistDelta,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type OfficeViewId, type Prefs,
 } from "./logic";
 
@@ -20,6 +20,16 @@ const save = () => { window.clearTimeout(saveTimer); saveTimer = window.setTimeo
   try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* private mode */ }
 }, 180); };
 const setStatus = (t: string) => { statusEl.textContent = t; };
+/* v0.3.2: gestures must be SEEN happening. Big toast on the Duo
+ * while fingers move — the status line alone was too easy to miss. */
+let toastTimer = 0;
+function showGesture(t: string) {
+  const el = document.getElementById("gesture-toast");
+  if (!el) return;
+  el.textContent = t; el.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => el.classList.remove("show"), 1100);
+}
 /* 3D registrars declared up top so no call order can hit TDZ. */
 let paintWallNorth: ((id: string) => void) | null = null;
 let paintWallEntry: ((id: string) => void) | null = null;
@@ -199,6 +209,7 @@ function syncOverlayInert() {
 let hingeDeg = prefs.hingeDeg;
 function applyHinge(deg: number, announce = true) {
   hingeDeg = clampHinge(deg); prefs.hingeDeg = hingeDeg; save();
+  device.dataset.hinge = String(hingeDeg);
   const fold = Math.min(24, Math.max(0, (180 - hingeDeg) / 2 * 0.34));
   document.documentElement.style.setProperty("--fold", `${fold}deg`);
   $("hinge-deg").textContent = `${hingeDeg}°`;
@@ -257,21 +268,26 @@ hingeEl.addEventListener("pointermove", (e) => {
   suppressClickUntil = now + 400;
   device.classList.add("gesturing");
   const pro = prefs.gestureMode === "pro";
-  if (hingeDrag.axis === "rotate") applyRotate(hingeDrag.yaw + dx * (pro ? 0.3 : 0.22), prefs.devicePitch, false);
-  else applyHinge(hingeDrag.deg - dy * (pro ? 0.85 : 0.6), false);
+  if (hingeDrag.axis === "rotate") { applyRotate(hingeDrag.yaw + dx * (pro ? 0.34 : 0.26), prefs.devicePitch, false); showGesture(`⟳ Turning ${prefs.deviceYaw}°`); }
+  else { applyHinge(hingeDrag.deg - dy * (pro ? 0.95 : 0.7), false); showGesture(`🥧 Hinge ${hingeDeg}°`); }
 });
 const endHingeDrag = () => {
   device.classList.remove("gesturing");
   if (!hingeDrag) return;
   const drag = hingeDrag; hingeDrag = null;
-  if (drag.moved <= 6) { applyHinge(hingeDeg >= 70 ? 0 : 174); return; } // plain tap toggles
+  if (drag.moved <= 6) { // plain tap: open if shut, never close by accident
+    if (hingeDeg < 70) applyHinge(174);
+    else { showGesture("✋ Drag gold hinge down to close"); setStatus("Pie Duo stays open — drag the gold hinge down to close, up to open, sideways to rotate."); }
+    return;
+  }
   if (!prefs.gestures.hingeSwipe) return; // swipe off: no snap, no toggle, nothing stolen
   buzz();
   if (drag.axis === "rotate") applyRotate(prefs.deviceYaw, prefs.devicePitch);
   else applyHinge(snapHinge(hingeDeg, performance.now() - drag.lastT > 80 ? 0 : -drag.velY));
+  showGesture(`🥧 Hinge ${hingeDeg}° · turned ${prefs.deviceYaw}°`);
 };
 hingeEl.addEventListener("pointerup", endHingeDrag);
-hingeEl.addEventListener("pointercancel", () => { hingeDrag = null; });
+hingeEl.addEventListener("pointercancel", () => { hingeDrag = null; device.classList.remove("gesturing"); });
 hingeEl.addEventListener("click", (e) => {
   if (e.detail === 0) applyHinge(hingeDeg >= 70 ? 0 : 174); // keyboard Enter/Space: hinge is a button
 });
@@ -288,16 +304,16 @@ interface ScreenPointer { x: number; y: number; startX: number; startY: number;
   axis: "scroll" | "room" | null; scroller: HTMLElement | null; form: boolean }
 const pointers = new Map<number, ScreenPointer>();
 let pinchDist = 0, pinchY = 0, pinchAngle = 0, deviceScale = 1, viewScale = 1, twoFinger = false, twistResidual = 0;
-const applyDeviceScale = () => document.documentElement.style.setProperty("--device-scale", String(viewScale * deviceScale));
+const applyDeviceScale = () => { document.documentElement.style.setProperty("--device-scale", String(viewScale * deviceScale)); device.dataset.scale = String(Math.round(deviceScale * 100)); };
 const pinchBaseline = () => {
   const [a, b] = [...pointers.values()];
   pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
   pinchY = (a.y + b.y) / 2;
   pinchAngle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
 };
-device.addEventListener("pointerdown", (e) => {
+window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
-  if (t === hingeEl || t.closest("#closed, #back")) return;
+  if (t === hingeEl || t.closest("#closed, #back, #grab-handle")) return;
   const scroller = t.closest<HTMLElement>(".screen, #customize");
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY,
     lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), velX: 0,
@@ -308,6 +324,7 @@ device.addEventListener("pointerdown", (e) => {
     twoFinger = true; twistResidual = 0; pinchBaseline();
     device.classList.add("gesturing");
     suppressClickUntil = performance.now() + 600;
+    showGesture("🤏 Pinch bigger/smaller · twist to turn");
   }
 });
 window.addEventListener("pointermove", (e) => {
@@ -326,32 +343,33 @@ window.addEventListener("pointermove", (e) => {
       if (prefs.gestures.twist) {
         twistResidual += twistDelta(pinchAngle, angle); // slow twist accumulates, never discarded
         if (Math.abs(twistResidual) > 0.3) {
-          applyRotate(prefs.deviceYaw + twistResidual * (pro ? 1.4 : 0.9), prefs.devicePitch, false);
+          applyRotate(prefs.deviceYaw + twistResidual * (pro ? 1.6 : 1.15), prefs.devicePitch, false);
           twistResidual = 0;
+          showGesture(`⟳ Turning ${prefs.deviceYaw}°`);
         }
       }
       if (prefs.gestures.pinch && dist > 0) {
-        deviceScale = orbitClamp(deviceScale * dist / pinchDist, 0.72, 1.06);
+        deviceScale = pinchScale(deviceScale, dist / pinchDist);
         applyDeviceScale();
-        const fold = pinchFoldDelta(cy - pinchY, pro);
-        if (fold !== 0) applyHinge(hingeDeg + fold, false);
+        showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`); // pinch = size only, never folds by accident
       }
     }
     pinchDist = dist; pinchY = cy; pinchAngle = angle;
     suppressClickUntil = now + 600;
     return;
   }
-  if (pointers.size !== 1 || p.form) return;
+  if (pointers.size !== 1 || p.form || !p.scroller) return;
   const inCustomize = p.scroller?.id === "customize";
   const wasLocked = p.axis !== null;
   p.axis ??= inCustomize ? (Math.hypot(e.clientX - p.startX, e.clientY - p.startY) >= 10 ? "scroll" : null)
     : gestureAxis(e.clientX - p.startX, e.clientY - p.startY);
   if (!p.axis) return;
-  suppressClickUntil = now + 400;
+  suppressClickUntil = now + 140; // only the drag-end click, next tap is free
   if (p.axis === "scroll") {
     if (p.scroller) p.scroller.scrollTop -= wasLocked ? stepY : e.clientY - p.startY;
   } else if (prefs.gestures.roomFlick) {
     orbitRoomBy?.(wasLocked ? stepX : e.clientX - p.startX, 0, 0);
+    showGesture("👀 Looking around the space");
   }
 });
 const endPointer = (e: PointerEvent) => {
@@ -376,14 +394,18 @@ const endPointer = (e: PointerEvent) => {
 };
 window.addEventListener("pointerup", endPointer);
 window.addEventListener("pointercancel", endPointer);
-window.addEventListener("blur", () => {
+const clearGestures = () => {
   pointers.clear(); twoFinger = false; pinchDist = 0; hingeDrag = null;
   device.classList.remove("gesturing");
-});
+};
+window.addEventListener("blur", clearGestures);
+window.addEventListener("pagehide", clearGestures);
+window.addEventListener("pageshow", clearGestures);
 
 /* ---------- v0.3 rotate Pie Duo + gesture options + cartridges ---------- */
 function applyRotate(yaw: number, pitch: number, announce = true) {
   prefs.deviceYaw = clampRotate(yaw); prefs.devicePitch = clampPitch(pitch); save();
+  device.dataset.yaw = String(prefs.deviceYaw); device.dataset.pitch = String(prefs.devicePitch);
   const r = document.documentElement.style;
   r.setProperty("--device-yaw", `${prefs.deviceYaw}deg`);
   r.setProperty("--device-pitch", `${prefs.devicePitch}deg`);
@@ -411,15 +433,55 @@ $("btn-rotate").addEventListener("click", () => {
   const next = prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24;
   buzz(); applyRotate(next, prefs.devicePitch);
 });
+/* v0.3.2 gold grab handle: the obvious one-finger gesture.
+ * Hold and move = turn + tilt Pie Duo, seen live. Tap = turn a
+ * step. Works even in Buttons only as a tap button. */
+{
+  const handle = $("grab-handle");
+  let drag: { x: number; y: number; yaw: number; pitch: number; moved: number } | null = null;
+  handle.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, y: e.clientY, yaw: prefs.deviceYaw, pitch: prefs.devicePitch, moved: 0 };
+    try { handle.setPointerCapture(e.pointerId); } catch { /* mouse */ }
+    showGesture("✋ Move your finger — Pie Duo turns");
+  });
+  handle.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+    if (drag.moved <= 5) return;
+    if (!prefs.gestures.hingeSwipe) { showGesture("Drag is off — Customize → Gesture options"); return; }
+    suppressClickUntil = performance.now() + 300;
+    device.classList.add("gesturing");
+    const r = dragRotate(drag.yaw, drag.pitch, dx, dy);
+    applyRotate(r.yaw, r.pitch, false);
+    showGesture(`✋ Turning ${prefs.deviceYaw}° · tilt ${prefs.devicePitch}°`);
+  });
+  const endHandle = () => {
+    device.classList.remove("gesturing");
+    if (!drag) return;
+    const moved = drag.moved; drag = null;
+    if (moved <= 5) { // tap: turn a step, always works
+      buzz(); applyRotate(prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24, prefs.devicePitch);
+      showGesture(`⟳ Turning ${prefs.deviceYaw}° — hold and drag to turn your way`);
+    } else { buzz(); applyRotate(prefs.deviceYaw, prefs.devicePitch); }
+  };
+  handle.addEventListener("pointerup", endHandle);
+  handle.addEventListener("pointercancel", () => { drag = null; device.classList.remove("gesturing"); });
+  handle.addEventListener("contextmenu", (e) => e.preventDefault());
+  hingeEl.addEventListener("contextmenu", (e) => e.preventDefault());
+  handle.addEventListener("click", (e) => { // keyboard Enter/Space
+    if (e.detail === 0) { buzz(); applyRotate(prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24, prefs.devicePitch); }
+  });
+}
 $("btn-open").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(174); });
 $("btn-close").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(0); });
 $("btn-spin").addEventListener("click", funSpin);
 const zoomBy = (f: number) => {
-  deviceScale = orbitClamp(deviceScale * f, 0.72, 1.06); applyDeviceScale(); buzz();
+  deviceScale = pinchScale(deviceScale, f); applyDeviceScale(); buzz(); showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`);
   setStatus(`Pie Duo ${Math.round(deviceScale * 100)}% size — pinch does this too, buttons always work.`);
 };
-$("btn-zoom-in").addEventListener("click", () => zoomBy(1.08));
-$("btn-zoom-out").addEventListener("click", () => zoomBy(0.92));
+$("btn-zoom-in").addEventListener("click", () => zoomBy(1.14));
+$("btn-zoom-out").addEventListener("click", () => zoomBy(0.88));
 ROTATE_PRESETS.forEach((r) => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = r.label;
   b.dataset.yaw = String(r.yaw); b.dataset.pitch = String(r.pitch);
@@ -465,9 +527,9 @@ function syncGestureUi() {
     customRow.classList.toggle("guide-current", isCustom);
   }
   const g = prefs.gestures, parts: string[] = ["Tap to use"];
-  if (g.pinch) parts.push("pinch screens to zoom/fold");
+  if (g.pinch) parts.push("pinch anywhere bigger/smaller");
   if (g.twist) parts.push("twist to rotate");
-  if (g.hingeSwipe) parts.push("swipe gold hinge");
+  if (g.hingeSwipe) parts.push("hold gold ✋ handle to turn");
   if (g.roomFlick) parts.push("flick sideways for the room");
   if (g.tapCart3d) parts.push("tap a 3D cartridge (Look at desk)");
   if (parts.length === 1) parts.push("buttons do every move");
@@ -513,7 +575,7 @@ GESTURE_MODES.forEach((m) => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = m.name;
   b.dataset.mode = m.id; b.title = m.plain;
   b.setAttribute("aria-label", `${m.name} gesture mode — ${m.plain}`);
-  b.addEventListener("click", () => { buzz(); applyGestureMode(m.id); });
+  b.addEventListener("click", () => { buzz(); applyGestureMode(m.id); setCustomize(false); showGesture("✋ Try it now — hold the gold handle and move"); });
   $("gesture-modes").append(b);
 });
 GESTURES.forEach((g) => {
@@ -663,7 +725,7 @@ function applyView(id: OfficeViewId) {
 OFFICE_VIEWS.forEach((v) => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = v.label;
   b.dataset.view = v.id; b.title = v.plain; b.setAttribute("aria-pressed", String(v.id === "home"));
-  b.addEventListener("click", () => applyView(v.id)); $("views").append(b);
+  b.addEventListener("click", () => { applyView(v.id); setCustomize(false); }); $("views").append(b);
 });
 /* Other walls: north + entry choosers. Painters register from 3D. */
 function applyWall(side: "north" | "entry", id: string, announce = true) {
@@ -1290,8 +1352,8 @@ try {
   let lastX = 0, lastY = 0, downX = 0, downY = 0, lastT = 0, velX = 0;
   orbitRoomBy = (dx, dy, releaseVel) => {
     if (releaseVel !== 0) { velYaw = releaseVel; dirty = true; return; }
-    yaw = orbitClamp(yaw + dx * (prefs.gestureMode === "pro" ? 0.0048 : 0.0035), -0.3, 0.3);
-    pitch = orbitClamp(pitch + dy * 0.002, -0.1, 0.14);
+    yaw = orbitClamp(yaw + dx * (prefs.gestureMode === "pro" ? 0.008 : 0.006), -0.65, 0.65);
+    pitch = orbitClamp(pitch + dy * 0.003, -0.16, 0.2);
     dirty = true;
   };
   stage.addEventListener("pointerdown", (e) => {
@@ -1301,10 +1363,10 @@ try {
     try { stage.setPointerCapture(e.pointerId); } catch { /* mouse */ }
   });
   stage.addEventListener("pointermove", (e) => {
-    if (!dragging || e.pointerId !== dragId) return;
+    if (!dragging || e.pointerId !== dragId || twoFinger) return;
     const now = performance.now(), dt = Math.max(1, now - lastT);
     velX = (e.clientX - lastX) / dt; lastT = now;
-    if (prefs.gestures.roomFlick) orbitRoomBy?.(e.clientX - lastX, e.clientY - lastY, 0);
+    if (prefs.gestures.roomFlick) { orbitRoomBy?.(e.clientX - lastX, e.clientY - lastY, 0); if (Math.abs(e.clientX - downX) > 18) showGesture("👀 Looking around the space"); }
     lastX = e.clientX; lastY = e.clientY;
   });
   stage.addEventListener("pointerup", (e) => {
@@ -1352,7 +1414,7 @@ try {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (document.hidden) return;
     if (!dragging && velYaw !== 0) {
-      yaw = orbitClamp(yaw + velYaw * dt * 60, -0.3, 0.3);
+      yaw = orbitClamp(yaw + velYaw * dt * 60, -0.65, 0.65);
       velYaw *= reduced ? 0 : 0.82; if (Math.abs(velYaw) < 0.0004) velYaw = 0; dirty = true;
     }
     // Ease toward the chosen side: office / cinema / other walls.
@@ -1415,4 +1477,4 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo Office / Cinema Space v0.3.1 ✝️ Open, close, rotate, gestures your way — tap a digital 3D cartridge, fun for people.");
+  : "Pie Duo Office / Cinema Space v0.3.2 ✝️ Gestures fixed: hold the gold ✋ handle and move — Pie Duo turns. Pinch anywhere, twist, drag the space.");

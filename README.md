@@ -5,6 +5,20 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.3.2** — gestures fixed (Cohen phone 2026-12-24: "It
+doesn't work"). Root causes: Gentle default silently had twist +
+room flick OFF while the hint promised them; pinch zoom range was
+too small to see; two fingers had to land on the Duo; feedback was
+a tiny status line; a hinge tap could close the Duo by accident.
+Fix: first v0.3.2 open rescues to Fun for people with every
+gesture ON, Duo open and front (choices kept after that); big
+gold ✋ Drag Pie Duo handle — hold and move to turn/tilt, tap to
+turn a step; pinch/twist work anywhere on Duo or space with a
+wide visible size range; room drag is bigger with space visible
+around the Duo; big live toast shows every gesture happening;
+hinge tap never closes by accident; scroll wins diagonal drags;
+assets cache-busted (?v=032) so phones cannot mix old/new files.
+
 **v0.3.1** — gestures guide + gestures happen real (Cohen
 2026-12-24: "Put the gestures guide in v0.3 Customize", then
 "Make gestures happen real."): plain-words Pie Duo Gestures guide

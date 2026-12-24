@@ -134,7 +134,31 @@ body.zen-calm #starfield{display:none!important}
 .screen,#customize{overscroll-behavior:contain}
 #device.gesturing,#device.gesturing .screen{transition:none!important}
 #hinge{position:relative}
-#hinge::after{content:"";position:absolute;inset:0 -9px;cursor:ns-resize}
+#hinge::after{content:"";position:absolute;inset:0 -4px;cursor:ns-resize}
 
 #customize header h2{margin:0;font-size:1rem}
 #gesture-modes button,#gesture-toggles button{min-height:44px}
+
+/* v0.3.2 gestures fixed: room visible around Duo, gold grab handle,
+   big live feedback toast. Cohen phone: "It doesn't work" — make
+   every gesture obvious and seen. */
+#device{height:min(88dvh,760px)}
+@media (max-width:640px){#device{width:94vw;height:90dvh}}
+.screen{padding-bottom:76px}
+.bottombar{bottom:58px}
+#grab-handle{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:7;
+  min-height:48px;padding:.55rem 1.15rem;border-radius:999px;border:2.5px solid #fff3c4;
+  background:linear-gradient(180deg,#ffe9a8,var(--accent));color:#3a2a00;font-weight:900;font-size:1rem;
+  box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 24px color-mix(in srgb,var(--accent) 70%,transparent);
+  touch-action:none;cursor:grab;white-space:nowrap}
+#grab-handle:active{cursor:grabbing;transform:translateX(-50%) scale(.97)}
+#gesture-toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) translateY(-8px);z-index:8;
+  max-width:92%;padding:.55rem 1rem;border-radius:999px;background:rgba(4,20,50,.88);
+  border:2px solid var(--accent);color:#ffe9a8;font-weight:900;font-size:1rem;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+#gesture-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){#gesture-toast{transition:none}}
+
+#device,#hinge,#grab-handle{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#customize{padding-bottom:88px}
+body,#device{touch-action:none}
