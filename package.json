@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v0.7 \u2014 Book Cartridge in Storehouse first, digital 3D glass book, wide fill screens, cartridges inside Pie Duo. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v0.8 \u2014 agents test-play upgrade, book Home/contents, Gallery fix, ranked search, smoother Fill. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "0.7.0"
+  "version": "0.8.0"
 }

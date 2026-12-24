@@ -110,7 +110,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.7.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.7");
+ok(pkg.version === "0.8.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.8");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -199,11 +199,11 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=070") && html.includes("dist/app.js?v=070") && html.includes("v0.7 separate project"), "cache-busted v0.7 assets");
+ok(html.includes("styles.css?v=080") && html.includes("dist/app.js?v=080") && html.includes("v0.8 separate project"), "cache-busted v0.8 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
-ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.7"), "bundle contains v0.3.2 fix + v0.6");
+ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.8"), "bundle contains v0.3.2 fix + v0.8");
 ok(main.includes('setCustomize(false); showGesture("✋ Try it now') && main.includes("applyView(v.id); setCustomize(false)"),
   "customize closes so gestures can be tried at once");
 ok(main.includes("pagehide") && css.includes("body,#device{touch-action:none}"), "no stale gesture state, browser cannot steal frame");
@@ -273,7 +273,7 @@ ok(main.includes("lostpointercapture") && main.includes("e.pointerId !== hingeDr
   "pointer ownership: second finger never steals hinge/handle");
 ok(main.includes("hold-then-release never taps tile") && logic.includes("release never sticks half-open"),
   "release snap + click suppression at pointerup");
-ok(read("dist/app.js").includes("v0.7") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
+ok(read("dist/app.js").includes("v0.8") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
 
 /* v0.5 larger screens + idle + colours + flip + OS fixed + graphics aim */
 ok(SCREEN_SIZES.map(z=>z.id).join(",")==="fill,cozy,wide,large,max" && screenSize(null).id==="fill" && screenSize("huge").id==="fill" && screenSize("max").name==="Max", "screen sizes, Fill default v0.6");
@@ -304,11 +304,11 @@ ok(!/GPT|Copilot|Unreal|Fable/.test(html) && logic.includes("did not build this"
   "external AI honesty: names out of UI, no false build claim");
 /* OS fixed */
 ok(main.includes("let answered = false") && main.includes("one answer per letter") && main.includes("b.disabled = true"), "OS: quiz answers once, no farming");
-ok(main.includes('currentApp === "game"') && main.includes("locked till re-render, never hijack") && main.includes("window.clearInterval(movieTimer); currentApp"), "OS: duel/movie timers never hijack");
-ok(main.includes("kind:${act.id}") && main.includes("const esc ="), "OS: charity shekel once, profile name escaped");
-ok(main.includes('applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false); applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize'),
+ok(main.includes('currentApp === "game"') && main.includes("locked till re-render, never hijack") && main.includes("panelPlaying = \"\"; window.clearInterval(movieTimer)"), "OS: duel/movie timers never hijack");
+ok(main.includes("charityPaid.includes(act.id)") && main.includes("const esc ="), "OS: charity shekel once, profile name escaped");
+ok(main.includes("function applyAllPrefs()") && main.includes('applyWall("north", prefs.wallNorth, false)'),
   "OS: import/reset re-apply walls/zen/options/size/idle");
-ok(main.includes('b.setAttribute("aria-current", "page")') && main.includes("scroller.scrollTo") && !main.includes("scrollIntoView"),
+ok(main.includes('b.setAttribute("aria-current", "page")') && main.includes("scroller.scrollTo") && main.includes("shelf.scrollIntoView"),
   "OS: current app marked, panel scrolls inside its screen only");
 ok(main.includes("getClientRects().length > 0") && css.includes('button[aria-current="page"]'), "OS: gamepad focus under transforms + current style");
 ok(read("dist/app.js").includes("dock-flip") && read("dist/app.js").includes("screen-sizes") && read("dist/app.js").includes("idle-styles"), "bundle contains v0.5");
@@ -341,7 +341,7 @@ ok(main.includes("applyLaptopMode") && main.includes("applyHinge(105, false)") &
   && main.includes("no fake keyboard") && !logic.includes("laptopMode:"), "laptop mode button, no drift pref, honest pose");
 ok(!("flipped" in sanitizePrefs({flipped:true} as never)) && !main.includes("prefs.flipped"), "flip session-only, never persisted");
 ok(!/\b(resolution|inches|nits|mAh)\b/.test(html) && logic.includes("not hardware specs"), "wide similar look, no fake hardware specs");
-ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v0.7"), "bundle contains v0.5.1 + v0.6");
+ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v0.8"), "bundle contains v0.5.1 + v0.8");
 /* v0.6 wide fill screen + fix OS + cartridges inside Pie Duo */
 ok(screenLayout("fill",390,844).width===390 && screenLayout("fill",390,844).height===844
   && screenLayout("fill",844,390).width===844 && screenLayout("fill",844,390).height===390
@@ -368,10 +368,10 @@ ok(main.includes("applyOrientation") && main.includes("syncOrientations") && mai
   && main.includes("inside Pie Duo") && main.includes("fillPose") && main.includes("never drifts off-screen"),
   "orientation/bay/fill-space/idle wired");
 ok(!/Game ?Boy/i.test(html) && logic.includes("no copied branding"), "futuristic handheld original, no copied branding in UI");
-ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v0.7"), "bundle contains v0.6");
+ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v0.8"), "bundle contains v0.8");
 ok(sanitizePrefs({cartLoaded:"movie",cartAdded:[],cartStamps:[]}).cartAdded.join()==="movie"
   && sanitizePrefs({cartLoaded:"movie"}).cartStamps.join()==="movie"
-  && sanitizePrefs(null).saveVersion===7, "inside cart unioned placed/stamps, save versioned");
+  && sanitizePrefs(null).saveVersion===8, "inside cart unioned placed/stamps, save versioned");
 ok(main.includes("searchExpanded = false") && main.includes("visualViewport")
   && main.includes("cartBusyUntil") && main.includes("checkAchievements();\n  if (announce)"),
   "OS audit: search reset, resize, cart lock, achievements sync");
@@ -416,6 +416,36 @@ ok(main.includes("bookPlaces") && main.includes("your place is kept") && main.in
   && main.includes("STORE_ITEMS.slice(1)") && css.includes(".book-shelf .book-spine,.store-featured button{backdrop-filter:none"),
   "audit: per-book place, turn lock, no duplicate, smooth glass");
 ok(read("dist/app.js").includes("Book Cartridge") && read("dist/app.js").includes("Letters of Light")
-  && read("dist/app.js").includes("v0.7"), "bundle contains v0.7 book");
+  && read("dist/app.js").includes("v0.8"), "bundle contains v0.8 book");
+
+/* v0.8 agents test-play upgrade — two audit agents, findings applied */
+ok(cartridge("gallery")?.door==="gallery" && CARTRIDGES.every(c=>APPS.some(a=>a.id===c.door)),
+  "v0.8 Gallery Pie opens Gallery, every cartridge door is a real app");
+ok(searchApps("community")[0]?.id==="community" && searchApps("games")[0]?.id==="game"
+  && searchApps("gallery book").some(a=>a.id==="books") && searchApps("quiz hebrew").some(a=>a.id==="learn")
+  && searchApps("book")[0]?.id==="books", "v0.8 ranked token search finds right app first");
+const v08=sanitizePrefs({gestureFix032:true,gestureFix041:true,notices:["kind:pray","x".repeat(5000),"hello"],
+  duelWins:50,duelPlayed:2,quizBest:99,quizRight:1,textSize:112});
+ok(v08.saveVersion===8 && v08.charityPaid.join()==="pray" && !v08.notices.some(n=>n.startsWith("kind:"))
+  && v08.notices.every(n=>n.length<=140) && v08.duelWins===2 && v08.quizBest===1 && v08.textSize===112
+  && sanitizePrefs({textSize:999}).textSize===100, "v0.8 charityPaid migrate, notices capped, invariants, text size");
+ok(pushNotice(["kind:pray"],"hi").join()==="hi" && pushNotice([],"y".repeat(500))[0].length===140,
+  "v0.8 pushNotice caps + strips internal markers");
+ok(main.includes('mkBtn("⌂ Home"') && main.includes("Contents — tap a book") && main.includes("quizAwarded")
+  && main.includes("Practice — already earned") && main.includes("panelPlaying = \"\"; window.clearInterval(movieTimer);\n    openInfo(\"learn\")"),
+  "v0.8 book Home/contents, quiz no-farm, gem real navigation");
+ok(main.includes("bay.inert = overlay") && main.includes("deck.inert = custOpen") && main.includes('closest("[inert]")')
+  && main.includes("pad never steals typing") && main.includes("cancel never taps"),
+  "v0.8 bay/deck inert, focusables inert-safe, gamepad typing guard, pointercancel safe");
+ok(main.includes("Home refills after Space peek") && main.includes("zenPeekRestore") && main.includes("applyAllPrefs")
+  && main.includes("f.size > 262144") && main.includes("musicCurrent") && main.includes("cartAnimToken")
+  && main.includes("roomCovered") && main.includes("roomFailed"),
+  "v0.8 home refill, zen peek, import/reset shared, music kept, cart token, perf fill, room-failed kept");
+ok(css.includes("button{backdrop-filter:none") && css.includes("v0.8 agents test-play")
+  && html.includes("v0.8 separate project") && html.includes('id="opt-text"') && html.includes("theme-color")
+  && main.includes("Pie Duo v0.8"), "v0.8 lighter glass, text size, labels honest");
+ok(!main.includes("kind:${act.id}") && !logic.includes("AI helpers and community")
+  && ACHIEVEMENTS.find(a=>a.id==="duel-1")?.plain.includes("quick match"),
+  "v0.8 charity marker gone, AI copy honest, duel copy match");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);

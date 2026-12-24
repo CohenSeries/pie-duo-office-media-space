@@ -5,6 +5,26 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.8** — agents assist test play upgrade
+(Cohen 2026-12-24: "Get agents to assist test play upgrade").
+Two audit agents test-played v0.7 in code (play paths +
+state/QA/perf/accessibility); findings applied: book Home +
+Contents bar with shelf below the spread, Gallery Pie opens
+Gallery (was Movies), cartridge bay/deck inert under
+closed/flipped/Customize, Home refills after Space peek and
+Zen peek restores, ranked token search ("community" no longer
+opens Books), quiz practice repeats cannot farm shekels, gem
+tap navigates for real, import validated/size-capped with one
+shared import/reset apply, music list survives navigation,
+Customize normalizes pose, cartridge slide token lock,
+charity paid-once in its own pref (no "kind:pray" leak),
+notices capped, save version 8, gamepad never steals typing,
+pointercancel never taps, WebGL sway/breath rests behind
+Fill screens, button backdrop-blur removed for phone fps,
+reduced-motion panel autoplay off, portrait tap targets
+bigger, text-size option. QA pins added. Cohen phone proof
+pending: book spread feel, Fill smoothness/fps, tap targets.
+
 **v0.7** — book cartridge, digital 3D book, Storehouse first
 (Cohen 2026-12-24: "Cartridge for books it reads like a digital
 3D book on the Pie Duo. Games, learning, community, gallery, ect.

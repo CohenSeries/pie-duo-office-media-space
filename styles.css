@@ -582,3 +582,29 @@ body.zen-calm #device{transition:width .8s cubic-bezier(.22,.61,.21,1),height .8
 .book-shelf .book-spine,.store-featured button{backdrop-filter:none;-webkit-backdrop-filter:none}
 .book-3d{filter:none}
 .book-3d.turn-next .book-leaf,.book-3d.turn-prev .book-leaf{will-change:transform,opacity}
+
+/* v0.8 agents test-play upgrade: lighter glass (blur on panels,
+   not every button — phone fps), portrait tap targets, book
+   spread alignment, reduced-motion final word. */
+button{backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel,.bottombar,.dock,.profile-bar{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#customize{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#cart-bay{flex-basis:44px}
+#device[data-layout="fill"] #hinge::after{inset:0 -8px}
+.tiles .badge{font-size:.68rem}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff3c4;outline-offset:2px;box-shadow:0 0 0 5px rgba(10,25,55,.9)}
+@media (max-width:640px) and (orientation:portrait){
+  #device[data-layout="fill"] .bottombar{grid-template-columns:repeat(2,1fr)}
+  #device[data-layout="fill"] .bottombar button{min-height:48px}
+  #device[data-layout="fill"] .dock{grid-template-columns:repeat(3,1fr)}
+  #device[data-layout="fill"] .dock button,#device[data-layout="fill"] .dock a{min-height:48px;display:grid;place-items:center}
+  #device[data-layout="fill"] .gems{grid-template-columns:repeat(4,1fr)}
+  #device[data-layout="fill"] .gem{min-height:52px}
+  #device[data-layout="fill"] .cart-shelf{grid-template-columns:repeat(2,1fr)}
+  #device[data-layout="fill"] .cart-shelf button{min-height:52px}
+  #device[data-app="books"] .screen-right .panel{margin-top:0}
+  #book-left .book-page,#device[data-app="books"] .book-page{min-height:240px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.zen-calm #device,#device,.screen,#duo-body{transition:none!important}
+}
