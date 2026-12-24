@@ -5,6 +5,16 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.4.1** — totally fix open close rotate (Cohen 2026-12-24:
+"Totally fix everything"). Always-visible gold dock ON the Duo —
+◐ Open/Close · ✋ Drag Pie Duo · ⟳ Rotate — in every state,
+even closed or Customize; real perspective rotate (was flat
+squash); stronger visible fold (laptop/book/ajar truly differ);
+wider gold-hinge hit area; faster hinge swipe; sliders with no
+transition lag; one-time rescue reset (Fun, every gesture on,
+Duo open and front) so stale switches from earlier versions
+cannot block gestures. Cohen phone proof pending.
+
 **v0.4** — fully functional reference home (Cohen 2026-12-24:
 "Fully functional 3D Pie Duo better than PlayStation", "Better
 iPhone Duo aim", reference image). Aim is ambition, not a claim;

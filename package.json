@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v0.4 \u2014 fully functional reference home, every tile a real app, gestures fixed. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v0.4.1 \u2014 totally fix open close rotate, always-visible gold dock, fully functional reference home. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "0.4.0"
+  "version": "0.4.1"
 }

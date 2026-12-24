@@ -3,8 +3,8 @@ import { readFileSync, existsSync } from "node:fs";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, FUN, GALLERY_PANELS, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
-  appBadge, appInfo, avatar, blueprintView, cartAction, cartridge, clampHinge, clampIndex, clampPitch, clampRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, levelFromXp, makeQuiz, orbitClamp, pinchFoldDelta, pushNotice, recordRecent, searchApps, toggleId, xpTotal,
-  dragRotate, pinchScale, sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
+  appBadge, appInfo, avatar, blueprintView, cartAction, cartridge, clampHinge, clampIndex, clampPitch, clampRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, levelFromXp, makeQuiz, orbitClamp, pushNotice, recordRecent, searchApps, toggleId, xpTotal,
+  dragRotate, foldAngle, pinchScale, sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
 } from "../src/logic";
 let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
 const read = (f: string) => readFileSync(f, "utf8");
@@ -24,7 +24,7 @@ ok(shellColor("sky-blue").hex === "#38bdf8" && shellColor(null).id === "crystal-
 
 // Prefs / hinge.
 ok(clampHinge(999) === 180 && clampHinge(-5) === 0 && clampHinge(NaN) === 174, "hinge clamp");
-const p = sanitizePrefs({ glass: "amber-neon", shell: "ember-red", labels: false, sound: true, hingeDeg: 105, wallNorth: "zen-calm", wallEntry: "academy", zenCalm: true });
+const p = sanitizePrefs({ gestureFix032:true, gestureFix041:true, glass: "amber-neon", shell: "ember-red", labels: false, sound: true, hingeDeg: 105, wallNorth: "zen-calm", wallEntry: "academy", zenCalm: true });
 ok(p.glass === "amber-neon" && p.shell === "ember-red" && !p.labels && p.sound && p.hingeDeg === 105, "prefs round-trip");
 ok(p.wallNorth === "zen-calm" && p.wallEntry === "academy" && p.zenCalm === true, "wall + zen prefs round-trip");
 ok(sanitizePrefs("junk").hingeDeg === 174 && sanitizePrefs(null).labels === true, "prefs corrupt safe");
@@ -58,7 +58,7 @@ ok(inputAction("screen") === "pie-os" && inputAction("hinge") === "fold" && inpu
 ok(orbitClamp(9, -0.32, 0.32) === 0.32 && orbitClamp(NaN, -1, 1) === 0, "orbit clamp");
 
 // Honest merge credit + canon.
-ok(PROJECT_NOTE.includes("v0.4") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
+ok(PROJECT_NOTE.includes("v0.4.1") && PROJECT_NOTE.includes("totally fix open close rotate") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
   && PROJECT_NOTE.includes("Gemini preview blank"), "note honest separate/no-copy");
 ok(SPACE.credit.includes("no code or assets copied") && SPACE.motto === "Be a light. Be saved.", "credit + motto");
 ok(SPACE.office.includes("monitor") && SPACE.office.includes("chair") && SPACE.office.includes("rug")
@@ -109,19 +109,19 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.4.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.4.0");
+ok(pkg.version === "0.4.1" && pkg.name === "pie-duo-office-media-space", "package separate v0.4.1");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
 ok(hingeState(0)==="closed" && hingeState(19)==="closed" && hingeState(20)==="ajar" && hingeState(69)==="ajar" && hingeState(70)==="open", "hinge closed/ajar/open");
-ok(snapHinge(98)===105 && snapHinge(170)===180 && snapHinge(40,-2)===0 && snapHinge(50)===50, "hinge snap detents/fling");
+ok(snapHinge(98)===105 && snapHinge(124)===135 && snapHinge(170)===180 && snapHinge(40,-2)===0 && snapHinge(90,1)===105 && snapHinge(90,-1)===0 && snapHinge(50)===0 && snapHinge(120)===174, "hinge snap nearest detent + next-detent fling");
 ok(clampRotate(999)===42 && clampRotate(-999)===-42 && clampRotate(NaN)===0 && clampPitch(99)===18, "rotate/tilt clamp");
 ok(twistDelta(170,-170)===20 && twistDelta(-170,170)===-20 && twistDelta(NaN,5)===0, "twist wrap-safe");
 ok(GESTURE_MODES.map(m=>m.name).join("|")==="Gentle|Fun for people|Pro hands|Buttons only", "gesture modes");
 ok(gestureMode("junk").id==="fun" && sanitizeGestures(null,"buttons").pinch===false && sanitizeGestures(null,"fun").twist===true, "gesture presets");
 ok(sanitizeGestures({pinch:false},"fun").pinch===false && sanitizeGestures({pinch:"x"},"fun").pinch===true, "gesture toggles corrupt safe");
 ok(GESTURES.length===5 && ROTATE_PRESETS.length===5, "gestures + rotate presets");
-const vp=sanitizePrefs({gestureFix032:true,gestureMode:"fun",deviceYaw:24,devicePitch:-10,cartLoaded:"movie",cartAdded:["movie","junk","movie"],cartStamps:["game","movie"]});
+const vp=sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"fun",deviceYaw:24,devicePitch:-10,cartLoaded:"movie",cartAdded:["movie","junk","movie"],cartStamps:["game","movie"]});
 ok(vp.gestureMode==="fun" && vp.deviceYaw===24 && vp.cartLoaded==="movie" && vp.cartAdded.join()==="movie" && vp.cartStamps.length===2, "v0.3 prefs round-trip");
 ok(sanitizePrefs({cartLoaded:"junk",deviceYaw:"x"}).cartLoaded===null, "cart corrupt safe");
 ok(CARTRIDGES.length===10 && CARTRIDGES.map(c=>c.id).join(",")==="game,movie,music,bible,hebrew,duel,gallery,store,zen,community", "10 digital cartridges");
@@ -158,8 +158,6 @@ ok(css.includes(".gesture-guide") && css.includes(".guide-state") && css.include
   && css.includes("touch-action:none"), "guide CSS + browser cannot steal pinch");
 ok(gestureAxis(0,30)==="scroll" && gestureAxis(60,5)==="room" && gestureAxis(30,25)==="scroll" && gestureAxis(3,3)===null
   && gestureAxis(NaN,9)===null, "one-finger axis lock scroll vs room");
-ok(pinchFoldDelta(-10,false)>0 && pinchFoldDelta(10,false)<0 && pinchFoldDelta(-2,false)!==0
-  && pinchFoldDelta(-100,true)===18 && pinchFoldDelta(NaN,false)===0, "pinch fold slow fingers count, up opens");
 ok(flickVelocity(30,16,true)>0 && flickVelocity(30,16,false)===0 && flickVelocity(1,100,true)===0
   && flickVelocity(9999,16,true)===0.035, "room flick glide only when on, clamped");
 ok(main.includes("suppressClickUntil") && main.includes("twoFinger") && main.includes("pinchBaseline")
@@ -174,7 +172,7 @@ ok(main.includes("prefs.gestures.pinch || prefs.gestures.twist") && main.include
   && main.includes('p.scroller?.id === "customize"'), "buttons-only/form/customize never stolen");
 ok(main.includes('device.classList.add("gesturing")') && css.includes("#device.gesturing")
   && css.includes("#hinge::after") && css.includes("overscroll-behavior:contain"), "no transition fight, hinge hit area");
-ok(sanitizePrefs({gestureFix032:true,gestureMode:"custom",gestures:{pinch:true,twist:false}}).gestureMode==="custom"
+ok(sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"custom",gestures:{pinch:true,twist:false}}).gestureMode==="custom"
   && main.includes('prefs.gestureMode = "custom"') && main.includes("data-guide-custom"), "custom mix honest in guide");
 ok(main.includes("shelfGroup") && main.includes("Look at desk") && GESTURES[4].plain.includes("below the Duo")
   && main.includes("viewScale") && main.includes("applyDeviceScale"), "3D shelf reachable, pinch zoom kept");
@@ -195,12 +193,12 @@ const rescue=sanitizePrefs({gestureMode:"gentle",gestures:{pinch:true,twist:fals
 ok(rescue.gestureMode==="fun" && Object.values(rescue.gestures).every(Boolean) && rescue.hingeDeg===174 && rescue.deviceYaw===0 && rescue.devicePitch===0 && rescue.gestureFix032===true,
   "v0.3.2 rescue: all gestures on, Duo open front");
 ok(sanitizePrefs(null).gestureMode==="fun" && Object.values(sanitizePrefs(null).gestures).every(Boolean), "fresh open: Fun, every gesture on");
-const kept=sanitizePrefs({gestureFix032:true,gestureMode:"buttons",gestures:{pinch:false,twist:false,hingeSwipe:false,roomFlick:false,tapCart3d:false},hingeDeg:105,deviceYaw:12});
+const kept=sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"buttons",gestures:{pinch:false,twist:false,hingeSwipe:false,roomFlick:false,tapCart3d:false},hingeDeg:105,deviceYaw:12});
 ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "after rescue Cohen choices kept");
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag Pie Duo") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=040") && html.includes("dist/app.js?v=040") && html.includes("v0.4 separate project"), "cache-busted v0.4 assets");
+ok(html.includes("styles.css?v=041") && html.includes("dist/app.js?v=041") && html.includes("v0.4.1 separate project"), "cache-busted v0.4.1 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
@@ -231,7 +229,7 @@ ok(recordRecent(["game","learn"],"game").join()==="game,learn" && recordRecent([
 ok(gamepadAction([true])==="activate" && gamepadAction([false,true])==="back"
   && gamepadAction([false,false,false,false,false,true])==="next" && gamepadAction([])===null, "gamepad mapping A/B/LB-RB");
 ok(AVATARS.length===6 && avatar("junk").id==="cross", "avatars sanitize");
-const v4=sanitizePrefs({gestureFix032:true,profileName:"  Cohen  ",avatar:"tav",lastApp:"learn",quizBest:7,duelWins:3,shekels:40,gemsSeen:["Alef","junk"],bibleAt:99,bibleMarks:[1,99,1],favourites:["game","junk"],recents:["learn","game"],enquiry:[STORE_ITEMS[0].name,"junk"],charityDone:["pray","junk"]});
+const v4=sanitizePrefs({gestureFix032:true,gestureFix041:true,profileName:"  Cohen  ",avatar:"tav",lastApp:"learn",quizBest:7,duelWins:3,shekels:40,gemsSeen:["Alef","junk"],bibleAt:99,bibleMarks:[1,99,1],favourites:["game","junk"],recents:["learn","game"],enquiry:[STORE_ITEMS[0].name,"junk"],charityDone:["pray","junk"]});
 ok(v4.profileName==="Cohen" && v4.avatar==="tav" && v4.lastApp==="learn" && v4.quizBest===7 && v4.shekels===40
   && v4.gemsSeen.join()==="Alef" && v4.bibleAt===3 && v4.bibleMarks.join()==="1"
   && v4.favourites.join()==="game" && v4.enquiry.length===1 && v4.charityDone.join()==="pray", "v0.4 prefs round-trip corrupt safe");
@@ -254,5 +252,26 @@ ok(html.includes('id="pedestal"') && html.includes("Pie Duo — Cohen Laban Seri
   && css.includes("repeat(2,1fr)") && main.includes("Jerusalem Sunset") && main.includes("PMREMGenerator")
   && main.includes("ACESFilmicToneMapping") && main.includes("scrollIntoView"), "visual audit: pedestal/portrait/env/city/scroll");
 ok(!html.includes("📶") && html.includes('id="battery"></span>'), "no fake signal/battery icons");
+/* v0.4.1 totally fix open close rotate */
+ok(foldAngle(180)===0 && foldAngle(174)<3 && foldAngle(135)>12 && foldAngle(105)>20 && foldAngle(70)>30 && foldAngle(0)===44 && foldAngle(20)>foldAngle(70) && foldAngle(NaN)<3, "fold visible: flat/laptop/book/ajar differ");
+const rescue41=sanitizePrefs({gestureFix032:true,gestureMode:"buttons",gestures:{pinch:false,twist:false,hingeSwipe:false,roomFlick:false,tapCart3d:false},hingeDeg:0,deviceYaw:-42,devicePitch:18,shekels:77});
+ok(rescue41.gestureMode==="fun" && Object.values(rescue41.gestures).every(Boolean) && rescue41.hingeDeg===174 && rescue41.deviceYaw===0 && rescue41.shekels===77 && rescue41.gestureFix041===true,
+  "v0.4.1 rescue: stale off/closed/stuck reset once, progress kept");
+ok(html.includes('id="control-dock"') && html.includes('id="dock-fold"') && html.includes('id="dock-rotate"')
+  && html.indexOf('id="control-dock"') > html.indexOf('id="gesture-toast"'), "always-visible gold dock on the Duo");
+ok(main.includes("toggleFold") && main.includes("rotateStep") && main.includes("#control-dock")
+  && main.includes("foldAngle(hingeDeg)"), "dock open/close/rotate wired, fold helper used");
+ok(css.includes("perspective(1500px)") && css.includes("#control-dock") && css.includes("inset:0 -10px"),
+  "real perspective rotate + dock CSS + wider hinge hit");
+ok(clampRotate(0.46)>0.4 && clampPitch(0.4)>0.3 && dragRotate(NaN,NaN,100,50).yaw===28, "float state: slow twist/drag never rounded away");
+ok(sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"fun",gestures:{pinch:false,twist:false,hingeSwipe:false,roomFlick:false,tapCart3d:false}}).gestures.twist===true
+  && sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"buttons",gestures:{pinch:true,twist:true,hingeSwipe:true,roomFlick:true,tapCart3d:true}}).gestures.twist===false,
+  "mode and switches always agree — guide never lies");
+ok(!main.includes("pinchFoldDelta") && !logic.includes("pinchFoldDelta"), "no dead pinch-fold gesture certified");
+ok(main.includes("lostpointercapture") && main.includes("e.pointerId !== hingeDrag.id") && main.includes("e.pointerId !== drag.id"),
+  "pointer ownership: second finger never steals hinge/handle");
+ok(main.includes("hold-then-release never taps tile") && logic.includes("release never sticks half-open"),
+  "release snap + click suppression at pointerup");
+ok(read("dist/app.js").includes("v0.4.1") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);

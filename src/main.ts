@@ -7,7 +7,7 @@ import * as THREE from "three";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   PREFS_KEY, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge,
-  appBadge, appInfo, avatar, clampHinge, clampIndex, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchFoldDelta, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, avatar, clampHinge, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
 
@@ -329,8 +329,8 @@ function renderApp(id: string) {
         try {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           if (!parsed || typeof parsed !== "object" || !("gestureMode" in parsed)) throw new Error("not a save");
-          prefs = sanitizePrefs({ ...parsed, gestureFix032: true });
-          save(); syncProfile(); syncCartridgeUi(); applyGlass(prefs.glass); applyShell(prefs.shell);
+          prefs = sanitizePrefs(parsed); // stale imported save gets rescued too
+          save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false); applyGlass(prefs.glass); applyShell(prefs.shell);
           notice("☁️ Save imported — progress restored");
           openInfo("home");
         } catch { setStatus("That file is not a Pie Duo save — nothing changed."); }
@@ -339,7 +339,7 @@ function renderApp(id: string) {
     label.append(input); extra.append(label);
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps and scores clear.")) {
-        prefs = sanitizePrefs(null); save(); syncProfile(); syncCartridgeUi(); openInfo("home");
+        prefs = sanitizePrefs(null); save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false); openInfo("home");
       }
     }));
   }
@@ -523,26 +523,31 @@ function syncOverlayInert() {
 let hingeDeg = prefs.hingeDeg;
 function applyHinge(deg: number, announce = true) {
   hingeDeg = clampHinge(deg); prefs.hingeDeg = hingeDeg; save();
-  device.dataset.hinge = String(hingeDeg);
-  const fold = Math.min(24, Math.max(0, (180 - hingeDeg) / 2 * 0.34));
+  device.dataset.hinge = String(Math.round(hingeDeg)); device.dataset.state = hingeState(hingeDeg);
+  const fold = foldAngle(hingeDeg); // v0.4.1: fold you can SEE
   document.documentElement.style.setProperty("--fold", `${fold}deg`);
-  $("hinge-deg").textContent = `${hingeDeg}°`;
+  $("hinge-deg").textContent = `${Math.round(hingeDeg)}°`;
   ($("hinge-slider") as HTMLInputElement).value = String(hingeDeg);
   document.querySelectorAll<HTMLButtonElement>("#hinge-presets button")
     .forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.deg) === hingeDeg)));
   const state = hingeState(hingeDeg);
   const open = state !== "closed";
-  closedEl.hidden = open; if (!open) { backEl.hidden = true; $("customize").hidden = true; } syncOverlayInert();
+  closedEl.hidden = open; if (!open) { backEl.hidden = true; $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false"); } syncOverlayInert();
   $("btn-fold").textContent = open ? "Close" : "◐ Open";
+  $("dock-fold").textContent = open ? "● Close" : "◐ Open";
+  $("dock-fold").setAttribute("aria-expanded", String(open));
   if (announce && !open) $("btn-unfold").focus();
   $("btn-fold").setAttribute("aria-expanded", String(open));
   if (announce) setStatus(state === "open"
-    ? `Hinge ${hingeDeg}° — Pie Duo open, Pie OS on the screens. Rotate it, it stays yours.`
+    ? `Hinge ${Math.round(hingeDeg)}° — Pie Duo open, Pie OS on the screens. Rotate it, it stays yours.`
     : state === "ajar"
-      ? `Hinge ${hingeDeg}° — ajar, peek inside. Keep opening, Pie OS is waking.`
+      ? `Hinge ${Math.round(hingeDeg)}° — ajar, peek inside. Keep opening, Pie OS is waking.`
       : "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time.");
 }
-$("btn-fold").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(hingeDeg >= 70 ? 0 : 174); });
+const toggleFold = () => { buzz([10, 30, 10]); applyHinge(hingeDeg >= 70 ? 0 : 174);
+  showGesture(hingeDeg >= 70 ? `🥧 Pie Duo open ${Math.round(hingeDeg)}°` : "🥧 Pie Duo closed — tap ◐ Open"); };
+$("btn-fold").addEventListener("click", toggleFold);
+$("dock-fold").addEventListener("click", toggleFold); // v0.4.1 always-visible dock
 $("btn-unfold").addEventListener("click", () => applyHinge(174));
 $("btn-flip").addEventListener("click", () => { backEl.hidden = false; syncOverlayInert(); buzz(); setStatus("Gold cross book lamp emblem — tap to flip back."); });
 $("btn-flip-back").addEventListener("click", () => { backEl.hidden = true; syncOverlayInert(); setStatus("Screens to you — Pie OS live."); });
@@ -563,51 +568,55 @@ const isFormControl = (t: EventTarget | null) =>
   t instanceof HTMLElement && Boolean(t.closest("input, textarea, select"));
 
 const hingeEl = $("hinge");
-let hingeDrag: { x: number; y: number; lastX: number; lastY: number; lastT: number; velY: number;
+let hingeDrag: { id: number; x: number; y: number; lastX: number; lastY: number; lastT: number; velY: number;
   deg: number; yaw: number; moved: number; axis: "fold" | "rotate" | null } | null = null;
 hingeEl.addEventListener("pointerdown", (e) => {
-  hingeDrag = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY,
+  if (hingeDrag) return; // second finger never steals the hinge
+  hingeDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY,
     lastT: performance.now(), velY: 0, deg: hingeDeg, yaw: prefs.deviceYaw, moved: 0, axis: null };
   try { hingeEl.setPointerCapture(e.pointerId); } catch { /* mouse */ }
 });
 hingeEl.addEventListener("pointermove", (e) => {
-  if (!hingeDrag) return;
+  if (!hingeDrag || e.pointerId !== hingeDrag.id) return;
   const dx = e.clientX - hingeDrag.x, dy = e.clientY - hingeDrag.y;
   hingeDrag.moved = Math.max(hingeDrag.moved, Math.hypot(dx, dy));
   const now = performance.now(), dt = Math.max(1, now - hingeDrag.lastT);
   hingeDrag.velY = (e.clientY - hingeDrag.lastY) / dt;
   hingeDrag.lastX = e.clientX; hingeDrag.lastY = e.clientY; hingeDrag.lastT = now;
   if (!prefs.gestures.hingeSwipe || hingeDrag.moved <= 6) return;
+  if (hingeDrag.moved < 14 && !hingeDrag.axis) return; // axis decided with real travel
   hingeDrag.axis ??= Math.abs(dx) > Math.abs(dy) * 1.4 ? "rotate" : "fold";
   suppressClickUntil = now + 400;
   device.classList.add("gesturing");
   const pro = prefs.gestureMode === "pro";
-  if (hingeDrag.axis === "rotate") { applyRotate(hingeDrag.yaw + dx * (pro ? 0.34 : 0.26), prefs.devicePitch, false); showGesture(`⟳ Turning ${prefs.deviceYaw}°`); }
-  else { applyHinge(hingeDrag.deg - dy * (pro ? 0.95 : 0.7), false); showGesture(`🥧 Hinge ${hingeDeg}°`); }
+  if (hingeDrag.axis === "rotate") { applyRotate(hingeDrag.yaw + dx * (pro ? 0.34 : 0.26), prefs.devicePitch, false); showGesture(`⟳ Turning ${Math.round(prefs.deviceYaw)}°`); }
+  else { applyHinge(hingeDrag.deg - dy * (pro ? 1.15 : 0.9), false); showGesture(`🥧 Hinge ${Math.round(hingeDeg)}°`); }
 });
-const endHingeDrag = () => {
+const endHingeDrag = (e?: PointerEvent) => {
+  if (e && hingeDrag && e.pointerId !== hingeDrag.id) return;
   device.classList.remove("gesturing");
   if (!hingeDrag) return;
   const drag = hingeDrag; hingeDrag = null;
   if (drag.moved <= 6) { // plain tap: open if shut, never close by accident
     if (hingeDeg < 70) applyHinge(174);
-    else { showGesture("✋ Drag gold hinge down to close"); setStatus("Pie Duo stays open — drag the gold hinge down to close, up to open, sideways to rotate."); }
+    else { showGesture("✋ Tap ● Close in the gold dock, or drag hinge down"); setStatus("Pie Duo stays open — tap ● Close in the gold dock at the bottom, or drag the gold hinge down to close, up to open, sideways to rotate."); }
     return;
   }
   if (!prefs.gestures.hingeSwipe) return; // swipe off: no snap, no toggle, nothing stolen
   buzz();
   if (drag.axis === "rotate") applyRotate(prefs.deviceYaw, prefs.devicePitch);
   else applyHinge(snapHinge(hingeDeg, performance.now() - drag.lastT > 80 ? 0 : -drag.velY));
-  showGesture(`🥧 Hinge ${hingeDeg}° · turned ${prefs.deviceYaw}°`);
+  showGesture(`🥧 Hinge ${Math.round(hingeDeg)}° · turned ${Math.round(prefs.deviceYaw)}°`);
 };
 hingeEl.addEventListener("pointerup", endHingeDrag);
-hingeEl.addEventListener("pointercancel", () => { hingeDrag = null; device.classList.remove("gesturing"); });
+hingeEl.addEventListener("pointercancel", endHingeDrag);
+hingeEl.addEventListener("lostpointercapture", () => { hingeDrag = null; device.classList.remove("gesturing"); });
 hingeEl.addEventListener("click", (e) => {
   if (e.detail === 0) applyHinge(hingeDeg >= 70 ? 0 : 174); // keyboard Enter/Space: hinge is a button
 });
 hingeEl.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowUp") { e.preventDefault(); applyHinge(snapHinge(hingeDeg + 17)); }
-  if (e.key === "ArrowDown") { e.preventDefault(); applyHinge(snapHinge(hingeDeg - 17)); }
+  if (e.key === "ArrowUp") { e.preventDefault(); applyHinge(hingeDeg + 17); }
+  if (e.key === "ArrowDown") { e.preventDefault(); applyHinge(hingeDeg - 17); }
   if (e.key === "ArrowLeft") { e.preventDefault(); applyRotate(prefs.deviceYaw - 8, prefs.devicePitch); }
   if (e.key === "ArrowRight") { e.preventDefault(); applyRotate(prefs.deviceYaw + 8, prefs.devicePitch); }
 });
@@ -617,17 +626,17 @@ interface ScreenPointer { x: number; y: number; startX: number; startY: number;
   lastX: number; lastY: number; lastT: number; velX: number;
   axis: "scroll" | "room" | null; scroller: HTMLElement | null; form: boolean }
 const pointers = new Map<number, ScreenPointer>();
-let pinchDist = 0, pinchY = 0, pinchAngle = 0, deviceScale = 1, viewScale = 1, twoFinger = false, twistResidual = 0;
+let pinchDist = 0, pinchAngle = 0, deviceScale = 1, viewScale = 1, twoFinger = false, twistResidual = 0;
 const applyDeviceScale = () => { document.documentElement.style.setProperty("--device-scale", String(viewScale * deviceScale)); device.dataset.scale = String(Math.round(deviceScale * 100)); };
 const pinchBaseline = () => {
   const [a, b] = [...pointers.values()];
   pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
-  pinchY = (a.y + b.y) / 2;
+  
   pinchAngle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
 };
 window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
-  if (t === hingeEl || t.closest("#closed, #back, #grab-handle")) return;
+  if (t === hingeEl || t.closest("#closed, #back, #grab-handle, #control-dock")) return;
   const scroller = t.closest<HTMLElement>(".screen, #customize");
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY,
     lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), velX: 0,
@@ -650,7 +659,7 @@ window.addEventListener("pointermove", (e) => {
   p.x = e.clientX; p.y = e.clientY; p.lastX = e.clientX; p.lastY = e.clientY; p.lastT = now;
   if (twoFinger && pointers.size === 2) {
     const [a, b] = [...pointers.values()];
-    const dist = Math.hypot(a.x - b.x, a.y - b.y), cy = (a.y + b.y) / 2;
+    const dist = Math.hypot(a.x - b.x, a.y - b.y);
     const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
     if (pinchDist > 0) {
       const pro = prefs.gestureMode === "pro";
@@ -659,7 +668,7 @@ window.addEventListener("pointermove", (e) => {
         if (Math.abs(twistResidual) > 0.3) {
           applyRotate(prefs.deviceYaw + twistResidual * (pro ? 1.6 : 1.15), prefs.devicePitch, false);
           twistResidual = 0;
-          showGesture(`⟳ Turning ${prefs.deviceYaw}°`);
+          showGesture(`⟳ Turning ${Math.round(prefs.deviceYaw)}°`);
         }
       }
       if (prefs.gestures.pinch && dist > 0) {
@@ -668,7 +677,7 @@ window.addEventListener("pointermove", (e) => {
         showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`); // pinch = size only, never folds by accident
       }
     }
-    pinchDist = dist; pinchY = cy; pinchAngle = angle;
+    pinchDist = dist; pinchAngle = angle;
     suppressClickUntil = now + 600;
     return;
   }
@@ -695,12 +704,13 @@ const endPointer = (e: PointerEvent) => {
     suppressClickUntil = performance.now() + 400;
     if (prefs.gestures.pinch || prefs.gestures.twist) {
       buzz();
-      setStatus(`Pinch/twist done — Pie Duo ${Math.round(deviceScale * 100)}% size, hinge ${hingeDeg}°, rotated ${prefs.deviceYaw}°. Pie OS live on both screens.`);
+      setStatus(`Pinch/twist done — Pie Duo ${Math.round(deviceScale * 100)}% size, hinge ${Math.round(hingeDeg)}°, rotated ${Math.round(prefs.deviceYaw)}°. Pie OS live on both screens.`);
     }
     // Remaining finger starts fresh: no jump, no stolen tap.
     pointers.forEach((q) => { q.startX = q.x; q.startY = q.y; q.axis = null; });
     return;
   }
+  if (p?.axis) suppressClickUntil = performance.now() + 350; // hold-then-release never taps tile
   if (p?.axis === "room" && prefs.gestures.roomFlick && orbitRoomBy) {
     const vel = performance.now() - p.lastT > 80 ? 0 : flickVelocity(p.velX * 16, 16, true);
     if (vel !== 0) { orbitRoomBy?.(0, 0, vel); buzz(); setStatus("Room flick — the space glides. Drag again or use Views any time."); }
@@ -713,18 +723,18 @@ const clearGestures = () => {
   device.classList.remove("gesturing");
 };
 window.addEventListener("blur", clearGestures);
-window.addEventListener("pagehide", clearGestures);
+window.addEventListener("pagehide", () => { clearGestures(); try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* private */ } });
 window.addEventListener("pageshow", clearGestures);
 
 /* ---------- v0.3 rotate Pie Duo + gesture options + cartridges ---------- */
 function applyRotate(yaw: number, pitch: number, announce = true) {
   prefs.deviceYaw = clampRotate(yaw); prefs.devicePitch = clampPitch(pitch); save();
-  device.dataset.yaw = String(prefs.deviceYaw); device.dataset.pitch = String(prefs.devicePitch);
+  device.dataset.yaw = String(Math.round(prefs.deviceYaw)); device.dataset.pitch = String(Math.round(prefs.devicePitch));
   const r = document.documentElement.style;
   r.setProperty("--device-yaw", `${prefs.deviceYaw}deg`);
   r.setProperty("--device-pitch", `${prefs.devicePitch}deg`);
-  $("rotate-deg").textContent = `${prefs.deviceYaw}°`;
-  $("tilt-deg").textContent = `${prefs.devicePitch}°`;
+  $("rotate-deg").textContent = `${Math.round(prefs.deviceYaw)}°`;
+  $("tilt-deg").textContent = `${Math.round(prefs.devicePitch)}°`;
   ($("rotate-slider") as HTMLInputElement).value = String(prefs.deviceYaw);
   ($("tilt-slider") as HTMLInputElement).value = String(prefs.devicePitch);
   document.querySelectorAll<HTMLButtonElement>("#rotate-presets button")
@@ -732,7 +742,7 @@ function applyRotate(yaw: number, pitch: number, announce = true) {
       String(Number(b.dataset.yaw) === prefs.deviceYaw && Number(b.dataset.pitch) === prefs.devicePitch)));
   if (announce) setStatus(prefs.deviceYaw === 0 && prefs.devicePitch === 0
     ? "Pie Duo front — both screens to you, Pie OS live."
-    : `Pie Duo rotated ${prefs.deviceYaw}°, tilt ${prefs.devicePitch}° — pick it up, OS stays on its screens.`);
+    : `Pie Duo rotated ${Math.round(prefs.deviceYaw)}°, tilt ${Math.round(prefs.devicePitch)}° — pick it up, OS stays on its screens.`);
 }
 function funSpin() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -743,23 +753,27 @@ function funSpin() {
   setStatus("⟳ Fun spin — Pie Duo turns in your hands and lands back with Pie OS live.");
   window.setTimeout(() => { device.classList.remove("spinning"); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); }, 1150);
 }
-$("btn-rotate").addEventListener("click", () => {
+const rotateStep = () => {
   const next = prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24;
   buzz(); applyRotate(next, prefs.devicePitch);
-});
+  showGesture(`⟳ Turning ${Math.round(prefs.deviceYaw)}° — hold ✋ Drag to turn your way`);
+};
+$("btn-rotate").addEventListener("click", rotateStep);
+$("dock-rotate").addEventListener("click", rotateStep); // v0.4.1 dock
 /* v0.3.2 gold grab handle: the obvious one-finger gesture.
  * Hold and move = turn + tilt Pie Duo, seen live. Tap = turn a
  * step. Works even in Buttons only as a tap button. */
 {
   const handle = $("grab-handle");
-  let drag: { x: number; y: number; yaw: number; pitch: number; moved: number } | null = null;
+  let drag: { id: number; x: number; y: number; yaw: number; pitch: number; moved: number } | null = null;
   handle.addEventListener("pointerdown", (e) => {
-    drag = { x: e.clientX, y: e.clientY, yaw: prefs.deviceYaw, pitch: prefs.devicePitch, moved: 0 };
+    if (drag) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: prefs.deviceYaw, pitch: prefs.devicePitch, moved: 0 };
     try { handle.setPointerCapture(e.pointerId); } catch { /* mouse */ }
     showGesture("✋ Move your finger — Pie Duo turns");
   });
   handle.addEventListener("pointermove", (e) => {
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
     if (drag.moved <= 5) return;
@@ -768,26 +782,28 @@ $("btn-rotate").addEventListener("click", () => {
     device.classList.add("gesturing");
     const r = dragRotate(drag.yaw, drag.pitch, dx, dy);
     applyRotate(r.yaw, r.pitch, false);
-    showGesture(`✋ Turning ${prefs.deviceYaw}° · tilt ${prefs.devicePitch}°`);
+    showGesture(`✋ Turning ${Math.round(prefs.deviceYaw)}° · tilt ${Math.round(prefs.devicePitch)}°`);
   });
-  const endHandle = () => {
+  const endHandle = (e?: PointerEvent) => {
+    if (e && drag && e.pointerId !== drag.id) return;
     device.classList.remove("gesturing");
     if (!drag) return;
     const moved = drag.moved; drag = null;
     if (moved <= 5) { // tap: turn a step, always works
       buzz(); applyRotate(prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24, prefs.devicePitch);
-      showGesture(`⟳ Turning ${prefs.deviceYaw}° — hold and drag to turn your way`);
+      showGesture(`⟳ Turning ${Math.round(prefs.deviceYaw)}° — hold and drag to turn your way`);
     } else { buzz(); applyRotate(prefs.deviceYaw, prefs.devicePitch); }
   };
   handle.addEventListener("pointerup", endHandle);
-  handle.addEventListener("pointercancel", () => { drag = null; device.classList.remove("gesturing"); });
+  handle.addEventListener("pointercancel", endHandle);
+  handle.addEventListener("lostpointercapture", () => { drag = null; device.classList.remove("gesturing"); });
   handle.addEventListener("contextmenu", (e) => e.preventDefault());
   hingeEl.addEventListener("contextmenu", (e) => e.preventDefault());
   handle.addEventListener("click", (e) => { // keyboard Enter/Space
     if (e.detail === 0) { buzz(); applyRotate(prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24, prefs.devicePitch); }
   });
 }
-$("btn-open").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(174); });
+$("btn-open").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(174); setCustomize(false); });
 $("btn-close").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(0); });
 $("btn-spin").addEventListener("click", funSpin);
 const zoomBy = (f: number) => {
@@ -803,8 +819,10 @@ ROTATE_PRESETS.forEach((r) => {
   b.addEventListener("click", () => { buzz(); applyRotate(r.yaw, r.pitch); });
   $("rotate-presets").append(b);
 });
-$("rotate-slider").addEventListener("input", (e) => applyRotate(Number((e.target as HTMLInputElement).value), prefs.devicePitch, false));
-$("tilt-slider").addEventListener("input", (e) => applyRotate(prefs.deviceYaw, Number((e.target as HTMLInputElement).value), false));
+$("rotate-slider").addEventListener("input", (e) => { device.classList.add("gesturing"); applyRotate(Number((e.target as HTMLInputElement).value), prefs.devicePitch, false); });
+$("rotate-slider").addEventListener("change", () => device.classList.remove("gesturing"));
+$("tilt-slider").addEventListener("input", (e) => { device.classList.add("gesturing"); applyRotate(prefs.deviceYaw, Number((e.target as HTMLInputElement).value), false); });
+$("tilt-slider").addEventListener("change", () => device.classList.remove("gesturing"));
 
 function applyGestureMode(id: string, announce = true) {
   const m = gestureMode(id); prefs.gestureMode = m.id;
@@ -898,7 +916,7 @@ GESTURES.forEach((g) => {
   b.setAttribute("aria-label", `${g.name} — ${g.plain}`);
   b.addEventListener("click", () => {
     prefs.gestures[g.id] = !prefs.gestures[g.id]; prefs.gestureMode = "custom"; save(); syncGestureUi(); buzz();
-    setStatus(`${g.name} ${prefs.gestures[g.id] ? "on" : "off"} — ${g.plain}.`);
+    setStatus(`${g.name} ${prefs.gestures[g.id] ? "on" : "off"} — ${g.plain}.`); setCustomize(false); showGesture("✋ Try it now");
   });
   $("gesture-toggles").append(b);
 });
@@ -1069,7 +1087,8 @@ HINGE_PRESETS.forEach((p) => {
   b.addEventListener("click", () => { buzz(); applyHinge(p.deg); });
   $("hinge-presets").append(b);
 });
-$("hinge-slider").addEventListener("input", (e) => applyHinge(Number((e.target as HTMLInputElement).value), false));
+$("hinge-slider").addEventListener("input", (e) => { device.classList.add("gesturing"); applyHinge(Number((e.target as HTMLInputElement).value), false); showGesture(`🥧 Hinge ${Math.round(hingeDeg)}°`); });
+$("hinge-slider").addEventListener("change", () => device.classList.remove("gesturing"));
 
 function applyGlass(id: string) {
   const t = glassTheme(id); prefs.glass = t.id; save();
@@ -1831,4 +1850,4 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v0.4 ✝️ Fully functional home — every tile opens a real app. Hold the gold ✋ handle and move, pinch anywhere, twist, drag the space. Be a light. Be saved.");
+  : "Pie Duo v0.4.1 ✝️ Open close rotate fixed — gold dock at the bottom. Fully functional home — every tile opens a real app. Hold the gold ✋ handle and move, pinch anywhere, twist, drag the space. Be a light. Be saved.");

@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.4 — separate project. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.4.1 — separate project. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -102,7 +102,7 @@ export interface Prefs {
   gestureMode: GestureModeId; gestures: Record<GestureId, boolean>;
   deviceYaw: number; devicePitch: number;
   cartLoaded: string | null; cartAdded: string[]; cartStamps: string[];
-  gestureFix032: boolean;
+  gestureFix032: boolean; gestureFix041: boolean;
   /* v0.4 console/phone home: profile, progress, quick resume. */
   profileName: string; avatar: string; lastApp: string;
   quizBest: number; quizRight: number; duelWins: number; duelPlayed: number;
@@ -112,31 +112,44 @@ export interface Prefs {
 }
 export function clampHinge(deg: unknown): number {
   const d = typeof deg === "number" && Number.isFinite(deg) ? deg : 174;
-  return Math.round(Math.max(0, Math.min(180, d)));
+  return Math.max(0, Math.min(180, d)) + 0; // float kept: slow drags count
+}
+/** Visible fold per screen from hinge degrees. Strong enough to
+ *  SEE laptop/book/ajar differ (v0.4.1: old 24deg cap barely
+ *  moved); flat 180 is 0, laptop 105 is ~26, ajar caps at 36. */
+export function foldAngle(hingeDeg: unknown): number {
+  return Math.round(Math.max(0, Math.min(44, (180 - clampHinge(hingeDeg)) * 0.28)) * 10) / 10;
 }
 export function sanitizePrefs(raw: unknown): Prefs {
   const o = (raw && typeof raw === "object") ? raw as Record<string, unknown> : {};
-  /* v0.3.2 rescue (Cohen phone: "It doesn't work"): v0.3.1 default
+  /* v0.4.1 rescue (Cohen 2026-12-24: "Totally fix everything"):
+   * open/close/rotate must work first try — stale off-switches,
+   * a closed hinge or a stuck rotation from earlier versions
+   * reset once to Fun, every gesture ON, Duo open and front.
+   * v0.3.2 rescue (Cohen phone: "It doesn't work"): v0.3.1 default
    * Gentle silently had twist + room flick OFF while the hint
    * promised them, and a stuck closed/rotated Duo looked broken.
    * First v0.3.2 open: Fun for people, every gesture ON, Duo open
    * and front. After that Cohen's own choices are kept. */
-  const rescued = o.gestureFix032 !== true;
+  const rescued = o.gestureFix032 !== true || o.gestureFix041 !== true;
   return {
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
     sound: o.sound === true,
     starfield: o.starfield !== false,
-    hingeDeg: rescued && clampHinge(o.hingeDeg) < 70 ? 174 : clampHinge(o.hingeDeg),
+    hingeDeg: rescued ? 174 : clampHinge(o.hingeDeg),
     wallNorth: WALL_OPTIONS.some((w) => w.id === o.wallNorth) ? String(o.wallNorth) : "library",
     wallEntry: WALL_OPTIONS.some((w) => w.id === o.wallEntry) ? String(o.wallEntry) : "gallery",
     zenCalm: o.zenCalm === true,
     gestureMode: rescued ? "fun" : o.gestureMode === "custom" ? "custom" : gestureMode(o.gestureMode).id,
-    gestures: rescued ? sanitizeGestures(null, "fun") : sanitizeGestures(o.gestures, gestureMode(o.gestureMode).id),
+    // Non-custom modes always match their preset — guide never lies.
+    gestures: rescued ? sanitizeGestures(null, "fun")
+      : o.gestureMode === "custom" ? sanitizeGestures(o.gestures, "custom")
+      : sanitizeGestures(null, gestureMode(o.gestureMode).id),
     deviceYaw: rescued ? 0 : clampRotate(o.deviceYaw),
     devicePitch: rescued ? 0 : clampPitch(o.devicePitch),
-    gestureFix032: true,
+    gestureFix032: true, gestureFix041: true,
     cartLoaded: CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null,
     cartAdded: sanitizeCartIds(o.cartAdded),
     cartStamps: sanitizeCartIds(o.cartStamps),
@@ -251,7 +264,7 @@ export const GESTURE_MODES = [
 export const GESTURE_GUIDE = {
   title: "✝️ Pie Duo Gestures — plain words",
   motto: "Be a light. Be saved.",
-  intro: "Pick up the Pie Duo and use Pie OS at the same time. One fun unity — no button outside the Duo, no double click. Easiest: hold the gold ✋ Drag Pie Duo handle and move. Taps and typing belong to Pie OS. One finger up or down scrolls; clearly sideways looks around the room.",
+  intro: "Pick up the Pie Duo and use Pie OS at the same time. One fun unity — no button outside the Duo, no double click. Easiest: the gold dock at the bottom of the Duo — ◐ Open/Close, ✋ Drag Pie Duo, ⟳ Rotate — always there. Or hold the gold ✋ Drag Pie Duo handle and move. Taps and typing belong to Pie OS. One finger up or down scrolls; clearly sideways looks around the room.",
   gesturesTitle: "The five gestures",
   modesTitle: "Choose your hands — right here in Customize",
   closing: "Each gesture can also be switched on or off by itself below. Choosing a mode resets those switches to that mode. Open, close, rotate — your way, for everybody.",
@@ -269,11 +282,11 @@ export function sanitizeGestures(raw: unknown, mode: GestureModeId): Record<Gest
 }
 export function clampRotate(v: unknown): number {
   const d = typeof v === "number" && Number.isFinite(v) ? v : 0;
-  return Math.round(Math.max(-42, Math.min(42, d)));
+  return Math.max(-42, Math.min(42, d)) + 0;
 }
 export function clampPitch(v: unknown): number {
   const d = typeof v === "number" && Number.isFinite(v) ? v : 0;
-  return Math.round(Math.max(-18, Math.min(18, d)));
+  return Math.max(-18, Math.min(18, d)) + 0;
 }
 /** Twist angle delta in degrees, wrap-safe, clamped per move. */
 export function twistDelta(a0: number, a1: number): number {
@@ -294,19 +307,14 @@ export function gestureAxis(dx: number, dy: number, threshold = 10): "scroll" | 
 /** One-finger drag on the gold handle: sideways rotates, vertical tilts. */
 export function dragRotate(yaw: number, pitch: number, dx: number, dy: number): { yaw: number; pitch: number } {
   const fx = Number.isFinite(dx) ? dx : 0, fy = Number.isFinite(dy) ? dy : 0;
-  return { yaw: clampRotate(yaw + fx * 0.28), pitch: clampPitch(pitch + fy * 0.14) };
+  const r2=(v:number)=>Math.round(v*100)/100;
+  return { yaw: r2(clampRotate(clampRotate(yaw) + fx * 0.28)), pitch: r2(clampPitch(clampPitch(pitch) + fy * 0.14)) };
 }
 /** Pinch size: wide, visible range so spread/pinch clearly happens. */
 export function pinchScale(current: number, ratio: number): number {
   const c = Number.isFinite(current) && current > 0 ? current : 1;
   const r = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
   return Math.max(0.55, Math.min(1.15, c * r));
-}
-/** Pinch centroid travel -> hinge degrees. Every small move counts
- *  (slow fingers still fold); fingers up open, fingers down close. */
-export function pinchFoldDelta(dy: number, pro: boolean): number {
-  if (!Number.isFinite(dy)) return 0;
-  return Math.max(-18, Math.min(18, -dy * (pro ? 0.65 : 0.45)));
 }
 /** Room flick release velocity (yaw radians/frame-ish), clamped.
  *  Off toggle or a slow release means no glide at all. */
@@ -370,12 +378,13 @@ export function hingeState(deg: number): "closed" | "ajar" | "open" {
 }
 /** Snap to a friendly detent on release; fling picks direction. */
 export function snapHinge(deg: number, velocity = 0): number {
-  const d = clampHinge(deg);
-  if (velocity > 0.9) return d < 90 ? 105 : 180;
-  if (velocity < -0.9) return d > 90 ? 105 : 0;
-  const detents = [0, 105, 135, 180];
-  const near = detents.find((x) => Math.abs(x - d) <= 16);
-  return near ?? d;
+  const d = clampHinge(deg), detents = [0, 105, 135, 180];
+  const v = Number.isFinite(velocity) ? velocity : 0; // px/ms, + opens
+  if (v > 0.45) return detents.find((x) => x > d + 4) ?? 180;
+  if (v < -0.45) return [...detents].reverse().find((x) => x < d - 4) ?? 0;
+  const near = detents.reduce((a, b) => Math.abs(b - d) < Math.abs(a - d) ? b : a);
+  if (Math.abs(near - d) <= 12) return near;
+  return d < 90 ? 0 : 174; // release never sticks half-open
 }
 
 /** v0.4 fully functional Pie Duo (Cohen 2026-12-24: "Fully

@@ -88,7 +88,7 @@ body.zen-calm #starfield{display:none!important}
 
 /* v0.3 rotate Pie Duo in your hands + digital 3D cartridges + fun */
 :root{--device-yaw:0deg;--device-pitch:0deg}
-#device{transform:translate(-50%,-50%) scale(var(--device-scale)) rotateY(var(--device-yaw)) rotateX(var(--device-pitch));transform-style:preserve-3d}
+#device{transform:perspective(1500px) translate(-50%,-50%) scale(var(--device-scale)) rotateY(var(--device-yaw)) rotateX(var(--device-pitch));transform-style:preserve-3d}
 #device.spinning{transition:transform 1.1s cubic-bezier(.2,.8,.25,1)}
 .screen{transition:transform .55s cubic-bezier(.25,.9,.3,1.08)}
 @media (prefers-reduced-motion:reduce){.screen,#device.spinning{transition:none}}
@@ -134,7 +134,7 @@ body.zen-calm #starfield{display:none!important}
 .screen,#customize{overscroll-behavior:contain}
 #device.gesturing,#device.gesturing .screen{transition:none!important}
 #hinge{position:relative}
-#hinge::after{content:"";position:absolute;inset:0 -4px;cursor:ns-resize}
+#hinge::after{content:"";position:absolute;inset:0 -10px;cursor:ns-resize;z-index:4}
 
 #customize header h2{margin:0;font-size:1rem}
 #gesture-modes button,#gesture-toggles button{min-height:44px}
@@ -257,3 +257,22 @@ body{background:radial-gradient(1000px 520px at 50% -10%,rgba(251,191,36,.38),tr
   .menu{grid-template-columns:1fr 1fr}
   #pedestal{display:none}
 }
+
+
+/* v0.4.1 totally fix open close rotate: always-visible gold dock
+   ON the Duo (never outside it) — Open/Close + Drag + Rotate in
+   every state, even closed or Customize. */
+#control-dock button{min-width:0;flex-shrink:1}
+#control-dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:9;
+  display:flex;gap:8px;align-items:stretch;max-width:96%}
+#grab-handle{position:static;transform:none}
+#grab-handle:active{transform:scale(.97)}
+#dock-fold,#dock-rotate{min-height:48px;padding:.55rem .95rem;border-radius:999px;
+  border:2.5px solid #fff3c4;background:linear-gradient(180deg,#3a2f6e,#141c3f);
+  color:#ffe9a8;font-weight:900;font-size:.95rem;white-space:nowrap;
+  box-shadow:0 10px 28px rgba(0,0,0,.5);touch-action:manipulation}
+#dock-fold:active,#dock-rotate:active{transform:scale(.97)}
+@media (max-width:640px){#dock-fold,#dock-rotate{padding:.5rem .7rem;font-size:.88rem}
+  #grab-handle{padding:.5rem .8rem;font-size:.92rem}}
+#device{transition:transform .32s ease}
+.screen{transition:transform .4s cubic-bezier(.25,.9,.3,1.05)}
