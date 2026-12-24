@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.4.1 — separate project. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -103,6 +103,10 @@ export interface Prefs {
   deviceYaw: number; devicePitch: number;
   cartLoaded: string | null; cartAdded: string[]; cartStamps: string[];
   gestureFix032: boolean; gestureFix041: boolean;
+  /* v0.5 larger screens + idle + colour options (Cohen 2026-12-24).
+   * Flip is session-only on purpose: a persisted flipped Duo reads
+   * as "it doesn't work" on reopen. */
+  idleStyle: IdleStyleId; screenSize: ScreenSizeId;
   /* v0.4 console/phone home: profile, progress, quick resume. */
   profileName: string; avatar: string; lastApp: string;
   quizBest: number; quizRight: number; duelWins: number; duelPlayed: number;
@@ -150,6 +154,8 @@ export function sanitizePrefs(raw: unknown): Prefs {
     deviceYaw: rescued ? 0 : clampRotate(o.deviceYaw),
     devicePitch: rescued ? 0 : clampPitch(o.devicePitch),
     gestureFix032: true, gestureFix041: true,
+    idleStyle: idleStyle(o.idleStyle).id,
+    screenSize: screenSize(o.screenSize).id,
     cartLoaded: CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null,
     cartAdded: sanitizeCartIds(o.cartAdded),
     cartStamps: sanitizeCartIds(o.cartStamps),
@@ -264,10 +270,10 @@ export const GESTURE_MODES = [
 export const GESTURE_GUIDE = {
   title: "✝️ Pie Duo Gestures — plain words",
   motto: "Be a light. Be saved.",
-  intro: "Pick up the Pie Duo and use Pie OS at the same time. One fun unity — no button outside the Duo, no double click. Easiest: the gold dock at the bottom of the Duo — ◐ Open/Close, ✋ Drag Pie Duo, ⟳ Rotate — always there. Or hold the gold ✋ Drag Pie Duo handle and move. Taps and typing belong to Pie OS. One finger up or down scrolls; clearly sideways looks around the room.",
+  intro: "Pick up the Pie Duo and use Pie OS at the same time. One fun unity — no button outside the Duo, no double click. Easiest: the gold dock at the bottom of the Duo — ◐ Open/Close, ✋ Drag, ⟳ Turn, ↻ Flip — always there. Flip shows the clear back with the cross emblem; tap ↻ Flip again for the screens. When untouched, Pie Duo idles gently — float or glow, your colour — and stops the moment you touch; still under Reduced Motion. Or hold the gold ✋ Drag Pie Duo handle and move. Taps and typing belong to Pie OS. One finger up or down scrolls; clearly sideways looks around the room.",
   gesturesTitle: "The five gestures",
   modesTitle: "Choose your hands — right here in Customize",
-  closing: "Each gesture can also be switched on or off by itself below. Choosing a mode resets those switches to that mode. Open, close, rotate — your way, for everybody.",
+  closing: "Each gesture can also be switched on or off by itself below. Choosing a mode resets those switches to that mode. Screen size, idle style and shell and glass colours are in Customize too. Open, close, rotate, flip — your way, for everybody.",
 } as const;
 export type GestureModeId = (typeof GESTURE_MODES)[number]["id"] | "custom";
 export function gestureMode(id: unknown): (typeof GESTURE_MODES)[number] {
@@ -385,6 +391,46 @@ export function snapHinge(deg: number, velocity = 0): number {
   const near = detents.reduce((a, b) => Math.abs(b - d) < Math.abs(a - d) ? b : a);
   if (Math.abs(near - d) <= 12) return near;
   return d < 90 ? 0 : 174; // release never sticks half-open
+}
+
+/** v0.5 larger screens + 3D digital idle with colour options +
+ * open close rotate flip (Cohen 2026-12-24: "Larger screens and
+ * make the Pie Duo better. 3D digital idle with color options.
+ * Open close rotate flip etc." + "Graphics 1000x aim" — aim is
+ * ambition, not a claim; honest web graphics, original code). */
+export const SCREEN_SIZES = [
+  { id: "cozy", name: "Cozy", plain: "More office and cinema space around Pie Duo" },
+  { id: "large", name: "Large", plain: "Larger Pie Duo screens — Cohen default" },
+  { id: "max", name: "Max", plain: "Biggest screens, space peeks around the edges" },
+] as const;
+export type ScreenSizeId = (typeof SCREEN_SIZES)[number]["id"];
+export function screenSize(id: unknown): (typeof SCREEN_SIZES)[number] {
+  return SCREEN_SIZES.find((x) => x.id === id) ?? SCREEN_SIZES[1]; // Large default
+}
+export const IDLE_STYLES = [
+  { id: "float", name: "Float", plain: "Gentle 3D float and sway when untouched — stops on touch" },
+  { id: "glow", name: "Glow", plain: "No move — shell colour light breathes softly" },
+  { id: "still", name: "Still", plain: "Idle off — Pie Duo rests exactly where you left it" },
+] as const;
+export type IdleStyleId = (typeof IDLE_STYLES)[number]["id"];
+export function idleStyle(id: unknown): (typeof IDLE_STYLES)[number] {
+  return IDLE_STYLES.find((x) => x.id === id) ?? IDLE_STYLES[0]; // Float default
+}
+/** Idle pose offset only — never overwrites Cohen's saved rotate.
+ * Bounded and slow; still under Reduced Motion or Still style. */
+export function idlePose(tMs: number, style: unknown, reducedMotion: boolean):
+  { y: number; yaw: number; pitch: number; glow: number } {
+  const id = idleStyle(style).id;
+  if (reducedMotion || id === "still" || !Number.isFinite(tMs)) return { y: 0, yaw: 0, pitch: 0, glow: 0.5 };
+  const t = tMs / 1000;
+  const glow = 0.5 + 0.5 * Math.sin(t * (Math.PI * 2 / 6)); // 6s breath
+  if (id === "glow") return { y: 0, yaw: 0, pitch: 0, glow };
+  return {
+    y: Math.round(Math.sin(t * (Math.PI * 2 / 7)) * 5 * 100) / 100,       // ±5px float
+    yaw: Math.round(Math.sin(t * (Math.PI * 2 / 11)) * 2.4 * 100) / 100,  // ±2.4° sway
+    pitch: Math.round(Math.sin(t * (Math.PI * 2 / 9) + 1.2) * 1.1 * 100) / 100,
+    glow,
+  };
 }
 
 /** v0.4 fully functional Pie Duo (Cohen 2026-12-24: "Fully

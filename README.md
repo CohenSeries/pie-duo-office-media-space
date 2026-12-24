@@ -5,6 +5,29 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.5** — larger screens, idle, colours, flip, OS fixed
+(Cohen 2026-12-24: "Larger screens and make the Pie Duo better.
+3D digital idle with color options. Open close rotate flip etc."
++ "Graphics 1000x aim" + "Fix OS too"). Screen size Cozy /
+Large (default) / Max in Customize; gentle idle Float or Glow
+when untouched (stops on touch, still under Reduced Motion,
+shell colour lights the glow); colour options easier to reach
+(8 translucent shell colours + 5 glass themes, named); real 3D
+flip to the translucent back with cross emblem from the gold
+dock (Open Close Drag Rotate Flip, always on the Duo, reopen
+lands on screens); sharper honest web graphics (antialias,
+capped sharper rendering, crisp textures, depth fog, rim/fill
+light, richer reflections — aim is ambition, not a claim, not
+a console, not Unreal; GPT/Copilot/Unreal/Fable asked for but
+not available here and did not build this, original code only).
+Pie OS fixes: quiz answers once (no farming), duel/movie timers
+never hijack another app, charity shekel once per kind act,
+import/reset re-apply everything, current app marked, panel
+scrolls inside its screen only, profile name cannot inject
+markup, gamepad focus works under transforms. Agents audited
+layout/motion, state/QA/copy and Pie OS; findings applied.
+Cohen phone proof pending.
+
 **v0.4.1** — totally fix open close rotate (Cohen 2026-12-24:
 "Totally fix everything"). Always-visible gold dock ON the Duo —
 ◐ Open/Close · ✋ Drag Pie Duo · ⟳ Rotate — in every state,
@@ -112,6 +135,11 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
   0/105/135/180, slider, keyboard arrows, translucent closed shell.
 - Rotate Pie Duo: Rotate button, presets, sliders, two-finger
   twist, hinge swipe left/right, fun spin — OS stays on screens.
+- Larger screens (Cozy / Large / Max), gentle 3D idle Float or
+  Glow when untouched (stops on touch, still under Reduced
+  Motion), colour options named with shell glow following your
+  colour, real 3D flip to the translucent cross-emblem back —
+  gold dock Open Close Drag Rotate Flip always on the Duo.
 - Gesture options in Customize: plain-words gestures guide
   (five gestures + choose your hands, live On/Off), Gentle / Fun
   for people / Pro hands / Buttons only, toggles for pinch,
@@ -130,7 +158,7 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
 - Customize inside the screens: Views (screen / desk / office side /
   cinema side / other walls / Zen Calm / Home), north + entry wall
   options,
-  glass themes (Crystal Gold, Electric Cobalt, Magenta Sunset,
+  screen size, idle style, colour options — glass themes (Crystal Gold, Electric Cobalt, Magenta Sunset,
   Emerald Abyss, Amber Neon), 8 translucent shell colours, labels /
   sound / starfield / Zen Calm options, SVG blueprint views front/side/top.
 - Music door picks your own files, played on-device, nothing uploaded.

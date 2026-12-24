@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
-  PREFS_KEY, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge,
+  IDLE_STYLES, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge, idlePose, idleStyle, screenSize,
   appBadge, appInfo, avatar, clampHinge, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
@@ -100,7 +100,7 @@ const INFO: Record<string, [string, string]> = {
   library: ["💎 Library", "Your digital cartridges, favourite apps, recents and quick resume — on this device."],
   sync: ["☁️ Cloud Sync — Save Backup", "Honest: no account cloud yet. Export your save file here and import it on another device — your progress travels with you."],
   charity: ["❤️ Charity — Be a Light", "Kind acts and prayer journal on this device. No donation is taken here — enquiries only."],
-  settings: ["⚙️ Settings", "Customize opens inside the screens: gestures, views, walls, glass, shell, labels, sound, Zen Calm, blueprint."],
+  settings: ["⚙️ Settings", "Customize opens inside the screens: screen size, idle, gestures, views, walls, colour options, labels, sound, Zen Calm, blueprint."],
   gallery: ["🖼️ Gallery", "Journey panels viewer — Earth and stone city, clear cartridges, Zen garden, holy water capsule."],
   walls: ["🧱 Other walls", "Office stays one side, giant cinema stays the other. North and entry walls are yours — pick in Customize."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
@@ -123,10 +123,11 @@ function checkAchievements() {
   }
   save(); syncProfile();
 }
+const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 function syncProfile() {
   const xp = xpTotal(progress()), lv = levelFromXp(xp);
   const bar = document.getElementById("profile-bar");
-  if (bar) bar.innerHTML = `<span class="avatar">${avatar(prefs.avatar).icon}</span><span><strong>${prefs.profileName}</strong><small>Level ${lv.level} · ${xp} XP · 🪙 ${prefs.shekels} Pure Shekels (in-game)</small></span><span class="xpbar"><span style="width:${Math.round(lv.into / Math.max(1, lv.need) * 100)}%"></span></span>`;
+  if (bar) bar.innerHTML = `<span class="avatar">${avatar(prefs.avatar).icon}</span><span><strong>${esc(prefs.profileName)}</strong><small>Level ${lv.level} · ${xp} XP · 🪙 ${prefs.shekels} Pure Shekels (in-game)</small></span><span class="xpbar"><span style="width:${Math.round(lv.into / Math.max(1, lv.need) * 100)}%"></span></span>`;
   const cont = document.getElementById("btn-continue");
   if (cont) cont.textContent = `▶ Continue — ${appInfo(prefs.lastApp).label}${prefs.cartLoaded ? ` · ${cartridge(prefs.cartLoaded)?.name ?? ""} in slot` : ""}`;
 }
@@ -137,9 +138,11 @@ const mkBtn = (label: string, fn: () => void, cls = "") => {
 const mkP = (text: string, cls = "") => { const p = document.createElement("p"); p.className = cls; p.textContent = text; return p; };
 const appRow = (...els: HTMLElement[]) => { const d = document.createElement("div"); d.className = "app-row"; d.append(...els); return d; };
 
+let currentApp = "home";
+let communityScore: [number, number] = [0, 0];
 let quizIdx = 0, quizStreak = 0, quizSeed = 1;
 let duelHand: LetterInfo[] = [], duelScore = [0, 0], duelRound = 0, duelBusy = false, duelLast = "";
-let movieTimer = 0;
+let movieTimer = 0, panelPlaying = ""; // app id auto-playing panels, survives re-render
 const rnd = (n: number) => Math.floor(Math.random() * n);
 function drawHand(): LetterInfo[] {
   const pool = [...LETTERS]; const hand: LetterInfo[] = [];
@@ -147,15 +150,18 @@ function drawHand(): LetterInfo[] {
   return hand;
 }
 function renderApp(id: string) {
-  const extra = infoExtra; extra.innerHTML = "";
-  window.clearInterval(movieTimer);
+  currentApp = id;
+  const extra = infoExtra;
+  const focusLabel = extra.contains(document.activeElement) ? (document.activeElement as HTMLElement).textContent : null;
+  extra.innerHTML = "";
+  if (panelPlaying !== id) { window.clearInterval(movieTimer); panelPlaying = ""; }
   if (id === "home") {
     const name = document.createElement("input");
     name.value = prefs.profileName; name.maxLength = 24; name.setAttribute("aria-label", "Your player name on this device");
     name.addEventListener("change", () => { prefs.profileName = name.value.trim().slice(0, 24) || "Player 1"; save(); syncProfile(); setStatus(`Player name saved on this device — ${prefs.profileName}.`); });
     extra.append(mkP("Your profile lives on this device — no account."), name);
     extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
-    if (prefs.recents.length) extra.append(mkP("Recent: " + prefs.recents.map((r) => appInfo(r).label).join(" · ")));
+    if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
     if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
     extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Achievements", () => openInfo("achievements"))));
   }
@@ -163,7 +169,10 @@ function renderApp(id: string) {
     const q = makeQuiz(quizIdx, quizSeed);
     extra.append(mkP(`Ren asks: ${q.letter.glyph} ${q.letter.name} — what sound and meaning? Say it out loud first. Streak ${quizStreak} · best ${prefs.quizBest}`));
     const teach = mkP("", "teach");
+    let answered = false;
     q.choices.forEach((c, i) => extra.append(mkBtn(`${c.sound} — ${c.meaning}`, () => {
+      if (answered) return; answered = true; // one answer per letter — no farming
+      extra.querySelectorAll<HTMLButtonElement>(".choice").forEach((b) => { b.disabled = true; });
       if (i === q.answer) {
         quizStreak++; prefs.quizRight++; prefs.quizBest = Math.max(prefs.quizBest, quizStreak); prefs.shekels += 2;
         teach.textContent = `✓ Ken! ${q.letter.glyph} ${q.letter.name} — sound ${q.letter.sound}, ${q.letter.meaning}, number ${q.letter.value}. One word: ${q.letter.word} (${q.letter.translit}) — ${q.letter.gloss}. +2 Pure Shekels.`;
@@ -199,10 +208,11 @@ function renderApp(id: string) {
         if (duelScore[0] > duelScore[1]) { prefs.duelWins++; prefs.shekels += 10; result.textContent += ` Match won ${duelScore[0]}–${duelScore[1]}! +10 Pure Shekels. 🏆`; sparkles(); }
         else result.textContent += ` Match ${duelScore[0]}–${duelScore[1]} — good game, play again. No losing punished.`;
         save(); checkAchievements();
-        extra.append(mkBtn("▶ New match", () => { duelHand = []; duelLast = ""; duelBusy = false; renderApp("game"); }));
+        extra.append(mkBtn("▶ New match", () => { duelHand = []; duelLast = ""; duelBusy = false; renderApp("game"); })); duelBusy = false;
       }
-      duelLast = result.textContent ?? ""; duelBusy = false; save();
-      window.setTimeout(() => { if (duelRound < 4) renderApp("game"); }, 1600);
+      duelLast = result.textContent ?? ""; save();
+      handRow.querySelectorAll<HTMLButtonElement>("button").forEach((b) => { b.disabled = true; });
+      window.setTimeout(() => { duelBusy = false; if (duelRound < 4 && currentApp === "game") renderApp("game"); }, 1600); // locked till re-render, never hijack
     }, "card-btn")));
     extra.append(handRow, result);
   }
@@ -233,11 +243,11 @@ function renderApp(id: string) {
       if (id === "movies") prefs.movieAt = clampIndex(n, panels.length); else prefs.galleryAt = clampIndex(n, panels.length);
       save(); renderApp(id);
     };
-    let playing = false;
-    const playBtn = mkBtn("▶ Play panels", () => {
-      playing = !playing; playBtn.textContent = playing ? "⏸ Pause" : "▶ Play panels";
-      window.clearInterval(movieTimer);
-      if (playing) movieTimer = window.setInterval(() => setAt((id === "movies" ? prefs.movieAt : prefs.galleryAt) + 1), 3200);
+    const playBtn = mkBtn(panelPlaying === id ? "⏸ Pause" : "▶ Play panels", () => {
+      if (panelPlaying === id) { panelPlaying = ""; window.clearInterval(movieTimer); renderApp(id); return; }
+      panelPlaying = id; window.clearInterval(movieTimer);
+      movieTimer = window.setInterval(() => { if (currentApp === id) setAt((id === "movies" ? prefs.movieAt : prefs.galleryAt) + 1); }, 3200);
+      renderApp(id);
     });
     extra.append(stage, mkP(`Panel ${clampIndex(at, panels.length) + 1} of ${panels.length}`),
       appRow(mkBtn("◀ Prev", () => setAt(at - 1)), playBtn, mkBtn("Next ▶", () => setAt(at + 1)),
@@ -265,11 +275,12 @@ function renderApp(id: string) {
         list.append(row);
       });
       if (input.files?.length) setStatus("Your music stays on this device — nothing uploaded.");
+      input.value = ""; // re-picking the same files works too
     });
     label.append(input);
     extra.append(label, list, appRow(
       mkBtn("⏸ Pause", () => { musicEls.forEach((m) => m.el.pause()); setStatus("Music paused."); }),
-      mkBtn("▶ Resume", () => { if (current) void current.play().catch(() => {}); }),
+      mkBtn("▶ Resume", () => { if (current) void current.play().catch(() => {}); else setStatus("Pick music files first — then Resume works."); }),
       mkBtn("⏹ Stop", () => { stopMusic(); current = null; list.innerHTML = ""; setStatus("Music stopped, files released."); })));
   }
   if (id === "achievements") {
@@ -279,10 +290,11 @@ function renderApp(id: string) {
   }
   if (id === "library" || id === "cartridges") {
     extra.append(mkP(`In the slot: ${cartridge(prefs.cartLoaded)?.name ?? "empty"} · Added by cartridge: ${prefs.cartAdded.length} · Stamps ${prefs.cartStamps.length}/10`));
+    if (prefs.cartLoaded) extra.append(appRow(mkBtn("▶ Open cartridge in slot", () => openCartridge()), mkBtn("⏏ Unload", () => { unloadCartridge(); renderApp(currentApp); })));
     extra.append(appRow(...CARTRIDGES.map((c) => mkBtn(`${c.icon} ${c.name}`, () => loadCartridge(c.id)))));
     extra.append(mkP("Favourite apps — tap ★ to keep near:"));
     extra.append(appRow(...APPS.filter((a) => ["game", "learn", "bible", "movies", "music", "gallery"].includes(a.id))
-      .map((a) => mkBtn(`${prefs.favourites.includes(a.id) ? "★" : "☆"} ${a.label}`, () => { prefs.favourites = toggleId(prefs.favourites, a.id); save(); renderApp("library"); }))));
+      .map((a) => mkBtn(`${prefs.favourites.includes(a.id) ? "★" : "☆"} ${a.label}`, () => { prefs.favourites = toggleId(prefs.favourites, a.id); save(); renderApp(currentApp); }))));
     if (prefs.favourites.length) extra.append(appRow(...prefs.favourites.map((f) => mkBtn(`▶ ${appInfo(f).label}`, () => openInfo(f)))));
   }
   if (id === "store") {
@@ -300,9 +312,9 @@ function renderApp(id: string) {
     }
   }
   if (id === "community") {
-    let p1 = 0, p2 = 0;
+    let [p1, p2] = communityScore;
     const score = mkP("Pass and play scoreboard — same device, take turns. Player 1: 0 · Player 2: 0", "teach");
-    const upd = () => { score.textContent = `Pass and play — Player 1: ${p1} · Player 2: ${p2}. Hand the Pie Duo over, be kind.`; };
+    const upd = () => { communityScore = [p1, p2]; score.textContent = `Pass and play — Player 1: ${p1} · Player 2: ${p2}. Hand the Pie Duo over, be kind.`; };
     extra.append(score, appRow(
       mkBtn("Player 1 +1", () => { p1++; upd(); chime(); }),
       mkBtn("Player 2 +1", () => { p2++; upd(); chime(); }),
@@ -331,6 +343,7 @@ function renderApp(id: string) {
           if (!parsed || typeof parsed !== "object" || !("gestureMode" in parsed)) throw new Error("not a save");
           prefs = sanitizePrefs(parsed); // stale imported save gets rescued too
           save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false); applyGlass(prefs.glass); applyShell(prefs.shell);
+          applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false); applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false); applyIdleStyle(prefs.idleStyle, false); setFlipped(false, false);
           notice("☁️ Save imported — progress restored");
           openInfo("home");
         } catch { setStatus("That file is not a Pie Duo save — nothing changed."); }
@@ -339,7 +352,8 @@ function renderApp(id: string) {
     label.append(input); extra.append(label);
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps and scores clear.")) {
-        prefs = sanitizePrefs(null); save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false); openInfo("home");
+        prefs = sanitizePrefs(null); save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false);
+        applyGlass(prefs.glass); applyShell(prefs.shell); applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false); applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false); applyIdleStyle(prefs.idleStyle, false); setFlipped(false, false); openInfo("home");
       }
     }));
   }
@@ -348,7 +362,7 @@ function renderApp(id: string) {
       const done = prefs.charityDone.includes(act.id);
       extra.append(mkBtn(`${done ? "✓" : "○"} ${act.name}`, () => {
         prefs.charityDone = toggleId(prefs.charityDone, act.id);
-        if (!done) prefs.shekels += 1;
+        if (!done && !prefs.notices.includes(`kind:${act.id}`)) { prefs.shekels += 1; prefs.notices = pushNotice(prefs.notices, `kind:${act.id}`); }
         save(); syncProfile(); renderApp("charity");
       }, "choice"));
     });
@@ -359,15 +373,17 @@ function renderApp(id: string) {
   }
   if (id === "settings") {
     extra.append(appRow(mkBtn("⚙️ Open Settings / Customize", () => setCustomize(true)),
-      mkBtn("✋ Gestures guide", () => setCustomize(true)),
+      mkBtn("✋ Gestures guide", () => setCustomize(true, "gesture-guide")),
       mkBtn("🎮 Controller", () => setStatus(controllerStatus))));
   }
   if (id === "zen") extra.append(appRow(mkBtn("🌿 Zen Calm on", () => { applyZen(true); applyView("zen"); }),
     mkBtn("Zen off", () => applyZen(false))));
   if (id === "walls") extra.append(appRow(mkBtn("🧱 Pick other walls", () => setCustomize(true)),
     mkBtn("👀 Look at other walls", () => applyView("walls"))));
+  if (focusLabel) [...extra.querySelectorAll<HTMLButtonElement>("button")]
+    .find((b) => b.textContent === focusLabel && !b.disabled)?.focus(); // focus never drops to body
 }
-let controllerStatus = "No controller connected — connect a gamepad, or use touch and keyboard. D-pad moves, A opens, B back, LB/RB switch apps, Start Settings.";
+let controllerStatus = "No controller connected — connect a gamepad, or use touch and keyboard. D-pad moves, A opens, B back, LB/RB move focus, Start Settings.";
 function openInfo(id: string) {
   const app = appInfo(id);
   const [title, body] = INFO[app.id] ?? INFO.home;
@@ -377,7 +393,11 @@ function openInfo(id: string) {
   save(); syncProfile();
   renderApp(app.id);
   setStatus(`${title} — ${appBadge(app.id)}. On the Pie Duo screens.`);
-  document.getElementById("info-panel")?.scrollIntoView({ block: "nearest",
+  document.querySelectorAll<HTMLButtonElement>("[data-app]").forEach((b) => {
+    if (b.dataset.app === app.id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  const panel = document.getElementById("info-panel"), scroller = panel?.closest<HTMLElement>(".screen");
+  if (panel && scroller) scroller.scrollTo({ top: Math.max(0, panel.offsetTop - 12),
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   chime(); buzz();
 }
@@ -385,6 +405,7 @@ const menuEl = $("menu");
 MENU.forEach(([icon, label, plain, id]) => {
   const b = document.createElement("button"); b.type = "button";
   b.innerHTML = `<span aria-hidden="true">${icon}</span> ${label}<small>${plain} · ${appBadge(id)}</small>`;
+  b.dataset.app = id;
   b.setAttribute("aria-label", `${label} — ${plain}. ${appBadge(id)}`);
   b.addEventListener("click", () => openInfo(id)); menuEl.append(b);
 });
@@ -392,6 +413,7 @@ const tilesEl = $("tiles");
 TILES.forEach(([icon, label, plain, id]) => {
   const b = document.createElement("button"); b.type = "button";
   b.innerHTML = `<span class="ic" aria-hidden="true">${icon}</span><strong>${label}</strong><small>${plain}</small><small class="badge">${appBadge(id)}</small>`;
+  b.dataset.app = id;
   b.setAttribute("aria-label", `${label} — ${plain}. ${appBadge(id)}`);
   b.addEventListener("click", () => openInfo(id)); tilesEl.append(b);
 });
@@ -399,14 +421,17 @@ const doorsEl = $("media-doors");
 MEDIA_DOORS.forEach((d) => {
   const b = document.createElement("button"); b.type = "button";
   b.innerHTML = `<span aria-hidden="true">${d.icon}</span> ${d.label}<small>${d.plain} · ${d.live ? "Play here" : "Info"}</small>`;
+  b.dataset.app = d.id;
   b.setAttribute("aria-label", `${d.label} — ${d.plain}`);
   b.addEventListener("click", () => openInfo(d.id)); doorsEl.append(b);
 });
-document.querySelectorAll<HTMLButtonElement>("[data-door]").forEach((b) =>
-  b.addEventListener("click", () => openInfo(b.dataset.door ?? "home")));
+document.querySelectorAll<HTMLButtonElement>("[data-door]").forEach((b) => {
+  b.dataset.app = b.dataset.door ?? "home";
+  b.addEventListener("click", () => openInfo(b.dataset.door ?? "home"));
+});
 $("hero").addEventListener("click", () => openInfo("game"));
 $("btn-continue").addEventListener("click", () => openInfo(prefs.lastApp));
-$("btn-blueprint-dock").addEventListener("click", () => setCustomize(true));
+$("btn-blueprint-dock").addEventListener("click", () => setCustomize(true, "blueprint"));
 
 const GEMS = [["א", "Alef", "#e8edf2"], ["ב", "Bet", "#f5b841"], ["ג", "Gimel", "#d97706"], ["ד", "Dalet", "#cbd5e1"],
   ["ה", "He", "#14b8a6"], ["ו", "Vav", "#2563eb"], ["ז", "Zayin", "#dc2626"], ["ת", "Tav 👑", "#7c3aed"]] as const;
@@ -428,6 +453,7 @@ GEMS.forEach(([h, n, c]) => {
   b.addEventListener("click", () => {
     const letterName = n.replace(" 👑", "");
     if (!prefs.gemsSeen.includes(letterName)) { prefs.gemsSeen.push(letterName); save(); checkAchievements(); }
+    window.clearInterval(movieTimer); currentApp = "learn";
     infoTitle.textContent = `${h} ${n} — living ally`;
     infoBody.textContent = GEM_TEACH[n]; infoExtra.innerHTML = "";
     setStatus(GEM_TEACH[n]); chime(); buzz();
@@ -449,6 +475,7 @@ $("search").addEventListener("input", (e) => {
   const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
   document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
     .forEach((b) => { b.style.display = !q || (b.textContent ?? "").toLowerCase().includes(q) ? "" : "none"; });
+  if (!q) setStatus("Pie OS home — tap a tile, or type to search.");
   if (q) {
     const hits = searchApps(q);
     setStatus(hits.length ? `Found ${hits.map((a) => a.label).join(", ")} — press Enter to open ${hits[0].label}.` : `No Pie OS place matches “${q}” — try bible, games, music, settings.`);
@@ -456,9 +483,17 @@ $("search").addEventListener("input", (e) => {
 });
 $("search").addEventListener("keydown", (e) => {
   if (e.key !== "Enter") return;
-  const q = (e.target as HTMLInputElement).value;
-  const hits = searchApps(q);
+  const input = e.target as HTMLInputElement;
+  const hits = searchApps(input.value);
+  input.value = ""; // clear filter so Home never looks broken
+  document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
+    .forEach((b) => { b.style.display = ""; });
+  input.blur();
   if (hits.length) openInfo(hits[0].id);
+});
+$("search").addEventListener("focus", (e) => {
+  const input = e.target as HTMLElement, scroller = input.closest<HTMLElement>(".screen");
+  if (scroller) scroller.scrollTo({ top: Math.max(0, input.offsetTop - 70), behavior: "smooth" });
 });
 /* Battery, honest: real level where the browser offers it. */
 try {
@@ -469,11 +504,11 @@ try {
   }).catch(() => {});
 } catch { /* battery is polish */ }
 /* Gamepad + keyboard focus navigation (console control).
- * D-pad/stick moves focus, A opens, B back, LB/RB switch apps,
+ * D-pad/stick moves focus, A opens, B back, LB/RB move focus,
  * Start Settings. Never steals typing. */
 function focusables(): HTMLButtonElement[] {
   return [...document.querySelectorAll<HTMLButtonElement>("#device button")]
-    .filter((b) => b.offsetParent !== null && !b.disabled);
+    .filter((b) => !b.disabled && b.getClientRects().length > 0 && !b.closest("[hidden]") && !(b.closest(".screen, #hinge") as HTMLElement | null)?.inert);
 }
 function moveFocus(dir: number) {
   const list = focusables(); if (!list.length) return;
@@ -497,7 +532,7 @@ function pollPad() {
   else if (Math.abs(axisX) > 0.7 || Math.abs(axisY) > 0.7) moveFocus(axisX + axisY > 0 ? 1 : -1);
 }
 window.addEventListener("gamepadconnected", (e) => {
-  controllerStatus = `🎮 Controller connected: ${e.gamepad.id.slice(0, 48)} — D-pad moves, A opens, B back, LB/RB switch, Start Settings.`;
+  controllerStatus = `🎮 Controller connected: ${e.gamepad.id.slice(0, 48)} — D-pad moves, A opens, B back, LB/RB move, Start Settings.`;
   notice("🎮 Controller connected");
   if (!padTimer) padTimer = window.setInterval(pollPad, 120);
 });
@@ -532,7 +567,7 @@ function applyHinge(deg: number, announce = true) {
     .forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.deg) === hingeDeg)));
   const state = hingeState(hingeDeg);
   const open = state !== "closed";
-  closedEl.hidden = open; if (!open) { backEl.hidden = true; $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false"); } syncOverlayInert();
+  closedEl.hidden = open; if (!open) { setFlipped(false, false); $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false"); } syncOverlayInert();
   $("btn-fold").textContent = open ? "Close" : "◐ Open";
   $("dock-fold").textContent = open ? "● Close" : "◐ Open";
   $("dock-fold").setAttribute("aria-expanded", String(open));
@@ -549,8 +584,36 @@ const toggleFold = () => { buzz([10, 30, 10]); applyHinge(hingeDeg >= 70 ? 0 : 1
 $("btn-fold").addEventListener("click", toggleFold);
 $("dock-fold").addEventListener("click", toggleFold); // v0.4.1 always-visible dock
 $("btn-unfold").addEventListener("click", () => applyHinge(174));
-$("btn-flip").addEventListener("click", () => { backEl.hidden = false; syncOverlayInert(); buzz(); setStatus("Gold cross book lamp emblem — tap to flip back."); });
-$("btn-flip-back").addEventListener("click", () => { backEl.hidden = true; syncOverlayInert(); setStatus("Screens to you — Pie OS live."); });
+/* v0.5 real 3D flip: #duo-body turns over (screens+hinge), dock and
+ * toast stay readable on the Duo, back is the translucent shell in
+ * Cohen's colour with the gold cross emblem. Session-only: reopen
+ * always lands on the screens, never stuck flipped. */
+let flipped = false, flipTimer = 0;
+function setFlipped(on: boolean, announce = true) {
+  flipped = on;
+  device.classList.toggle("flipped", on);
+  device.dataset.flipped = String(on);
+  window.clearTimeout(flipTimer);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !announce) backEl.hidden = !on;
+  else flipTimer = window.setTimeout(() => { backEl.hidden = !flipped; syncOverlayInert();
+    if (flipped) $("btn-flip-back").focus(); else $("dock-flip").focus(); }, 340); // midpoint swap: no mirrored screens
+  $("dock-flip").setAttribute("aria-pressed", String(on));
+  $("btn-flip").setAttribute("aria-pressed", String(on));
+  const c = shellColor(prefs.shell);
+  $("back-color").textContent = `${c.name} translucent shell · Pie OS rests on the other side`;
+  syncOverlayInert();
+  if (announce) {
+    buzz([10, 30, 10]);
+    showGesture(on ? "↻ Flipped — clear back, cross emblem" : "↻ Screens to you — Pie OS live");
+    setStatus(on ? `Pie Duo flipped over — ${c.name} translucent back, gold cross emblem. Tap ↻ Flip in the gold dock for the screens.`
+      : "Screens to you — Pie OS live on both screens.");
+  }
+}
+const toggleFlip = () => setFlipped(!flipped);
+$("btn-flip").addEventListener("click", toggleFlip);
+$("dock-flip").addEventListener("click", toggleFlip);
+$("btn-flip-back").addEventListener("click", () => setFlipped(false));
 /* ---------- Gestures happen real (v0.3.1) ----------
  * Screens are touch-action:none (CSS) so the browser cannot steal
  * two-finger pinch/twist for page zoom or scroll-cancel them.
@@ -614,7 +677,7 @@ hingeEl.addEventListener("lostpointercapture", () => { hingeDrag = null; device.
 hingeEl.addEventListener("click", (e) => {
   if (e.detail === 0) applyHinge(hingeDeg >= 70 ? 0 : 174); // keyboard Enter/Space: hinge is a button
 });
-hingeEl.addEventListener("keydown", (e) => {
+hingeEl.addEventListener("keydown", (e) => { e.stopPropagation();
   if (e.key === "ArrowUp") { e.preventDefault(); applyHinge(hingeDeg + 17); }
   if (e.key === "ArrowDown") { e.preventDefault(); applyHinge(hingeDeg - 17); }
   if (e.key === "ArrowLeft") { e.preventDefault(); applyRotate(prefs.deviceYaw - 8, prefs.devicePitch); }
@@ -916,7 +979,7 @@ GESTURES.forEach((g) => {
   b.setAttribute("aria-label", `${g.name} — ${g.plain}`);
   b.addEventListener("click", () => {
     prefs.gestures[g.id] = !prefs.gestures[g.id]; prefs.gestureMode = "custom"; save(); syncGestureUi(); buzz();
-    setStatus(`${g.name} ${prefs.gestures[g.id] ? "on" : "off"} — ${g.plain}.`); setCustomize(false); showGesture("✋ Try it now");
+    setStatus(`${g.name} ${prefs.gestures[g.id] ? "on" : "off"} — ${g.plain}. Close Customize to try it.`);
   });
   $("gesture-toggles").append(b);
 });
@@ -925,6 +988,7 @@ document.addEventListener("keydown", (e) => {
   if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key.toLowerCase() === "o") applyHinge(hingeDeg >= 70 ? 0 : 174);
   else if (e.key.toLowerCase() === "r") applyRotate(prefs.deviceYaw >= 24 ? -24 : prefs.deviceYaw + 24, prefs.devicePitch);
+  else if (e.key.toLowerCase() === "f") toggleFlip();
   else if (e.key === "ArrowLeft" && t === document.body) applyRotate(prefs.deviceYaw - 8, prefs.devicePitch);
   else if (e.key === "ArrowRight" && t === document.body) applyRotate(prefs.deviceYaw + 8, prefs.devicePitch);
 });
@@ -1015,11 +1079,19 @@ $("btn-cart-unload").addEventListener("click", unloadCartridge);
 
 /* ---------- Customize: views, glass, shell, options, blueprint ---------- */
 const customizeEl = $("customize");
-const setCustomize = (open: boolean) => {
+const setCustomize = (open: boolean, targetId?: string) => {
+  if (open && (flipped || hingeState(hingeDeg) === "closed")) {
+    showGesture(flipped ? "↻ Flip back first — gold dock" : "◐ Open Pie Duo first — gold dock");
+    setStatus(flipped ? "Pie Duo is flipped — tap ↻ Flip in the gold dock, then Customize." : "Pie Duo is closed — tap ◐ Open in the gold dock, then Customize.");
+    return;
+  }
   customizeEl.hidden = !open; syncOverlayInert();
   $("btn-customize").setAttribute("aria-expanded", String(open));
-  if (open) $("btn-customize-close").focus();
-  else $("btn-customize").focus();
+  if (open) {
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (target) customizeEl.scrollTo({ top: Math.max(0, target.offsetTop - 64) });
+    $("btn-customize-close").focus();
+  } else $("btn-customize").focus();
 };
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !customizeEl.hidden) setCustomize(false);
@@ -1040,7 +1112,7 @@ function applyView(id: OfficeViewId) {
   while (turn > Math.PI) turn -= Math.PI * 2;
   while (turn < -Math.PI) turn += Math.PI * 2;
   targetBaseYaw = baseYaw + turn;
-  viewScale = id === "screen" ? 1.04 : id === "desk" || id === "walls" || id === "zen" ? 0.68
+  viewScale = id === "screen" ? 1 : id === "desk" || id === "walls" || id === "zen" ? 0.68
     : id === "office" || id === "cinema" ? 0.8 : 1;
   applyDeviceScale(); // user pinch zoom survives view changes
   document.querySelectorAll<HTMLButtonElement>("#views button")
@@ -1108,6 +1180,9 @@ GLASS_THEMES.forEach((t) => {
 function applyShell(id: string) {
   const c = shellColor(id); prefs.shell = c.id; save();
   document.documentElement.style.setProperty("--shell", c.hex);
+  document.documentElement.style.setProperty("--shell-glow", c.hex);
+  $("shell-name").textContent = `${c.name} — clear translucent shell, gold trim. Idle glow follows this colour.`;
+  if (flipped) $("back-color").textContent = `${c.name} translucent shell · Pie OS rests on the other side`;
   if (shellMatRef) { shellMatRef.color.set(c.hex); shellMatRef.opacity = c.opacity; }
   document.querySelectorAll<HTMLButtonElement>("#shell-colors button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shell === c.id)));
@@ -1120,6 +1195,61 @@ SHELL_COLORS.forEach((c) => {
   b.addEventListener("click", () => { buzz(); applyShell(c.id); });
   $("shell-colors").append(b);
 });
+/* v0.5 larger screens + idle style + colour options easier to reach. */
+function applyScreenSize(id: string, announce = true) {
+  const z = screenSize(id); prefs.screenSize = z.id; save();
+  device.dataset.screenSize = z.id;
+  document.querySelectorAll<HTMLButtonElement>("#screen-sizes button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === z.id)));
+  if (announce) { buzz(); showGesture(`🥧 Screens ${z.name}`); setStatus(`Pie Duo screens ${z.name} — ${z.plain}.`); }
+}
+SCREEN_SIZES.forEach((z) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = `🥧 ${z.name}`;
+  b.dataset.size = z.id; b.title = z.plain;
+  b.setAttribute("aria-label", `Screen size ${z.name} — ${z.plain}`);
+  b.addEventListener("click", () => applyScreenSize(z.id));
+  $("screen-sizes").append(b);
+});
+function applyIdleStyle(id: string, announce = true) {
+  const m = idleStyle(id); prefs.idleStyle = m.id; save();
+  device.dataset.idle = m.id;
+  document.querySelectorAll<HTMLButtonElement>("#idle-styles button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.idle === m.id)));
+  wakeIdle();
+  if (announce) { buzz(); setStatus(`Idle ${m.name} — ${m.plain}. Still under Reduced Motion.`); }
+}
+IDLE_STYLES.forEach((m) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = m.id === "float" ? "🕊️ Float" : m.id === "glow" ? "✨ Glow" : "⏸ Still";
+  b.dataset.idle = m.id; b.title = m.plain;
+  b.setAttribute("aria-label", `Idle style ${m.name} — ${m.plain}`);
+  b.addEventListener("click", () => applyIdleStyle(m.id));
+  $("idle-styles").append(b);
+});
+/* Idle engine: gentle float/glow offset only, never overwrites the
+ * saved rotate; stops the moment Cohen touches/keys/types, rests
+ * while Customize/closed/flipped/spinning/gesturing, still under
+ * Reduced Motion. ~20fps var updates — kind to phone battery. */
+let lastTouchAt = performance.now(), idleRaf = 0, lastIdleAt = 0;
+function wakeIdle() { lastTouchAt = performance.now(); }
+["pointerdown", "keydown", "wheel", "touchstart"].forEach((ev) =>
+  window.addEventListener(ev, wakeIdle, { passive: true }));
+function idleTick(now: number) {
+  idleRaf = requestAnimationFrame(idleTick);
+  if (now - lastIdleAt < 50) return; lastIdleAt = now;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const busy = document.hidden || !customizeEl.hidden || !closedEl.hidden || flipped
+    || device.classList.contains("gesturing") || device.classList.contains("spinning")
+    || now - lastTouchAt < 2600;
+  const pose = busy ? idlePose(0, "still", true) : idlePose(now, prefs.idleStyle, reduced);
+  device.classList.toggle("idle-on", !busy && prefs.idleStyle !== "still" && !reduced);
+  const r = document.documentElement.style;
+  r.setProperty("--idle-y", `${pose.y}px`);
+  r.setProperty("--idle-yaw", `${pose.yaw}deg`);
+  r.setProperty("--idle-pitch", `${pose.pitch}deg`);
+  r.setProperty("--idle-glow", String(Math.round(pose.glow * 100) / 100));
+}
+idleRaf = requestAnimationFrame(idleTick);
+
 /* Zen Calm: DOM softens, 3D garden appears. Registrar declared up top. */
 function applyZen(on: boolean, announce = true) {
   prefs.zenCalm = on; save();
@@ -1188,24 +1318,28 @@ try {
 function canvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   draw(c.getContext("2d")!);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; // crisp at an angle
 }
 try {
   const stage = $("stage");
-  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); // sharper edges, capped for heat
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   stage.append(renderer.domElement);
   const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0a1c3f, 17, 34); // gentle depth, room still clear
   try {
     const envCanvas = document.createElement("canvas"); envCanvas.width = 256; envCanvas.height = 128;
     const eg = envCanvas.getContext("2d")!;
     const grad = eg.createLinearGradient(0, 0, 0, 128);
-    grad.addColorStop(0, "#16265c"); grad.addColorStop(0.55, "#f2c94c"); grad.addColorStop(1, "#0a1c3f");
+    grad.addColorStop(0, "#0b1e5c"); grad.addColorStop(0.38, "#7c4a6e"); grad.addColorStop(0.58, "#f2c94c"); grad.addColorStop(0.78, "#1646b8"); grad.addColorStop(1, "#050a1c");
     eg.fillStyle = grad; eg.fillRect(0, 0, 256, 128);
     eg.fillStyle = "#ffffff"; eg.fillRect(30, 18, 46, 10); eg.fillRect(170, 14, 56, 10);
+    eg.fillStyle = "rgba(255,233,168,.9)"; eg.fillRect(96, 44, 64, 7); eg.fillRect(8, 62, 34, 6); eg.fillRect(214, 58, 34, 6);
+    eg.fillStyle = "rgba(125,211,252,.85)"; eg.fillRect(58, 88, 52, 6); eg.fillRect(150, 96, 60, 6);
     const envTex = new THREE.CanvasTexture(envCanvas);
     envTex.mapping = THREE.EquirectangularReflectionMapping;
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1216,8 +1350,10 @@ try {
   const dimMats: THREE.MeshBasicMaterial[] = []; // bright textures Zen Calm dims
   const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(4, 7, 6); scene.add(key);
   const warm = new THREE.PointLight(0xffc46b, 18, 14); warm.position.set(-3.4, 1.2, 2); scene.add(warm);
+  const rim = new THREE.DirectionalLight(0x7dd3fc, 1.5); rim.position.set(-6, 4, -5); scene.add(rim); // blue rim on gold/crystal
+  const fill = new THREE.PointLight(0xa855f7, 7, 16); fill.position.set(5.5, -1, 3.5); scene.add(fill); // violet fill, cinema side
   const std = (color: string, rough = 0.5, metal = 0.15, opacity = 1) =>
-    new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, transparent: opacity < 1, opacity, envMapIntensity: 1.2 });
+    new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, transparent: opacity < 1, opacity, envMapIntensity: 1.45 });
   const gold = std("#f2c94c", 0.26, 0.9); gold.emissive = new THREE.Color(0x6b4e00); gold.emissiveIntensity = 0.4;
   const room = new THREE.Group(); scene.add(room);
   let dirty = true;
@@ -1342,7 +1478,7 @@ try {
   }
   function makeWall(width: number, height: number) {
     const c = document.createElement("canvas"); c.width = 1024; c.height = 512;
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
     const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
     dimMats.push(mat);
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat);
@@ -1407,7 +1543,7 @@ try {
     }
   };
   paintCinema(cartridge(prefs.cartLoaded));
-  const cinemaTex = new THREE.CanvasTexture(cinemaCanvas); cinemaTex.colorSpace = THREE.SRGBColorSpace;
+  const cinemaTex = new THREE.CanvasTexture(cinemaCanvas); cinemaTex.colorSpace = THREE.SRGBColorSpace; cinemaTex.anisotropy = maxAniso;
   paintCinemaCart = (cart) => { paintCinema(cart); cinemaTex.needsUpdate = true; dirty = true; };
   const cinema = new THREE.Group();
   cinema.position.set(4.65, 2.15, -4.15); cinema.rotation.y = -0.30; room.add(cinema);
@@ -1839,7 +1975,7 @@ try {
 }
 
 /* Restore prefs last so every control exists. */
-applyGlass(prefs.glass); applyShell(prefs.shell); applyOptions(); applyBlueprint("front");
+applyGlass(prefs.glass); applyShell(prefs.shell); applyOptions(); applyScreenSize(prefs.screenSize, false); applyIdleStyle(prefs.idleStyle, false); applyBlueprint("front");
 applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false);
 applyZen(prefs.zenCalm, false);
 applyRotate(prefs.deviceYaw, prefs.devicePitch, false);
@@ -1850,4 +1986,4 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v0.4.1 ✝️ Open close rotate fixed — gold dock at the bottom. Fully functional home — every tile opens a real app. Hold the gold ✋ handle and move, pinch anywhere, twist, drag the space. Be a light. Be saved.");
+  : "Pie Duo v0.5 ✝️ Larger screens, gentle idle, colour options, open close rotate flip — gold dock at the bottom. Every tile opens a real app. Hold the gold ✋ handle and move, pinch anywhere, twist, drag the space. Be a light. Be saved.");

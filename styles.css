@@ -276,3 +276,68 @@ body{background:radial-gradient(1000px 520px at 50% -10%,rgba(251,191,36,.38),tr
   #grab-handle{padding:.5rem .8rem;font-size:.92rem}}
 #device{transition:transform .32s ease}
 .screen{transition:transform .4s cubic-bezier(.25,.9,.3,1.05)}
+
+/* v0.5 larger screens + 3D idle + colour options + real flip +
+   graphics aim (Cohen 2026-12-24). Aim, not a claim: honest web
+   glass/gold, sharper light. Dock/toast/customize never flip. */
+:root{--idle-y:0px;--idle-yaw:0deg;--idle-pitch:0deg;--idle-glow:.5;--shell-glow:#e8f4ff}
+#device{transform:perspective(1500px) translate(-50%,-50%) translateY(var(--idle-y)) scale(var(--device-scale)) rotateY(calc(var(--device-yaw) + var(--idle-yaw))) rotateX(calc(var(--device-pitch) + var(--idle-pitch)));
+  box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 calc(34px + var(--idle-glow) * 52px) color-mix(in srgb,var(--shell-glow) calc(22% + var(--idle-glow) * 38%),transparent),0 0 70px color-mix(in srgb,var(--glow) 42%,transparent),inset 0 2px 0 rgba(255,255,255,.9)}
+#duo-body{position:relative;display:flex;width:100%;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.25,.85,.3,1.05)}
+#device.flipped #duo-body{transform:rotateY(180deg)}
+.screen,#hinge,#closed{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#back{inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--shell) 46%,rgba(10,28,63,.66)),rgba(124,58,237,.55) 70%,color-mix(in srgb,var(--shell) 30%,transparent));
+  box-shadow:inset 0 0 0 2px rgba(255,243,196,.65),inset 0 24px 48px rgba(255,255,255,.22)}
+#closed{inset:0}
+@media (prefers-reduced-motion:reduce){#duo-body{transition:none}}
+/* Larger screens: Cozy / Large (default) / Max — Cohen choice. */
+#device[data-screen-size="cozy"]{width:min(90vw,820px);height:min(82dvh,700px);top:47%;padding:11px}
+#device[data-screen-size="large"]{width:min(96vw,1040px);height:min(90dvh,800px);top:46.5%;padding:9px}
+#device[data-screen-size="max"]{width:min(98.5vw,1240px);height:min(94dvh,880px);top:47%;padding:7px}
+@media (max-width:640px){
+  #device[data-screen-size="cozy"]{width:90vw;height:82dvh;top:46%}
+  #device[data-screen-size="large"]{width:96.5vw;height:89dvh;top:46.5%;padding:7px}
+  #device[data-screen-size="max"]{width:98.5vw;height:93dvh;top:47.5%;padding:5px}
+  .screen{padding:9px;padding-bottom:76px}
+}
+@media (max-height:500px){
+  #device[data-screen-size]{height:94dvh;top:50%}
+}
+/* Glass reflection + crisper screens (graphics aim, cheap CSS). */
+.screen{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 22px 38px rgba(125,211,252,.2),inset 0 -28px 44px rgba(4,10,34,.42)}
+#pedestal{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 calc(26px + var(--idle-glow) * 40px) color-mix(in srgb,var(--shell-glow) 62%,transparent)}
+/* Dock gains Flip — four gold controls, still fits a phone. */
+#control-dock{gap:6px;max-width:98%}
+#dock-flip{min-height:48px;padding:.55rem .95rem;border-radius:999px;border:2.5px solid #fff3c4;
+  background:linear-gradient(180deg,#3a2f6e,#141c3f);color:#ffe9a8;font-weight:900;font-size:.95rem;
+  white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.5);touch-action:manipulation}
+#dock-flip:active{transform:scale(.97)}
+#dock-flip[aria-pressed="true"]{background:linear-gradient(180deg,#ffe9a8,var(--accent));color:#3a2a00}
+@media (max-width:640px){
+  #dock-fold,#dock-rotate,#dock-flip{padding:.5rem .55rem;font-size:.84rem}
+  #grab-handle{padding:.5rem .6rem;font-size:.88rem}
+}
+#screen-sizes button,#idle-styles button{min-height:44px;font-weight:800}
+#shell-name{font-weight:800;color:#ffe9a8}
+button[aria-current="page"]{box-shadow:0 0 0 2.5px var(--accent) inset,0 6px 18px rgba(0,0,0,.35)}
+button:disabled{opacity:.55;cursor:default}
+
+/* v0.5 audit-applied: safe larger cap, thinner hinge same hit,
+   sticky Customize close, current-app gold, idle paint discipline. */
+#device[data-screen-size="large"]{width:min(96vw,980px);height:min(88dvh,820px);top:46%}
+@media (max-width:640px){
+  #device[data-screen-size="large"]{width:96vw;height:88dvh;top:45.5%;padding:8px}
+  #hinge{flex-basis:18px}
+  .screen{padding:8px 8px 76px}
+}
+#hinge::after{inset:0 -13px}
+.swatch{width:48px;height:48px}
+#customize header{position:sticky;top:-16px;z-index:2;padding:10px 0;background:rgba(4,20,50,.92);border-radius:0 0 14px 14px}
+.menu button:first-child{background:linear-gradient(120deg,rgba(10,28,72,.82),rgba(29,100,200,.55));color:inherit}
+.menu button[aria-current="page"]{background:linear-gradient(120deg,#b8860b,#f2c94c);color:#3a2a00}
+.bottombar button{min-height:52px}
+#device{box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 58px color-mix(in srgb,var(--shell-glow) 42%,transparent),0 0 70px color-mix(in srgb,var(--glow) 36%,transparent),inset 0 2px 0 rgba(255,255,255,.9)}
+#device::after{opacity:calc(.35 + var(--idle-glow) * .65)}
+#pedestal{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 40px color-mix(in srgb,var(--shell-glow) 55%,transparent)}
+#device.idle-on{transition:none;will-change:transform}

@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
-<link rel="stylesheet" href="./styles.css?v=041">
+<link rel="stylesheet" href="./styles.css?v=050">
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
 <div id="stage" role="img" aria-label="Pie Duo office and cinema space — office one side, giant cinema other side, drag the room to look around"></div>
 
 <main id="device" aria-label="Pie Duo — Pie OS live on both screens">
+  <div id="duo-body">
   <section class="screen screen-left" aria-label="Left screen — menu, clock, office and media">
     <header class="brand">
       <span class="emblem emblem-book" aria-hidden="true"><span class="emblem-cross">✝</span><span class="emblem-book-icon">📖</span></span>
@@ -55,7 +56,7 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v0.4.1 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v0.5 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -90,13 +91,6 @@
     <p class="hint" id="gesture-hint">✋ Hold the gold handle and move — Pie Duo turns · pinch anywhere bigger/smaller · twist to turn · drag space to look.</p>
   </section>
 
-  <div id="pedestal" aria-hidden="true"><span>Pie Duo — Cohen Laban Series</span></div>
-  <div id="gesture-toast" aria-live="polite"></div>
-  <div id="control-dock" role="group" aria-label="Pie Duo controls — open close, drag to rotate, rotate step">
-    <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
-    <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag Pie Duo</button>
-    <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Rotate</button>
-  </div>
   <div id="closed" hidden>
     <span class="emblem big" aria-hidden="true">✝</span>
     <strong>Pie Duo folded</strong><small>Pie OS rests inside.</small>
@@ -106,12 +100,28 @@
     <span class="emblem big" aria-hidden="true">✝</span>
     <strong>Pie Duo</strong><small>Cohen Laban Series · Be a light. Be saved.</small>
     <button type="button" id="btn-flip-back">Tap to flip back to the screens</button>
+    <small id="back-color"></small>
+  </div>
+  </div>
+  <div id="pedestal" aria-hidden="true"><span>Pie Duo — Cohen Laban Series</span></div>
+  <div id="gesture-toast" aria-live="polite"></div>
+  <div id="control-dock" role="group" aria-label="Pie Duo controls — open close, drag to rotate, rotate step, flip over">
+    <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
+    <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
+    <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
+    <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
   </div>
 
   <section id="customize" hidden aria-label="Customize — inside the Pie Duo screens">
     <header><h2>🎨 Customize</h2><button type="button" id="btn-customize-close">Close</button></header>
     <div class="cust-group" role="group" aria-label="Views">
       <span>Views</span><div id="views"></div>
+    </div>
+    <div class="cust-group" role="group" aria-label="Screen size and idle">
+      <span>Larger screens · 3D idle</span>
+      <div id="screen-sizes" role="group" aria-label="Pie Duo screen size"></div>
+      <div id="idle-styles" role="group" aria-label="Pie Duo idle style"></div>
+      <p class="wall-note">Idle is gentle when untouched and stops the moment you touch. Still under Reduced Motion. Your shell colour lights the idle glow.</p>
     </div>
     <div class="cust-group" role="group" aria-label="Gesture options">
       <span>Gesture options — your hands, your way</span>
@@ -121,7 +131,7 @@
       </details>
       <div id="gesture-modes"></div>
       <div id="gesture-toggles"></div>
-      <p class="wall-note">Taps and typing belong to Pie OS. Buttons only: gesture switches off, every move has a button or slider. Keyboard: O open/close, R rotate, arrows turn, Escape closes Customize.</p>
+      <p class="wall-note">Taps and typing belong to Pie OS. Buttons only: gesture switches off, every move has a button or slider. Keyboard: O open/close, R rotate, F flip, arrows turn, Escape closes Customize.</p>
     </div>
     <div class="cust-group" role="group" aria-label="Other walls — north wall options">
       <span>North wall — other wall behind Pie Duo</span><div id="wall-north"></div>
@@ -154,10 +164,10 @@
       <input id="hinge-slider" type="range" min="0" max="180" step="1" aria-label="Hinge angle">
     </div>
     <div class="cust-group" role="group" aria-label="Glass colour themes">
-      <span>Glass themes</span><div id="glass-themes"></div>
+      <span>Colour options — glass themes</span><div id="glass-themes"></div>
     </div>
     <div class="cust-group" role="group" aria-label="Translucent shell colours">
-      <span>Shell colours</span><div id="shell-colors"></div>
+      <span>Colour options — translucent shell</span><p class="wall-note" id="shell-name" aria-live="polite"></p><div id="shell-colors"></div>
     </div>
     <div class="cust-group" role="group" aria-label="Options">
       <span>Options</span><div>
@@ -174,6 +184,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=041"></script>
+<script type="module" src="./dist/app.js?v=050"></script>
 </body>
 </html>
