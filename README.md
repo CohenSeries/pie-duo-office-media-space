@@ -5,6 +5,19 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.3.1** — gestures guide + gestures happen real (Cohen
+2026-12-24: "Put the gestures guide in v0.3 Customize", then
+"Make gestures happen real."): plain-words Pie Duo Gestures guide
+inside Customize → Gesture options, rendered from the same data
+as the controls with live On/Off and "Your hands now" state.
+Gesture engine fixed for real phones: screens no longer let the
+browser steal pinch/twist for page zoom, one-finger vertical
+scrolls Pie OS, horizontal flicks the room, two fingers pinch
+zoom/fold + twist rotate, drags never fire tile clicks, hinge
+axis-locks fold vs rotate, room flick glides only when on, 3D
+cartridges have phone-size tap targets. Buttons only still needs
+no gestures.
+
 **v0.3** — agents upgrade (Cohen 2026-12-23: "Send to agents for
 upgrade. Open close and rotate and options for gestures for the
 Pie Duo. Space too. Fun for people. And actual digital 3D Pie Duo
@@ -52,9 +65,12 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
   0/105/135/180, slider, keyboard arrows, translucent closed shell.
 - Rotate Pie Duo: Rotate button, presets, sliders, two-finger
   twist, hinge swipe left/right, fun spin — OS stays on screens.
-- Gesture options in Customize: Gentle / Fun for people / Pro
-  hands / Buttons only, toggles for pinch, twist, hinge swipe,
-  room flick, tap 3D cartridges. Screen taps always Pie OS.
+- Gesture options in Customize: plain-words gestures guide
+  (five gestures + choose your hands, live On/Off), Gentle / Fun
+  for people / Pro hands / Buttons only, toggles for pinch,
+  twist, hinge swipe, room flick, tap 3D cartridges. Screen taps
+  always Pie OS; one finger scrolls, horizontal flicks the room,
+  two fingers pinch/twist.
 - Digital 3D cartridges x10 (Game, Movie, Music, Bible, Hebrew,
   Cluster Dual, Gallery, Storehouse, Zen Calm, Community): tap
   shelf or the 3D cartridge in the space to load — slot pedestal

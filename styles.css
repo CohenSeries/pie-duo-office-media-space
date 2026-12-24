@@ -20,10 +20,10 @@ small{opacity:.85}
 
 /* Device: visible Pie Duo, gold trim, translucent shell glow */
 #device{position:fixed;z-index:2;left:50%;top:50%;width:min(94vw,880px);height:min(92dvh,760px);transform:translate(-50%,-50%) scale(var(--device-scale));transition:transform .45s ease;display:flex;gap:0;padding:10px;border-radius:34px;background:linear-gradient(155deg,color-mix(in srgb,var(--shell) 34%,transparent),rgba(10,25,55,.55) 45%,color-mix(in srgb,var(--shell) 22%,transparent));border:3px solid var(--accent);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--glow) 45%,transparent),inset 0 2px 0 rgba(255,255,255,.8);perspective:1400px}
-.screen{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;padding:14px;border-radius:24px;background:linear-gradient(170deg,rgba(18,58,143,.88),rgba(29,143,224,.72) 55%,rgba(14,124,134,.85));border:2px solid rgba(255,233,168,.7);scrollbar-width:thin;touch-action:pan-y}
+.screen{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;padding:14px;border-radius:24px;background:linear-gradient(170deg,rgba(18,58,143,.88),rgba(29,143,224,.72) 55%,rgba(14,124,134,.85));border:2px solid rgba(255,233,168,.7);scrollbar-width:thin;touch-action:none}
 .screen-left{transform:rotateY(var(--fold));transform-origin:right center;border-right:none;border-radius:24px 6px 6px 24px}
 .screen-right{transform:rotateY(calc(var(--fold) * -1));transform-origin:left center;border-left:none;border-radius:6px 24px 24px 6px}
-#hinge{flex:0 0 20px;border-radius:8px;border:none;padding:0;background:linear-gradient(90deg,#8a6a1f,var(--accent) 45%,#fff3c4 55%,#8a6a1f);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 70%,transparent);cursor:ns-resize;touch-action:none;z-index:3}
+#hinge{flex:0 0 26px;border-radius:8px;border:none;padding:0;background:linear-gradient(90deg,#8a6a1f,var(--accent) 45%,#fff3c4 55%,#8a6a1f);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 70%,transparent);cursor:ns-resize;touch-action:none;z-index:3}
 .brand{display:flex;gap:10px;align-items:center}.brand strong{display:block;font-size:1.15rem}
 .emblem{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-size:1.3rem;background:var(--glass-bg)}
 .emblem.big{width:84px;height:84px;font-size:2.6rem;margin:0 auto}
@@ -111,3 +111,30 @@ body.zen-calm #starfield{display:none!important}
 @keyframes sparkle-pop{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-90px) scale(1.5) rotate(40deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sparkle{display:none}}
 @media (max-width:640px){.cart-shelf{grid-template-columns:repeat(5,1fr)}.cart-shelf small{font-size:.55rem}}
+
+/* v0.3.1 gestures guide in Customize + gestures happen real.
+   touch-action:none on screens/customize: browser must not steal
+   pinch/twist for page zoom; one-finger scroll is manual in JS. */
+#customize{touch-action:none}
+.gesture-guide{margin:8px 0 10px;padding:10px 12px;border-radius:16px;background:rgba(4,20,50,.55);border:1.5px solid var(--glass-border)}
+.gesture-guide summary{cursor:pointer;font-weight:900;color:#ffe9a8;min-height:44px;display:flex;align-items:center}
+.gesture-guide summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.guide-motto{font-weight:900;color:#ffe9a8;margin:6px 0 4px}
+.guide-intro,.guide-closing{font-size:.9rem;line-height:1.45;margin:4px 0}
+.guide-h{font-size:.95rem;color:#ffe9a8;margin:12px 0 6px}
+.guide-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.guide-list li{padding:8px 10px;border-radius:12px;background:var(--glass-bg);border:1px solid var(--glass-border);font-size:.9rem;line-height:1.4}
+.guide-list li.guide-current{box-shadow:0 0 0 2px var(--accent) inset}
+.guide-list li.guide-off{border-style:dashed}
+.guide-state{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--accent);color:#ffe9a8;font-size:.72rem;font-weight:900;vertical-align:middle}
+.guide-state:empty{display:none}
+@media (max-width:640px){#hinge{flex-basis:24px}.guide-list li{font-size:.86rem}}
+
+#closed,#back{touch-action:none}
+.screen,#customize{overscroll-behavior:contain}
+#device.gesturing,#device.gesturing .screen{transition:none!important}
+#hinge{position:relative}
+#hinge::after{content:"";position:absolute;inset:0 -9px;cursor:ns-resize}
+
+#customize header h2{margin:0;font-size:1rem}
+#gesture-modes button,#gesture-toggles button{min-height:44px}

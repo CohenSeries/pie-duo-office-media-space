@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.3 — separate project. Open/close, rotate and gesture options for Pie Duo, fun space, actual digital 3D cartridges integrated all around (slot, shelf, screens, cinema, monitor, lights). Office space on one side, IMAX-type giant Pie Cinema Wall on the other (original design, not IMAX), options for the other walls (north + entry), plus 3D Zen Calm quiet garden mode. Claude working 3D office + Gemini translucent glass merged: clear cartridges on the desk, speakers, glass colour themes, starfield, SVG blueprint views, Look at office/cinema/other walls, labels/sound options. Original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.3.1 — separate project. Plain-words Pie Duo gestures guide inside Customize, open/close, rotate and gesture options for Pie Duo, fun space, actual digital 3D cartridges integrated all around (slot, shelf, screens, cinema, monitor, lights). Office space on one side, IMAX-type giant Pie Cinema Wall on the other (original design, not IMAX), options for the other walls (north + entry), plus 3D Zen Calm quiet garden mode. Claude working 3D office + Gemini translucent glass merged: clear cartridges on the desk, speakers, glass colour themes, starfield, SVG blueprint views, Look at office/cinema/other walls, labels/sound options. Original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -118,7 +118,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     wallNorth: WALL_OPTIONS.some((w) => w.id === o.wallNorth) ? String(o.wallNorth) : "library",
     wallEntry: WALL_OPTIONS.some((w) => w.id === o.wallEntry) ? String(o.wallEntry) : "gallery",
     zenCalm: o.zenCalm === true,
-    gestureMode: gestureMode(o.gestureMode).id,
+    gestureMode: o.gestureMode === "custom" ? "custom" : gestureMode(o.gestureMode).id,
     gestures: sanitizeGestures(o.gestures, gestureMode(o.gestureMode).id),
     deviceYaw: clampRotate(o.deviceYaw),
     devicePitch: clampPitch(o.devicePitch),
@@ -197,20 +197,33 @@ export function orbitClamp(v: number, min: number, max: number): number {
  *  people."). Screen taps always belong to Pie OS; gestures never
  *  steal typing or scrolling, never double click. */
 export const GESTURES = [
-  { id: "pinch", name: "Pinch screens", plain: "Two fingers pinch — zoom Pie Duo, slide to fold/open" },
-  { id: "twist", name: "Twist rotate", plain: "Two fingers twist — rotate Pie Duo in your hands" },
-  { id: "hingeSwipe", name: "Hinge swipe", plain: "Swipe gold hinge up/down to open/close, left/right to rotate" },
-  { id: "roomFlick", name: "Room flick", plain: "Drag the space to look around, flick and it glides" },
-  { id: "tapCart3d", name: "Tap 3D cartridges", plain: "Tap a clear cartridge in the 3D space to load it" },
+  { id: "pinch", name: "Pinch screens", plain: "Two fingers on the screens: spread to make the Pie Duo a little bigger, pinch together to make it smaller. Slide both fingers up to open it, down to fold it closed. Pinch and twist can happen together." },
+  { id: "twist", name: "Twist rotate", plain: "Two fingers twist to turn the Pie Duo left or right, up to 42° each way — not all the way around. The screens stay facing you and Pie OS stays live the whole time." },
+  { id: "hingeSwipe", name: "Hinge swipe", plain: "Swipe the gold hinge up to open, down to close. Swipe it mostly sideways — left or right — to rotate. Tap the hinge to open or close." },
+  { id: "roomFlick", name: "Room flick", plain: "When Room flick is on, drag the space around the Pie Duo — or sideways on the screens — to look a little left or right, and flick to let it glide. Views turn you to the office, cinema and other walls." },
+  { id: "tapCart3d", name: "Tap 3D cartridges", plain: "Look at desk, then tap a clear digital cartridge below the Duo in the 3D space to load or swap it; tap the loaded one to open it. The cartridge shelf on the right screen always works too. Physical cartridges are a concept only, not made or sold." },
 ] as const;
 export type GestureId = (typeof GESTURES)[number]["id"];
 export const GESTURE_MODES = [
-  { id: "gentle", name: "Gentle", plain: "Calm default — pinch, hinge swipe and room drag, no flick spin", on: ["pinch", "hingeSwipe", "tapCart3d"] },
-  { id: "fun", name: "Fun for people", plain: "Everything on — twist rotate, room flick, sparkles and stamps", on: ["pinch", "twist", "hingeSwipe", "roomFlick", "tapCart3d"] },
-  { id: "pro", name: "Pro hands", plain: "Faster rotate and fold for confident hands", on: ["pinch", "twist", "hingeSwipe", "roomFlick", "tapCart3d"] },
-  { id: "buttons", name: "Buttons only", plain: "No gestures needed — every move has a plain button", on: [] },
+  { id: "gentle", name: "Gentle", plain: "Calm start: pinch, hinge swipe, tap cartridges. No twist, no room flick.", on: ["pinch", "hingeSwipe", "tapCart3d"] },
+  { id: "fun", name: "Fun for people", plain: "Everything on: pinch, twist, hinge swipe, room flick, tap cartridges.", on: ["pinch", "twist", "hingeSwipe", "roomFlick", "tapCart3d"] },
+  { id: "pro", name: "Pro hands", plain: "Everything on, faster twist, fold, hinge and room for confident hands.", on: ["pinch", "twist", "hingeSwipe", "roomFlick", "tapCart3d"] },
+  { id: "buttons", name: "Buttons only", plain: "Gesture switches off. Open, close, rotate, tilt, zoom, look and load all have buttons or sliders.", on: [] },
 ] as const;
-export type GestureModeId = (typeof GESTURE_MODES)[number]["id"];
+/** v0.3.1 plain-words gestures guide inside Customize (Cohen
+ *  2026-12-24: "Put the gestures guide in v0.3 Customize").
+ *  Rows render from GESTURES + GESTURE_MODES above, so the guide
+ *  can never drift from the real controls; live On/Off and
+ *  "your hands now" state is synced in main.ts. */
+export const GESTURE_GUIDE = {
+  title: "✝️ Pie Duo Gestures — plain words",
+  motto: "Be a light. Be saved.",
+  intro: "Pick up the Pie Duo and use Pie OS at the same time. One fun unity — no button outside the Duo, no double click. Taps and typing belong to Pie OS. One finger up or down scrolls; sideways looks around when Room flick is on.",
+  gesturesTitle: "The five gestures",
+  modesTitle: "Choose your hands — right here in Customize",
+  closing: "Each gesture can also be switched on or off by itself below. Choosing a mode resets those switches to that mode. Open, close, rotate — your way, for everybody.",
+} as const;
+export type GestureModeId = (typeof GESTURE_MODES)[number]["id"] | "custom";
 export function gestureMode(id: unknown): (typeof GESTURE_MODES)[number] {
   return GESTURE_MODES.find((m) => m.id === id) ?? GESTURE_MODES[0];
 }
@@ -236,6 +249,25 @@ export function twistDelta(a0: number, a1: number): number {
   while (d > 180) d -= 360;
   while (d < -180) d += 360;
   return Math.max(-24, Math.min(24, d));
+}
+/** One-finger axis lock: vertical scrolls Pie OS, horizontal is
+ *  room flick. Decided once per drag so gestures never fight. */
+export function gestureAxis(dx: number, dy: number, threshold = 10): "scroll" | "room" | null {
+  if (!Number.isFinite(dx) || !Number.isFinite(dy) || Math.hypot(dx, dy) < threshold) return null;
+  return Math.abs(dx) > Math.abs(dy) * 1.25 ? "room" : "scroll";
+}
+/** Pinch centroid travel -> hinge degrees. Every small move counts
+ *  (slow fingers still fold); fingers up open, fingers down close. */
+export function pinchFoldDelta(dy: number, pro: boolean): number {
+  if (!Number.isFinite(dy)) return 0;
+  return Math.max(-18, Math.min(18, -dy * (pro ? 0.65 : 0.45)));
+}
+/** Room flick release velocity (yaw radians/frame-ish), clamped.
+ *  Off toggle or a slow release means no glide at all. */
+export function flickVelocity(dx: number, dtMs: number, enabled: boolean): number {
+  if (!enabled || !Number.isFinite(dx) || !Number.isFinite(dtMs) || dtMs <= 0) return 0;
+  const v = (dx / dtMs) * 0.012;
+  return Math.abs(v) < 0.002 ? 0 : Math.max(-0.02, Math.min(0.02, v));
 }
 export const ROTATE_PRESETS = [
   { id: "left", label: "◀ Rotate left", yaw: -24, pitch: 0 },

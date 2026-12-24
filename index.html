@@ -43,10 +43,10 @@
     </nav>
   </section>
 
-  <button type="button" id="hinge" aria-label="Gold hinge — drag up or down to fold or unfold, tap to toggle" title="Gold hinge — drag to fold/unfold"></button>
+  <button type="button" id="hinge" aria-label="Gold hinge — tap to open or close, drag up to open, down to close, sideways to rotate. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.3 separate project</small></p>
+    <p class="kicker">● Pie OS <small>Office / Cinema Space · v0.3.1 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -77,7 +77,7 @@
     </div>
     <div class="gems" aria-label="Letter gems Alef to Tav — living allies, tap to learn" id="gems"></div>
     <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
-    <p class="hint">Tap to use · pinch/twist screens · swipe gold hinge to open, close, rotate · drag space to look · tap a 3D cartridge to load it.</p>
+    <p class="hint" id="gesture-hint">Tap to use · pinch/twist screens · swipe gold hinge to open, close, rotate · drag space to look · tap a 3D cartridge to load it.</p>
   </section>
 
   <div id="closed" hidden>
@@ -92,9 +92,19 @@
   </div>
 
   <section id="customize" hidden aria-label="Customize — inside the Pie Duo screens">
-    <header><strong>🎨 Customize</strong><button type="button" id="btn-customize-close">Close</button></header>
+    <header><h2>🎨 Customize</h2><button type="button" id="btn-customize-close">Close</button></header>
     <div class="cust-group" role="group" aria-label="Views">
       <span>Views</span><div id="views"></div>
+    </div>
+    <div class="cust-group" role="group" aria-label="Gesture options">
+      <span>Gesture options — your hands, your way</span>
+      <details class="gesture-guide" id="gesture-guide" open>
+        <summary>✝️ Pie Duo Gestures — plain words</summary>
+        <div id="gesture-guide-body"></div>
+      </details>
+      <div id="gesture-modes"></div>
+      <div id="gesture-toggles"></div>
+      <p class="wall-note">Taps and typing belong to Pie OS. Buttons only: gesture switches off, every move has a button or slider. Keyboard: O open/close, R rotate, arrows turn, Escape closes Customize.</p>
     </div>
     <div class="cust-group" role="group" aria-label="Other walls — north wall options">
       <span>North wall — other wall behind Pie Duo</span><div id="wall-north"></div>
@@ -113,18 +123,14 @@
         <button type="button" id="btn-open">◐ Open</button>
         <button type="button" id="btn-close">● Close</button>
         <button type="button" id="btn-spin">⟳ Fun spin</button>
+        <button type="button" id="btn-zoom-out" aria-label="Make Pie Duo smaller">− Smaller</button>
+        <button type="button" id="btn-zoom-in" aria-label="Make Pie Duo bigger">+ Bigger</button>
       </div>
       <div id="rotate-presets"></div>
       <label class="rotate-label">Rotate left–right <b id="rotate-deg"></b>
         <input id="rotate-slider" type="range" min="-42" max="42" step="1" aria-label="Rotate Pie Duo left to right"></label>
       <label class="rotate-label">Tilt <b id="tilt-deg"></b>
         <input id="tilt-slider" type="range" min="-18" max="18" step="1" aria-label="Tilt Pie Duo up and down"></label>
-    </div>
-    <div class="cust-group" role="group" aria-label="Gesture options">
-      <span>Gesture options — your hands, your way</span>
-      <div id="gesture-modes"></div>
-      <div id="gesture-toggles"></div>
-      <p class="wall-note">Screen taps always belong to Pie OS. Gestures never steal typing or scrolling, and Buttons only needs no gestures at all. Keyboard: O open/close, R rotate, arrows turn.</p>
     </div>
     <div class="cust-group" role="group" aria-label="Hinge presets">
       <span>Hinge — <b id="hinge-deg"></b></span><div id="hinge-presets"></div>

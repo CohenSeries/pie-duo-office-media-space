@@ -1,9 +1,9 @@
 // QA — Pie Duo Office / Media Space separate project.
 import { readFileSync, existsSync } from "node:fs";
 import {
-  BLUEPRINT_VIEWS, CARTRIDGES, FUN, GESTURES, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
+  BLUEPRINT_VIEWS, CARTRIDGES, FUN, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, MEDIA_DOORS, OFFICE_VIEWS,
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
-  blueprintView, cartAction, cartridge, clampHinge, clampPitch, clampRotate, gestureMode, glassTheme, hingeState, inputAction, orbitClamp,
+  blueprintView, cartAction, cartridge, clampHinge, clampPitch, clampRotate, flickVelocity, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, orbitClamp, pinchFoldDelta,
   sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
 } from "../src/logic";
 let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
@@ -58,7 +58,7 @@ ok(inputAction("screen") === "pie-os" && inputAction("hinge") === "fold" && inpu
 ok(orbitClamp(9, -0.32, 0.32) === 0.32 && orbitClamp(NaN, -1, 1) === 0, "orbit clamp");
 
 // Honest merge credit + canon.
-ok(PROJECT_NOTE.includes("v0.3") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
+ok(PROJECT_NOTE.includes("v0.3.1") && PROJECT_NOTE.includes("gestures guide inside Customize") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
   && PROJECT_NOTE.includes("Gemini preview blank"), "note honest separate/no-copy");
 ok(SPACE.credit.includes("no code or assets copied") && SPACE.motto === "Be a light. Be saved.", "credit + motto");
 ok(SPACE.office.includes("monitor") && SPACE.office.includes("chair") && SPACE.office.includes("rug")
@@ -109,7 +109,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.3.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.3");
+ok(pkg.version === "0.3.1" && pkg.name === "pie-duo-office-media-space", "package separate v0.3.1");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -139,5 +139,55 @@ ok(main.includes("no idle re-render") && main.includes("saveTimer"), "idle rende
 ok(main.includes("GEM_TEACH") && main.includes("living ally"), "letter gems tap to learn");
 ok(!/\\$\\d/.test(html+main) && main.includes("concept only, not made or sold"), "cartridges no price concept honest");
 ok(read("dist/app.js").includes("cart-shelf") && read("dist/app.js").includes("gesture-modes"), "bundle contains v0.3");
+
+/* v0.3.1 gestures guide in Customize + gestures happen real */
+ok(GESTURE_GUIDE.title.includes("Pie Duo Gestures") && GESTURE_GUIDE.motto === "Be a light. Be saved."
+  && GESTURE_GUIDE.intro.includes("no button outside the Duo") && GESTURE_GUIDE.intro.includes("no double click")
+  && GESTURE_GUIDE.intro.includes("Taps and typing belong to Pie OS"), "guide plain words + canon");
+ok(GESTURES.map(g=>g.name).join("|")==="Pinch screens|Twist rotate|Hinge swipe|Room flick|Tap 3D cartridges"
+  && GESTURES[0].plain.includes("up to open") && GESTURES[0].plain.includes("down to fold") && GESTURES[1].plain.includes("42°") && GESTURES[1].plain.includes("Pie OS stays live")
+  && GESTURES[4].plain.includes("shelf on the right screen always works too"), "guide five gestures accurate");
+ok(GESTURE_MODES[0].plain.includes("No twist, no room flick") && GESTURE_MODES[3].plain.includes("buttons or sliders") && !GESTURE_MODES[1].plain.includes("sparkles")
+  && GESTURE_GUIDE.closing.includes("switched on or off by itself"), "guide choose your hands");
+ok(html.includes('id="gesture-guide"') && html.includes('id="gesture-guide-body"')
+  && html.indexOf('id="gesture-guide"') > html.indexOf('id="customize"')
+  && html.indexOf('id="gesture-guide"') < html.indexOf('id="gesture-modes"'), "guide inside Customize before controls");
+ok(main.includes("renderGestureGuide") && main.includes("data-guide-gesture") && main.includes("data-guide-mode")
+  && main.includes("Your hands now") && main.includes('badge.textContent = on ? "On" : "Off"'), "guide live state synced");
+ok(css.includes(".gesture-guide") && css.includes(".guide-state") && css.includes("#customize{touch-action:none}")
+  && css.includes("touch-action:none"), "guide CSS + browser cannot steal pinch");
+ok(gestureAxis(0,30)==="scroll" && gestureAxis(40,5)==="room" && gestureAxis(3,3)===null
+  && gestureAxis(NaN,9)===null, "one-finger axis lock scroll vs room");
+ok(pinchFoldDelta(-10,false)>0 && pinchFoldDelta(10,false)<0 && pinchFoldDelta(-2,false)!==0
+  && pinchFoldDelta(-100,true)===18 && pinchFoldDelta(NaN,false)===0, "pinch fold slow fingers count, up opens");
+ok(flickVelocity(30,16,true)>0 && flickVelocity(30,16,false)===0 && flickVelocity(1,100,true)===0
+  && flickVelocity(9999,16,true)===0.02, "room flick glide only when on, clamped");
+ok(main.includes("suppressClickUntil") && main.includes("twoFinger") && main.includes("pinchBaseline")
+  && main.includes("p.scroller.scrollTop -=") && main.includes("orbitRoomBy"), "gesture engine wired real");
+ok(main.includes("hingeDrag.axis") && main.includes("swipe off: no snap")
+  && main.includes("hitProxy") && main.includes("Phone-size invisible hit proxy"), "hinge axis lock + cartridge tap target");
+ok(read("dist/app.js").includes("gesture-guide") && read("dist/app.js").includes("Your hands now"), "bundle contains v0.3.1 guide");
+
+ok(main.includes('window.addEventListener("pointermove"') && main.includes('window.addEventListener("blur"')
+  && main.includes("twistResidual") && main.includes("third finger lifted"), "no ghost pointers, slow twist, third finger");
+ok(main.includes("prefs.gestures.pinch || prefs.gestures.twist") && main.includes("!first.form")
+  && main.includes('p.scroller?.id === "customize"'), "buttons-only/form/customize never stolen");
+ok(main.includes('device.classList.add("gesturing")') && css.includes("#device.gesturing")
+  && css.includes("#hinge::after") && css.includes("overscroll-behavior:contain"), "no transition fight, hinge hit area");
+ok(sanitizePrefs({gestureMode:"custom",gestures:{pinch:true,twist:false}}).gestureMode==="custom"
+  && main.includes('prefs.gestureMode = "custom"') && main.includes("data-guide-custom"), "custom mix honest in guide");
+ok(main.includes("shelfGroup") && main.includes("Look at desk") && GESTURES[4].plain.includes("below the Duo")
+  && main.includes("viewScale") && main.includes("applyDeviceScale"), "3D shelf reachable, pinch zoom kept");
+ok(main.includes('id="gesture-hint"')===false && html.includes('id="gesture-hint"') && main.includes("gesture-hint"), "hint mode-aware");
+
+ok(html.includes('id="btn-zoom-in"') && html.includes('id="btn-zoom-out"') && main.includes("zoomBy"),
+  "buttons only zoom button exists");
+ok(html.indexOf('aria-label="Gesture options"') < html.indexOf('aria-label="Other walls'),
+  "gesture group early in Customize, not buried");
+ok(main.includes('$("btn-customize-close").focus()') && main.includes('e.key === "Escape"')
+  && css.includes("#gesture-modes button,#gesture-toggles button{min-height:44px}")
+  && !css.includes(".guide-off{opacity"), "customize focus/escape/targets/contrast");
+ok(html.includes("<h2>🎨 Customize</h2>") && html.includes("sideways to rotate. Arrow keys"),
+  "customize heading + hinge label truth");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
