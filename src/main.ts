@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
-  IDLE_STYLES, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartridge, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
+  IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, avatar, clampHinge, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
@@ -96,7 +96,9 @@ function syncLayoutPose() {
   const cust = document.getElementById("customize");
   const wide = laptopPose || (prefs.screenSize === "wide" && currentApp === "home"
     && (!cust || cust.hidden) && !searchExpanded);
-  dev.dataset.layout = wide ? "wide" : "use";
+  // v0.6 fill: both wide screens fill the user's screen in every
+  // app; space Views ease the Duo smaller so the room shows.
+  dev.dataset.layout = prefs.screenSize === "fill" && !laptopPose ? "fill" : wide ? "wide" : "use";
   dev.dataset.pose = laptopPose ? "laptop" : "";
   const lay = screenLayout(prefs.screenSize, window.innerWidth, window.innerHeight);
   dev.dataset.eachAspect = String(lay.eachAspect);
@@ -109,7 +111,7 @@ const INFO: Record<string, [string, string]> = {
   game: ["🎮 Games — Cluster Dual", "Play here now: pick a letter card, higher value wins the battle, Alef vs Tav is a draw and replays. Letters are allies delivering verse light; bad bots go home righteous, never killed. Full Shalom Town 23-level Universe lives in Pie Duo."],
   movies: ["🎬 Movies — Giant Pie Cinema Wall", "IMAX-type giant screen (original Pie design, not IMAX). Panel player here — COHEN LABAN journey panels, honestly not a finished feature film."],
   music: ["🎵 Music — Shalom Sound Pie", "Pick your own music files and listen here on this device, with pause and stop. Nothing is uploaded, no streaming claimed."],
-  cartridges: ["💎 Digital 3D cartridges", "Tap a clear cartridge on the shelf below to load it — 3D cartridge, screens, cinema wall, monitor and room light all answer. Physical cartridges are a concept only, not made or sold, no price."],
+  cartridges: ["💎 Cartridges — inside Pie Duo", "Tap a clear cartridge on the shelf and it slides inside the Pie Duo bay at the top, futuristic handheld style. Screens, cinema wall, monitor and room light all answer. Tap the bay to open, Eject slides it back out. Physical cartridges are a concept only, not made or sold, no price."],
   learn: ["🎓 Academy — Hebrew Learning", "Ren quizzes you: say the answer out loud, then Ren teaches it. 22 letters, living allies — sound, meaning, number, one word."],
   bible: ["📖 Bible — Study Reader", "Opened and studied, never a weapon. References and study themes here with your journal on this device; the full interlinear KJV reader lives in Pie Duo. No verse text is generated here."],
   store: ["🛒 Store — Storehouse", "Real designs, honest labels, enquiries only — no fake checkout, no invented prices, no payment taken here."],
@@ -147,7 +149,7 @@ function syncProfile() {
   const bar = document.getElementById("profile-bar");
   if (bar) bar.innerHTML = `<span class="avatar">${avatar(prefs.avatar).icon}</span><span><strong>${esc(prefs.profileName)}</strong><small>Level ${lv.level} · ${xp} XP · 🪙 ${prefs.shekels} Pure Shekels (in-game)</small></span><span class="xpbar"><span style="width:${Math.round(lv.into / Math.max(1, lv.need) * 100)}%"></span></span>`;
   const cont = document.getElementById("btn-continue");
-  if (cont) cont.textContent = `▶ Continue — ${appInfo(prefs.lastApp).label}${prefs.cartLoaded ? ` · ${cartridge(prefs.cartLoaded)?.name ?? ""} in slot` : ""}`;
+  if (cont) cont.textContent = `▶ Continue — ${appInfo(prefs.lastApp).label}${prefs.cartLoaded ? ` · ${cartridge(prefs.cartLoaded)?.name ?? ""} inside` : ""}`;
 }
 const mkBtn = (label: string, fn: () => void, cls = "") => {
   const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = label;
@@ -307,8 +309,8 @@ function renderApp(id: string) {
     extra.append(mkP(`Cartridge stamps ${prefs.cartStamps.length}/10 · Quiz right ${prefs.quizRight} · Duel wins ${prefs.duelWins}/${prefs.duelPlayed} · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
   }
   if (id === "library" || id === "cartridges") {
-    extra.append(mkP(`In the slot: ${cartridge(prefs.cartLoaded)?.name ?? "empty"} · Added by cartridge: ${prefs.cartAdded.length} · Stamps ${prefs.cartStamps.length}/10`));
-    if (prefs.cartLoaded) extra.append(appRow(mkBtn("▶ Open cartridge in slot", () => openCartridge()), mkBtn("⏏ Unload", () => { unloadCartridge(); renderApp(currentApp); })));
+    extra.append(mkP(`Inside Pie Duo: ${cartridge(prefs.cartLoaded)?.name ?? "empty"} · Cartridges placed inside: ${prefs.cartAdded.length} · Stamps ${prefs.cartStamps.length}/10`));
+    if (prefs.cartLoaded) extra.append(appRow(mkBtn("▶ Open cartridge inside", () => openCartridge()), mkBtn("⏏ Eject", () => { unloadCartridge(); renderApp(currentApp); })));
     extra.append(appRow(...CARTRIDGES.map((c) => mkBtn(`${c.icon} ${c.name}`, () => loadCartridge(c.id)))));
     extra.append(mkP("Favourite apps — tap ★ to keep near:"));
     extra.append(appRow(...APPS.filter((a) => ["game", "learn", "bible", "movies", "music", "gallery"].includes(a.id))
@@ -361,7 +363,8 @@ function renderApp(id: string) {
           if (!parsed || typeof parsed !== "object" || !("gestureMode" in parsed)) throw new Error("not a save");
           prefs = sanitizePrefs(parsed); // stale imported save gets rescued too
           save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false); syncLayoutPose(); syncOverlayInert();
-window.addEventListener("resize", syncLayoutPose); applyGlass(prefs.glass); applyShell(prefs.shell);
+          { const c = cartridge(prefs.cartLoaded); setCart3D?.(c); paintCinemaCart?.(c); paintMonitorCart?.(c); }
+applyGlass(prefs.glass); applyShell(prefs.shell);
           applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false); applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false); applyIdleStyle(prefs.idleStyle, false); setFlipped(false, false);
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -372,6 +375,7 @@ window.addEventListener("resize", syncLayoutPose); applyGlass(prefs.glass); appl
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps and scores clear.")) {
         prefs = sanitizePrefs(null); save(); syncProfile(); syncCartridgeUi(); syncGestureUi(); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false);
+        setCart3D?.(null); paintCinemaCart?.(null); paintMonitorCart?.(null); stopMusic();
         applyGlass(prefs.glass); applyShell(prefs.shell); applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false); applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false); applyIdleStyle(prefs.idleStyle, false); setFlipped(false, false); openInfo("home");
       }
     }));
@@ -398,7 +402,7 @@ window.addEventListener("resize", syncLayoutPose); applyGlass(prefs.glass); appl
   if (id === "zen") extra.append(appRow(mkBtn("🌿 Zen Calm on", () => { applyZen(true); applyView("zen"); }),
     mkBtn("Zen off", () => applyZen(false))));
   if (id === "walls") extra.append(appRow(mkBtn("🧱 Pick other walls", () => setCustomize(true)),
-    mkBtn("👀 Look at other walls", () => applyView("walls"))));
+    mkBtn("🧱 Look at other walls", () => applyView("walls"))));
   if (focusLabel) [...extra.querySelectorAll<HTMLButtonElement>("button")]
     .find((b) => b.textContent === focusLabel && !b.disabled)?.focus(); // focus never drops to body
 }
@@ -411,6 +415,7 @@ function openInfo(id: string) {
   prefs.recents = recordRecent(prefs.recents, app.id);
   save(); syncProfile();
   if (app.id !== "home") laptopPose = false;
+  searchExpanded = false;
   renderApp(app.id);
   syncLayoutPose(); // wide home band, taller use pose for apps
   setStatus(`${title} — ${appBadge(app.id)}. On the Pie Duo screens.`);
@@ -514,6 +519,9 @@ $("search").addEventListener("keydown", (e) => {
   input.blur();
   if (hits.length) openInfo(hits[0].id);
 });
+$("search").addEventListener("blur", () => { searchExpanded = false; syncLayoutPose(); });
+window.addEventListener("resize", syncLayoutPose);
+window.visualViewport?.addEventListener("resize", syncLayoutPose);
 $("search").addEventListener("focus", (e) => {
   searchExpanded = true; syncLayoutPose(); // typing gets the taller use pose
   const input = e.target as HTMLElement, scroller = input.closest<HTMLElement>(".screen");
@@ -604,6 +612,7 @@ function applyHinge(deg: number, announce = true) {
   $("dock-fold").setAttribute("aria-expanded", String(open));
   if (announce && !open) $("btn-unfold").focus();
   $("btn-fold").setAttribute("aria-expanded", String(open));
+  syncOrientations();
   if (announce) setStatus(state === "open"
     ? `Hinge ${Math.round(hingeDeg)}° — Pie Duo open, Pie OS on the screens. Rotate it, it stays yours.`
     : state === "ajar"
@@ -798,7 +807,7 @@ window.addEventListener("pointermove", (e) => {
     if (p.scroller) p.scroller.scrollTop -= wasLocked ? stepY : e.clientY - p.startY;
   } else if (prefs.gestures.roomFlick) {
     orbitRoomBy?.(wasLocked ? stepX : e.clientX - p.startX, 0, 0);
-    showGesture("👀 Looking around the space");
+    showGesture("🧭 Looking around the space");
   }
 });
 const endPointer = (e: PointerEvent) => {
@@ -1075,18 +1084,33 @@ function syncCartridgeUi() {
   slot.classList.toggle("loaded", Boolean(loaded));
   if (loaded) slot.style.setProperty("--cart", loaded.color); else slot.style.removeProperty("--cart");
   slot.innerHTML = loaded
-    ? `<span class="slot-cart" lang="he">${loaded.letter}</span><span><strong>${loaded.icon} ${loaded.name} — in the slot</strong><small>${loaded.integration}</small></span>`
-    : `<span class="slot-cart">💎</span><span><strong>Cartridge slot empty</strong><small>Tap a clear cartridge below — it loads in 3D, nothing lost.</small></span>`;
+    ? `<span class="slot-cart" lang="he">${loaded.letter}</span><span><strong>${loaded.icon} ${loaded.name} — inside Pie Duo</strong><small>${loaded.integration}</small></span>`
+    : `<span class="slot-cart">💎</span><span><strong>Cartridge bay empty</strong><small>Tap a clear cartridge below — it slides inside the Pie Duo, nothing lost.</small></span>`;
   document.querySelectorAll<HTMLButtonElement>("#cart-shelf button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cart === prefs.cartLoaded)));
   $("cart-drawer").textContent = prefs.cartAdded.length
-    ? `✝ Added by cartridge: ${prefs.cartAdded.map((id) => cartridge(id)?.name).filter(Boolean).join(" · ")}`
-    : "✝ Added by cartridge: load one and its app joins here — progress always kept.";
+    ? `✝ Cartridges placed inside: ${prefs.cartAdded.map((id) => cartridge(id)?.name).filter(Boolean).join(" · ")}`
+    : "✝ Cartridges placed inside: load one and its app joins here — progress always kept.";
   $("cart-stamps").textContent = `🏆 Stamps ${prefs.cartStamps.length}/${FUN.stampsTotal} — ${FUN.plain}`;
   ($("btn-cart-open") as HTMLButtonElement).disabled = !loaded;
   ($("btn-cart-unload") as HTMLButtonElement).disabled = !loaded;
+  // v0.6 bay inside the Duo body: cartridge top peeks out.
+  const bay = document.getElementById("cart-bay"), bayCart = document.getElementById("bay-cart");
+  if (bay && bayCart) {
+    bay.dataset.phase = loaded ? "inside" : "empty";
+    bay.setAttribute("aria-label", cartBayLabel(prefs.cartLoaded));
+    bayCart.hidden = !loaded;
+    if (loaded) { bayCart.style.setProperty("--cart", loaded.color);
+      bayCart.innerHTML = `<span lang="he">${loaded.letter}</span> ${loaded.icon}`; }
+    const lbl = document.getElementById("bay-label");
+    if (lbl) lbl.textContent = loaded ? `${loaded.icon} ${loaded.name} inside Pie Duo — tap bay to open`
+      : "💎 Cartridge bay — place a cartridge inside Pie Duo";
+  }
+  device.dataset.cart = prefs.cartLoaded ?? "";
 }
+let cartBusyUntil = 0;
 function loadCartridge(id: string, announce = true) {
+  if (announce && performance.now() < cartBusyUntil) { setStatus("Cartridge sliding inside — one moment, nothing lost."); return; }
   const action = cartAction(prefs.cartLoaded, id);
   const cart = cartridge(id);
   if (!cart || action === "refuse") { setStatus("That cartridge is not in this space yet — nothing loaded, nothing lost."); return; }
@@ -1098,26 +1122,40 @@ function loadCartridge(id: string, announce = true) {
   if (newStamp) prefs.cartStamps.push(cart.id);
   save(); syncCartridgeUi();
   setCart3D?.(cart); paintCinemaCart?.(cart); paintMonitorCart?.(cart);
+  syncProfile(); checkAchievements();
   if (announce) {
+    cartBusyUntil = performance.now() + (action === "swap" ? 640 : 400);
+    // Bay animation: swap ejects old first, then new slides in.
+    const bay = document.getElementById("cart-bay");
+    const steps = cartBaySteps(action === "swap" ? "swap" : null, cart.id);
+    if (bay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      bay.dataset.phase = steps[0] ?? "inserting";
+      window.setTimeout(() => { bay.dataset.phase = "inserting"; }, action === "swap" ? 260 : 0);
+      window.setTimeout(() => { bay.dataset.phase = "inside"; }, action === "swap" ? 620 : 380);
+    }
     buzz([14, 35, 14, 35, 22]); chime(); sparkles();
-    setStatus(`${action === "swap" ? "Swapped" : "Loaded"} ${cart.icon} ${cart.name} ${cart.letter} — ${cart.integration}.${newStamp ? ` Stamp ${prefs.cartStamps.length}/${FUN.stampsTotal}!` : ""} Tap Open cartridge.`);
-    infoTitle.textContent = `${cart.icon} ${cart.name} — in the slot`;
-    infoBody.textContent = `${cart.plain}. ${cart.integration}. Digital cartridge here; physical is concept only, not made or sold.`;
-    infoExtra.innerHTML = "";
+    setStatus(`${action === "swap" ? "Swapped" : "Loaded"} ${cart.icon} ${cart.name} ${cart.letter} — ${cart.integration}.${newStamp ? ` Stamp ${prefs.cartStamps.length}/${FUN.stampsTotal}!` : ""} Tap the bay or Open cartridge.`);
+    showGesture(`💎 ${cart.name} inside Pie Duo`);
+    if (["home", "cartridges", "library"].includes(currentApp)) renderApp(currentApp);
   }
 }
 function unloadCartridge() {
   const loaded = cartridge(prefs.cartLoaded);
   if (!loaded) return;
   if (loaded.id === "music") stopMusic();
-  prefs.cartLoaded = null; save(); syncCartridgeUi();
+  const bay = document.getElementById("cart-bay");
+  if (bay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) bay.dataset.phase = "ejecting";
+  prefs.cartLoaded = null; save();
+  window.setTimeout(syncCartridgeUi, bay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 0);
   setCart3D?.(null); paintCinemaCart?.(null); paintMonitorCart?.(null);
-  buzz([18, 30, 10]);
-  setStatus(`Unloaded ${loaded.name} — back on the shelf, app and stamp kept. Nothing lost.`);
+  buzz([18, 30, 10]); syncProfile();
+  setStatus(`Ejected ${loaded.name} — back on the shelf, stamp kept. Nothing lost.`);
+  if (currentApp === loaded.door) openInfo("home");
+  else if (["cartridges", "library"].includes(currentApp)) renderApp(currentApp);
 }
 function openCartridge() {
   const cart = cartridge(prefs.cartLoaded);
-  if (!cart) { setStatus("Slot empty — tap a clear cartridge to load it first."); return; }
+  if (!cart) { setStatus("Cartridge bay empty — tap a clear cartridge to place it inside Pie Duo first."); return; }
   buzz(); chime(); sparkles();
   if (cart.id === "zen") { applyZen(true, false); applyView("zen"); }
   else if (cart.place === "cinema") applyView("cinema");
@@ -1130,11 +1168,22 @@ function openCartridge() {
 CARTRIDGES.forEach((c) => {
   const b = document.createElement("button"); b.type = "button";
   b.dataset.cart = c.id; b.style.setProperty("--cart", c.color);
-  b.setAttribute("aria-label", `Load ${c.name} cartridge — ${c.plain}`);
+  b.setAttribute("aria-label", `Place ${c.name} cartridge inside Pie Duo — ${c.plain}`);
   b.title = `${c.name} — ${c.plain}`;
   b.innerHTML = `<span class="cart-letter" lang="he">${c.letter}</span><small>${c.icon} ${c.name.replace(" Pie", "")}</small>`;
   b.addEventListener("click", () => loadCartridge(c.id));
   $("cart-shelf").append(b);
+});
+document.getElementById("cart-bay")?.addEventListener("click", () => {
+  if (prefs.cartLoaded) openCartridge();
+  else { openInfo("cartridges"); setStatus("Cartridge bay empty — tap a clear cartridge on the shelf and it slides inside Pie Duo."); }
+});
+/* Deck Space peek: Fill -> desk -> office -> cinema -> Zen -> Fill. */
+const SPACE_CYCLE: OfficeViewId[] = ["home", "desk", "office", "cinema", "zen"];
+document.getElementById("dock-space")?.addEventListener("click", () => {
+  const next = SPACE_CYCLE[(SPACE_CYCLE.indexOf(lookView) + 1) % SPACE_CYCLE.length];
+  applyView(next);
+  showGesture(next === "home" ? "🥧 Fill your screen" : `🌍 Space peek — ${next}`);
 });
 $("btn-cart-open").addEventListener("click", openCartridge);
 $("btn-cart-unload").addEventListener("click", unloadCartridge);
@@ -1175,7 +1224,9 @@ function applyView(id: OfficeViewId) {
   while (turn < -Math.PI) turn += Math.PI * 2;
   targetBaseYaw = baseYaw + turn;
   const widePose = device.dataset.layout === "wide";
+  const fillPose = device.dataset.layout === "fill";
   viewScale = id === "screen" || id === "home" ? 1
+    : fillPose ? (id === "office" || id === "cinema" ? 0.72 : 0.62)
     : widePose ? (id === "office" || id === "cinema" ? 0.92 : 0.88)
     : id === "desk" || id === "walls" || id === "zen" ? 0.68
     : id === "office" || id === "cinema" ? 0.8 : 1;
@@ -1266,7 +1317,7 @@ function applyScreenSize(id: string, announce = true) {
   device.dataset.screenSize = z.id;
   document.querySelectorAll<HTMLButtonElement>("#screen-sizes button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === z.id)));
-  syncLayoutPose();
+  syncLayoutPose(); syncOrientations();
   if (announce) { buzz(); showGesture(`🥧 Screens ${z.name}`); setStatus(`Pie Duo screens ${z.name} — ${z.plain}.${z.id === "wide" && currentApp !== "home" ? " Home shows the wide band." : ""}`); }
 }
 SCREEN_SIZES.forEach((z) => {
@@ -1275,6 +1326,33 @@ SCREEN_SIZES.forEach((z) => {
   b.setAttribute("aria-label", `Screen size ${z.name} — ${z.plain}`);
   b.addEventListener("click", () => applyScreenSize(z.id));
   $("screen-sizes").append(b);
+});
+/* v0.6 orientation utility: Fill Wide / Laptop / Book / Flat. */
+function syncOrientations() {
+  const cur = currentOrientation(hingeDeg, prefs.screenSize);
+  document.querySelectorAll<HTMLButtonElement>("#orientations button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.orientation === cur)));
+}
+function applyOrientation(id: string) {
+  const o = ORIENTATIONS.find((x) => x.id === id) ?? ORIENTATIONS[0];
+  if (flipped) setFlipped(false, false);
+  laptopPose = o.id === "laptop";
+  applyScreenSize(o.screenSize, false);
+  applyHinge(o.hingeDeg, false);
+  laptopPose = o.id === "laptop";
+  applyRotate(prefs.deviceYaw, o.pitch, false);
+  viewScale = 1; applyDeviceScale();
+  syncLayoutPose(); syncOrientations(); setCustomize(false);
+  buzz([10, 30, 10]); chime();
+  showGesture(`🥧 ${o.name} orientation`);
+  setStatus(`${o.name} orientation — ${o.plain}. Both Pie OS screens live, one unity.`);
+}
+ORIENTATIONS.forEach((o) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = `🧭 ${o.name}`;
+  b.dataset.orientation = o.id; b.title = o.plain;
+  b.setAttribute("aria-label", `Orientation ${o.name} — ${o.plain}`);
+  b.addEventListener("click", () => applyOrientation(o.id));
+  $("orientations").append(b);
 });
 function applyIdleStyle(id: string, announce = true) {
   const m = idleStyle(id); prefs.idleStyle = m.id; save();
@@ -1306,7 +1384,9 @@ function idleTick(now: number) {
   const busy = document.hidden || !customizeEl.hidden || !closedEl.hidden || flipped || laptopPose
     || device.classList.contains("gesturing") || device.classList.contains("spinning")
     || now - lastTouchAt < 2600;
-  const pose = busy ? idlePose(0, "still", true) : idlePose(now, prefs.idleStyle, reduced);
+  const rawPose = busy ? idlePose(0, "still", true) : idlePose(now, prefs.idleStyle, reduced);
+  // Fill edge-to-edge: glow breathes, device never drifts off-screen.
+  const pose = prefs.screenSize === "fill" && !laptopPose ? { ...rawPose, y: 0, yaw: 0, pitch: 0 } : rawPose;
   device.classList.toggle("idle-on", !busy && prefs.idleStyle !== "still" && !reduced);
   const r = document.documentElement.style;
   r.setProperty("--idle-y", `${pose.y}px`);
@@ -1605,7 +1685,7 @@ try {
       g.fillStyle = "rgba(4,16,44,.88)"; g.fillRect(112, 452, 800, 92);
       g.strokeStyle = cart.color; g.lineWidth = 6; g.strokeRect(112, 452, 800, 92);
       g.fillStyle = cart.color; g.font = "900 54px system-ui,sans-serif";
-      g.fillText(`${cart.letter}  ${cart.name} — in the slot`, 512, 514);
+      g.fillText(`${cart.letter}  ${cart.name} — inside Pie Duo`, 512, 514);
     }
   };
   paintCinema(cartridge(prefs.cartLoaded));
@@ -1941,7 +2021,7 @@ try {
     if (!dragging || e.pointerId !== dragId || twoFinger) return;
     const now = performance.now(), dt = Math.max(1, now - lastT);
     velX = (e.clientX - lastX) / dt; lastT = now;
-    if (prefs.gestures.roomFlick) { orbitRoomBy?.(e.clientX - lastX, e.clientY - lastY, 0); if (Math.abs(e.clientX - downX) > 18) showGesture("👀 Looking around the space"); }
+    if (prefs.gestures.roomFlick) { orbitRoomBy?.(e.clientX - lastX, e.clientY - lastY, 0); if (Math.abs(e.clientX - downX) > 18) showGesture("🧭 Looking around the space"); }
     lastX = e.clientX; lastY = e.clientY;
   });
   stage.addEventListener("pointerup", (e) => {
@@ -2052,4 +2132,4 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v0.5.1 ✝️ Wide screens like the reference, clean smooth flip, laptop mode in Customize — gold dock on the deck. Every tile opens a real app, taller so taps stay real. Turn phone sideways for widest screens. Be a light. Be saved.");
+  : "Pie Duo v0.6 ✝️ Wide screens fill your screen, Pie OS fixed on both screens, cartridges slide inside the Pie Duo bay at the top. Orientation options in Customize: Fill Wide, Laptop, Book, Flat. Be a light. Be saved.");

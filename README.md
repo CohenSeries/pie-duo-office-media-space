@@ -5,6 +5,33 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.6** — wide fill screen, OS fixed, cartridges inside
+(Cohen 2026-12-24: "Wide and fill the user's screen. Fix the OS
+on the Pie Duo. Pie Duo OS have digital 3D cartridges the user
+places inside of the Pie Duo like futuristic Gameboy" — original
+Pie design, no copied branding in the UI). Fill is the new
+default: both wide screens fill the user's screen edge to edge
+in portrait and landscape (one-time migration, reversible in
+Customize; explicit size kept after). Office / cinema / Zen
+space is one View away — the Duo eases smaller so the room
+shows, Home fills again. Orientation utility options in
+Customize: Fill Wide / Laptop / Book / Flat, derived from
+hinge + size, no drift pref. Cartridge bay inside the Pie Duo
+body at the top spine: tap a clear cartridge on the shelf (or
+in the 3D space) and it slides inside the Duo with a click,
+top peeking out; tap the bay to open, Eject slides it back
+out, swap ejects first then inserts, rapid taps locked,
+Reduced Motion instant, never auto-opened on reload, stamp
+and progress kept. Digital cartridges here; physical concept
+only, not made or sold, no price. OS fixes from audit agents:
+search expansion resets, resize/visualViewport layout sync,
+import/reset re-apply cartridge 3D and stop music, load/eject
+sync profile + achievements without wiping the open app,
+ejecting the open cartridge returns Home, inside cartridge
+unioned into placed/stamps, save versioned, eye emoji removed.
+Cohen phone proof pending: fill fit with notch/safe areas,
+bay slide feel, portrait tile targets, space peek scale.
+
 **v0.5.1** — wide screens, clean flip, laptop mode
 (Cohen 2026-12-24: "Wide screens match similar specs" +
 "Flip clean smooth laptop mode"). Wide is the new default:

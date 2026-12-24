@@ -435,3 +435,64 @@ body.zen-calm #device{transition:width .8s cubic-bezier(.22,.61,.21,1),height .8
   #device[data-layout="wide"] .tiles strong{font-size:.68rem;line-height:1.05;overflow-wrap:anywhere}
   #device[data-layout="wide"] .menu button{min-width:0;overflow:hidden}
 }
+
+/* v0.6 wide fill the user's screen + fix OS + cartridges inside
+   Pie Duo (Cohen 2026-12-24). Fill edge-to-edge both orientations;
+   bay in the Duo body top spine, cartridge slides inside. */
+#device[data-screen-size="fill"]{width:100vw;height:100dvh;top:50%;padding:6px 6px 4px;border-radius:20px}
+#device[data-layout="fill"] #duo-body{flex:1 1 auto;min-height:0}
+#device[data-layout="fill"] #hinge{flex-basis:12px}
+#device[data-layout="fill"] #hinge::after{inset:0 -16px}
+#device[data-layout="fill"] .screen{padding:10px;padding-bottom:14px}
+#device[data-layout="fill"] .screen-left{padding-right:18px}
+#device[data-layout="fill"] .screen-right{padding-left:18px}
+#device[data-layout="fill"] #pedestal{display:none}
+#device[data-layout="fill"] #customize{inset:44px 6px 64px}
+#cart-bay{flex:0 0 38px;position:relative;display:flex;align-items:center;gap:10px;width:100%;
+  margin:0 0 5px;padding:3px 12px;border-radius:14px;border:2px solid rgba(255,233,168,.75);
+  background:linear-gradient(180deg,rgba(255,243,196,.28),rgba(10,25,55,.72));overflow:hidden;text-align:left}
+.bay-mouth{flex:0 0 92px;height:26px;border-radius:8px;background:rgba(2,8,24,.92);
+  border:2px inset rgba(255,233,168,.8);display:grid;place-items:end center;overflow:hidden}
+.bay-cart{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:7px 7px 3px 3px;
+  font-weight:900;color:#10233f;background:linear-gradient(180deg,#fff8e6,var(--cart,#f2c94c));
+  box-shadow:0 0 16px var(--cart,#f2c94c);transform:translateY(3px);transition:transform .38s cubic-bezier(.22,.61,.21,1)}
+.bay-cart[hidden]{display:none}
+#cart-bay[data-phase="inserting"] .bay-cart{animation:bay-insert .38s cubic-bezier(.22,.61,.21,1)}
+#cart-bay[data-phase="ejecting"] .bay-cart{transform:translateY(-22px)}
+#cart-bay[data-phase="inside"]{border-color:var(--accent);box-shadow:inset 0 0 18px rgba(242,201,76,.35)}
+@keyframes bay-insert{0%{transform:translateY(-24px)}70%{transform:translateY(6px)}100%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.bay-cart{transition:none}#cart-bay[data-phase="inserting"] .bay-cart{animation:none}}
+.bay-label{flex:1;min-width:0;font-weight:900;font-size:.86rem;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bay-eject{font-size:1rem;opacity:.85}
+#orientations button{min-height:44px;font-weight:800}
+/* Fill portrait OS: menu/tiles readable, real tap targets. */
+@media (max-width:640px) and (orientation:portrait){
+  #device[data-layout="fill"] .menu{grid-template-columns:1fr 1fr}
+  #device[data-layout="fill"] .menu button{min-height:52px}
+  #device[data-layout="fill"] .tiles{grid-template-columns:repeat(2,1fr)}
+  #device[data-layout="fill"] .tiles button{min-height:64px}
+  #device[data-layout="fill"] .cart-shelf{grid-template-columns:repeat(3,1fr)}
+  .bay-mouth{flex-basis:74px}.bay-label{font-size:.78rem}
+}
+@media (orientation:landscape){
+  #device[data-layout="fill"] .menu{grid-template-columns:1fr 1fr}
+  #device[data-layout="fill"] .tiles{grid-template-columns:repeat(4,1fr)}
+  #device[data-layout="fill"] .cart-shelf{grid-template-columns:repeat(5,1fr)}
+  #device[data-layout="fill"] .hero{min-height:84px}
+}
+@media (max-height:500px){
+  #device[data-screen-size="fill"]{height:100dvh;top:50%}
+  #cart-bay{flex-basis:34px}
+}
+/* v0.6 audit-applied: safe-area fill, bay above closed/flip,
+   deck Space peek, Customize one screen + live preview wide. */
+#device[data-screen-size="fill"]{
+  width:calc(100dvw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+  height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#cart-bay{z-index:7}
+#dock-space{min-height:48px;padding:.55rem .7rem;border-radius:999px;border:2.5px solid #fff3c4;
+  background:linear-gradient(180deg,#3a2f6e,#141c3f);color:#ffe9a8;font-weight:900;font-size:.9rem;white-space:nowrap}
+@media (max-width:640px){#dock-space{padding:.5rem .45rem;font-size:.8rem}}
+@media (min-width:641px){
+  #device[data-layout="fill"] #customize{inset:48px 50.5% 66px 8px}
+}

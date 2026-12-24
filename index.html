@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
-<link rel="stylesheet" href="./styles.css?v=051">
+<link rel="stylesheet" href="./styles.css?v=060">
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
 <div id="stage" role="img" aria-label="Pie Duo office and cinema space — office one side, giant cinema other side, drag the room to look around"></div>
 
 <main id="device" aria-label="Pie Duo — Pie OS live on both screens">
+  <button type="button" id="cart-bay" aria-label="Cartridge bay inside Pie Duo — empty. Tap a clear cartridge on the shelf to place it inside.">
+    <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart" hidden></span></span>
+    <span class="bay-label" id="bay-label">💎 Cartridge bay — place a cartridge inside Pie Duo</span>
+    <span class="bay-eject" id="bay-eject" aria-hidden="true">⏏</span>
+  </button>
   <div id="duo-body">
   <section class="screen screen-left" aria-label="Left screen — menu, clock, office and media">
     <header class="brand">
@@ -56,7 +61,7 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v0.5.1 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v0.6 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -75,12 +80,12 @@
       <div id="info-extra"></div>
     </div>
     <div class="panel cart-panel">
-      <h2>💎 Digital 3D cartridges</h2>
+      <h2>💎 Cartridges — place inside Pie Duo</h2>
       <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
-      <div class="cart-shelf" id="cart-shelf" role="group" aria-label="Cartridge shelf — tap a clear cartridge to load it into the slot"></div>
+      <div class="cart-shelf" id="cart-shelf" role="group" aria-label="Cartridge shelf — tap a clear cartridge to place it inside the Pie Duo"></div>
       <div class="cart-actions">
         <button type="button" id="btn-cart-open">▶ Open cartridge</button>
-        <button type="button" id="btn-cart-unload">⏏ Unload</button>
+        <button type="button" id="btn-cart-unload">⏏ Eject</button>
       </div>
       <p class="cart-drawer" id="cart-drawer"></p>
       <p class="cart-stamps" id="cart-stamps"></p>
@@ -112,6 +117,7 @@
     <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
+    <button type="button" id="dock-space" aria-label="Space — peek at office, cinema and Zen around Pie Duo, tap again to fill screen">🌍 Space</button>
     <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
   </div>
   </div>
@@ -122,8 +128,9 @@
       <span>Views</span><div id="views"></div>
     </div>
     <div class="cust-group" role="group" aria-label="Screen size and idle">
-      <span>Wide screens · 3D idle</span>
-      <div id="screen-sizes" role="group" aria-label="Pie Duo screen size — Wide similar to reference, Cozy Large Max taller"></div>
+      <span>Fill your screen · orientation · idle</span>
+      <div id="screen-sizes" role="group" aria-label="Pie Duo screen size — Fill fills your screen, Wide reference band, Cozy Large Max taller"></div>
+      <div id="orientations" role="group" aria-label="Orientation options for utility — Fill Wide, Laptop, Book, Flat"></div>
       <div id="idle-styles" role="group" aria-label="Pie Duo idle style"></div>
       <p class="wall-note">Idle is gentle when untouched and stops the moment you touch. Still under Reduced Motion. Your shell colour lights the idle glow.</p>
     </div>
@@ -189,6 +196,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=051"></script>
+<script type="module" src="./dist/app.js?v=060"></script>
 </body>
 </html>
