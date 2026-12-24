@@ -5,6 +5,28 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.7** — book cartridge, digital 3D book, Storehouse first
+(Cohen 2026-12-24: "Cartridge for books it reads like a digital
+3D book on the Pie Duo. Games, learning, community, gallery, ect.
+- place it in store house first. Make everything perfect smooth
+and easy and glass and Cohen Series 😍"). Book Pie — Samekh ס,
+sefer book/scroll — is placed in the Storehouse first as the
+featured glass enquiry card (enquiries only, no price, no fake
+checkout; digital here, physical concept only not made or sold),
+then the clear cartridge slides inside the Pie Duo bay like
+every cartridge (eleventh stamp) and opens a glass digital 3D
+book: two pages side by side, never stacked, smooth leaf page
+turn (still under Reduced Motion), contents shelf for Learning,
+Games, Community, Gallery, Bible study and Storehouse books,
+bookmarks and reading place kept on this device, bigger-text
+choice, First Pages achievement. Original Cohen Series pages;
+the Bible book is study references/themes only, no verse text
+generated, full interlinear reader in Pie Duo. Glass/smooth:
+transform/opacity page turn, no heavy blur on pages. Audit
+agents vetted book/Storehouse design and state/QA; findings
+applied. Cohen phone proof pending: page-turn feel, two-page
+readability in portrait Fill, Storehouse featured card fit.
+
 **v0.6** — wide fill screen, OS fixed, cartridges inside
 (Cohen 2026-12-24: "Wide and fill the user's screen. Fix the OS
 on the Pie Duo. Pie Duo OS have digital 3D cartridges the user

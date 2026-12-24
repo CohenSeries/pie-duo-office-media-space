@@ -5,9 +5,9 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, avatar, clampHinge, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, avatar, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
 
@@ -114,7 +114,8 @@ const INFO: Record<string, [string, string]> = {
   cartridges: ["💎 Cartridges — inside Pie Duo", "Tap a clear cartridge on the shelf and it slides inside the Pie Duo bay at the top, futuristic handheld style. Screens, cinema wall, monitor and room light all answer. Tap the bay to open, Eject slides it back out. Physical cartridges are a concept only, not made or sold, no price."],
   learn: ["🎓 Academy — Hebrew Learning", "Ren quizzes you: say the answer out loud, then Ren teaches it. 22 letters, living allies — sound, meaning, number, one word."],
   bible: ["📖 Bible — Study Reader", "Opened and studied, never a weapon. References and study themes here with your journal on this device; the full interlinear KJV reader lives in Pie Duo. No verse text is generated here."],
-  store: ["🛒 Store — Storehouse", "Real designs, honest labels, enquiries only — no fake checkout, no invented prices, no payment taken here."],
+  store: ["🛒 Store — Storehouse", "Book Cartridge placed here first. Real designs, honest labels, enquiries only — no fake checkout, no invented prices, no payment taken here."],
+  books: ["📚 3D Books — Book Cartridge", "A digital 3D book on the Pie Duo: two glass pages side by side, smooth page turn. Games, learning, community, gallery, Bible study and Storehouse books. Placed in Storehouse first; digital here, physical concept only."],
   community: ["👥 Community — Pass and Play", "Same-device pass and play and AI helpers consulted at Cohen's direction. No chat yet, no accounts, nothing faked."],
   achievements: ["🏆 Achievements", "Stamps and trophies earned by real play here. Pure Shekels are in-game only, never real money."],
   library: ["💎 Library", "Your digital cartridges, favourite apps, recents and quick resume — on this device."],
@@ -127,7 +128,7 @@ const INFO: Record<string, [string, string]> = {
 };
 function progress(): ProgressState {
   return { cartStamps: prefs.cartStamps, quizRight: prefs.quizRight, quizBest: prefs.quizBest,
-    duelWins: prefs.duelWins, gemsSeen: prefs.gemsSeen, bibleMarks: prefs.bibleMarks, zenCalm: prefs.zenCalm };
+    duelWins: prefs.duelWins, gemsSeen: prefs.gemsSeen, bibleMarks: prefs.bibleMarks, zenCalm: prefs.zenCalm, bookTurns: prefs.bookTurns };
 }
 function notice(text: string) {
   prefs.notices = pushNotice(prefs.notices, text); save(); showGesture(text);
@@ -162,7 +163,7 @@ let currentApp = "home";
 let communityScore: [number, number] = [0, 0];
 let quizIdx = 0, quizStreak = 0, quizSeed = 1;
 let duelHand: LetterInfo[] = [], duelScore = [0, 0], duelRound = 0, duelBusy = false, duelLast = "";
-let movieTimer = 0, panelPlaying = ""; // app id auto-playing panels, survives re-render
+let movieTimer = 0, panelPlaying = "", bookBusyUntil = 0; // app id auto-playing panels, survives re-render
 const rnd = (n: number) => Math.floor(Math.random() * n);
 function drawHand(): LetterInfo[] {
   const pool = [...LETTERS]; const hand: LetterInfo[] = [];
@@ -171,6 +172,8 @@ function drawHand(): LetterInfo[] {
 }
 function renderApp(id: string) {
   currentApp = id;
+  document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
+  if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
   const extra = infoExtra;
   const focusLabel = extra.contains(document.activeElement) ? (document.activeElement as HTMLElement).textContent : null;
   extra.innerHTML = "";
@@ -306,19 +309,149 @@ function renderApp(id: string) {
   if (id === "achievements") {
     const earned = earnedAchievements(progress());
     ACHIEVEMENTS.forEach((a) => extra.append(mkP(`${earned.includes(a.id) ? a.icon : "🔒"} ${a.name} — ${a.plain}${earned.includes(a.id) ? " ✓" : ""}`, earned.includes(a.id) ? "ach-on" : "ach-off")));
-    extra.append(mkP(`Cartridge stamps ${prefs.cartStamps.length}/10 · Quiz right ${prefs.quizRight} · Duel wins ${prefs.duelWins}/${prefs.duelPlayed} · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
+    extra.append(mkP(`Cartridge stamps ${prefs.cartStamps.length}/${FUN.stampsTotal} · Quiz right ${prefs.quizRight} · Duel wins ${prefs.duelWins}/${prefs.duelPlayed} · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
   }
   if (id === "library" || id === "cartridges") {
-    extra.append(mkP(`Inside Pie Duo: ${cartridge(prefs.cartLoaded)?.name ?? "empty"} · Cartridges placed inside: ${prefs.cartAdded.length} · Stamps ${prefs.cartStamps.length}/10`));
+    extra.append(mkP(`Inside Pie Duo: ${cartridge(prefs.cartLoaded)?.name ?? "empty"} · Cartridges placed inside: ${prefs.cartAdded.length} · Stamps ${prefs.cartStamps.length}/${FUN.stampsTotal}`));
     if (prefs.cartLoaded) extra.append(appRow(mkBtn("▶ Open cartridge inside", () => openCartridge()), mkBtn("⏏ Eject", () => { unloadCartridge(); renderApp(currentApp); })));
     extra.append(appRow(...CARTRIDGES.map((c) => mkBtn(`${c.icon} ${c.name}`, () => loadCartridge(c.id)))));
+    { const bk = bookById(prefs.bookId);
+      extra.append(appRow(mkBtn(`📚 Continue reading — ${bk.title} · ${bookProgress(bk, prefs.bookSpread)}%`, () => openInfo("books")))); }
     extra.append(mkP("Favourite apps — tap ★ to keep near:"));
-    extra.append(appRow(...APPS.filter((a) => ["game", "learn", "bible", "movies", "music", "gallery"].includes(a.id))
+    extra.append(appRow(...APPS.filter((a) => ["game", "learn", "bible", "books", "movies", "music", "gallery"].includes(a.id))
       .map((a) => mkBtn(`${prefs.favourites.includes(a.id) ? "★" : "☆"} ${a.label}`, () => { prefs.favourites = toggleId(prefs.favourites, a.id); save(); renderApp(currentApp); }))));
     if (prefs.favourites.length) extra.append(appRow(...prefs.favourites.map((f) => mkBtn(`▶ ${appInfo(f).label}`, () => openInfo(f)))));
   }
+
+  if (id === "books") {
+    // v0.7 digital 3D book: glass spread, two pages side by side
+    // (never stacked), smooth leaf turn, place + bookmarks kept.
+    const book = bookById(prefs.bookId);
+    prefs.bookSpread = clampSpread(prefs.bookSpread, book);
+    const [left, right] = bookSpread(book, prefs.bookSpread);
+    const spreads = bookSpreadCount(book);
+    const markKey = bookMarkKey(book.id, prefs.bookSpread);
+    const marked = prefs.bookMarks.includes(markKey);
+    extra.append(mkP(`${book.icon} ${book.title} — ${book.category}. ${book.plain}`, "teach"));
+    const shelf = document.createElement("div"); shelf.className = "book-shelf";
+    shelf.setAttribute("role", "group"); shelf.setAttribute("aria-label", "Book shelf — games, learning, community, gallery, Bible study, Storehouse");
+    BOOKS.forEach((b) => {
+      const btn = mkBtn(`${b.icon} ${b.title}`, () => {
+        if (b.id === prefs.bookId) { setStatus(`📚 ${b.title} is open — your place is kept.`); return; }
+        prefs.bookPlaces[prefs.bookId] = prefs.bookSpread;
+        prefs.bookId = b.id; prefs.bookSpread = clampSpread(prefs.bookPlaces[b.id] ?? 0, b); save(); buzz(); renderApp("books");
+        setStatus(`📚 ${b.title} — ${b.category}. Two glass pages side by side, tap Next page to turn.`);
+      }, "book-spine");
+      btn.style.setProperty("--book", b.color);
+      btn.setAttribute("aria-pressed", String(b.id === book.id));
+      btn.setAttribute("aria-label", `${b.title} — ${b.category}. ${b.plain}`);
+      shelf.append(btn);
+    });
+    extra.append(shelf);
+    const spreadEl = document.createElement("div");
+    spreadEl.className = `book-3d${prefs.bookLargeText ? " book-large" : ""}`;
+    spreadEl.style.setProperty("--book", book.color);
+    spreadEl.setAttribute("role", "group");
+    spreadEl.setAttribute("aria-label", `${book.title}, pages ${prefs.bookSpread * 2 + 1} and ${prefs.bookSpread * 2 + 2} of ${book.pages.length}, side by side`);
+    const pageEl = (pg: typeof left, side: string, n: number) => {
+      const d = document.createElement("article"); d.className = `book-page book-page-${side}`;
+      const ic = document.createElement("span"); ic.className = "book-page-icon"; ic.textContent = pg.icon; ic.setAttribute("aria-hidden", "true");
+      const h = document.createElement("h3"); h.textContent = pg.heading;
+      const body = document.createElement("p"); body.textContent = pg.body;
+      const num = document.createElement("small"); num.className = "book-page-num"; num.textContent = `Page ${n}`;
+      d.append(ic, h, body, num); return d;
+    };
+    const leaf = document.createElement("span"); leaf.className = "book-leaf"; leaf.setAttribute("aria-hidden", "true");
+    // Two wide screens side by side: left page on the LEFT screen,
+    // right page on the RIGHT screen, gold hinge is the spine.
+    // Never both pages squeezed into one screen, never stacked.
+    spreadEl.append(leaf, pageEl(right, "right", prefs.bookSpread * 2 + 2));
+    extra.append(spreadEl);
+    const host = document.getElementById("book-left");
+    if (host) {
+      host.hidden = false; host.innerHTML = "";
+      host.style.setProperty("--book", book.color);
+      host.className = prefs.bookLargeText ? "book-large" : "";
+      const head = mkP(`${book.icon} ${book.title} — ${book.category} · left page`, "book-left-head");
+      host.append(head, pageEl(left, "left", prefs.bookSpread * 2 + 1),
+        mkP("Be a light. Be saved. ✝", "book-left-foot"));
+    }
+    const turn = (dir: 1 | -1) => {
+      if (performance.now() < bookBusyUntil) return; // leaf turning — one page at a time
+      const next = turnSpread(book, prefs.bookSpread, dir);
+      if (next === prefs.bookSpread) {
+        setStatus(dir > 0 ? "📚 Last pages — pick another book above, or turn back." : "📚 First pages — the book opens here.");
+        buzz(); return;
+      }
+      prefs.bookSpread = next; prefs.bookPlaces[book.id] = next; prefs.bookTurns++;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) bookBusyUntil = performance.now() + 520;
+      save(); checkAchievements(); buzz([8, 24, 8]); chime();
+      renderApp("books");
+      const el = infoExtra.querySelector<HTMLElement>(".book-3d");
+      if (el && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.classList.add(dir > 0 ? "turn-next" : "turn-prev");
+        window.setTimeout(() => el.classList.remove("turn-next", "turn-prev"), 520);
+      }
+      setStatus(`📚 ${book.title} — pages ${next * 2 + 1}–${next * 2 + 2}, ${bookProgress(book, next)}% through. Place kept on this device.`);
+    };
+    extra.append(mkP(`Spread ${prefs.bookSpread + 1} of ${spreads} · ${bookProgress(book, prefs.bookSpread)}% · ${marked ? "🔖 Bookmarked" : "Tap Bookmark to keep this place"}`));
+    extra.append(appRow(
+      mkBtn("◀ Prev page", () => turn(-1)),
+      mkBtn(marked ? "🔖 Bookmarked" : "🔖 Bookmark", () => {
+        prefs.bookMarks = marked ? prefs.bookMarks.filter((x) => x !== markKey) : [...prefs.bookMarks, markKey];
+        save(); renderApp("books");
+      }),
+      mkBtn("Next page ▶", () => turn(1))));
+    extra.append(appRow(
+      mkBtn(prefs.bookLargeText ? "Aa Bigger text ✓" : "Aa Bigger text", () => {
+        prefs.bookLargeText = !prefs.bookLargeText; save(); renderApp("books");
+      }),
+      mkBtn(prefs.cartLoaded === "book" ? "📚 Book Pie inside ✓" : "💎 Place Book Pie inside", () => loadCartridge("book")),
+      mkBtn("🛒 Storehouse first", () => openInfo("store"))));
+    if (prefs.bookMarks.length) {
+      extra.append(mkP("Your bookmarks — tap to return:"));
+      extra.append(appRow(...prefs.bookMarks.map((key) => {
+        const [bid, at] = key.split(":"); const b = bookById(bid);
+        return mkBtn(`🔖 ${b.title} · pages ${Number(at) * 2 + 1}–${Number(at) * 2 + 2}`, () => {
+          prefs.bookPlaces[prefs.bookId] = prefs.bookSpread;
+          prefs.bookId = b.id; prefs.bookSpread = clampSpread(Number(at), b); prefs.bookPlaces[b.id] = prefs.bookSpread; save(); renderApp("books");
+        });
+      })));
+    }
+  }
   if (id === "store") {
-    STORE_ITEMS.forEach((item) => {
+    // v0.7: Book Cartridge placed in Storehouse FIRST — featured
+    // glass card, enquiry honest, then place it inside Pie Duo.
+    const featured = document.createElement("div"); featured.className = "store-featured";
+    featured.append(mkP("📚 Placed here first — Book Cartridge · Digital 3D Book ס", "teach"),
+      mkP("Clear Samekh cartridge with a glass 3D book inside: games, learning, community, gallery, Bible study and Storehouse pages, two pages side by side. Digital here; physical concept only, not made or sold. Enquiry only, no price."));
+    featured.append(mkP("Enquiry does not unlock anything — the digital book reads here now. Physical cartridge is a concept only, awaiting confirmation, no payment."));
+    const chips = document.createElement("div"); chips.className = "book-shelf";
+    chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Book categories — tap to open that book");
+    BOOKS.forEach((b) => {
+      const chip = mkBtn(`${b.icon} ${b.category}`, () => {
+        if (performance.now() < cartBusyUntil) { setStatus("Cartridge sliding inside — one moment, nothing lost."); return; }
+        prefs.bookPlaces[prefs.bookId] = prefs.bookSpread;
+        prefs.bookId = b.id; prefs.bookSpread = clampSpread(prefs.bookPlaces[b.id] ?? 0, b); save();
+        if (prefs.cartLoaded !== "book") loadCartridge("book");
+        openInfo("books");
+      }, "book-spine");
+      chip.style.setProperty("--book", b.color);
+      chips.append(chip);
+    });
+    featured.append(chips);
+    featured.append(appRow(
+      mkBtn(prefs.cartLoaded === "book" ? "📚 Book Pie inside ✓ — open book" : "💎 Place inside Pie Duo", () => {
+        if (performance.now() < cartBusyUntil) { setStatus("Cartridge sliding inside — one moment, nothing lost."); return; }
+        if (prefs.cartLoaded !== "book") loadCartridge("book");
+        openInfo("books"); // easy: placed from Storehouse, book opens
+      }),
+      mkBtn("📖 Open 3D book", () => openInfo("books")),
+      mkBtn(prefs.enquiry.includes(STORE_ITEMS[0].name) ? "✓ In enquiry — tap to remove" : "Add to enquiry", () => {
+        prefs.enquiry = toggleId(prefs.enquiry, STORE_ITEMS[0].name); save(); renderApp("store");
+      })));
+    extra.append(featured);
+    STORE_ITEMS.slice(1).forEach((item) => { // book item is the featured card above
       const inBasket = prefs.enquiry.includes(item.name);
       extra.append(mkP(`${item.name} — ${item.plain}`),
         mkBtn(inBasket ? "✓ In enquiry — tap to remove" : "Add to enquiry", () => { prefs.enquiry = toggleId(prefs.enquiry, item.name); save(); renderApp("store"); }));
@@ -403,8 +536,9 @@ applyGlass(prefs.glass); applyShell(prefs.shell);
     mkBtn("Zen off", () => applyZen(false))));
   if (id === "walls") extra.append(appRow(mkBtn("🧱 Pick other walls", () => setCustomize(true)),
     mkBtn("🧱 Look at other walls", () => applyView("walls"))));
-  if (focusLabel) [...extra.querySelectorAll<HTMLButtonElement>("button")]
-    .find((b) => b.textContent === focusLabel && !b.disabled)?.focus(); // focus never drops to body
+  if (focusLabel) { const norm = (t: string | null) => (t ?? "").replace(" ✓", "").replace("Bookmarked", "Bookmark");
+    [...extra.querySelectorAll<HTMLButtonElement>("button")]
+      .find((b) => norm(b.textContent) === norm(focusLabel) && !b.disabled)?.focus(); } // focus never drops to body
 }
 let controllerStatus = "No controller connected — connect a gamepad, or use touch and keyboard. D-pad moves, A opens, B back, LB/RB move focus, Start Settings.";
 function openInfo(id: string) {
@@ -425,7 +559,9 @@ function openInfo(id: string) {
   if (app.id === "home") document.querySelectorAll<HTMLElement>(".screen")
     .forEach((s) => s.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   const panel = document.getElementById("info-panel"), scroller = panel?.closest<HTMLElement>(".screen");
-  if (app.id !== "home" && panel && scroller) scroller.scrollTo({ top: Math.max(0, panel.offsetTop - 12),
+  if (app.id === "books") document.querySelectorAll<HTMLElement>(".screen")
+    .forEach((sc) => sc.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  else if (app.id !== "home" && panel && scroller) scroller.scrollTo({ top: Math.max(0, panel.offsetTop - 12),
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   chime(); buzz();
 }
@@ -1136,7 +1272,7 @@ function loadCartridge(id: string, announce = true) {
     buzz([14, 35, 14, 35, 22]); chime(); sparkles();
     setStatus(`${action === "swap" ? "Swapped" : "Loaded"} ${cart.icon} ${cart.name} ${cart.letter} — ${cart.integration}.${newStamp ? ` Stamp ${prefs.cartStamps.length}/${FUN.stampsTotal}!` : ""} Tap the bay or Open cartridge.`);
     showGesture(`💎 ${cart.name} inside Pie Duo`);
-    if (["home", "cartridges", "library"].includes(currentApp)) renderApp(currentApp);
+    if (["home", "cartridges", "library", "books", "store"].includes(currentApp)) renderApp(currentApp);
   }
 }
 function unloadCartridge() {
@@ -1157,7 +1293,8 @@ function openCartridge() {
   const cart = cartridge(prefs.cartLoaded);
   if (!cart) { setStatus("Cartridge bay empty — tap a clear cartridge to place it inside Pie Duo first."); return; }
   buzz(); chime(); sparkles();
-  if (cart.id === "zen") { applyZen(true, false); applyView("zen"); }
+  if (cart.id === "book") applyView("home"); // reading fills the screens, never shrunk
+  else if (cart.id === "zen") { applyZen(true, false); applyView("zen"); }
   else if (cart.place === "cinema") applyView("cinema");
   else if (cart.place === "office") applyView("office");
   else if (cart.place === "walls") applyView("walls");
@@ -1834,7 +1971,7 @@ try {
     const panel = box(1.1, 6.4, 0.09, mat); panel.rotation.y = x < 0 ? 0.3 : -0.3; add(panel, x, 1.2, -3.4);
   });
 
-  // Actual digital 3D cartridges: clear shelf of all ten on the
+  // Actual digital 3D cartridges: clear shelf of all eleven on the
   // office desk (tap one in the space to load it) + a glowing slot
   // pedestal centre-front where the loaded cartridge rises.
   const shellC = shellColor(prefs.shell);
@@ -1849,17 +1986,17 @@ try {
     g.fillText(cart.name.replace(" Pie", ""), 64, 163);
   });
   const shelfGroup = new THREE.Group(); room.add(shelfGroup);
-  const shelfRail = box(5.9, 0.12, 0.55, gold); shelfRail.position.set(0, -3.98, 4.6); shelfGroup.add(shelfRail);
+  const shelfRail = box(6.5, 0.12, 0.55, gold); shelfRail.position.set(0, -3.98, 4.6); shelfGroup.add(shelfRail);
   CARTRIDGES.forEach((cart, i) => {
-    const x = -2.52 + i * 0.56;
+    const x = -2.8 + i * 0.56; // eleven clear cartridges, Book Pie first
     const grp = new THREE.Group(); grp.position.set(x, -3.52, 4.6); grp.rotation.y = 0.04; shelfGroup.add(grp);
-    const body = box(0.46, 0.78, 0.09, shellMatRef!); body.userData.cartId = cart.id; grp.add(body);
+    const body = box(0.42, 0.78, 0.09, shellMatRef!); body.userData.cartId = cart.id; grp.add(body);
     const faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.72),
       new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false }));
     faceMesh.position.z = 0.055; faceMesh.userData.cartId = cart.id; grp.add(faceMesh);
     // Phone-size invisible hit proxy: a clear cartridge is a small
     // target; fingers need the whole shelf slot to count as a tap.
-    const hitProxy = box(0.56, 1.05, 0.34,
+    const hitProxy = box(0.48, 1.05, 0.34,
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     hitProxy.userData.cartId = cart.id; grp.add(hitProxy);
     cartMeshes.push(hitProxy, body, faceMesh);
@@ -2132,4 +2269,4 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v0.6 ✝️ Wide screens fill your screen, Pie OS fixed on both screens, cartridges slide inside the Pie Duo bay at the top. Orientation options in Customize: Fill Wide, Laptop, Book, Flat. Be a light. Be saved.");
+  : "Pie Duo v0.7 ✝️ Book Cartridge placed in Storehouse first — digital 3D book, two glass pages side by side, games learning community gallery. Wide screens fill your screen, cartridges slide inside the Pie Duo. Be a light. Be saved.");

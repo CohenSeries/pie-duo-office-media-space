@@ -5,7 +5,7 @@ import {
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
   appBadge, appInfo, avatar, blueprintView, cartAction, cartridge, clampHinge, clampIndex, clampPitch, clampRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, levelFromXp, makeQuiz, orbitClamp, pushNotice, recordRecent, searchApps, toggleId, xpTotal,
   dragRotate, foldAngle, pinchScale, sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
-  IDLE_STYLES, ORIENTATIONS, SCREEN_SIZES, cartBayLabel, cartBaySteps, currentOrientation, idlePose, idleStyle, isLaptopMode, orientation, screenLayout, screenSize,
+  BOOKS, IDLE_STYLES, ORIENTATIONS, SCREEN_SIZES, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, cartBayLabel, cartBaySteps, clampSpread, currentOrientation, idlePose, idleStyle, isLaptopMode, orientation, sanitizeBookMarks, screenLayout, screenSize, turnSpread,
 } from "../src/logic";
 let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
 const read = (f: string) => readFileSync(f, "utf8");
@@ -59,7 +59,7 @@ ok(inputAction("screen") === "pie-os" && inputAction("hinge") === "fold" && inpu
 ok(orbitClamp(9, -0.32, 0.32) === 0.32 && orbitClamp(NaN, -1, 1) === 0, "orbit clamp");
 
 // Honest merge credit + canon.
-ok(PROJECT_NOTE.includes("v0.6") && PROJECT_NOTE.includes("fill the user screen") && PROJECT_NOTE.includes("inside the Pie Duo") && PROJECT_NOTE.includes("v0.5.1") && PROJECT_NOTE.includes("wide screens match similar specs") && PROJECT_NOTE.includes("not hardware specs") && PROJECT_NOTE.includes("flip clean smooth laptop mode") && PROJECT_NOTE.includes("larger screens") && PROJECT_NOTE.includes("graphics 1000x aim") && PROJECT_NOTE.includes("did not build this") && PROJECT_NOTE.includes("v0.4.1") && PROJECT_NOTE.includes("totally fix open close rotate") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
+ok(PROJECT_NOTE.includes("v0.7") && PROJECT_NOTE.includes("Storehouse first") && PROJECT_NOTE.includes("digital 3D book") && PROJECT_NOTE.includes("v0.6") && PROJECT_NOTE.includes("fill the user screen") && PROJECT_NOTE.includes("inside the Pie Duo") && PROJECT_NOTE.includes("v0.5.1") && PROJECT_NOTE.includes("wide screens match similar specs") && PROJECT_NOTE.includes("not hardware specs") && PROJECT_NOTE.includes("flip clean smooth laptop mode") && PROJECT_NOTE.includes("larger screens") && PROJECT_NOTE.includes("graphics 1000x aim") && PROJECT_NOTE.includes("did not build this") && PROJECT_NOTE.includes("v0.4.1") && PROJECT_NOTE.includes("totally fix open close rotate") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
   && PROJECT_NOTE.includes("Gemini preview blank"), "note honest separate/no-copy");
 ok(SPACE.credit.includes("no code or assets copied") && SPACE.motto === "Be a light. Be saved.", "credit + motto");
 ok(SPACE.office.includes("monitor") && SPACE.office.includes("chair") && SPACE.office.includes("rug")
@@ -110,7 +110,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.6.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.6");
+ok(pkg.version === "0.7.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.7");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -125,11 +125,11 @@ ok(GESTURES.length===5 && ROTATE_PRESETS.length===5, "gestures + rotate presets"
 const vp=sanitizePrefs({gestureFix032:true,gestureFix041:true,gestureMode:"fun",deviceYaw:24,devicePitch:-10,cartLoaded:"movie",cartAdded:["movie","junk","movie"],cartStamps:["game","movie"]});
 ok(vp.gestureMode==="fun" && vp.deviceYaw===24 && vp.cartLoaded==="movie" && vp.cartAdded.join()==="movie" && vp.cartStamps.length===2, "v0.3 prefs round-trip");
 ok(sanitizePrefs({cartLoaded:"junk",deviceYaw:"x"}).cartLoaded===null, "cart corrupt safe");
-ok(CARTRIDGES.length===10 && CARTRIDGES.map(c=>c.id).join(",")==="game,movie,music,bible,hebrew,duel,gallery,store,zen,community", "10 digital cartridges");
+ok(CARTRIDGES.length===11 && CARTRIDGES.map(c=>c.id).join(",")==="book,game,movie,music,bible,hebrew,duel,gallery,store,zen,community", "11 digital cartridges, Book Pie first");
 ok(CARTRIDGES.every(c=>c.letter && c.color.startsWith("#") && c.integration.length>20 && c.plain.length>15), "cartridge integrations all around");
 ok(cartridge("zen")?.place==="zen" && cartridge("movie")?.place==="cinema" && cartridge("junk")===null, "cartridge places");
 ok(cartAction(null,"game")==="load" && cartAction("game","movie")==="swap" && cartAction("game","game")==="already" && cartAction(null,"junk")==="refuse", "cart load/swap/already/refuse");
-ok(FUN.stampsTotal===10 && FUN.plain.includes("no losing"), "fun stamps no punishment");
+ok(FUN.stampsTotal===11 && FUN.plain.includes("no losing"), "fun stamps no punishment");
 ok(html.includes('id="cart-shelf"') && html.includes('id="cart-slot"') && html.includes('id="gesture-modes"') && html.includes('id="rotate-slider"') && html.includes('id="btn-spin"'), "v0.3 controls on screens");
 ok(main.includes("applyRotate") && main.includes("funSpin") && main.includes("loadCartridge") && main.includes("setCart3D") && main.includes("paintCinemaCart") && main.includes("paintMonitorCart"), "rotate/cartridge integration wired");
 ok(main.includes("Raycaster") && main.includes("tapCart3d") && main.includes("slotCart") && main.includes("cartMeshes"), "tap 3D cartridges + slot pedestal");
@@ -199,17 +199,17 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=060") && html.includes("dist/app.js?v=060") && html.includes("v0.6 separate project"), "cache-busted v0.6 assets");
+ok(html.includes("styles.css?v=070") && html.includes("dist/app.js?v=070") && html.includes("v0.7 separate project"), "cache-busted v0.7 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
-ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.6"), "bundle contains v0.3.2 fix + v0.6");
+ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.7"), "bundle contains v0.3.2 fix + v0.6");
 ok(main.includes('setCustomize(false); showGesture("✋ Try it now') && main.includes("applyView(v.id); setCustomize(false)"),
   "customize closes so gestures can be tried at once");
 ok(main.includes("pagehide") && css.includes("body,#device{touch-action:none}"), "no stale gesture state, browser cannot steal frame");
 
 /* v0.4 fully functional reference home — agents audit applied */
-ok(APPS.length===17 && appInfo("sync").label==="Cloud Sync" && appInfo("junk").id==="home", "app registry + sanitize");
+ok(APPS.length===18 && appInfo("books").label==="3D Books" && appInfo("sync").label==="Cloud Sync" && appInfo("junk").id==="home", "app registry + sanitize");
 ok(searchApps("cloud")[0]?.id==="sync" && searchApps("hebrew").some(a=>a.id==="learn") && searchApps("zzzz").length===0, "search finds apps, empty honest");
 ok(appBadge("game")==="Play here" && appBadge("sync")==="On this device" && appBadge("store")==="Enquiries only" && appBadge("charity")==="Enquiries only", "honesty badges before tap");
 ok(LETTERS.length===22 && LETTERS[0].name==="Alef" && LETTERS[0].value===1 && LETTERS[21].name==="Tav" && LETTERS[21].value===400
@@ -220,9 +220,9 @@ ok(quiz.letter.name==="Mem" && quiz.choices.length===4 && quiz.choices[quiz.answ
 ok(duelOutcome(LETTERS[0],LETTERS[21])==="draw" && duelOutcome(LETTERS[21],LETTERS[0])==="draw"
   && duelOutcome(LETTERS[21],LETTERS[20])==="win" && duelOutcome(LETTERS[1],LETTERS[2])==="lose", "duel Alef-Tav draw replay, higher wins");
 ok(VERSES.length===8 && VERSES[1].ref==="Psalm 119:105" && !("text" in VERSES[0]), "bible refs only, no generated verse text");
-ok(MOVIE_PANELS.length===4 && GALLERY_PANELS.length===4 && STORE_ITEMS.length===4 && CHARITY_ACTS.length===5, "panels/store/charity content");
-ok(ACHIEVEMENTS.length===10 && earnedAchievements({cartStamps:[],quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).join()==="first-light"
-  && earnedAchievements({cartStamps:Array(10).fill("x"),quizRight:9,quizBest:6,duelWins:5,gemsSeen:Array(8).fill("x"),bibleMarks:[0],zenCalm:true}).length===10, "achievements earned by real play");
+ok(MOVIE_PANELS.length===4 && GALLERY_PANELS.length===4 && STORE_ITEMS.length===5 && STORE_ITEMS[0].name.includes("Book Cartridge") && CHARITY_ACTS.length===5, "panels/store book-first/charity content");
+ok(ACHIEVEMENTS.length===12 && earnedAchievements({cartStamps:[],quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).join()==="first-light"
+  && earnedAchievements({cartStamps:Array(10).fill("x"),quizRight:9,quizBest:6,duelWins:5,gemsSeen:Array(8).fill("x"),bibleMarks:[0],zenCalm:true,bookTurns:1}).length===11 && earnedAchievements({cartStamps:Array(11).fill("x"),quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).includes("cart-11"), "achievements earned by real play incl book");
 ok(xpTotal({cartStamps:["a"],quizRight:2,duelWins:1,gemsSeen:["Alef"],bibleMarks:[]})===70
   && levelFromXp(0).level===1 && levelFromXp(200).level===3, "xp + level");
 ok(recordRecent(["game","learn"],"game").join()==="game,learn" && recordRecent([],"junk").length===0
@@ -273,7 +273,7 @@ ok(main.includes("lostpointercapture") && main.includes("e.pointerId !== hingeDr
   "pointer ownership: second finger never steals hinge/handle");
 ok(main.includes("hold-then-release never taps tile") && logic.includes("release never sticks half-open"),
   "release snap + click suppression at pointerup");
-ok(read("dist/app.js").includes("v0.6") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
+ok(read("dist/app.js").includes("v0.7") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
 
 /* v0.5 larger screens + idle + colours + flip + OS fixed + graphics aim */
 ok(SCREEN_SIZES.map(z=>z.id).join(",")==="fill,cozy,wide,large,max" && screenSize(null).id==="fill" && screenSize("huge").id==="fill" && screenSize("max").name==="Max", "screen sizes, Fill default v0.6");
@@ -341,7 +341,7 @@ ok(main.includes("applyLaptopMode") && main.includes("applyHinge(105, false)") &
   && main.includes("no fake keyboard") && !logic.includes("laptopMode:"), "laptop mode button, no drift pref, honest pose");
 ok(!("flipped" in sanitizePrefs({flipped:true} as never)) && !main.includes("prefs.flipped"), "flip session-only, never persisted");
 ok(!/\b(resolution|inches|nits|mAh)\b/.test(html) && logic.includes("not hardware specs"), "wide similar look, no fake hardware specs");
-ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v0.6"), "bundle contains v0.5.1 + v0.6");
+ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v0.7"), "bundle contains v0.5.1 + v0.6");
 /* v0.6 wide fill screen + fix OS + cartridges inside Pie Duo */
 ok(screenLayout("fill",390,844).width===390 && screenLayout("fill",390,844).height===844
   && screenLayout("fill",844,390).width===844 && screenLayout("fill",844,390).height===390
@@ -368,12 +368,54 @@ ok(main.includes("applyOrientation") && main.includes("syncOrientations") && mai
   && main.includes("inside Pie Duo") && main.includes("fillPose") && main.includes("never drifts off-screen"),
   "orientation/bay/fill-space/idle wired");
 ok(!/Game ?Boy/i.test(html) && logic.includes("no copied branding"), "futuristic handheld original, no copied branding in UI");
-ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v0.6"), "bundle contains v0.6");
+ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v0.7"), "bundle contains v0.6");
 ok(sanitizePrefs({cartLoaded:"movie",cartAdded:[],cartStamps:[]}).cartAdded.join()==="movie"
   && sanitizePrefs({cartLoaded:"movie"}).cartStamps.join()==="movie"
-  && sanitizePrefs(null).saveVersion===6, "inside cart unioned placed/stamps, save versioned");
+  && sanitizePrefs(null).saveVersion===7, "inside cart unioned placed/stamps, save versioned");
 ok(main.includes("searchExpanded = false") && main.includes("visualViewport")
   && main.includes("cartBusyUntil") && main.includes("checkAchievements();\n  if (announce)"),
   "OS audit: search reset, resize, cart lock, achievements sync");
+
+/* v0.7 book cartridge — Storehouse first, digital 3D glass book */
+ok(cartridge("book")?.letter==="ס" && cartridge("book")?.door==="books" && cartridge("book")?.plain.includes("Storehouse first")
+  && cartAction(null,"book")==="load" && cartBayLabel("book").includes("Book Pie inside"), "Book Pie Samekh cartridge inside Duo");
+ok(BOOKS.length===7 && BOOKS.map(b=>b.category).join(",")==="Learning,Games,Games,Community,Gallery,Bible study,Storehouse"
+  && BOOKS.every(b=>b.pages.length>=6 && b.pages.every(pg=>pg.heading && pg.body.length>40)), "book shelf: games learning community gallery bible storehouse");
+ok(bookById("junk").id==="letters-of-light" && bookSpreadCount(BOOKS[0])===4
+  && bookSpread(BOOKS[0],0)[0].heading==="Letters of Light" && bookSpread(BOOKS[0],99)[1].heading.includes("Your turn")
+  && clampSpread(-3,BOOKS[0])===0 && turnSpread(BOOKS[0],0,1)===1 && turnSpread(BOOKS[0],0,-1)===0
+  && turnSpread(BOOKS[0],3,1)===3 && bookProgress(BOOKS[0],3)===100, "two pages side by side, spread clamp/turn/progress");
+ok(sanitizeBookMarks(["letters-of-light:1","junk","letters-of-light:1","letters-of-light:99",42]).join()==="letters-of-light:1"
+  && bookMarkKey("letters-of-light",1)==="letters-of-light:1", "bookmarks sanitize dedupe in-range only");
+const bp=sanitizePrefs({gestureFix032:true,gestureFix041:true,bookId:"gallery-of-the-journey",bookSpread:2,bookMarks:["gallery-of-the-journey:2","junk"],bookTurns:5,bookLargeText:true,shekels:40});
+ok(bp.bookId==="gallery-of-the-journey" && bp.bookSpread===2 && bp.bookMarks.length===1 && bp.bookTurns===5 && bp.bookLargeText && bp.shekels===40,
+  "book place/bookmarks/text kept, progress untouched");
+ok(sanitizePrefs({bookId:"junk",bookSpread:99}).bookSpread===3 && sanitizePrefs(null).bookId==="letters-of-light"
+  && sanitizePrefs(null).bookLargeText===false, "book corrupt safe defaults");
+ok(STORE_ITEMS[0].name==="Book Cartridge — Digital 3D Book" && STORE_ITEMS[0].plain.includes("Placed in Storehouse first")
+  && STORE_ITEMS[0].plain.includes("physical concept only") && !/\$\d/.test(STORE_ITEMS[0].plain), "storehouse first, enquiry honest, no price");
+ok(main.indexOf("Placed here first — Book Cartridge") < main.indexOf("STORE_ITEMS.slice(1).forEach")
+  && main.includes('loadCartridge("book")') && main.includes('openInfo("books")'), "storehouse featured first, place inside + open book wired");
+ok(main.includes('id === "books"') && main.includes("book-3d") && main.includes("book-shelf") && main.includes("Next page")
+  && main.includes("bookLargeText") && main.includes("Place kept on this device"), "3D book reader wired easy");
+ok(css.includes(".book-3d") && css.includes("grid-template-columns:1fr 1fr") && css.includes(".book-page-left")
+  && css.includes("book-turn-next") && css.includes(".store-featured") && css.includes("prefers-reduced-motion:reduce"),
+  "glass book side-by-side, smooth turn, reduced motion");
+ok(!css.includes(".book-page{backdrop-filter") && main.includes("eleven clear cartridges, Book Pie first")
+  && main.includes("-2.8 + i * 0.56"), "smooth: no heavy page blur, 3D shelf fits eleven");
+ok(appBadge("books")==="Play here" && searchApps("book").some(a=>a.id==="books")
+  && earnedAchievements({cartStamps:[],quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false,bookTurns:1}).includes("book-1"),
+  "books badge/search/achievement");
+ok(main.includes('cart.id === "book") applyView("home")') && main.includes("placed from Storehouse, book opens"), "book opens full-screen easy from Storehouse");
+ok(html.includes('id="book-left"') && html.indexOf('id="book-left"') < html.indexOf('id="hinge"')
+  && main.includes("left page on the LEFT screen") && css.includes('#device[data-app="books"]')
+  && css.includes("#book-left .book-page"), "spread across BOTH screens, hinge is spine");
+ok(main.includes("Enquiry does not unlock anything") && main.includes("Continue reading")
+  && searchApps("gallery book").length>=0 && searchApps("book").some(a=>a.id==="books"), "storehouse chips honest, library continue, search");
+ok(main.includes("bookPlaces") && main.includes("your place is kept") && main.includes("bookBusyUntil")
+  && main.includes("STORE_ITEMS.slice(1)") && css.includes(".book-shelf .book-spine,.store-featured button{backdrop-filter:none"),
+  "audit: per-book place, turn lock, no duplicate, smooth glass");
+ok(read("dist/app.js").includes("Book Cartridge") && read("dist/app.js").includes("Letters of Light")
+  && read("dist/app.js").includes("v0.7"), "bundle contains v0.7 book");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);

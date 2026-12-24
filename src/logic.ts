@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -120,6 +120,8 @@ export interface Prefs {
   shekels: number; gemsSeen: string[]; bibleAt: number; bibleMarks: number[];
   movieAt: number; galleryAt: number; achievementsSeen: string[];
   favourites: string[]; recents: string[]; notices: string[]; bibleNote: string; charityDone: string[]; enquiry: string[];
+  /* v0.7 book cartridge: digital 3D book place + bookmarks kept. */
+  bookId: string; bookSpread: number; bookMarks: string[]; bookTurns: number; bookLargeText: boolean; bookPlaces: Record<string, number>;
 }
 export function clampHinge(deg: unknown): number {
   const d = typeof deg === "number" && Number.isFinite(deg) ? deg : 174;
@@ -145,7 +147,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const rescued = o.gestureFix032 !== true || o.gestureFix041 !== true;
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
   return {
-    saveVersion: 6,
+    saveVersion: 7,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -195,6 +197,12 @@ export function sanitizePrefs(raw: unknown): Prefs {
     bibleNote: typeof o.bibleNote === "string" ? o.bibleNote.slice(0, 500) : "",
     charityDone: sanitizeIds(o.charityDone, CHARITY_ACTS.map((a) => a.id)),
     enquiry: sanitizeIds(o.enquiry, STORE_ITEMS.map((a) => a.name)),
+    bookId: bookById(o.bookId).id,
+    bookSpread: clampSpread(o.bookSpread, bookById(o.bookId)),
+    bookMarks: sanitizeBookMarks(o.bookMarks),
+    bookTurns: clampCount(o.bookTurns, 99999),
+    bookLargeText: o.bookLargeText === true,
+    bookPlaces: sanitizeBookPlaces(o.bookPlaces),
   };
 }
 
@@ -366,6 +374,7 @@ export interface Cartridge {
   plain: string; door: string; place: string; integration: string;
 }
 export const CARTRIDGES: Cartridge[] = [
+  { id: "book", name: "Book Pie", letter: "ס", color: "#14b8a6", icon: "📚", plain: "Digital 3D book — games, learning, community, gallery. Placed in Storehouse first", door: "books", place: "walls", integration: "Storehouse shelf light answers; glass 3D book opens, two pages side by side" },
   { id: "game", name: "Game Pie", letter: "א", color: "#38bdf8", icon: "🎮", plain: "Cohen Laban Universe — info here, full 23-level game in Pie Duo", door: "game", place: "office", integration: "Office monitor and screens show the Universe; Alef light in the bay inside Pie Duo" },
   { id: "movie", name: "Movie Pie", letter: "ת", color: "#f472b6", icon: "🎬", plain: "COHEN LABAN journey panels here — not a finished feature, original not IMAX", door: "movies", place: "cinema", integration: "Giant Pie Cinema Wall and projector answer; view turns to cinema" },
   { id: "music", name: "Shalom Sound Pie", letter: "ש", color: "#2dd4bf", icon: "🎵", plain: "Your own music files, on this device only", door: "music", place: "cinema", integration: "Speakers and screens open your music picker; nothing uploaded" },
@@ -543,6 +552,7 @@ export const APPS = [
   { id: "gallery", label: "Gallery", icon: "🖼️", plain: "Journey panels viewer — Christian art scenes" },
   { id: "achievements", label: "Achievements", icon: "🏆", plain: "Stamps, trophies and progress — earned by playing" },
   { id: "library", label: "Library", icon: "💎", plain: "Digital cartridges, added apps and quick resume" },
+  { id: "books", label: "3D Books", icon: "📚", plain: "Book cartridge — digital 3D book games learning community gallery, two glass pages side by side" },
   { id: "store", label: "Store", icon: "🛒", plain: "Storehouse designs — enquiries only, no fake checkout" },
   { id: "community", label: "Community", icon: "👥", plain: "Pass and play, AI helpers — no chat yet, nothing faked" },
   { id: "sync", label: "Cloud Sync", icon: "☁️", plain: "Save export and import — no account cloud yet, honest" },
@@ -663,6 +673,7 @@ export const GALLERY_PANELS = [
   { title: "Holy Water Capsule", icon: "💧", plain: "Shores of Sharon and Jordan holy water — never Jerusalem sand." },
 ] as const;
 export const STORE_ITEMS = [
+  { name: "Book Cartridge — Digital 3D Book", plain: "Placed in Storehouse first. Clear Samekh cartridge, glass book with games, learning, community and gallery pages. Digital here; physical concept only, not made or sold. Enquiry only." },
   { name: "Letter Cards — clusters of three", plain: "63×88 translucent gold-lettered, one Zero Card introduces the colour code. Enquiry only." },
   { name: "Tav Gate Card — standalone", plain: "Bought on its own, never in a cluster, with one clear Zero Card. Enquiry only." },
   { name: "White Moccasins", plain: "White ankle moccasins, gold and blue beads. Enquiry only." },
@@ -673,7 +684,9 @@ export const STORE_ITEMS = [
 export const ACHIEVEMENTS = [
   { id: "first-light", icon: "✝️", name: "First Light", plain: "Open Pie Duo home" },
   { id: "cart-1", icon: "💎", name: "Cartridge Click", plain: "Load your first digital cartridge" },
-  { id: "cart-10", icon: "🏆", name: "Full Shelf", plain: "Collect all 10 cartridge stamps" },
+  { id: "cart-10", icon: "🏆", name: "Ten Stamps", plain: "Collect 10 cartridge stamps" },
+  { id: "cart-11", icon: "👑", name: "Full Shelf", plain: "Collect all 11 cartridge stamps" },
+  { id: "book-1", icon: "📚", name: "First Pages", plain: "Turn a page in the digital 3D book" },
   { id: "quiz-5", icon: "🎓", name: "Ren's Student", plain: "Answer 5 Hebrew quiz questions right" },
   { id: "quiz-best-5", icon: "🔥", name: "Letter Streak", plain: "Best quiz streak of 5" },
   { id: "duel-1", icon: "⚔️", name: "Cluster Dual Win", plain: "Win a Cluster Dual round — bots go home righteous" },
@@ -685,11 +698,13 @@ export const ACHIEVEMENTS = [
 export interface ProgressState {
   cartStamps: string[]; quizRight: number; quizBest: number;
   duelWins: number; gemsSeen: string[]; bibleMarks: number[]; zenCalm: boolean;
+  bookTurns?: number;
 }
 export function earnedAchievements(s: ProgressState): string[] {
   const out = ["first-light"];
   if (s.cartStamps.length >= 1) out.push("cart-1");
   if (s.cartStamps.length >= 10) out.push("cart-10");
+  if (s.cartStamps.length >= 11) out.push("cart-11");
   if (s.quizRight >= 5) out.push("quiz-5");
   if (s.quizBest >= 5) out.push("quiz-best-5");
   if (s.duelWins >= 1) out.push("duel-1");
@@ -697,11 +712,12 @@ export function earnedAchievements(s: ProgressState): string[] {
   if (s.gemsSeen.length >= 8) out.push("gems-8");
   if (s.bibleMarks.length >= 1) out.push("bible-mark");
   if (s.zenCalm) out.push("zen");
+  if ((s.bookTurns ?? 0) >= 1) out.push("book-1");
   return out;
 }
 export function xpTotal(s: ProgressState): number {
   return s.cartStamps.length * 20 + s.quizRight * 10 + s.duelWins * 25
-    + s.gemsSeen.length * 5 + s.bibleMarks.length * 10;
+    + s.gemsSeen.length * 5 + s.bibleMarks.length * 10 + Math.min(s.bookTurns ?? 0, 50) * 2;
 }
 export function levelFromXp(xp: number): { level: number; into: number; need: number } {
   const x = clampCount(xp, 999999);
@@ -731,7 +747,7 @@ export function pushNotice(notices: string[], text: string): string[] {
 }
 /** Honesty badge per app — shown BEFORE the tap. */
 export function appBadge(id: string): string {
-  if (["game", "learn", "movies", "gallery", "achievements", "library", "cartridges", "zen", "home", "settings", "walls"].includes(id)) return "Play here";
+  if (["game", "learn", "movies", "gallery", "achievements", "library", "books", "cartridges", "zen", "home", "settings", "walls"].includes(id)) return "Play here";
   if (["music", "sync", "bible", "community"].includes(id)) return "On this device";
   return "Enquiries only";
 }
@@ -748,4 +764,149 @@ export function gamepadAction(pressed: readonly boolean[]): string | null {
   if (pressed[14]) return "left";
   if (pressed[15]) return "right";
   return null;
+}
+
+/** v0.7 book cartridge (Cohen 2026-12-24: "Cartridge for books
+ * it reads like a digital 3D book on the Pie Duo. Games, learning,
+ * community, gallery, ect. — place it in store house first. Make
+ * everything perfect smooth and easy and glass and Cohen Series").
+ * Samekh ס — sefer, book/scroll — is the Book Pie letter ally.
+ * Placed in Storehouse first (featured enquiry), then the clear
+ * cartridge slides inside the Pie Duo bay and opens this glass
+ * 3D book: two pages side by side, never stacked. Original Cohen
+ * Series pages; the Bible book carries study references/themes
+ * only — no verse text generated here. Digital here, physical
+ * cartridge concept only, not made or sold, no price. */
+export interface BookPage { heading: string; body: string; icon: string }
+export interface PieBook {
+  id: string; title: string; category: string; icon: string;
+  color: string; plain: string; pages: BookPage[];
+}
+export const BOOKS: PieBook[] = [
+  { id: "letters-of-light", title: "Letters of Light", category: "Learning", icon: "א", color: "#facc15",
+    plain: "Meet the Hebrew letters, living allies — sound, meaning, number, one word. Full quiz in Academy.",
+    pages: [
+      { icon: "✝️", heading: "Letters of Light", body: "Be a light. Be saved. Twenty-two letters walk with you — allies, never enemies. Say each sound out loud, then turn the page." },
+      { icon: "א", heading: "Alef א · Bet ב", body: "Alef — silent, ox and beginning, number 1, אָב av, father. Bet — b, house, number 2, בַּיִת bayit, house. The beginning makes a home." },
+      { icon: "ג", heading: "Gimel ג · Dalet ד", body: "Gimel — g, camel, number 3. Dalet — d, door, number 4, דֶּלֶת delet, door. Walk through the door and learn." },
+      { icon: "ל", heading: "Lamed ל learns", body: "Lamed — l, goad and learn, number 30. לָמַד lamad — he learned. Ren quizzes you in Academy; this book keeps the letters near." },
+      { icon: "מ", heading: "Mem מ · Nun נ", body: "Mem — m, water, number 40, מַיִם mayim, water. Nun — n, fish, number 50, נֵר ner, lamp. Water and lamp-light for the path." },
+      { icon: "ס", heading: "Samekh ס — sefer", body: "Samekh — s, support, number 60. סֵפֶר sefer — book, scroll. This Book Pie cartridge carries Samekh, the letter that holds the book up." },
+      { icon: "ש", heading: "Shin ש · Tav ת", body: "Shin — sh, fire, number 300, שָׁלוֹם shalom, peace. Tav — t, mark and final gate, number 400. Alef to Tav, beginning to gate." },
+      { icon: "🏆", heading: "Your turn", body: "Open Academy and answer Ren out loud. Collect letter gems, earn stamps, and teach one letter to a friend today." },
+    ] },
+  { id: "shalom-town-tales", title: "Shalom Town Tales", category: "Games", icon: "🌍", color: "#38bdf8",
+    plain: "A gentle game story — plaza, fountain, chapel, neighbours learning together.",
+    pages: [
+      { icon: "🌅", heading: "Shalom Town Tales", body: "Morning light over the plaza. The fountain sparkles, neighbours wave, and your letter companions are ready to walk with you." },
+      { icon: "⛲", heading: "The healing fountain", body: "Rest here and be refreshed. In Pie Duo the town is yours to explore — labels appear when you are near, nothing blocks your play." },
+      { icon: "⛪", heading: "Bethel Chapel", body: "A quiet place to pray and study. The Bible is opened and studied here, never used as a weapon." },
+      { icon: "🎓", heading: "Lamed Letter School", body: "Each level frees a letter character and teaches its sound, shape, meaning and a real Hebrew word. Twenty-three levels, Alef to Tav." },
+      { icon: "⚔️", heading: "Cluster Dual", body: "Your letter cards deliver verse light. Bad bots are sent home to become righteous — nobody is killed, letters are never attacked." },
+      { icon: "🏆", heading: "Achievement card", body: "Finish a level, earn its card. Your favourite card shines on Home, in your collection, and in Cluster Dual." },
+      { icon: "🛒", heading: "The Storehouse", body: "Clear cards, capsules and designs with honest labels. Enquiries only — confirmed outside the app, nothing fake." },
+      { icon: "✝️", heading: "Be a light", body: "Play, learn, collect, interact — then go and be a light in your own town today. Be a light. Be saved." },
+    ] },
+  { id: "cluster-dual-guide", title: "Cluster Dual Guide", category: "Games", icon: "⚔️", color: "#ef4444",
+    plain: "How Cluster Dual works — four-card reserve, higher value, Alef meets Tav.",
+    pages: [
+      { icon: "⚔️", heading: "Cluster Dual Guide", body: "A duel of letter cards. Letters deliver the blows but are never targeted — they are your allies, always safe." },
+      { icon: "🃏", heading: "Four-Card Reserve", body: "Draw four cards, reserve three, reveal the fourth. Refill one, then the final three one by one — twenty-two battles in the full duel." },
+      { icon: "🔢", heading: "Higher value wins", body: "Alef is 1, Tav is 400. The higher letter value wins the battle. A tie scores no point for either side." },
+      { icon: "א", heading: "Alef meets Tav", body: "Beginning meets final gate: Alef against Tav is a draw, and the round is replayed. That is the canon — it never changes." },
+      { icon: "👥", heading: "Pass and play", body: "Two players, one Pie Duo, taking turns with kindness. Community here is same-device — no chat, nothing faked." },
+      { icon: "🪙", heading: "Pure Shekels", body: "Win shekels in the game to replay and collect. Pure Shekels are in-game only — never real money, never dollars." },
+      { icon: "🎮", heading: "Play it here", body: "Games on Pie OS deals a quick four-battle match right now. The full twenty-two-card duel lives in Pie Duo." },
+      { icon: "✝️", heading: "Good game", body: "Win or learn — no losing is punished here. Shake hands, thank your letters, and play again." },
+    ] },
+  { id: "community-of-light", title: "Community of Light", category: "Community", icon: "👥", color: "#60a5fa",
+    plain: "Learning together — family, friends, pass and play, kind words.",
+    pages: [
+      { icon: "👥", heading: "Community of Light", body: "Cohen Series is about community learning. Clean, clear, consistent, orderly — honest labels and progress saved." },
+      { icon: "🏠", heading: "Learn at home", body: "Read a page together, say the Hebrew word out loud, and let the youngest reader turn the page. Easy for everybody." },
+      { icon: "🤝", heading: "Pass and play", body: "Hand the Pie Duo over. Player one, player two — the scoreboard in Community keeps it friendly." },
+      { icon: "💬", heading: "Kind words", body: "Speak a kind word today. Charity on Pie OS turns kind acts into a daily habit, one small light at a time." },
+      { icon: "🎓", heading: "Teach one letter", body: "Learn a letter, teach a letter. That is how the community grows — each one, teach one, with patience." },
+      { icon: "✉️", heading: "Enquiries, honestly", body: "Storehouse and charity are enquiries by email, awaiting confirmation. No fake checkout, no donation taken in the app." },
+      { icon: "🕊️", heading: "Safe and simple", body: "No open chat, no accounts faked. Families can trust what the labels say — what is here is really here." },
+      { icon: "✝️", heading: "Be a light together", body: "A community of light is built page by page, letter by letter, friend by friend. Be a light. Be saved." },
+    ] },
+  { id: "gallery-of-the-journey", title: "Gallery of the Journey", category: "Gallery", icon: "🖼️", color: "#a855f7",
+    plain: "Journey panels — Earth and stone city, clear cartridges, Zen garden, holy water.",
+    pages: [
+      { icon: "🖼️", heading: "Gallery of the Journey", body: "Panels from the Cohen Laban journey — handcrafted scenes of faith, Hebrew, church, questions, music and discovery." },
+      { icon: "🌍", heading: "Earth and stone city", body: "The reference home: Earth rising, stone city at sunset, gold light, and Pie Duo centre with both screens alive." },
+      { icon: "💎", heading: "Clear cartridges", body: "Translucent colour-coded digital cartridges with gold letters — games, movies, music, books and more, placed inside Pie Duo." },
+      { icon: "🌿", heading: "Zen Calm garden", body: "Bamboo, stone lanterns, a still pond and raked gravel rings. Quiet rest around the Duo, breathing gold light." },
+      { icon: "💧", heading: "Holy water capsule", body: "Every capsule holds Shores of Sharon and Jordan holy water, with no label text on the capsule itself." },
+      { icon: "🎬", heading: "The Journey Begins", body: "Young Cohen, Bible and backpack, morning light. The film and comic grow stepwise — Cohen shows, not tells." },
+      { icon: "🏰", heading: "Shalom Town", body: "Plaza, fountain, chapel and neighbours. The town in the gallery is the town you play in Pie Duo." },
+      { icon: "✝️", heading: "Motto over the city", body: "Be a light. Be saved. — over the stone city at sunset, on both screens, every day." },
+    ] },
+  { id: "bible-study-companion", title: "Bible Study Companion", category: "Bible study", icon: "📖", color: "#f5b841",
+    plain: "Study references and themes — open your Bible; full interlinear reader in Pie Duo.",
+    pages: [
+      { icon: "📖", heading: "Bible Study Companion", body: "Opened and studied, never a weapon. This book gives references and themes — open your Bible and read the words there." },
+      { icon: "🌅", heading: "Genesis 1:1", body: "In the beginning — God creates. Study theme: beginnings, light, and the God who speaks worlds into being." },
+      { icon: "🪔", heading: "Psalm 119:105", body: "A lamp and a light for the path. Study theme: God's word guiding each step, Nun's lamp נֵר ner." },
+      { icon: "💪", heading: "Joshua 1:9", body: "Be strong and of good courage. Study theme: courage for the journey, God with you wherever you go." },
+      { icon: "❤️", heading: "Proverbs 3:5", body: "Trust in the LORD with all thine heart. Study theme: trust over leaning on your own understanding." },
+      { icon: "🦅", heading: "Isaiah 40:31", body: "Wait upon the LORD, renew strength. Study theme: waiting, wings, running and not growing weary." },
+      { icon: "💡", heading: "Matthew 5:14 · John 8:12", body: "Ye are the light of the world; I am the light of the world. Study theme: the motto — Be a light. Be saved." },
+      { icon: "🔖", heading: "Your journal", body: "Bookmark a reference in Bible on Pie OS and write what you learned. The full interlinear KJV reader lives in Pie Duo." },
+    ] },
+  { id: "storehouse-catalogue", title: "Storehouse Catalogue", category: "Storehouse", icon: "🛒", color: "#fbbf24",
+    plain: "What the Storehouse holds — real designs, honest labels, enquiries only.",
+    pages: [
+      { icon: "🛒", heading: "Storehouse Catalogue", body: "Placed in Storehouse first: the Book Cartridge itself. Real designs, honest labels, enquiries only — no invented prices." },
+      { icon: "📚", heading: "Book Cartridge", body: "Clear Samekh cartridge with this glass 3D book inside — games, learning, community, gallery. Digital here; physical concept only." },
+      { icon: "🃏", heading: "Letter cards", body: "Clusters of three, 63×88 translucent and gold-lettered, one Zero Card introducing the colour code in each cluster." },
+      { icon: "👑", heading: "Tav Gate Card", body: "Standalone, bought on its own, never in a cluster — its purchase includes one clear Zero Card." },
+      { icon: "💧", heading: "Capsules", body: "Eight capsules, blue Alef-Bet-Gimel through black and gold Tav, each holding Shores of Sharon and Jordan holy water." },
+      { icon: "👟", heading: "White moccasins", body: "White ankle moccasins with gold and blue beads — a real design with real making specs, enquiry only." },
+      { icon: "📓", heading: "Translucent notebook", body: "Colour-coded notebook with achievement slots — your letters, stamps and study notes in one place." },
+      { icon: "✉️", heading: "How enquiries work", body: "Add to your enquiry, send the email, and wait for confirmation outside the app. Nothing is charged here, ever." },
+    ] },
+];
+export function bookById(id: unknown): PieBook {
+  return BOOKS.find((b) => b.id === id) ?? BOOKS[0];
+}
+/** Spreads: two pages side by side, never stacked (Duo canon).
+ *  An odd last page pairs with a quiet motto end page. */
+export function bookSpreadCount(book: PieBook): number {
+  return Math.max(1, Math.ceil(book.pages.length / 2));
+}
+export function clampSpread(v: unknown, book: PieBook): number {
+  const n = typeof v === "number" && Number.isFinite(v) ? Math.floor(v) : 0;
+  return Math.max(0, Math.min(bookSpreadCount(book) - 1, n));
+}
+export function bookSpread(book: PieBook, spread: unknown): [BookPage, BookPage] {
+  const at = clampSpread(spread, book);
+  const left = book.pages[at * 2] ?? book.pages[0];
+  const right = book.pages[at * 2 + 1]
+    ?? { icon: "✝️", heading: "Be a light. Be saved.", body: "The end of this book — and the beginning of doing it. Turn back and read again, or pick another book." };
+  return [left, right];
+}
+export function turnSpread(book: PieBook, spread: unknown, dir: 1 | -1): number {
+  return clampSpread(clampSpread(spread, book) + dir, book);
+}
+export function bookMarkKey(bookId: string, spread: number): string {
+  return `${bookId}:${spread}`;
+}
+export function sanitizeBookMarks(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const valid = new Set(BOOKS.flatMap((b) =>
+    Array.from({ length: bookSpreadCount(b) }, (_, i) => bookMarkKey(b.id, i))));
+  return [...new Set(raw.filter((x): x is string => typeof x === "string" && valid.has(x)))].slice(0, 60);
+}
+export function bookProgress(book: PieBook, spread: unknown): number {
+  return Math.round(((clampSpread(spread, book) + 1) / bookSpreadCount(book)) * 100);
+}
+
+/** Per-book reading place: switching books never loses your page. */
+export function sanitizeBookPlaces(raw: unknown): Record<string, number> {
+  const o = (raw && typeof raw === "object") ? raw as Record<string, unknown> : {};
+  const out: Record<string, number> = {};
+  for (const b of BOOKS) if (b.id in o) out[b.id] = clampSpread(o[b.id], b);
+  return out;
 }

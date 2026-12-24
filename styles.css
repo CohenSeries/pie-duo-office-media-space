@@ -496,3 +496,89 @@ body.zen-calm #device{transition:width .8s cubic-bezier(.22,.61,.21,1),height .8
 @media (min-width:641px){
   #device[data-layout="fill"] #customize{inset:48px 50.5% 66px 8px}
 }
+
+/* v0.7 book cartridge — digital 3D book, glass and smooth
+   (Cohen 2026-12-24). Two pages side by side, never stacked;
+   transform/opacity only, no heavy blur on pages, still under
+   Reduced Motion / Reduced Transparency. */
+.book-shelf{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.book-shelf .book-spine{flex:1 1 30%;min-height:48px;font-weight:800;text-align:left;
+  border:2px solid var(--book,var(--glass-border));
+  background:linear-gradient(165deg,color-mix(in srgb,var(--book,#f2c94c) 30%,transparent),rgba(10,25,55,.55));
+  transition:transform .22s cubic-bezier(.22,.61,.21,1),box-shadow .22s ease}
+.book-shelf .book-spine[aria-pressed="true"]{transform:translateY(-2px);
+  box-shadow:0 0 0 2px #fff inset,0 8px 20px rgba(0,0,0,.4),0 0 18px color-mix(in srgb,var(--book,#f2c94c) 65%,transparent)}
+.book-3d{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:10px 0;
+  perspective:1200px;transform-style:preserve-3d;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+.book-page{position:relative;min-height:218px;padding:14px 13px 26px;color:#17233f;
+  background:linear-gradient(165deg,rgba(255,250,232,.96),rgba(238,230,205,.9) 55%,color-mix(in srgb,var(--book,#f2c94c) 24%,rgba(255,250,232,.92)));
+  border:2px solid color-mix(in srgb,var(--book,#f2c94c) 70%,#fff3c4)}
+.book-page-left{border-radius:16px 4px 4px 16px;transform:rotateY(7deg);transform-origin:right center;
+  box-shadow:inset -22px 0 30px rgba(90,64,20,.28)}
+.book-page-right{border-radius:4px 16px 16px 4px;transform:rotateY(-7deg);transform-origin:left center;
+  box-shadow:inset 22px 0 30px rgba(90,64,20,.28)}
+.book-page-icon{display:block;font-size:1.7rem;line-height:1.1}
+.book-page h3{margin:6px 0;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.25}
+.book-page p{margin:0;line-height:1.55;font-size:.92rem}
+.book-large .book-page p{font-size:1.06rem;line-height:1.65}
+.book-large .book-page h3{font-size:1.16rem}
+.book-page-num{position:absolute;bottom:7px;font-weight:800;opacity:.72}
+.book-page-left .book-page-num{left:13px}.book-page-right .book-page-num{right:13px}
+.book-leaf{position:absolute;top:2px;bottom:2px;left:50%;width:50%;z-index:2;pointer-events:none;
+  border-radius:4px 16px 16px 4px;opacity:0;transform-origin:left center;
+  background:linear-gradient(100deg,rgba(255,250,232,.95),color-mix(in srgb,var(--book,#f2c94c) 34%,rgba(255,250,232,.9)));
+  box-shadow:-14px 0 24px rgba(60,40,8,.35)}
+.book-3d.turn-next .book-leaf{animation:book-turn-next .5s cubic-bezier(.22,.61,.21,1)}
+.book-3d.turn-prev .book-leaf{left:0;transform-origin:right center;border-radius:16px 4px 4px 16px;
+  animation:book-turn-prev .5s cubic-bezier(.22,.61,.21,1)}
+@keyframes book-turn-next{0%{opacity:1;transform:rotateY(0)}100%{opacity:0;transform:rotateY(-172deg)}}
+@keyframes book-turn-prev{0%{opacity:1;transform:rotateY(0)}100%{opacity:0;transform:rotateY(172deg)}}
+.store-featured{margin:8px 0 12px;padding:12px;border-radius:18px;
+  border:2px solid rgba(255,233,168,.85);
+  background:linear-gradient(150deg,rgba(20,184,166,.34),rgba(10,25,55,.62) 60%,rgba(242,201,76,.24));
+  box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.65)}
+.store-featured .teach{margin-top:0}
+@media (max-width:640px){
+  .book-shelf .book-spine{flex-basis:46%}
+  .book-page{min-height:196px;padding:11px 10px 24px}
+  .book-page p{font-size:.86rem}.book-large .book-page p{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .book-shelf .book-spine{transition:none}
+  .book-3d.turn-next .book-leaf,.book-3d.turn-prev .book-leaf{animation:none}
+  .book-page-left,.book-page-right{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .book-page{background:#fff8e6}.store-featured{background:#0a265c}
+}
+
+/* v0.7 audit-applied: book spread across BOTH wide screens —
+   left page on left screen, right page on right screen, gold
+   hinge is the spine. Book mode hides other chrome (bay + gold
+   dock stay), leaving restores everything. */
+#book-left{margin:10px 0}
+#book-left[hidden]{display:none}
+.book-left-head{font-weight:900;color:#ffe9a8;margin:0 0 8px}
+.book-left-foot{font-family:Georgia,"Times New Roman",serif;font-weight:900;color:#ffe9a8;text-align:center;margin:10px 0 0}
+#book-left .book-page{min-height:320px}
+#device[data-app="books"] .screen-left>*:not(.brand):not(.motto):not(#book-left){display:none}
+#device[data-app="books"] .screen-right .kicker,
+#device[data-app="books"] .screen-right .hero,
+#device[data-app="books"] .screen-right .bottombar,
+#device[data-app="books"] .screen-right .tiles,
+#device[data-app="books"] .screen-right .cart-panel,
+#device[data-app="books"] .screen-right .gems,
+#device[data-app="books"] .screen-right .capsule,
+#device[data-app="books"] .screen-right .motto-bar,
+#device[data-app="books"] .screen-right .hint{display:none}
+#device[data-app="books"] .book-3d{grid-template-columns:1fr}
+#device[data-app="books"] .book-page{min-height:300px}
+#device[data-app="books"] .book-leaf{width:100%}
+@media (max-width:640px){
+  #book-left .book-page,#device[data-app="books"] .book-page{min-height:260px}
+}
+
+/* v0.7 audit: book controls carry no heavy blur; no filter flatten */
+.book-shelf .book-spine,.store-featured button{backdrop-filter:none;-webkit-backdrop-filter:none}
+.book-3d{filter:none}
+.book-3d.turn-next .book-leaf,.book-3d.turn-prev .book-leaf{will-change:transform,opacity}
