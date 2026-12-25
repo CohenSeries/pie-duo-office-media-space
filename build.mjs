@@ -1,9 +1,11 @@
-// Bundle src/main.ts (+ three) into dist/app.js. Static site:
-// index.html + styles.css + dist/app.js, no server code, no CDN.
+// Bundle src/main.ts (+ three) into dist/app.js with split
+// chunks for dynamic KTX2/GLB/HDRI loaders (asset pack only).
+// Static site, no server code, no CDN.
 const result = await Bun.build({
   entrypoints: ["./src/main.ts"],
   outdir: "./dist",
-  naming: "app.js",
+  naming: { entry: "app.js", chunk: "chunk-[hash].js" },
+  splitting: true,
   target: "browser",
   minify: true,
 });

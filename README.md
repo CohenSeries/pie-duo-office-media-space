@@ -5,6 +5,38 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.4** — Complete target build
+(Cohen 2026-12-24: "Target: Complete Pie Duo × Cohen Laban
+Universe 3D build (persistent mode)" + Claude/GPT/Gemini/
+Copilot/agents). Modular architecture named and owned in
+Design Studio CAD: deviceRig (hinge 0/105/135/180, orbit,
+flip, fullscreen), cartridgeManager (desk dock + bay swap),
+pieOS (left rail + right viewport), universeEngine (Shalom
+Town hoverboard slice), persistenceStore (localStorage save
+version 14), assetPipeline. mm-proportioned digital concept
+model: flat 350×118×8 mm, panels 168×118×8 mm, screens
+154×104 mm, hinge Ø14 mm, cartridge 62×88×6 mm in a 66 mm
+bay — concept model proportions only, not manufacturing
+specs, no hardware made/sold/priced. Hardware closed/open/
+flat reference postures tap to move the Duo. Asset manifest
+hooks for shell PBR, office HDRI, stone desk, hardware
+closed/open/flat, cartridge inlays, scholar turnaround and
+bracer: same-origin `assets/manifest.json` only, sanitized
+slots, dynamic KTX2/GLB/HDRI/image loaders in split chunks,
+procedural fallback always. Honest: no Gemini/Claude/GPT/
+Copilot assets or code were captured here, so none are
+claimed as integrated; 4K PBR and HDRI are asset-pack
+targets, not files in this package. Scholar turnaround
+(front/side/back) and bracer sheets are original here.
+WebGPU: real WGSL Duo preview where the browser gives an
+adapter, canvas fallback otherwise; the office room stays
+Three.js WebGL and is labelled so. Hard rules kept: zero
+idle auto-spin (idle float/glow only, no rotation), strict
+UI-versus-camera input separation via a declared routing
+table. Cohen phone proof pending: WebGPU probe on his
+browser, Design Studio fit in portrait Fill, asset-pack
+swap if a pack is ever placed beside the site.
+
 **v1.3** — Unified persistent upgrade
 (brief 2026-12-24). Cohen Laban Universe runs natively inside
 Pie Duo on both screens — left Shalom Town map/HUD/hoverboard

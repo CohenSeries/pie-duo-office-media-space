@@ -5,9 +5,9 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AR_GLASSES, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, museSpace, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, assetQuality, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
 
@@ -176,6 +176,71 @@ const mkBtn = (label: string, fn: () => void, cls = "") => {
 const mkP = (text: string, cls = "") => { const p = document.createElement("p"); p.className = cls; p.textContent = text; return p; };
 const appRow = (...els: HTMLElement[]) => { const d = document.createElement("div"); d.className = "app-row"; d.append(...els); return d; };
 
+/* v1.4 asset pipeline status: procedural here; a same-origin
+ * assets/manifest.json pack can swap slots via dynamic loaders.
+ * External Gemini/Claude/GPT/Copilot assets are not claimed. */
+let assetPackStatus = "Procedural assets here — no asset pack loaded. 4K PBR / HDRI are pack targets, not files in this package.";
+let webGpuStatus = "WebGPU not probed yet — tap Probe WebGPU. WebGL room is the fallback.";
+function scholarSvg(viewId: string): string {
+  const gold = "#f2c94c", robe = "#1646b8", skin = "#8a5a33";
+  if (viewId === "bracer") return `<svg viewBox="0 0 320 180" role="img" aria-label="Scholar bracer detail sheet"><rect x="70" y="45" width="180" height="90" rx="42" fill="${robe}" stroke="${gold}" stroke-width="6"/><circle cx="160" cy="90" r="34" fill="none" stroke="${gold}" stroke-width="5"/><text x="160" y="104" fill="${gold}" text-anchor="middle" font-size="38" font-weight="900">א</text><text x="160" y="162" fill="#fff" text-anchor="middle" font-size="14">bracer · Alef gem · gold cross clasp ✝</text></svg>`;
+  const side = viewId === "side", back = viewId === "back";
+  return `<svg viewBox="0 0 320 220" role="img" aria-label="Scholar ${viewId} turnaround sheet"><circle cx="160" cy="42" r="26" fill="${skin}"/><path d="M118 78 Q160 58 202 78 L216 196 L104 196 Z" fill="${robe}" stroke="${gold}" stroke-width="4"/>${back ? `<text x="160" y="132" fill="${gold}" text-anchor="middle" font-size="44" font-weight="900">✝</text>` : side ? `<rect x="196" y="104" width="52" height="34" rx="14" fill="${gold}"/><text x="222" y="128" text-anchor="middle" font-size="20" font-weight="900">א</text>` : `<text x="160" y="124" fill="${gold}" text-anchor="middle" font-size="40" font-weight="900">✝</text><rect x="104" y="132" width="42" height="28" rx="12" fill="${gold}"/><text x="125" y="153" text-anchor="middle" font-size="18" font-weight="900">א</text>`}<rect x="${side ? 92 : 206}" y="128" width="44" height="54" rx="8" fill="#6b4632" stroke="${gold}" stroke-width="3"/><text x="160" y="214" fill="#fff" text-anchor="middle" font-size="14">scholar ${viewId} · original sheet · cross only</text></svg>`;
+}
+/** Real WebGPU preview where supported: two translucent Duo
+ * panels + gold hinge in WGSL. Any failure falls back to a
+ * canvas drawing and honest status — never a blank preview. */
+async function drawWebGpuPreview(canvas: HTMLCanvasElement, label: HTMLElement) {
+  const fallback = (why: string) => {
+    const g = canvas.getContext("2d");
+    if (g) { const grad = g.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, "#0b1e5c"); grad.addColorStop(1, "#1646b8");
+      g.fillStyle = grad; g.fillRect(0, 0, canvas.width, canvas.height);
+      g.fillStyle = "rgba(56,189,248,.55)"; g.fillRect(30, 35, 120, 90); g.fillRect(170, 35, 120, 90);
+      g.fillStyle = "#f2c94c"; g.fillRect(156, 30, 8, 100);
+      g.font = "900 34px system-ui"; g.textAlign = "center"; g.fillText("✝", 160, 92); }
+    webGpuStatus = why; label.textContent = why;
+  };
+  try {
+    const gpu = (navigator as unknown as { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
+    if (!gpu || prefs.renderMode === "webgl") { fallback(rendererPlan(prefs.renderMode, false, !roomFailed).plain); return; }
+    const adapter = await gpu.requestAdapter() as { requestDevice: () => Promise<any> } | null;
+    if (!adapter) { fallback("WebGPU adapter not available — canvas preview here, WebGL room. Honest fallback."); return; }
+    const device = await adapter.requestDevice();
+    const ctx = canvas.getContext("webgpu") as any;
+    if (!ctx) { fallback("WebGPU canvas context unavailable — canvas preview here, WebGL room."); return; }
+    const format = (navigator as any).gpu.getPreferredCanvasFormat();
+    ctx.configure({ device, format, alphaMode: "opaque" });
+    const shader = device.createShaderModule({ code: `
+      struct VsOut { @builtin(position) pos: vec4f, @location(0) col: vec4f };
+      @vertex fn vs(@location(0) p: vec2f, @location(1) c: vec4f) -> VsOut {
+        var o: VsOut; o.pos = vec4f(p, 0.0, 1.0); o.col = c; return o; }
+      @fragment fn fs(i: VsOut) -> @location(0) vec4f { return i.col; }` });
+    const quad = (x0:number,y0:number,x1:number,y1:number,c:number[]) => [
+      x0,y0,...c, x1,y0,...c, x0,y1,...c, x0,y1,...c, x1,y0,...c, x1,y1,...c];
+    const verts = new Float32Array([
+      ...quad(-0.92,-0.55,-0.06,0.62,[0.10,0.35,0.85,1]),
+      ...quad(0.06,-0.55,0.92,0.62,[0.16,0.22,0.75,1]),
+      ...quad(-0.035,-0.62,0.035,0.68,[0.95,0.79,0.30,1]),
+      ...quad(-0.95,-0.78,0.95,-0.64,[0.08,0.10,0.24,1]),
+    ]);
+    const buf = device.createBuffer({ size: verts.byteLength, usage: 0x20 | 0x8 }); // VERTEX | COPY_DST
+    device.queue.writeBuffer(buf, 0, verts);
+    const pipe = device.createRenderPipeline({ layout: "auto",
+      vertex: { module: shader, entryPoint: "vs", buffers: [{ arrayStride: 24, attributes: [
+        { shaderLocation: 0, offset: 0, format: "float32x2" },
+        { shaderLocation: 1, offset: 8, format: "float32x4" }] }] },
+      fragment: { module: shader, entryPoint: "fs", targets: [{ format }] },
+      primitive: { topology: "triangle-list" } });
+    const enc = device.createCommandEncoder();
+    const pass = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(),
+      clearValue: { r: 0.02, g: 0.05, b: 0.16, a: 1 }, loadOp: "clear", storeOp: "store" }] });
+    pass.setPipeline(pipe); pass.setVertexBuffer(0, buf); pass.draw(24); pass.end();
+    device.queue.submit([enc.finish()]);
+    webGpuStatus = rendererPlan(prefs.renderMode, true, !roomFailed).plain;
+    label.textContent = `✓ ${webGpuStatus}`;
+  } catch { fallback("WebGPU preview could not start — canvas preview here, WebGL room. Honest fallback."); }
+}
 
 let universeRaf = 0;
 function stopUniverseAnim() { if (universeRaf) cancelAnimationFrame(universeRaf); universeRaf = 0; }
@@ -765,7 +830,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 13)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 14)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           prefs = sanitizePrefs(parsed);
           applyAllPrefs();
@@ -838,7 +903,7 @@ function renderApp(id: string) {
 
   if (id === "design") {
     const tab = designTab(prefs.designTab);
-    extra.append(mkP("📐 Design Studio — CAD · graphic · gaming · flat-pack room. Digital concept design on the Pie Duo screens; nothing made, sold or priced here.", "teach"));
+    extra.append(mkP("📐 Design Studio — CAD · graphic · gaming · flat-pack room · asset pipeline. mm concept model, KTX2/GLB hooks, WebGPU preview. Digital concept; nothing made, sold or priced.", "teach"));
     extra.append(appRow(...DESIGN_TABS.map((t) => {
       const b = mkBtn(`${t.icon} ${t.name}`, () => { prefs.designTab = t.id; save(); buzz(); renderApp("design"); setStatus(`${t.icon} ${t.name} — ${t.plain}`); });
       b.setAttribute("aria-pressed", String(tab.id === t.id)); b.title = t.plain; return b;
@@ -866,6 +931,43 @@ function renderApp(id: string) {
         card.append(h, mkP(part.size, "ar-spec-value"), mkP(part.plain)); parts.append(card);
       });
       extra.append(parts);
+      extra.append(mkP(`mm proportions — ${deviceProportionCheck().plain} Flat ${DEVICE_MM.flat.w}×${DEVICE_MM.flat.h} mm, cartridge ${DEVICE_MM.cartridge.w}×${DEVICE_MM.cartridge.h}×${DEVICE_MM.cartridge.d} mm fits the ${DEVICE_MM.baySlot.w} mm bay. Concept model only, not manufacturing specs.`, "teach"));
+      extra.append(mkP("Hardware references — tap a posture, Pie Duo moves there:"));
+      extra.append(appRow(...HARDWARE_REFS.map((r) => mkBtn(r.name, () => {
+        applyHinge(r.hingeDeg); setStatus(`🥧 ${r.name} — ${r.plain}`);
+      }))));
+      extra.append(mkP("Modular build — deviceRig · cartridgeManager · pieOS · universeEngine · persistenceStore · assetPipeline:"));
+      const mods = document.createElement("div"); mods.className = "ar-specs";
+      BUILD_MODULES.forEach((m) => { const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("h3"); h.textContent = m.name;
+        card.append(h, mkP(m.plain), mkP(`Owns: ${m.owns.join(", ")}`)); mods.append(card); });
+      extra.append(mods);
+      extra.append(mkP(`Asset pipeline — KTX2 / GLB / HDRI / image swap hooks with procedural fallback. ${assetPackStatus}`));
+      const slots = document.createElement("div"); slots.className = "ar-specs";
+      assetSwapPlan(null).forEach((plan, i) => { const slot = ASSET_SLOTS[i];
+        const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("h3"); h.textContent = slot.name;
+        card.append(h, mkP(slot.target, "ar-spec-value"),
+          mkP(`Hook: ${slot.hook} · formats ${slot.formats.join("/")}`),
+          mkP(`Now: ${plan.source} — ${slot.fallback}`)); slots.append(card); });
+      extra.append(slots);
+      extra.append(mkP("Renderer — WebGPU preview where supported, WebGL room fallback, zero idle auto-spin:"));
+      extra.append(appRow(...RENDER_MODES.map((m) => {
+        const b = mkBtn(`${prefs.renderMode === m.id ? "✓ " : ""}${m.name}`, () => {
+          prefs.renderMode = m.id; save(); renderApp("design"); setStatus(m.plain); });
+        b.setAttribute("aria-pressed", String(prefs.renderMode === m.id)); b.title = m.plain; return b;
+      })));
+      extra.append(appRow(...ASSET_QUALITIES.map((q) => {
+        const b = mkBtn(`${prefs.assetQuality === q.id ? "✓ " : ""}${q.name}`, () => {
+          prefs.assetQuality = q.id; save(); renderApp("design"); setStatus(q.plain); });
+        b.setAttribute("aria-pressed", String(prefs.assetQuality === q.id)); b.title = q.plain; return b;
+      })));
+      const gpuCanvas = document.createElement("canvas");
+      gpuCanvas.width = 320; gpuCanvas.height = 160; gpuCanvas.className = "webgpu-preview";
+      gpuCanvas.setAttribute("aria-label", "WebGPU Pie Duo preview — two translucent panels, gold hinge");
+      const gpuLabel = mkP(webGpuStatus);
+      extra.append(gpuCanvas, gpuLabel,
+        mkBtn("⚡ Probe WebGPU preview", () => { void drawWebGpuPreview(gpuCanvas, gpuLabel); }));
       extra.append(appRow(mkBtn("🥽 See it in AR 3D", () => openInfo("ar")),
         mkBtn("🌍 3D room", () => applyView("desk")),
         mkBtn("🎨 Customize colours", () => setCustomize(true))));
@@ -881,6 +983,17 @@ function renderApp(id: string) {
         + `<span>${lay.id === "letter" ? `${LETTERS[prefs.designLetter].glyph} ${LETTERS[prefs.designLetter].name} — ${LETTERS[prefs.designLetter].meaning}, ${LETTERS[prefs.designLetter].value} · ${LETTERS[prefs.designLetter].word} ${LETTERS[prefs.designLetter].translit}` : lay.id === "book" ? "📖 Two pages side by side" : lay.id === "split" ? "Home · Universe · Academy | Bible · Hebrew · Games" : "🥧 Two wide screens, one fun unity"}</span>`
         + `<em style="color:${pal.accent}">Be a light. Be saved.</em>`;
       extra.append(poster);
+
+      extra.append(mkP("Scholar turnaround + bracer sheets — original reference here; asset-pack hook can swap in a captured sheet later:"));
+      extra.append(appRow(...SCHOLAR_VIEWS.map((v) => {
+        const b = mkBtn(`${prefs.scholarView === v.id ? "✓ " : ""}${v.name}`, () => {
+          prefs.scholarView = v.id; save(); renderApp("design"); setStatus(v.plain); });
+        b.setAttribute("aria-pressed", String(prefs.scholarView === v.id)); b.title = v.plain; return b;
+      })));
+      const sheet = document.createElement("figure"); sheet.className = "cad-fig scholar-sheet";
+      sheet.innerHTML = scholarSvg(prefs.scholarView)
+        + `<figcaption>${esc(scholarView(prefs.scholarView).name)} — ${esc(scholarView(prefs.scholarView).plain)}</figcaption>`;
+      extra.append(sheet);
       extra.append(mkP("Palette:"));
       extra.append(appRow(...DESIGN_PALETTES.map((x) => {
         const b = mkBtn(`${prefs.posterPalette === x.id ? "✓ " : ""}${x.name}`, () => { prefs.posterPalette = x.id; save(); buzz(); renderApp("design"); });
@@ -1353,7 +1466,11 @@ const pinchBaseline = () => {
 };
 window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
-  if (t === hingeEl || t.closest("#closed, #back, #grab-handle, #control-dock, .universe-pad, .universe-canvas")) return; // Universe controls never fight room gestures
+  const zone = t === hingeEl ? "hinge" : t.closest("#closed") ? "closed" : t.closest("#back") ? "back"
+    : t.closest("#grab-handle") ? "handle" : t.closest("#control-dock") ? "dock"
+    : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
+    : isFormControl(t) ? "form" : "screen";
+  if (inputAction(zone) !== "pie-os" && inputAction(zone) !== "scroll") return; // strict UI vs camera separation
   const scroller = t.closest<HTMLElement>(".screen, #customize");
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY,
     lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), velX: 0,
@@ -2218,8 +2335,8 @@ try {
       g.fillText("Be a light. Be saved.", 256, 580);
     });
     const mkScreen = (x: number, title: string, lines: string[]) => {
-      const panel = box(1.05, 1.32, 0.07, shellM); panel.position.set(x, 0, 0); arDuo.add(panel);
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 1.2),
+      const panel = box(mmToScene(DEVICE_MM.panel.w) * 0.625, mmToScene(DEVICE_MM.panel.h) * 0.625, mmToScene(DEVICE_MM.panel.d) * 0.625, shellM); panel.position.set(x, 0, 0); arDuo.add(panel);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(mmToScene(DEVICE_MM.screenActive.w) * 0.625, mmToScene(DEVICE_MM.screenActive.h) * 0.625),
         new THREE.MeshBasicMaterial({ map: screenTex(title, lines), toneMapped: false }));
       face.position.set(x, 0, 0.045); arDuo.add(face);
       const trim = box(1.09, 0.05, 0.09, gold); trim.position.set(x, 0.685, 0); arDuo.add(trim);
@@ -2507,14 +2624,14 @@ try {
   room.add(beam);
 
   // v1.3 architectural office: matte walnut + veined stone desk, tray, charging ring
-  const marble = canvasTexture(512, 256, (g) => {
-    g.fillStyle = "#6b4632"; g.fillRect(0, 0, 512, 256);
+  const marble = canvasTexture(1024, 512, (g) => {
+    g.fillStyle = "#6b4632"; g.fillRect(0, 0, 1024, 512);
     g.strokeStyle = "rgba(232,226,214,.65)"; g.lineWidth = 2;
     for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo((i * 67) % 512, 0); g.bezierCurveTo((i * 91) % 512, 80, (i * 43) % 512, 170, (i * 113) % 512, 256); g.stroke(); }
   });
   // Office desk on the office side (left); cinema floor right.
-  add(new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.32, 6.6),
-    new THREE.MeshStandardMaterial({ map: marble, roughness: 0.42, metalness: 0.05 })), -3.6, -2.35, 0.8);
+  const deskMat = new THREE.MeshStandardMaterial({ map: marble, roughness: 0.42, metalness: 0.05 });
+  add(new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.32, 6.6), deskMat), -3.6, -2.35, 0.8);
   add(box(8.2, 0.07, 0.07, gold), -3.6, -2.2, 4.05);
   const cinemaFloor = box(7.6, 0.24, 7.2, std("#241040", 0.9, 0.02));
   add(cinemaFloor, 4.3, -3.05, 0.6);
@@ -2677,6 +2794,59 @@ try {
   slotCart.position.y = slotY;
   setSlotCart(cartridge(prefs.cartLoaded));
   slotY = slotTargetY; slotCart.position.y = slotY;
+
+  /* v1.4 asset pack hooks: only when Cohen chooses pack-ready.
+   * Same-origin assets/manifest.json, sanitized slots, dynamic
+   * KTX2/GLB/HDRI/image loaders; any miss keeps procedural. */
+  if (prefs.assetQuality === "pack-ready") {
+    void (async () => {
+      try {
+        const res = await fetch("./assets/manifest.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("no pack");
+        const manifest = await res.json() as unknown;
+        const { accepted, rejected } = sanitizeAssetManifest(manifest);
+        const plan = assetSwapPlan(manifest).filter((x) => x.source === "pack");
+        if (!plan.length) throw new Error("empty pack");
+        let loaded = 0;
+        for (const item of plan) {
+          try {
+            if (item.loader === "image" || item.loader === "ktx2") {
+              let tex: THREE.Texture;
+              if (item.loader === "ktx2") {
+                const mod = await import("three/examples/jsm/loaders/KTX2Loader.js" as never) as any;
+                const ktx2 = new mod.KTX2Loader().setTranscoderPath("./assets/basis/").detectSupport(renderer);
+                tex = await ktx2.loadAsync(`./${item.path}`);
+              } else tex = await new THREE.TextureLoader().loadAsync(`./${item.path}`);
+              tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
+              if (item.id === "stone-desk") { deskMat.map = tex; deskMat.needsUpdate = true; }
+              else if (item.id === "shell-pbr" && shellMatRef) { shellMatRef.map = tex; shellMatRef.needsUpdate = true; }
+              else if (item.id === "cartridge-inlays") { slotGlowMat.map = tex; slotGlowMat.needsUpdate = true; }
+              else { tex.dispose(); continue; }
+              loaded++;
+            } else if (item.loader === "hdri") {
+              const mod = await import("three/examples/jsm/loaders/RGBELoader.js" as never) as any;
+              const hdr = await new mod.RGBELoader().loadAsync(`./${item.path}`);
+              hdr.mapping = THREE.EquirectangularReflectionMapping;
+              scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(hdr).texture;
+              loaded++;
+            } else if (item.loader === "glb") {
+              const mod = await import("three/examples/jsm/loaders/GLTFLoader.js" as never) as any;
+              const gltf = await new mod.GLTFLoader().loadAsync(`./${item.path}`);
+              const model = gltf.scene as THREE.Object3D;
+              model.name = `asset-pack-${item.id}`; model.scale.setScalar(0.62);
+              arDuo.add(model); loaded++;
+            }
+          } catch { /* slot keeps procedural fallback */ }
+        }
+        assetPackStatus = loaded
+          ? `Asset pack: ${loaded} slot${loaded === 1 ? "" : "s"} swapped in, rest procedural${rejected.length ? `, ${rejected.length} rejected` : ""}.`
+          : "Asset pack found but nothing loaded — procedural assets here, honest fallback.";
+        dirty = true;
+      } catch {
+        assetPackStatus = "No asset pack beside the site — procedural assets here. Place assets/manifest.json to swap KTX2/GLB/HDRI slots.";
+      }
+    })();
+  }
 
   // 3D Zen Calm quiet garden around Pie Duo (Cohen directive).
   // Portrait-first: garden lives in the bottom foreground band and
@@ -2871,12 +3041,12 @@ try {
       slotCart.position.y = slotY; dirty = true;
     }
     if (prefs.cartLoaded && !reduced && !prefs.zenCalm && !roomCovered) {
-      slotCart.rotation.y = Math.sin(now / 900) * 0.16;
+      slotCart.rotation.y = 0; // zero idle auto-spin
       slotGlowMat.opacity = 0.72 + Math.sin(now / 500) * 0.2;
       if (now - lastZenRender > 66) { lastZenRender = now; dirty = true; }
     }
     if (renderer.xr.isPresenting) {
-      if (!reduced) arDuo.rotation.y = Math.sin(now / 2400) * 0.08; // gentle, never spin
+      arDuo.rotation.y = 0; // zero idle auto-spin
       renderer.render(scene, camera); return;
     }
     const totalYaw = yaw + baseYaw;
@@ -2913,5 +3083,5 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.3 🌍 Cohen Laban Universe native inside Pie Duo — persistent mode, fullscreen, orientations, upgraded office. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v1.4 🥧 Complete target — Universe native, modular rig, mm concept model, asset hooks, WebGPU preview where supported. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));
