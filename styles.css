@@ -750,3 +750,26 @@ body{background-attachment:fixed}
   #control-dock{flex:1 1 auto;min-width:0}
   #control-dock button{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* v1.7 holographic glitter + edge hit area + deck counter-scale */
+:root{--glitter-hue:200deg;--glitter-shift:50%;--glitter-opacity:.55;--deck-counter:1}
+#holo-glitter{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:24px;opacity:0;
+  background:
+    radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 72% 14%,rgba(255,240,180,.95) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 42% 68%,rgba(190,242,255,.95) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 86% 58%,rgba(255,205,240,.95) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 28% 88%,rgba(210,255,225,.95) 0 1.5px,transparent 2.5px),
+    linear-gradient(115deg,transparent 0%,hsla(calc(var(--glitter-hue) + 0deg),100%,78%,.34) var(--glitter-shift),hsla(calc(var(--glitter-hue) + 90deg),100%,80%,.30) calc(var(--glitter-shift) + 18%),hsla(calc(var(--glitter-hue) + 190deg),100%,82%,.28) calc(var(--glitter-shift) + 36%),transparent 92%);
+  background-size:130px 130px,170px 170px,150px 150px,190px 190px,140px 140px,220% 220%;
+  mix-blend-mode:screen;transition:opacity .35s ease}
+body.holo-glitter #holo-glitter{opacity:var(--glitter-opacity)}
+body.holo-glitter #device{box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 44px hsla(var(--glitter-hue),100%,76%,.55),0 0 84px hsla(calc(var(--glitter-hue) + 140deg),100%,76%,.38),inset 0 2px 0 rgba(255,255,255,.95)}
+body.holo-glitter .edge-fold,body.holo-glitter #hinge{filter:hue-rotate(var(--glitter-hue)) saturate(1.35)}
+@media (prefers-reduced-motion:reduce){#holo-glitter{transition:none}}
+@media (prefers-reduced-transparency:reduce){#holo-glitter{display:none}}
+/* wide inward hit area, slim gold visual rail */
+.edge-fold::after{content:"";position:absolute;top:0;bottom:0;width:28px}
+.edge-left::after{left:0}.edge-right::after{right:0}
+/* Space peek: deck counter-scales so dock taps stay real */
+#duo-deck{transform:scale(var(--deck-counter));transform-origin:center bottom}

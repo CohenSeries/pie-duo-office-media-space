@@ -7,7 +7,7 @@ import * as THREE from "three";
 import {
   ACHIEVEMENTS, APPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, assetQuality, crewAssist, deskFrame, edgeFoldDeg, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId,
 } from "./logic";
 
@@ -115,7 +115,7 @@ function syncLayoutPose() {
 const INFO: Record<string, [string, string]> = {
   home: ["Pie OS Home", "Office on one side, giant cinema on the other, your choice on the other walls. Both screens are yours — continue where you left off."],
   game: ["🌍 Cohen Laban Universe — native inside Pie Duo", "Shalom Town hoverboard slice runs on Pie Duo screens: left map HUD controls, right world, or span both. Collect letter glyph allies, complete the loop, then Alef-Bet Dual Cluster War below. Progress saves on this device."],
-  movies: ["🎬 Movies — Giant Pie Cinema Wall", "IMAX-type giant screen (original Pie design, not IMAX). Panel player here — COHEN LABAN journey panels, honestly not a finished feature film."],
+  movies: ["🎬 Movies — Giant Pie Cinema Wall", "Giant screen (original Pie design, not IMAX). Panel player here — COHEN LABAN journey panels, honestly not a finished feature film."],
   music: ["🎵 Music — Shalom Sound Pie", "Pick your own music files and listen here on this device, with pause and stop. Nothing is uploaded, no streaming claimed."],
   cartridges: ["💎 Cartridges — inside Pie Duo", "Tap a clear cartridge on the shelf and it slides inside the Pie Duo bay at the top, futuristic handheld style. Screens, cinema wall, monitor and room light all answer. Tap the bay to open, Eject slides it back out. Physical cartridges are a concept only, not made or sold, no price."],
   learn: ["🎓 Academy — Hebrew Learning", "Ren quizzes you: say the answer out loud, then Ren teaches it. 22 letters, living allies — sound, meaning, number, one word."],
@@ -827,7 +827,8 @@ function renderApp(id: string) {
   if (id === "sync") {
     extra.append(mkP("No account cloud yet — honest. Export your save, keep the file, import it anywhere Pie Duo opens."));
     extra.append(appRow(mkBtn("⬇ Export save", () => {
-      const blob = new Blob([JSON.stringify(prefs, null, 2)], { type: "application/json" });
+      const { gestureProof: _deviceProof, ...exported } = prefs; // phone check stays on this device
+      const blob = new Blob([JSON.stringify(exported, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "pie-duo-save.json"; a.click();
       window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -846,9 +847,10 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 16)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 17)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
-          prefs = sanitizePrefs(parsed);
+          const keepProof = prefs.gestureProof; // proof is this device only, never imported
+          prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -1151,7 +1153,7 @@ function openInfo(id: string) {
   if (app.id === "home" || app.id === "books") { // v0.8 Home refills after Space peek
     if (typeof viewScale !== "undefined") { viewScale = 1; applyDeviceScale(); }
     if (zenPeekRestore !== null) { const z = zenPeekRestore; zenPeekRestore = null; if (prefs.zenCalm !== z) applyZen(z, false); }
-    if (typeof lookView !== "undefined" && lookView !== "home") lookView = "home";
+    if (typeof lookView !== "undefined" && lookView !== "home") { lookView = "home"; prefs.lookView = "home"; targetBaseYaw = 0; } // camera agrees Home
   }
   const [title, body] = INFO[app.id] ?? INFO.home;
   infoTitle.textContent = title; infoBody.textContent = body;
@@ -1349,8 +1351,11 @@ function syncOverlayInert() {
   // focusable while turning/mirrored), back inert when front.
   const custOpen = !$("customize").hidden;
   const overlay = !closedEl.hidden || flipped || custOpen;
-  document.querySelectorAll<HTMLElement>(".screen, #hinge, .edge-fold")
+  document.querySelectorAll<HTMLElement>(".screen, #hinge")
     .forEach((el) => { el.inert = overlay; });
+  // v1.7 gold outer edges stay live when closed: drag outward to open.
+  document.querySelectorAll<HTMLElement>(".edge-fold")
+    .forEach((el) => { el.inert = flipped || custOpen; });
   const bay = document.getElementById("cart-bay"); if (bay) bay.inert = overlay; // v0.8 bay never acts behind overlays
   const deck = document.getElementById("duo-deck"); if (deck) deck.inert = custOpen;
   const props = document.getElementById("desk-props"); if (props) props.inert = overlay;
@@ -1359,11 +1364,23 @@ function syncOverlayInert() {
   backEl.setAttribute("aria-hidden", String(!flipped));
 }
 let hingeDeg = prefs.hingeDeg;
+/* v1.7 holographic glitter: sheen vars follow turn + fold. */
+function syncGlitter() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const g = glitterPose(prefs.deviceYaw, hingeDeg, prefs.holoGlitter, reduced);
+  document.body.classList.toggle("holo-glitter", g.on);
+  const r = document.documentElement.style;
+  r.setProperty("--glitter-hue", `${g.hue}deg`);
+  r.setProperty("--glitter-shift", `${g.shift}%`);
+  r.setProperty("--glitter-opacity", String(g.opacity));
+  const b = document.getElementById("opt-glitter");
+  if (b) b.setAttribute("aria-pressed", String(g.on));
+}
 function applyHinge(deg: number, announce = true) {
   hingeDeg = clampHinge(deg); prefs.hingeDeg = hingeDeg; save();
   device.dataset.hinge = String(Math.round(hingeDeg)); device.dataset.state = hingeState(hingeDeg);
   const fold = foldAngle(hingeDeg); // v0.4.1: fold you can SEE
-  document.documentElement.style.setProperty("--fold", `${fold}deg`);
+  document.documentElement.style.setProperty("--fold", `${fold}deg`); syncGlitter();
   if (!isLaptopMode(hingeDeg)) laptopPose = false;
   $("hinge-deg").textContent = `${Math.round(hingeDeg)}°`;
   const lapBtn = document.getElementById("btn-laptop");
@@ -1488,7 +1505,7 @@ const endHingeDrag = (e?: PointerEvent) => {
     return;
   }
   if (!prefs.gestures.hingeSwipe) return; // swipe off: no snap, no toggle, nothing stolen
-  if (drag.axis === "fold") proofGesture("hinge");
+  if (drag.axis === "fold" && proofNetChange(drag.deg, snapHinge(hingeDeg, 0), 12)) proofGesture("hinge"); // net change only
   buzz();
   if (drag.axis === "rotate") applyRotate(prefs.deviceYaw, prefs.devicePitch);
   else applyHinge(snapHinge(hingeDeg, performance.now() - drag.lastT > 80 ? 0 : -drag.velY));
@@ -1513,15 +1530,18 @@ hingeEl.addEventListener("keydown", (e) => { e.stopPropagation();
  * Inert while closed/flipped/Customize (syncOverlayInert). */
 document.querySelectorAll<HTMLButtonElement>(".edge-fold").forEach((edge) => {
   const side = edge.dataset.edge === "right" ? "right" : "left";
-  let drag: { id: number; x: number; deg: number; moved: number } | null = null;
+  let drag: { id: number; x: number; y: number; deg: number; moved: number; lastX: number; lastT: number; vel: number } | null = null;
   edge.addEventListener("pointerdown", (e) => {
     if (drag) return; // second finger never steals the edge
-    drag = { id: e.pointerId, x: e.clientX, deg: hingeDeg, moved: 0 };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, deg: hingeDeg, moved: 0, lastX: e.clientX, lastT: performance.now(), vel: 0 };
     try { edge.setPointerCapture(e.pointerId); } catch { /* mouse */ }
   });
   edge.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx) * 2) return; // vertical scroll at edge never folds/teaches
+    const now = performance.now(); drag.vel = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastT);
+    drag.lastX = e.clientX; drag.lastT = now;
     drag.moved = Math.max(drag.moved, Math.abs(dx));
     if (!prefs.gestures.hingeSwipe || drag.moved <= 6) return;
     suppressClickUntil = performance.now() + 400;
@@ -1533,15 +1553,15 @@ document.querySelectorAll<HTMLButtonElement>(".edge-fold").forEach((edge) => {
     if (e && drag && e.pointerId !== drag.id) return;
     device.classList.remove("gesturing");
     if (!drag) return;
-    const moved = drag.moved; drag = null;
+    const moved = drag.moved, startDeg = drag.deg, vel = performance.now() - drag.lastT > 80 ? 0 : (side === "left" ? -drag.vel : drag.vel); drag = null;
     if (moved <= 6) { // tap teaches, never toggles
       showGesture("🥧 Drag the gold edge inward to fold");
       setStatus("Gold outer edge — drag it inward to fold Pie Duo, outward to open. Tap never closes it by accident.");
       return;
     }
     if (!prefs.gestures.hingeSwipe) return;
-    proofGesture("edge"); buzz();
-    applyHinge(snapHinge(hingeDeg, 0));
+    if (proofNetChange(startDeg, snapHinge(hingeDeg, vel), 12)) proofGesture("edge"); buzz();
+    applyHinge(snapHinge(hingeDeg, vel));
     showGesture(`🥧 Edge fold ${Math.round(hingeDeg)}° · Pie OS on both screens`);
   };
   edge.addEventListener("pointerup", endEdge);
@@ -1549,8 +1569,9 @@ document.querySelectorAll<HTMLButtonElement>(".edge-fold").forEach((edge) => {
   edge.addEventListener("lostpointercapture", () => { drag = null; device.classList.remove("gesturing"); });
   edge.addEventListener("click", (e) => { if (e.detail === 0) { applyHinge(hingeDeg + 17); showGesture(`🥧 Edge open ${Math.round(hingeDeg)}°`); } }); // keyboard Enter/Space opens a step
   edge.addEventListener("keydown", (e) => { e.stopPropagation();
-    if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); applyHinge(hingeDeg + 17); }
-    if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); applyHinge(hingeDeg - 17); }
+    const openKey = side === "left" ? "ArrowLeft" : "ArrowRight"; // outward opens, inward folds — spatial
+    if (e.key === "ArrowUp" || e.key === openKey) { e.preventDefault(); applyHinge(hingeDeg + 17); }
+    if (e.key === "ArrowDown" || (e.key.startsWith("Arrow") && e.key !== openKey && e.key !== "ArrowUp")) { e.preventDefault(); applyHinge(hingeDeg - 17); }
   });
 });
 
@@ -1560,8 +1581,12 @@ interface ScreenPointer { x: number; y: number; startX: number; startY: number;
   axis: "scroll" | "room" | null; scroller: HTMLElement | null; form: boolean }
 const pointers = new Map<number, ScreenPointer>();
 let pinchDist = 0, pinchAngle = 0, deviceScale = 1, viewScale = 1, twoFinger = false, twistResidual = 0;
-let pinchMoved = false, twistMoved = false, pinchTravel = 0, twistTravel = 0; // v1.6 phone check: real cumulative travel
-const applyDeviceScale = () => { deviceScale = clampDeviceScale(deviceScale); prefs.deviceScale = deviceScale; document.documentElement.style.setProperty("--device-scale", String(viewScale * deviceScale)); device.dataset.scale = String(Math.round(deviceScale * 100)); };
+let pinchStartScale = 1, twistStartYaw = 0; // v1.7 phone check: net change only, wiggle never proves
+const applyDeviceScale = () => { deviceScale = clampDeviceScale(deviceScale); prefs.deviceScale = deviceScale;
+  const eff = effectiveScale(device.dataset.layout, viewScale, deviceScale);
+  document.documentElement.style.setProperty("--device-scale", String(eff.scale));
+  document.documentElement.style.setProperty("--deck-counter", String(eff.deckCounter)); // dock taps stay real in Space peek
+  device.dataset.scale = String(Math.round(deviceScale * 100)); };
 const pinchBaseline = () => {
   const [a, b] = [...pointers.values()];
   pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
@@ -1582,7 +1607,7 @@ window.addEventListener("pointerdown", (e) => {
   const [first] = [...pointers.values()];
   if (pointers.size === 2 && !t.closest("#customize") && !isFormControl(t) && !first.form
       && (prefs.gestures.pinch || prefs.gestures.twist)) {
-    twoFinger = true; twistResidual = 0; pinchMoved = false; twistMoved = false; pinchTravel = 0; twistTravel = 0; pinchBaseline();
+    twoFinger = true; twistResidual = 0; pinchStartScale = deviceScale; twistStartYaw = prefs.deviceYaw; pinchBaseline();
     device.classList.add("gesturing");
     suppressClickUntil = performance.now() + 600;
     showGesture("🤏 Pinch bigger/smaller · twist to turn");
@@ -1602,7 +1627,7 @@ window.addEventListener("pointermove", (e) => {
     if (pinchDist > 0) {
       const pro = prefs.gestureMode === "pro";
       if (prefs.gestures.twist) {
-        twistResidual += twistDelta(pinchAngle, angle); twistTravel += Math.abs(twistDelta(pinchAngle, angle)); if (twistTravel > 3) twistMoved = true; // slow twist accumulates, never discarded
+        twistResidual += twistDelta(pinchAngle, angle); // slow twist accumulates, never discarded
         if (Math.abs(twistResidual) > 0.3) {
           applyRotate(prefs.deviceYaw + twistResidual * (pro ? 1.6 : 1.15), prefs.devicePitch, false);
           twistResidual = 0;
@@ -1610,8 +1635,7 @@ window.addEventListener("pointermove", (e) => {
         }
       }
       if (prefs.gestures.pinch && dist > 0) {
-        pinchTravel += Math.abs(dist - pinchDist); if (pinchTravel > 24) pinchMoved = true; // slow pinch counts too
-        deviceScale = pinchScale(deviceScale, dist / pinchDist);
+        deviceScale = pinchScale(deviceScale, dist / pinchDist, effectiveScale(device.dataset.layout, viewScale, deviceScale).pinchMax); // Fill never clips dock
         applyDeviceScale();
         showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`); // pinch = size only, never folds by accident
       }
@@ -1641,9 +1665,8 @@ const endPointer = (e: PointerEvent) => {
   if (twoFinger && pointers.size < 2) {
     twoFinger = false; pinchDist = 0; device.classList.remove("gesturing");
     suppressClickUntil = performance.now() + 400;
-    if (pinchMoved) proofGesture("pinch");
-    if (twistMoved) proofGesture("twist");
-    pinchMoved = false; twistMoved = false;
+    if (proofNetChange(pinchStartScale, deviceScale, 0.04)) proofGesture("pinch");
+    if (proofNetChange(twistStartYaw, prefs.deviceYaw, 4)) proofGesture("twist");
     if (prefs.gestures.pinch || prefs.gestures.twist) {
       buzz();
       setStatus(`Pinch/twist done — Pie Duo ${Math.round(deviceScale * 100)}% size, hinge ${Math.round(hingeDeg)}°, rotated ${Math.round(prefs.deviceYaw)}°. Pie OS live on both screens.`);
@@ -1661,7 +1684,7 @@ const endPointer = (e: PointerEvent) => {
 window.addEventListener("pointerup", endPointer);
 window.addEventListener("pointercancel", (e) => { // cancel never taps, glides, or proves
   pointers.delete(e.pointerId);
-  if (pointers.size < 2) { twoFinger = false; pinchDist = 0; pinchMoved = false; twistMoved = false; device.classList.remove("gesturing"); }
+  if (pointers.size < 2) { twoFinger = false; pinchDist = 0; device.classList.remove("gesturing"); }
   pointers.forEach((q) => { q.startX = q.x; q.startY = q.y; q.axis = null; });
 });
 const clearGestures = () => {
@@ -1673,12 +1696,14 @@ window.addEventListener("pagehide", () => { clearGestures(); try { window.localS
 window.addEventListener("pageshow", clearGestures);
 
 /* ---------- v0.3 rotate Pie Duo + gesture options + cartridges ---------- */
+let customizePoseTouched = false;
 function applyRotate(yaw: number, pitch: number, announce = true) {
+  if (!$("customize").hidden) customizePoseTouched = true; // user changed pose inside Customize: keep it
   prefs.deviceYaw = clampRotate(yaw); prefs.devicePitch = clampPitch(pitch); save();
   device.dataset.yaw = String(Math.round(prefs.deviceYaw)); device.dataset.pitch = String(Math.round(prefs.devicePitch));
   const r = document.documentElement.style;
   r.setProperty("--device-yaw", `${prefs.deviceYaw}deg`);
-  r.setProperty("--device-pitch", `${prefs.devicePitch}deg`);
+  r.setProperty("--device-pitch", `${prefs.devicePitch}deg`); syncGlitter();
   $("rotate-deg").textContent = `${Math.round(prefs.deviceYaw)}°`;
   $("tilt-deg").textContent = `${Math.round(prefs.devicePitch)}°`;
   ($("rotate-slider") as HTMLInputElement).value = String(prefs.deviceYaw);
@@ -1735,11 +1760,11 @@ $("dock-rotate").addEventListener("click", rotateStep); // v0.4.1 dock
     if (e && drag && e.pointerId !== drag.id) return;
     device.classList.remove("gesturing");
     if (!drag) return;
-    const moved = drag.moved; drag = null;
+    const moved = drag.moved, startYaw = drag.yaw, startPitch = drag.pitch; drag = null;
     if (moved <= 5) { // tap: turn a step, always works
       buzz(); rotateStep();
       showGesture(`⟳ Turning ${Math.round(prefs.deviceYaw)}° — hold and drag to turn your way`);
-    } else { if (prefs.gestures.hingeSwipe) proofGesture("drag"); buzz(); applyRotate(prefs.deviceYaw, prefs.devicePitch); }
+    } else { if (prefs.gestures.hingeSwipe && (proofNetChange(startYaw, prefs.deviceYaw, 6) || proofNetChange(startPitch, prefs.devicePitch, 4))) proofGesture("drag"); buzz(); applyRotate(prefs.deviceYaw, prefs.devicePitch); }
   };
   handle.addEventListener("pointerup", endHandle);
   handle.addEventListener("pointercancel", () => { drag = null; device.classList.remove("gesturing"); }); // cancel never taps
@@ -1773,7 +1798,7 @@ function applyLaptopMode() {
 $("btn-laptop").addEventListener("click", applyLaptopMode);
 $("rotate-hint").addEventListener("click", () => { rotateHintDismissed = true; syncLayoutPose(); });
 const zoomBy = (f: number) => {
-  deviceScale = pinchScale(deviceScale, f); applyDeviceScale(); buzz(); showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`);
+  deviceScale = pinchScale(deviceScale, f, effectiveScale(device.dataset.layout, viewScale, deviceScale).pinchMax); applyDeviceScale(); buzz(); showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`);
   setStatus(`Pie Duo ${Math.round(deviceScale * 100)}% size — pinch does this too, buttons always work.`);
 };
 $("btn-zoom-in").addEventListener("click", () => zoomBy(1.14));
@@ -2105,8 +2130,14 @@ const setCustomize = (open: boolean, targetId?: string) => {
     return;
   }
   customizeEl.hidden = !open;
-  if (open) { preCustomizeYaw = prefs.deviceYaw; preCustomizePitch = prefs.devicePitch; laptopPose = false; viewScale = 1; deviceScale = prefs.deviceScale; applyDeviceScale(); applyRotate(0, 0, false); } // sheet never skewed/shrunk
-  else if (prefs.deviceYaw === 0 && prefs.devicePitch === 0 && (preCustomizeYaw !== 0 || preCustomizePitch !== 0)) applyRotate(preCustomizeYaw, preCustomizePitch, false); // restore your turn
+  if (open) { preCustomizeYaw = prefs.deviceYaw; preCustomizePitch = prefs.devicePitch; customizePoseTouched = false; laptopPose = false; viewScale = 1; deviceScale = prefs.deviceScale; applyDeviceScale();
+    const r = document.documentElement.style; r.setProperty("--device-yaw", "0deg"); r.setProperty("--device-pitch", "0deg");
+    $("rotate-deg").textContent = "0°"; $("tilt-deg").textContent = "0°";
+    ($("rotate-slider") as HTMLInputElement).value = "0"; ($("tilt-slider") as HTMLInputElement).value = "0"; } // v1.7 view-only: saved rotate never destroyed
+  else if (!customizePoseTouched) { const r = document.documentElement.style;
+    r.setProperty("--device-yaw", `${preCustomizeYaw}deg`); r.setProperty("--device-pitch", `${preCustomizePitch}deg`);
+    $("rotate-deg").textContent = `${Math.round(preCustomizeYaw)}°`; $("tilt-deg").textContent = `${Math.round(preCustomizePitch)}°`;
+    ($("rotate-slider") as HTMLInputElement).value = String(preCustomizeYaw); ($("tilt-slider") as HTMLInputElement).value = String(preCustomizePitch); syncGlitter(); } // restore your turn
   syncOverlayInert(); syncLayoutPose();
   $("btn-customize").setAttribute("aria-expanded", String(open));
   if (open) {
@@ -2150,7 +2181,7 @@ function applyView(id: OfficeViewId) {
   setStatus(id === "screen" ? "Look at screen — both Pie OS screens, gold hinge crease."
     : id === "desk" ? "Look at desk — office one side, giant cinema the other, Pie Duo centre."
     : id === "office" ? "Office side — desk, monitor, lamp, books, plant, skyline window."
-    : id === "cinema" ? "Cinema side — IMAX-type giant Pie Cinema Wall (original, not IMAX), curtains, seats, projector beam."
+    : id === "cinema" ? "Cinema side — Giant Pie Cinema Wall (original, not IMAX), curtains, seats, projector beam."
     : id === "walls" ? "Other walls — entry wall behind you, your choice. North wall is behind Pie Duo at Home view."
     : id === "zen" ? "🌿 Zen Calm — quiet garden around Pie Duo. Bamboo, lanterns, still pond. Be a light. Be saved."
     : "Home view — screens to you, Pie OS live, office left and cinema right.");
@@ -2359,6 +2390,7 @@ function applyOptions() {
   $("opt-sound").setAttribute("aria-pressed", String(prefs.sound));
   $("opt-starfield").setAttribute("aria-pressed", String(prefs.starfield));
   ($("starfield") as HTMLCanvasElement).style.display = prefs.starfield ? "" : "none";
+  syncGlitter();
   document.documentElement.style.fontSize = `${prefs.textSize}%`;
   const ot = document.getElementById("opt-text"); if (ot) ot.textContent = `Aa Text ${prefs.textSize}%`;
   save();
@@ -2371,6 +2403,11 @@ $("opt-text").addEventListener("click", () => {
   if (![100,112,125].includes(prefs.textSize)) prefs.textSize = 125;
   applyOptions(); $("opt-text").textContent = `Aa Text ${prefs.textSize}%`;
   setStatus(`Text size ${prefs.textSize}% — bigger words, same Pie Duo.`);
+});
+document.getElementById("opt-glitter")?.addEventListener("click", () => {
+  prefs.holoGlitter = !prefs.holoGlitter; applyOptions(); buzz();
+  setStatus(prefs.holoGlitter ? "✨ Holographic glitter on — rainbow sheen over the clear shell. Turn or fold Pie Duo, colours shift." : "Holographic glitter off — clear shell, quiet glass.");
+  showGesture(prefs.holoGlitter ? "✨ Holographic glitter" : "Glitter off");
 });
 $("opt-zen").addEventListener("click", () => {
   const on = !prefs.zenCalm; applyZen(on);
@@ -3224,5 +3261,5 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.6 🫡 Crew complete — Ren, Claude, Gemini, GPT, Copilot honest in Design Studio. Drag a gold outer edge to fold; phone check records gestures that happen here. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v1.7 ✨ Holographic glitter over the clear shell — turn or fold and colours shift. Better interactive 3D: slow swipe looks around, Book and Laptop land by hand, edges open from closed. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

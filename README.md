@@ -5,6 +5,26 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.7** — Holographic glitter + better interactive 3D
+(Cohen 2026-12-24: "Get this code" Claude desk prototype,
+"applying it for better interactive 3D Pie Duo", then
+"Holographic glitter"). Claude code still not captured, so
+lessons only in original code, nothing copied or claimed.
+Holographic glitter: rainbow sheen + sparkle over the
+translucent shell shifting as Pie Duo turns/folds, toggle
+in Customize → Options, still under Reduced Motion, cross
+only. Audit-agent P0 fixes applied: slow sideways swipe
+waits then looks around (no dead scroll lock), pinch in
+Fill never clips the gold dock and Space peek counter-
+scales the deck so taps stay real, Customize pose is
+view-only and never destroys saved rotate, gold outer
+edges get a 28px hit area and open Pie Duo from closed,
+hinge snap nearest-detent so Book/Laptop land by hand,
+phone check counts net change only and proof never
+travels in an exported/imported save. Save version 17,
+progress untouched. Cohen phone proof pending: glitter
+feel, slow swipe, edge-open from closed, dock in peek.
+
 **v1.6** — Crew complete + edge fold + phone check
 (Cohen 2026-12-24: "Gemini Ren GPT Claude", "Do this with
 co-pilot and Claude", "Intellectual persistent mode").
