@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=120">
+<link rel="stylesheet" href="./styles.css?v=130">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -30,6 +30,7 @@
     </header>
     <p class="motto">Be a light. Be saved. <small>— Cohen Laban</small></p>
     <div id="book-left" hidden aria-live="polite"></div>
+    <div id="universe-left" hidden aria-live="polite"></div>
     <div class="earth" aria-hidden="true"><span class="earth-globe">🌍</span><span class="earth-city">🏰✝</span><span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small></span></div>
     <div class="profile-bar" id="profile-bar" aria-live="polite"></div>
     <button type="button" class="continue-btn" id="btn-continue">▶ Continue</button>
@@ -38,7 +39,7 @@
       <h2>Office one side · Cinema other side</h2>
       <div class="media-doors" id="media-doors" role="group" aria-label="Game, Movies, Music and Cartridges doors"></div>
     </div>
-    <label class="search"><span>Type to search — try “spaces”, “bible”, “design”</span>
+    <label class="search"><span>Type to search — try “universe”, “spaces”, “design”</span>
       <input id="search" type="search" placeholder="Type here…" autocomplete="off" aria-label="Type to search Pie OS places">
     </label>
     <p class="status" id="status" aria-live="polite">Office left, giant cinema right ✝️ Pie OS on both screens — tap a tile or type to search.</p>
@@ -66,7 +67,7 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.2 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.3 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -123,6 +124,7 @@
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
     <button type="button" id="dock-space" aria-label="Space — peek at office, cinema and Zen around Pie Duo, tap again to fill screen">🌍 Space</button>
+    <button type="button" id="dock-fullscreen" aria-pressed="false" aria-label="Full screen Pie Duo">⛶ Full</button>
     <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
   </div>
   </div>
@@ -136,7 +138,14 @@
       <span>Fill your screen · orientation · idle · AR</span>
       <div><button type="button" id="btn-ar-customize">🥽 AR Glasses specs + AR Pie Duo 3D</button></div>
       <div id="screen-sizes" role="group" aria-label="Pie Duo screen size — Fill fills your screen, Wide reference band, Cozy Large Max taller"></div>
-      <div id="orientations" role="group" aria-label="Orientation options for utility — Fill Wide, Laptop, Book, Flat"></div>
+      <div id="orientations" role="group" aria-label="Orientation options — Closed, Fill Wide, Laptop, Book, Flat"></div>
+      <div>
+        <button type="button" id="btn-fullscreen" aria-pressed="false">⛶ Full screen</button>
+        <button type="button" id="btn-screen-focus" aria-pressed="false">◐ Screen focus</button>
+        <button type="button" id="btn-rotate-layout">↻ Rotate layout — Auto layout</button>
+        <button type="button" id="btn-office-style">🏛 Office style</button>
+      </div>
+      <p class="wall-note">Persistent mode: last app, cartridge, hinge, orientation, camera view, layout and Universe progress stay on this device. Fullscreen preference is kept; browsers need one tap to enter.</p>
       <div id="idle-styles" role="group" aria-label="Pie Duo idle style"></div>
       <p class="wall-note">Idle is gentle when untouched and stops the moment you touch. Still under Reduced Motion. Your shell colour lights the idle glow.</p>
     </div>
@@ -203,6 +212,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=120"></script>
+<script type="module" src="./dist/app.js?v=130"></script>
 </body>
 </html>

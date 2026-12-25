@@ -5,9 +5,9 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AR_GLASSES, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AR_GLASSES, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, museSpace, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, museSpace, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
 
@@ -114,7 +114,7 @@ function syncLayoutPose() {
 }
 const INFO: Record<string, [string, string]> = {
   home: ["Pie OS Home", "Office on one side, giant cinema on the other, your choice on the other walls. Both screens are yours — continue where you left off."],
-  game: ["🎮 Games — Cluster Dual", "Play here now: pick a letter card, higher value wins the battle, Alef vs Tav is a draw and replays. Letters are allies delivering verse light; bad bots go home righteous, never killed. Full Shalom Town 23-level Universe lives in Pie Duo."],
+  game: ["🌍 Cohen Laban Universe — native inside Pie Duo", "Shalom Town hoverboard slice runs on Pie Duo screens: left map HUD controls, right world, or span both. Collect letter glyph allies, complete the loop, then Alef-Bet Dual Cluster War below. Progress saves on this device."],
   movies: ["🎬 Movies — Giant Pie Cinema Wall", "IMAX-type giant screen (original Pie design, not IMAX). Panel player here — COHEN LABAN journey panels, honestly not a finished feature film."],
   music: ["🎵 Music — Shalom Sound Pie", "Pick your own music files and listen here on this device, with pause and stop. Nothing is uploaded, no streaming claimed."],
   cartridges: ["💎 Cartridges — inside Pie Duo", "Tap a clear cartridge on the shelf and it slides inside the Pie Duo bay at the top, futuristic handheld style. Screens, cinema wall, monitor and room light all answer. Tap the bay to open, Eject slides it back out. Physical cartridges are a concept only, not made or sold, no price."],
@@ -176,6 +176,83 @@ const mkBtn = (label: string, fn: () => void, cls = "") => {
 const mkP = (text: string, cls = "") => { const p = document.createElement("p"); p.className = cls; p.textContent = text; return p; };
 const appRow = (...els: HTMLElement[]) => { const d = document.createElement("div"); d.className = "app-row"; d.append(...els); return d; };
 
+
+let universeRaf = 0;
+function stopUniverseAnim() { if (universeRaf) cancelAnimationFrame(universeRaf); universeRaf = 0; }
+function universeState() {
+  return { x: prefs.universeX, y: prefs.universeY, glyphs: prefs.universeGlyphs,
+    score: prefs.universeScore, objective: prefs.universeObjective, loops: prefs.universeLoops };
+}
+function drawUniverse(canvas: HTMLCanvasElement, t = 0) {
+  const g = canvas.getContext("2d"); if (!g) return;
+  const w = canvas.width, h = canvas.height, X = (v: number) => v / 100 * w, Y = (v: number) => v / 100 * h;
+  const sky = g.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, "#123a8f"); sky.addColorStop(.55, "#38bdf8"); sky.addColorStop(1, "#f2c94c");
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  g.fillStyle = "rgba(255,233,168,.9)"; g.beginPath(); g.arc(w * .84, h * .16, 24, 0, Math.PI * 2); g.fill();
+  // Futuristic Portland waterfront: river, bridges, towers, stone city.
+  g.fillStyle = "#0e7490"; g.fillRect(0, h * .68, w, h * .32);
+  g.strokeStyle = "rgba(255,255,255,.65)"; g.lineWidth = 3;
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(0, h * (.73 + i * .05)); g.bezierCurveTo(w*.3,h*(.70+i*.05),w*.65,h*(.76+i*.05),w,h*(.72+i*.05)); g.stroke(); }
+  const towers: [number,number,number,string][] = [[.04,.34,.09,"#d6c7a8"],[.15,.25,.08,"#9db8d2"],[.27,.40,.10,"#e7d8b7"],[.42,.28,.09,"#b8c7dd"],[.55,.36,.11,"#e2cf9f"],[.70,.24,.08,"#a9c6de"],[.82,.38,.10,"#dcc79d"]];
+  towers.forEach(([x,hh,ww,c],i)=>{ g.fillStyle=c; g.fillRect(w*x,h*(.68-hh),w*ww,h*hh);
+    g.fillStyle=i%2?"#f2c94c":"#1646b8"; g.beginPath(); g.moveTo(w*x,h*(.68-hh)); g.lineTo(w*(x+ww/2),h*(.60-hh)); g.lineTo(w*(x+ww),h*(.68-hh)); g.fill();
+    g.fillStyle="rgba(255,243,196,.95)"; for(let r=0;r<4;r++) for(let col=0;col<3;col++) g.fillRect(w*(x+.015+col*ww/3),h*(.70-hh+r*.07),5,7); });
+  g.strokeStyle="#f2c94c"; g.lineWidth=7; g.beginPath(); g.moveTo(0,h*.70); g.quadraticCurveTo(w*.5,h*.56,w,h*.70); g.stroke();
+  g.lineWidth=2; for(let i=1;i<8;i++){const x=w*i/8; g.beginPath(); g.moveTo(x,h*.70-Math.sin(i/8*Math.PI)*h*.065); g.lineTo(x,h*.82); g.stroke();}
+  // Hoverboard loop path + places + glyph allies.
+  g.strokeStyle="rgba(255,255,255,.85)"; g.setLineDash([8,7]); g.lineWidth=3; g.beginPath();
+  UNIVERSE_PLACES.forEach((pl,i)=> i ? g.lineTo(X(pl.x),Y(pl.y)) : g.moveTo(X(pl.x),Y(pl.y))); g.closePath(); g.stroke(); g.setLineDash([]);
+  g.textAlign="center";
+  UNIVERSE_PLACES.forEach((pl)=>{ g.font="24px system-ui"; g.fillText(pl.icon,X(pl.x),Y(pl.y)-8);
+    g.font="800 11px system-ui"; g.fillStyle="#071224"; g.fillText(pl.name,X(pl.x),Y(pl.y)+16); });
+  UNIVERSE_GLYPHS.forEach((gl)=>{ const got=prefs.universeGlyphs.includes(gl.id);
+    g.globalAlpha=got?.35:1; g.fillStyle=got?"#94a3b8":"#fff3c4"; g.beginPath(); g.arc(X(gl.x),Y(gl.y),17,0,Math.PI*2); g.fill();
+    g.strokeStyle="#f2c94c"; g.lineWidth=3; g.stroke(); g.fillStyle="#7c2d12"; g.font="900 22px system-ui"; g.fillText(gl.glyph,X(gl.x),Y(gl.y)+8); g.globalAlpha=1; });
+  const bob = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.sin(t/280)*3;
+  g.save(); g.translate(X(prefs.universeX),Y(prefs.universeY)+bob);
+  g.fillStyle="rgba(56,189,248,.45)"; g.beginPath(); g.ellipse(0,16,30,8,0,0,Math.PI*2); g.fill();
+  g.fillStyle="#f2c94c"; g.beginPath(); g.ellipse(0,12,28,7,0,0,Math.PI*2); g.fill();
+  g.font="30px system-ui"; g.fillText("🧑🏽‍🦱",0,8); g.font="18px system-ui"; g.fillText("✝",16,-18); g.restore();
+  g.fillStyle="rgba(4,20,50,.78)"; g.fillRect(10,10,Math.min(w-20,330),42);
+  g.fillStyle="#ffe9a8"; g.textAlign="left"; g.font="900 15px system-ui";
+  g.fillText(`Shalom Town · Score ${prefs.universeScore} · Glyphs ${prefs.universeGlyphs.length}/5`,20,36);
+}
+function renderUniverse(extra: HTMLElement) {
+  stopUniverseAnim();
+  const left = document.getElementById("universe-left");
+  const objective = UNIVERSE_OBJECTIVES[prefs.universeObjective];
+  const hud = document.createElement("div"); hud.className = "universe-hud";
+  hud.innerHTML = `<h2>🌍 Universe HUD</h2><p><strong>Objective:</strong> ${objective}</p>
+    <p>Score <strong>${prefs.universeScore}</strong> · Glyphs <strong>${prefs.universeGlyphs.length}/5</strong> · Loops <strong>${prefs.universeLoops}</strong></p>
+    <p class="universe-map" aria-label="Shalom Town map">${UNIVERSE_PLACES.map((pl)=>`<span style="left:${pl.x}%;top:${pl.y}%" title="${pl.name}">${pl.icon}</span>`).join("")}<b style="left:${prefs.universeX}%;top:${prefs.universeY}%">🛹</b></p>
+    <p>Left: map, HUD, controls. Right: world. Span keeps compact HUD left. Saved on this device.</p>`;
+  const move = (dx: number, dy: number, label: string) => {
+    const next = moveUniverse(universeState(), dx, dy);
+    prefs.universeX = next.x; prefs.universeY = next.y; prefs.universeGlyphs = next.glyphs;
+    prefs.universeScore = next.score; prefs.universeObjective = next.objective; prefs.universeLoops = next.loops;
+    if (next.found) { prefs.shekels += 5; notice(`✨ ${next.found} ally joined — +5 Pure Shekels`); chime(); sparkles(); }
+    save(); setStatus(`🛹 ${label} — near ${next.place}. ${UNIVERSE_OBJECTIVES[prefs.universeObjective]}.`);
+    renderApp("game");
+  };
+  const pad = document.createElement("div"); pad.className = "universe-pad"; pad.setAttribute("aria-label","Hoverboard controls");
+  pad.append(mkBtn("⬆",()=>move(0,-9,"North")), mkBtn("⬅",()=>move(-9,0,"West")),
+    mkBtn("✝",()=>move(0,0,"Be a light")), mkBtn("➡",()=>move(9,0,"East")), mkBtn("⬇",()=>move(0,9,"South")));
+  hud.append(pad, appRow(...UNIVERSE_MODES.map((m)=>mkBtn(`${prefs.universeMode===m.id?"✓ ":""}${m.name}`,()=>{
+    prefs.universeMode=m.id; save(); renderApp("game"); setStatus(`${m.name} — ${m.plain}.`);
+  }))));
+  if (left) { left.hidden=false; left.innerHTML=""; left.append(hud); }
+  const wrap=document.createElement("div"); wrap.className=`universe-world ${prefs.universeMode}`;
+  const canvas=document.createElement("canvas"); canvas.width=720; canvas.height=460; canvas.className="universe-canvas";
+  canvas.setAttribute("aria-label","Shalom Town hoverboard world inside Pie Duo — use left-screen controls or arrow keys");
+  wrap.append(canvas, mkP(prefs.universeMode==="span"
+    ? "Span both displays: world wide across Pie Duo, compact HUD left. Native here, not a detached page."
+    : "Right screen world: futuristic Shalom Town waterfront, hoverboard loop, letter glyph allies.", "teach"));
+  extra.append(wrap);
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  drawUniverse(canvas);
+  if (!reduced) { const tick=(t:number)=>{ if(currentApp!=="game") return; drawUniverse(canvas,t); universeRaf=requestAnimationFrame(tick); }; universeRaf=requestAnimationFrame(tick); }
+}
 let currentApp = "home";
 let communityScore: [number, number] = [0, 0];
 let quizIdx = 0, quizStreak = 0, quizSeed = 1;
@@ -316,6 +393,7 @@ function renderApp(id: string) {
   currentApp = id;
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
   if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
+  if (id !== "game") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } stopUniverseAnim(); }
   const extra = infoExtra;
   const focusLabel = extra.contains(document.activeElement) ? (document.activeElement as HTMLElement).textContent : null;
   extra.innerHTML = "";
@@ -354,6 +432,8 @@ function renderApp(id: string) {
       mkBtn("↻ Alef again", () => { quizIdx = 0; renderApp("learn"); })));
   }
   if (id === "game") {
+    renderUniverse(extra);
+    extra.append(mkP("⚔️ Alef-Bet Dual Cluster War — quick match below. Letters are allies; verse light sends bad bots home righteous.", "teach"));
     if (!duelHand.length) { duelHand = drawHand(); duelScore = [0, 0]; duelRound = 0; }
     extra.append(mkP(`Cluster Dual quick match — battle ${Math.min(duelRound + 1, 4)} of 4 · You ${duelScore[0]} — ${duelScore[1]} Computer · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
     const result = mkP(duelLast || "Pick a letter card — your ally delivers verse light. Higher value wins; Alef vs Tav draws and replays.", "teach");
@@ -685,7 +765,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 12)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 13)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           prefs = sanitizePrefs(parsed);
           applyAllPrefs();
@@ -1084,6 +1164,14 @@ window.addEventListener("gamepaddisconnected", () => {
 document.addEventListener("keydown", (e) => {
   const t = e.target as HTMLElement;
   if (t.closest("input, textarea, select")) return;
+  if (currentApp === "game" && e.key.startsWith("Arrow")) {
+    e.preventDefault();
+    const d: Record<string,[number,number]> = { ArrowUp:[0,-9], ArrowDown:[0,9], ArrowLeft:[-9,0], ArrowRight:[9,0] };
+    const next = moveUniverse(universeState(), d[e.key][0], d[e.key][1]);
+    Object.assign(prefs,{universeX:next.x,universeY:next.y,universeGlyphs:next.glyphs,universeScore:next.score,universeObjective:next.objective,universeLoops:next.loops});
+    if (next.found) prefs.shekels += 5;
+    save(); setStatus(`🛹 Near ${next.place}. ${UNIVERSE_OBJECTIVES[prefs.universeObjective]}.`); renderApp("game"); return;
+  }
   if (e.key === "ArrowDown" || e.key === "ArrowRight") { if (t.tagName === "BUTTON") { e.preventDefault(); moveFocus(1); } }
   if (e.key === "ArrowUp" || e.key === "ArrowLeft") { if (t.tagName === "BUTTON") { e.preventDefault(); moveFocus(-1); } }
 });
@@ -1256,7 +1344,7 @@ interface ScreenPointer { x: number; y: number; startX: number; startY: number;
   axis: "scroll" | "room" | null; scroller: HTMLElement | null; form: boolean }
 const pointers = new Map<number, ScreenPointer>();
 let pinchDist = 0, pinchAngle = 0, deviceScale = 1, viewScale = 1, twoFinger = false, twistResidual = 0;
-const applyDeviceScale = () => { document.documentElement.style.setProperty("--device-scale", String(viewScale * deviceScale)); device.dataset.scale = String(Math.round(deviceScale * 100)); };
+const applyDeviceScale = () => { deviceScale = clampDeviceScale(deviceScale); prefs.deviceScale = deviceScale; document.documentElement.style.setProperty("--device-scale", String(viewScale * deviceScale)); device.dataset.scale = String(Math.round(deviceScale * 100)); };
 const pinchBaseline = () => {
   const [a, b] = [...pointers.values()];
   pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
@@ -1265,7 +1353,7 @@ const pinchBaseline = () => {
 };
 window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
-  if (t === hingeEl || t.closest("#closed, #back, #grab-handle, #control-dock")) return;
+  if (t === hingeEl || t.closest("#closed, #back, #grab-handle, #control-dock, .universe-pad, .universe-canvas")) return; // Universe controls never fight room gestures
   const scroller = t.closest<HTMLElement>(".screen, #customize");
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY,
     lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), velX: 0,
@@ -1583,7 +1671,7 @@ document.addEventListener("keydown", (e) => {
 function applyAllPrefs() {
   stopAr(false); stopMusic(); panelPlaying = ""; window.clearInterval(movieTimer);
   duelHand = []; duelLast = ""; duelBusy = false; quizAwarded.clear(); communityScore = [0, 0];
-  viewScale = 1; deviceScale = 1; applyDeviceScale(); zenPeekRestore = null;
+  viewScale = 1; deviceScale = prefs.deviceScale; applyDeviceScale(); zenPeekRestore = null;
   save(); syncProfile(); syncCartridgeUi(); syncGestureUi();
   applyRotate(prefs.deviceYaw, prefs.devicePitch, false); applyHinge(prefs.hingeDeg, false);
   syncLayoutPose(); syncOverlayInert();
@@ -1591,7 +1679,7 @@ function applyAllPrefs() {
   applyGlass(prefs.glass); applyShell(prefs.shell);
   applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false);
   applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false);
-  applyIdleStyle(prefs.idleStyle, false); setFlipped(false, false);
+  applyIdleStyle(prefs.idleStyle, false); applyDisplayOrientation(false); applyScreenFocus(false); applyView(prefs.lookView); setFlipped(false, false);
 }
 /* Sparkles: fun, never punishment, off under Reduced Motion. */
 function sparkles() {
@@ -1668,6 +1756,10 @@ function loadCartridge(id: string, announce = true) {
     setStatus(`${action === "swap" ? "Swapped" : "Loaded"} ${cart.icon} ${cart.name} ${cart.letter} — ${cart.integration}.${newStamp ? ` Stamp ${prefs.cartStamps.length}/${FUN.stampsTotal}!` : ""} Tap the bay or Open cartridge.`);
     showGesture(`💎 ${cart.name} inside Pie Duo`);
     if (["home", "cartridges", "library", "books", "store", "spaces"].includes(currentApp)) renderApp(currentApp);
+    if (["game", "duel", "bible", "hebrew"].includes(cart.id)) {
+      const token = cartAnimToken;
+      window.setTimeout(() => { if (token === cartAnimToken && prefs.cartLoaded === cart.id) openCartridge(); }, action === "swap" ? 660 : 420);
+    }
   }
 }
 function unloadCartridge() {
@@ -1692,7 +1784,7 @@ function openCartridge() {
   if (!cart) { setStatus("Cartridge bay empty — tap a clear cartridge to place it inside Pie Duo first."); return; }
   buzz(); chime(); sparkles();
   if (cart.spaceSlug) { prefs.spaceAt = cart.id; save(); }
-  if (cart.id === "book" || cart.spaceSlug) applyView("home"); // reading + Space preview fill the screens, never shrunk
+  if (["book","game","duel","bible","hebrew"].includes(cart.id) || cart.spaceSlug) applyView("home"); // reading + Space preview fill the screens, never shrunk
   else if (cart.id === "zen") { applyZen(true, false); applyView("zen"); }
   else if (cart.place === "cinema") applyView("cinema");
   else if (cart.place === "office") applyView("office");
@@ -1729,6 +1821,51 @@ document.getElementById("dock-space")?.addEventListener("click", () => {
 $("btn-cart-open").addEventListener("click", openCartridge);
 $("btn-cart-unload").addEventListener("click", unloadCartridge);
 
+
+/* v1.3 fullscreen + screen focus + layout rotate. Fullscreen
+ * needs a tap in every browser, so preference is restored and
+ * labelled; screen-focus restores by itself. */
+function syncDisplayButtons() {
+  document.body.dataset.displayOrientation = prefs.displayOrientation;
+  document.body.classList.toggle("screen-focus", prefs.screenFocus);
+  const fs = document.getElementById("btn-fullscreen"), sf = document.getElementById("btn-screen-focus"),
+    dockFs = document.getElementById("dock-fullscreen"), rot = document.getElementById("btn-rotate-layout");
+  if (fs) { fs.textContent = document.fullscreenElement ? "⛶ Exit full screen" : "⛶ Full screen"; fs.setAttribute("aria-pressed", String(Boolean(document.fullscreenElement))); }
+  if (dockFs) dockFs.setAttribute("aria-pressed", String(Boolean(document.fullscreenElement) || prefs.screenFocus));
+  if (sf) sf.setAttribute("aria-pressed", String(prefs.screenFocus));
+  if (rot) rot.textContent = `↻ Rotate layout — ${displayOrientation(prefs.displayOrientation).name}`;
+}
+function applyDisplayOrientation(announce = true) {
+  prefs.displayOrientation = displayOrientation(prefs.displayOrientation).id; save(); syncDisplayButtons(); syncLayoutPose();
+  if (announce) setStatus(`${displayOrientation(prefs.displayOrientation).name} — ${displayOrientation(prefs.displayOrientation).plain}. Both screens side by side.`);
+}
+function applyScreenFocus(announce = true) {
+  save(); syncDisplayButtons(); syncLayoutPose();
+  if (announce) setStatus(prefs.screenFocus ? "Screen-focus on — desk hidden, Pie Duo screens fill your view. Tap Full in dock to exit." : "Screen-focus off — office and cinema space back.");
+}
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) { await document.exitFullscreen(); prefs.fullscreenPref = false; }
+    else { await document.documentElement.requestFullscreen(); prefs.fullscreenPref = true; }
+    save(); syncDisplayButtons(); setStatus(document.fullscreenElement ? "Full screen on — Pie Duo fills the display." : "Full screen off — preference saved.");
+  } catch {
+    prefs.screenFocus = true; applyScreenFocus(false);
+    setStatus("Browser would not allow true full screen here — screen-focus is on instead, Pie Duo fills your view.");
+  }
+}
+document.addEventListener("fullscreenchange", syncDisplayButtons);
+document.getElementById("dock-fullscreen")?.addEventListener("click", () => { void toggleFullscreen(); });
+document.getElementById("btn-fullscreen")?.addEventListener("click", () => { void toggleFullscreen(); });
+document.getElementById("btn-screen-focus")?.addEventListener("click", () => { prefs.screenFocus = !prefs.screenFocus; applyScreenFocus(); });
+document.getElementById("btn-rotate-layout")?.addEventListener("click", () => {
+  prefs.displayOrientation = nextDisplayOrientation(prefs.displayOrientation); applyDisplayOrientation(); showGesture(`↻ ${displayOrientation(prefs.displayOrientation).name} layout`);
+});
+document.getElementById("btn-office-style")?.addEventListener("click", () => {
+  prefs.officeStyle = prefs.officeStyle === "walnut-stone" ? "quiet-glass" : "walnut-stone"; save();
+  document.body.dataset.officeStyle = prefs.officeStyle; markRoomDirty?.();
+  setStatus(`${officeStyle(prefs.officeStyle).name} — ${officeStyle(prefs.officeStyle).plain}. Pie Duo stays hero.`);
+});
+
 /* ---------- Customize: views, glass, shell, options, blueprint ---------- */
 const customizeEl = $("customize");
 const setCustomize = (open: boolean, targetId?: string) => {
@@ -1738,7 +1875,7 @@ const setCustomize = (open: boolean, targetId?: string) => {
     return;
   }
   customizeEl.hidden = !open;
-  if (open) { laptopPose = false; viewScale = 1; deviceScale = 1; applyDeviceScale(); applyRotate(0, 0, false); } // sheet never skewed/shrunk
+  if (open) { laptopPose = false; viewScale = 1; deviceScale = prefs.deviceScale; applyDeviceScale(); applyRotate(0, 0, false); } // sheet never skewed/shrunk
   syncOverlayInert(); syncLayoutPose();
   $("btn-customize").setAttribute("aria-expanded", String(open));
   if (open) {
@@ -1761,7 +1898,7 @@ const VIEW_YAW: Record<OfficeViewId, number> = {
   screen: 0, desk: 0, office: 0.52, cinema: -0.52, walls: Math.PI, zen: 0, home: 0,
 };
 function applyView(id: OfficeViewId) {
-  lookView = id;
+  lookView = id; prefs.lookView = id; save();
   if (id === "zen") { if (zenPeekRestore === null) zenPeekRestore = prefs.zenCalm; applyZen(true, false); }
   else if (zenPeekRestore !== null && id === "home") { const z = zenPeekRestore; zenPeekRestore = null; if (prefs.zenCalm !== z) applyZen(z, false); }
   // Shortest turn: walls (pi) back to home (0) must not sweep long way.
@@ -2092,6 +2229,10 @@ try {
     mkScreen(0.56, "Pie OS", ["Bible · Hebrew", "Games · Movies", "Achievements · Charity"]);
     const hinge3d = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.36, 20), gold);
     arDuo.add(hinge3d);
+    const seam = new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,1.38,12),
+      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, toneMapped:false })); seam.position.z=0.055; arDuo.add(seam);
+    [-0.72,0.72].forEach((x)=>{ const port=box(0.22,0.045,0.03,gold); port.position.set(x,-0.72,0.06); arDuo.add(port);
+      for(let i=0;i<5;i++){ const hole=box(0.025,0.025,0.02,gold); hole.position.set(x-0.28+i*0.07,-0.60,0.06); arDuo.add(hole); } });
     const deck3d = box(2.3, 0.09, 0.42, std("#141c38", 0.35, 0.6, 0.92));
     deck3d.position.set(0, -0.78, 0.1); arDuo.add(deck3d);
     const cart3d = box(0.34, 0.42, 0.05, std("#e8f4ff", 0.15, 0.2, 0.5));
@@ -2365,15 +2506,15 @@ try {
     beamFrom.clone().sub(beamTo).normalize());
   room.add(beam);
 
-  // Marble desk + rug + chair silhouette
+  // v1.3 architectural office: matte walnut + veined stone desk, tray, charging ring
   const marble = canvasTexture(512, 256, (g) => {
-    g.fillStyle = "#e8e2d6"; g.fillRect(0, 0, 512, 256);
-    g.strokeStyle = "rgba(150,140,120,.55)"; g.lineWidth = 2;
+    g.fillStyle = "#6b4632"; g.fillRect(0, 0, 512, 256);
+    g.strokeStyle = "rgba(232,226,214,.65)"; g.lineWidth = 2;
     for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo((i * 67) % 512, 0); g.bezierCurveTo((i * 91) % 512, 80, (i * 43) % 512, 170, (i * 113) % 512, 256); g.stroke(); }
   });
   // Office desk on the office side (left); cinema floor right.
   add(new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.32, 6.6),
-    new THREE.MeshStandardMaterial({ map: marble, roughness: 0.24, metalness: 0.08 })), -3.6, -2.35, 0.8);
+    new THREE.MeshStandardMaterial({ map: marble, roughness: 0.42, metalness: 0.05 })), -3.6, -2.35, 0.8);
   add(box(8.2, 0.07, 0.07, gold), -3.6, -2.2, 4.05);
   const cinemaFloor = box(7.6, 0.24, 7.2, std("#241040", 0.9, 0.02));
   add(cinemaFloor, 4.3, -3.05, 0.6);
@@ -2385,6 +2526,14 @@ try {
   rugRing.rotation.x = Math.PI / 2; rugRing.scale.set(1.35, 0.55, 1); add(rugRing, -3.6, -3.12, 2.6);
   add(box(2.4, 2.6, 0.35, std("#2a3350", 0.8, 0.05)), -3.6, -3.4, 4.6); // office chair back
   add(box(2.6, 0.18, 0.4, gold), -3.6, -2.15, 4.6);
+  // Clean desk props: stone inlay, cartridge tray, charging ring.
+  add(box(5.8, 0.08, 2.2, std("#e8e2d6", 0.28, 0.04)), -3.6, -2.16, 0.4);
+  const tray = box(2.5, 0.14, 0.85, std("#2a211c", 0.55, 0.15)); add(tray, -5.7, -2.05, 2.7);
+  for (let i = 0; i < 5; i++) add(box(0.08, 0.28, 0.78, gold), -6.75 + i * 0.52, -1.9, 2.7);
+  const chargeRing = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.06, 10, 56),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 }));
+  chargeRing.rotation.x = Math.PI / 2; add(chargeRing, -1.4, -2.08, 2.7);
+  add(box(0.18, 0.5, 0.18, gold), -1.4, -1.85, 2.7);
 
   // Monitor left, floor lamp right, desk lamp, plant, books
   const monitorCanvas = document.createElement("canvas"); monitorCanvas.width = 384; monitorCanvas.height = 256;
@@ -2757,12 +2906,12 @@ applyGlass(prefs.glass); applyShell(prefs.shell); applyOptions(); applyScreenSiz
 applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false);
 applyZen(prefs.zenCalm, false);
 applyRotate(prefs.deviceYaw, prefs.devicePitch, false);
-syncGestureUi(); syncCartridgeUi(); syncProfile(); checkAchievements(); renderApp("home");
+syncGestureUi(); syncCartridgeUi(); syncProfile(); checkAchievements(); document.body.dataset.officeStyle=prefs.officeStyle; applyDisplayOrientation(false); applyScreenFocus(false); deviceScale=prefs.deviceScale; applyDeviceScale(); renderApp(prefs.lastApp); infoTitle.textContent=(INFO[prefs.lastApp]??INFO.home)[0]; infoBody.textContent=(INFO[prefs.lastApp]??INFO.home)[1];
 if (prefs.cartLoaded) loadCartridge(prefs.cartLoaded, false);
-if (prefs.zenCalm) applyView("zen"); // garden framing, not hidden behind device
+applyView(prefs.zenCalm && prefs.lookView === "home" ? "zen" : prefs.lookView);
 applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.2 🧩 Muse Space cartridges — clear cartridges for your Meta Muse Spaces inside the Pie Duo. Search spaces, preview here, open the real Space in Muse. Be a light. Be saved."
+  : "Pie Duo v1.3 🌍 Cohen Laban Universe native inside Pie Duo — persistent mode, fullscreen, orientations, upgraded office. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

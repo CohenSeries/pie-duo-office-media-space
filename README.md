@@ -5,6 +5,30 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.3** — Unified persistent upgrade
+(brief 2026-12-24). Cohen Laban Universe runs natively inside
+Pie Duo on both screens — left Shalom Town map/HUD/hoverboard
+controls, right waterfront world canvas, Split or Span both,
+glyph allies, objectives, score and loops saved; Alef-Bet Dual
+Cluster War below. Persistent mode (save version 13) keeps last
+app, cartridge inside, hinge, orientation, camera view, device
+scale, layout rotate, fullscreen preference, screen-focus and
+Universe place/progress across reloads; fullscreen itself needs
+one tap each browser session and falls back honestly to
+screen-focus. Orientations Closed 0° / Fill Wide / Laptop 105° /
+Book 135° / Flat 180° plus Auto/Landscape/Portrait layout reflow
+(screens always side by side). Swappable clear cartridges:
+Cohen Laban Universe, Alef-Bet Dual Cluster War, Cohen Academy
+Translucent Bible insert inside, light the room, update screens
+and save. Cleaner architectural office: matte walnut + veined
+stone desk, cartridge tray, charging ring, glass depth, Pie Duo
+hero; translucent shell colours with constant gold trim/hinge
+seam, port and speaker-grille details. Original procedural code
+and assets here — external visual/code assists are not claimed
+as integrated; digital concept only, no hardware made/sold/priced.
+Cohen phone proof pending: Universe controls/readability in
+portrait Fill, fullscreen fallback, layout rotate, office peek.
+
 **v1.2** — Meta Muse Space cartridges
 (Cohen 2026-12-24: "What if a pie Duo could have cartridges
 for meta Muse spaces" — "Space cartridges"). Six clear Space

@@ -5,7 +5,7 @@ import {
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
   appBadge, appInfo, avatar, blueprintView, cartAction, cartridge, clampHinge, clampIndex, clampPitch, clampRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, levelFromXp, makeQuiz, orbitClamp, pushNotice, recordRecent, searchApps, toggleId, xpTotal,
   dragRotate, foldAngle, pinchScale, sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
-  SPACE_CARTRIDGES, museSpace, AR_GLASSES, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_DEFAULT, POSTER_LAYOUTS, ROOM_PIECES, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, roomFootprintM2, sanitizeLevelTiles, setupRoomFit, validateLevel, BOOKS, IDLE_STYLES, ORIENTATIONS, SCREEN_SIZES, arMode, arPose, arScreenWidthM, bookById, bookMarkKey, clampArDistance, clampArScale, bookProgress, bookSpread, bookSpreadCount, cartBayLabel, cartBaySteps, clampSpread, currentOrientation, idlePose, idleStyle, isLaptopMode, orientation, sanitizeBookMarks, screenLayout, screenSize, turnSpread,
+  SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, museSpace, AR_GLASSES, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_DEFAULT, POSTER_LAYOUTS, ROOM_PIECES, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, roomFootprintM2, sanitizeLevelTiles, setupRoomFit, validateLevel, BOOKS, IDLE_STYLES, ORIENTATIONS, SCREEN_SIZES, arMode, arPose, arScreenWidthM, bookById, bookMarkKey, clampArDistance, clampArScale, bookProgress, bookSpread, bookSpreadCount, cartBayLabel, cartBaySteps, clampSpread, currentOrientation, idlePose, idleStyle, isLaptopMode, orientation, sanitizeBookMarks, screenLayout, screenSize, turnSpread,
 } from "../src/logic";
 let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
 const read = (f: string) => readFileSync(f, "utf8");
@@ -62,7 +62,7 @@ ok(orbitClamp(9, -0.32, 0.32) === 0.32 && orbitClamp(NaN, -1, 1) === 0, "orbit c
 ok(PROJECT_NOTE.includes("v0.7") && PROJECT_NOTE.includes("Storehouse first") && PROJECT_NOTE.includes("digital 3D book") && PROJECT_NOTE.includes("v0.6") && PROJECT_NOTE.includes("fill the user screen") && PROJECT_NOTE.includes("inside the Pie Duo") && PROJECT_NOTE.includes("v0.5.1") && PROJECT_NOTE.includes("wide screens match similar specs") && PROJECT_NOTE.includes("not hardware specs") && PROJECT_NOTE.includes("flip clean smooth laptop mode") && PROJECT_NOTE.includes("larger screens") && PROJECT_NOTE.includes("graphics 1000x aim") && PROJECT_NOTE.includes("did not build this") && PROJECT_NOTE.includes("v0.4.1") && PROJECT_NOTE.includes("totally fix open close rotate") && PROJECT_NOTE.includes("fully functional") && PROJECT_NOTE.includes("better than PlayStation aim") && PROJECT_NOTE.includes("better iPhone Duo aim") && PROJECT_NOTE.includes("ambition, not a claim") && PROJECT_NOTE.includes("Zen Calm") && PROJECT_NOTE.includes("separate project") && PROJECT_NOTE.includes("no copying")
   && PROJECT_NOTE.includes("Gemini preview blank"), "note honest separate/no-copy");
 ok(SPACE.credit.includes("no code or assets copied") && SPACE.motto === "Be a light. Be saved.", "credit + motto");
-ok(SPACE.office.includes("monitor") && SPACE.office.includes("chair") && SPACE.office.includes("rug")
+ok(SPACE.office.includes("monitor") && SPACE.office.includes("cartridge tray") && SPACE.office.includes("charging ring stand")
   && SPACE.office.includes("floor lamp"), "Claude furnished office");
 ok(SPACE.media.some((m) => m.includes("Movies")) && SPACE.glass.some((g) => g.includes("blueprint")), "media + glass named");
 
@@ -110,7 +110,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "1.2.0" && pkg.name === "pie-duo-office-media-space", "package separate v1.2");
+ok(pkg.version === "1.3.0" && pkg.name === "pie-duo-office-media-space", "package separate v1.2");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -199,11 +199,11 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=120") && html.includes("dist/app.js?v=120") && html.includes("v1.2 separate project"), "cache-busted v1.2 assets");
+ok(html.includes("styles.css?v=130") && html.includes("dist/app.js?v=130") && html.includes("v1.3 separate project"), "cache-busted v1.2 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
-ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v1.2"), "bundle contains v0.3.2 fix + v1.2");
+ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v1.3"), "bundle contains v0.3.2 fix + v1.2");
 ok(main.includes('setCustomize(false); showGesture("✋ Try it now') && main.includes("applyView(v.id); setCustomize(false)"),
   "customize closes so gestures can be tried at once");
 ok(main.includes("pagehide") && css.includes("body,#device{touch-action:none}"), "no stale gesture state, browser cannot steal frame");
@@ -273,7 +273,7 @@ ok(main.includes("lostpointercapture") && main.includes("e.pointerId !== hingeDr
   "pointer ownership: second finger never steals hinge/handle");
 ok(main.includes("hold-then-release never taps tile") && logic.includes("release never sticks half-open"),
   "release snap + click suppression at pointerup");
-ok(read("dist/app.js").includes("v1.2") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
+ok(read("dist/app.js").includes("v1.3") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
 
 /* v0.5 larger screens + idle + colours + flip + OS fixed + graphics aim */
 ok(SCREEN_SIZES.map(z=>z.id).join(",")==="fill,cozy,wide,large,max" && screenSize(null).id==="fill" && screenSize("huge").id==="fill" && screenSize("max").name==="Max", "screen sizes, Fill default v0.6");
@@ -341,7 +341,7 @@ ok(main.includes("applyLaptopMode") && main.includes("applyHinge(105, false)") &
   && main.includes("no fake keyboard") && !logic.includes("laptopMode:"), "laptop mode button, no drift pref, honest pose");
 ok(!("flipped" in sanitizePrefs({flipped:true} as never)) && !main.includes("prefs.flipped"), "flip session-only, never persisted");
 ok(!/\b(resolution|inches|nits|mAh)\b/.test(html) && logic.includes("not hardware specs"), "wide similar look, no fake hardware specs");
-ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v1.2"), "bundle contains v0.5.1 + v0.9");
+ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v1.3"), "bundle contains v0.5.1 + v0.9");
 /* v0.6 wide fill screen + fix OS + cartridges inside Pie Duo */
 ok(screenLayout("fill",390,844).width===390 && screenLayout("fill",390,844).height===844
   && screenLayout("fill",844,390).width===844 && screenLayout("fill",844,390).height===390
@@ -350,8 +350,8 @@ ok(screenLayout("fill",390,844).width===390 && screenLayout("fill",390,844).heig
 ok(sanitizePrefs({screenSize:"wide"}).screenSize==="fill" && sanitizePrefs({screenSize:"cozy"}).screenSize==="fill"
   && sanitizePrefs({screenSize:"cozy",fillScreen06:true}).screenSize==="cozy"
   && sanitizePrefs(null).fillScreen06===true, "fill migration once, explicit kept after flag");
-ok(ORIENTATIONS.map(o=>o.id).join(",")==="fill-wide,laptop,book,flat" && orientation("junk").id==="fill-wide"
-  && currentOrientation(174,"fill")==="fill-wide" && currentOrientation(105,"wide")==="laptop"
+ok(ORIENTATIONS.map(o=>o.id).join(",")==="closed,fill-wide,laptop,book,flat" && orientation("junk").id==="fill-wide"
+  && currentOrientation(0,"fill")==="closed" && currentOrientation(174,"fill")==="fill-wide" && currentOrientation(105,"wide")==="laptop"
   && currentOrientation(135,"fill")==="book" && currentOrientation(180,"fill")==="flat"
   && currentOrientation(174,"cozy")===null, "orientation utility derived, no drift pref");
 ok(cartBaySteps(null,"game").join(",")==="inserting,inside" && cartBaySteps("game","movie").join(",")==="ejecting,inserting,inside"
@@ -368,10 +368,10 @@ ok(main.includes("applyOrientation") && main.includes("syncOrientations") && mai
   && main.includes("inside Pie Duo") && main.includes("fillPose") && main.includes("never drifts off-screen"),
   "orientation/bay/fill-space/idle wired");
 ok(!/Game ?Boy/i.test(html) && logic.includes("no copied branding"), "futuristic handheld original, no copied branding in UI");
-ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v1.2"), "bundle contains v0.9");
+ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v1.3"), "bundle contains v0.9");
 ok(sanitizePrefs({cartLoaded:"movie",cartAdded:[],cartStamps:[]}).cartAdded.join()==="movie"
   && sanitizePrefs({cartLoaded:"movie"}).cartStamps.join()==="movie"
-  && sanitizePrefs(null).saveVersion===12, "inside cart unioned placed/stamps, save versioned");
+  && sanitizePrefs(null).saveVersion===13, "inside cart unioned placed/stamps, save versioned");
 ok(main.includes("searchExpanded = false") && main.includes("visualViewport")
   && main.includes("cartBusyUntil") && main.includes("checkAchievements();\n  if (announce)"),
   "OS audit: search reset, resize, cart lock, achievements sync");
@@ -406,7 +406,7 @@ ok(!css.includes(".book-page{backdrop-filter") && main.includes("Book Pie first;
 ok(appBadge("books")==="Play here" && searchApps("book").some(a=>a.id==="books")
   && earnedAchievements({cartStamps:[],quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false,bookTurns:1}).includes("book-1"),
   "books badge/search/achievement");
-ok(main.includes('cart.id === "book" || cart.spaceSlug) applyView("home")') && main.includes("placed from Storehouse, book opens"), "book opens full-screen easy from Storehouse");
+ok(main.includes('["book","game","duel","bible","hebrew"].includes(cart.id)') && main.includes("placed from Storehouse, book opens"), "book opens full-screen easy from Storehouse");
 ok(html.includes('id="book-left"') && html.indexOf('id="book-left"') < html.indexOf('id="hinge"')
   && main.includes("left page on the LEFT screen") && css.includes('#device[data-app="books"]')
   && css.includes("#book-left .book-page"), "spread across BOTH screens, hinge is spine");
@@ -416,7 +416,7 @@ ok(main.includes("bookPlaces") && main.includes("your place is kept") && main.in
   && main.includes("STORE_ITEMS.slice(1)") && css.includes(".book-shelf .book-spine,.store-featured button{backdrop-filter:none"),
   "audit: per-book place, turn lock, no duplicate, smooth glass");
 ok(read("dist/app.js").includes("Book Cartridge") && read("dist/app.js").includes("Letters of Light")
-  && read("dist/app.js").includes("v1.2"), "bundle contains v0.9 book");
+  && read("dist/app.js").includes("v1.3"), "bundle contains v0.9 book");
 
 /* v0.8 agents test-play upgrade — two audit agents, findings applied */
 ok(cartridge("gallery")?.door==="gallery" && CARTRIDGES.every(c=>APPS.some(a=>a.id===c.door)),
@@ -426,7 +426,7 @@ ok(searchApps("community")[0]?.id==="community" && searchApps("games")[0]?.id===
   && searchApps("book")[0]?.id==="books", "v0.8 ranked token search finds right app first");
 const v08=sanitizePrefs({gestureFix032:true,gestureFix041:true,notices:["kind:pray","x".repeat(5000),"hello"],
   duelWins:50,duelPlayed:2,quizBest:99,quizRight:1,textSize:112});
-ok(v08.saveVersion===12 && v08.charityPaid.join()==="pray" && !v08.notices.some(n=>n.startsWith("kind:"))
+ok(v08.saveVersion===13 && v08.charityPaid.join()==="pray" && !v08.notices.some(n=>n.startsWith("kind:"))
   && v08.notices.every(n=>n.length<=140) && v08.duelWins===2 && v08.quizBest===1 && v08.textSize===112
   && sanitizePrefs({textSize:999}).textSize===100, "v0.8 charityPaid migrate, notices capped, invariants, text size");
 ok(pushNotice(["kind:pray"],"hi").join()==="hi" && pushNotice([],"y".repeat(500))[0].length===140,
@@ -442,8 +442,8 @@ ok(main.includes("Home refills after Space peek") && main.includes("zenPeekResto
   && main.includes("roomCovered") && main.includes("roomFailed"),
   "v0.8 home refill, zen peek, import/reset shared, music kept, cart token, perf fill, room-failed kept");
 ok(css.includes("button{backdrop-filter:none") && css.includes("v0.8 agents test-play")
-  && html.includes("v1.2 separate project") && html.includes('id="opt-text"') && html.includes("theme-color")
-  && main.includes("Pie Duo v1.2"), "v0.8 lighter glass kept, v0.9 label honest");
+  && html.includes("v1.3 separate project") && html.includes('id="opt-text"') && html.includes("theme-color")
+  && main.includes("Pie Duo v1.3"), "v0.8 lighter glass kept, v0.9 label honest");
 ok(!main.includes("kind:${act.id}") && !logic.includes("AI helpers and community")
   && ACHIEVEMENTS.find(a=>a.id==="duel-1")?.plain.includes("quick match"),
   "v0.8 charity marker gone, AI copy honest, duel copy match");
@@ -472,7 +472,7 @@ ok(ACHIEVEMENTS.length===13 && !ACHIEVEMENTS.some(a=>a.id.includes("observance")
   "v0.9 gift card not mislabelled earned; letter/ref match canon data");
 ok(main.includes("renderObservanceCollection(extra)") && main.includes("Add card to collection")
   && main.includes("In your collection") && main.includes("observance card stays in your collection")
-  && main.includes("parsed.saveVersion > 12") && main.includes("Pie Duo v1.2")
+  && main.includes("parsed.saveVersion > 13") && main.includes("Pie Duo v1.3")
   && main.includes('time.dateTime = card.dateISO') && main.includes('heWord.lang = "he"')
   && main.includes('document.createElement("blockquote")'),
   "v0.9 collection wired, import cap v10");
@@ -480,7 +480,7 @@ ok(css.includes(".observance-card") && css.includes(".observance-glyph") && css.
   && PROJECT_NOTE.includes("v0.9") && PROJECT_NOTE.includes("observance card"),
   "v0.9 glass card CSS + note honest");
 ok(read("dist/app.js").includes("Christmas Eve") && read("dist/app.js").includes("observance")
-  && read("dist/app.js").includes("v1.2"), "bundle contains v0.9 observance card");
+  && read("dist/app.js").includes("v1.3"), "bundle contains v0.9 observance card");
 
 /* v1.0 AR glasses specs + AR Pie Duo 3D (Cohen: Both) */
 ok(AR_SPECS.length===12 && AR_SPECS[0].value.includes("1920 × 1200 per eye") && AR_SPECS[1].value.includes("52–58°")
@@ -493,7 +493,7 @@ ok(AR_MODES.map(m=>m.name).join("|")==="Anchor|Follow|Cinema|Study" && arMode("j
   && arScreenWidthM(1.6)>1.4 && arScreenWidthM(1.6)<1.7 && arPose("cinema",1.6,1).z<=-2.4 && arPose("study",3,1).z>=-1.2,
   "v1.0 AR modes/distance/size/pose pure + bounded");
 const arp=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:9,shekels:40,arMode:"cinema",arDistance:2.5,arScale:1.2});
-ok(arp.saveVersion===12 && arp.shekels===40 && arp.arMode==="cinema" && arp.arDistance===2.5 && arp.arScale===1.2
+ok(arp.saveVersion===13 && arp.shekels===40 && arp.arMode==="cinema" && arp.arDistance===2.5 && arp.arScale===1.2
   && sanitizePrefs({arMode:"junk",arDistance:"x"}).arMode==="anchor",
   "v1.2 save v12 migrates, AR prefs kept, progress untouched, corrupt safe");
 ok(searchApps("ar")[0]?.id==="ar" && searchApps("glasses")[0]?.id==="ar" && searchApps("specs")[0]?.id==="ar"
@@ -538,7 +538,7 @@ ok(validateLevel(LEVEL_DEFAULT).ok && validateLevel(LEVEL_DEFAULT).gems>=3
   && sanitizeLevelTiles("junk")===LEVEL_DEFAULT && sanitizeLevelTiles(LEVEL_DEFAULT)===LEVEL_DEFAULT,
   "v1.1 level sketch validator BFS + paint + sanitize");
 const dsp=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:10,shekels:40,designTab:"room",cadView:"top",posterPalette:"ember",gameSetup:"zen-coop",roomPieces:["desk","junk","desk"],roomStepsDone:["desk"],designLetter:13,levelTool:"gem"});
-ok(dsp.saveVersion===12 && dsp.shekels===40 && dsp.designTab==="room" && dsp.cadView==="top"
+ok(dsp.saveVersion===13 && dsp.shekels===40 && dsp.designTab==="room" && dsp.cadView==="top"
   && dsp.posterPalette==="ember" && dsp.roomPieces.join()==="desk" && dsp.designLetter===13
   && dsp.levelTiles===LEVEL_DEFAULT && sanitizePrefs({designTab:"junk",roomPieces:"x"}).designTab==="cad",
   "v1.2 save v12 migrates, design prefs kept, progress untouched, corrupt safe");
@@ -566,7 +566,7 @@ ok(SPACE_CARTRIDGES.length===6 && CARTRIDGES.length===17 && FUN.stampsTotal===17
   && museSpace("biblical-hebrew")?.id==="space-biblical-hebrew" && museSpace("junk")===null,
   "v1.2 six Space cartridges, exact slugs, unique letters, preview-honest plain");
 const spp=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:11,shekels:40,cartLoaded:"space-shalom-town-3d",spaceAt:"biblical-hebrew",cartStamps:CARTRIDGES.slice(0,11).map(c=>c.id)});
-ok(spp.saveVersion===12 && spp.shekels===40 && spp.cartLoaded==="space-shalom-town-3d"
+ok(spp.saveVersion===13 && spp.shekels===40 && spp.cartLoaded==="space-shalom-town-3d"
   && spp.spaceAt==="space-biblical-hebrew" && spp.cartStamps.length===12
   && sanitizePrefs({spaceAt:"junk"}).spaceAt==="space-cohenseries",
   "v1.2 save v12 migrates, Space inside unioned stamp, preview kept, corrupt safe");
@@ -589,7 +589,7 @@ ok(main.includes('id === "spaces"') && main.includes("space-preview") && main.in
   "v1.2 spaces wired: preview, copy name, eject stays, 3D back row, no invented Space link");
 ok(PROJECT_NOTE.includes("v1.2") && PROJECT_NOTE.includes("cartridges for Meta Muse Spaces")
   && PROJECT_NOTE.includes("Save version 12") && read("dist/app.js").includes("Muse Spaces")
-  && read("dist/app.js").includes("space-cohenseries") && html.includes("v1.2 separate project"),
+  && read("dist/app.js").includes("space-cohenseries") && html.includes("v1.3 separate project"),
   "v1.2 note + bundle + label contain Space cartridges");
 
 ok(new Set(CARTRIDGES.map(c=>c.color)).size===17 && new Set(CARTRIDGES.map(c=>c.letter)).size===17
@@ -601,11 +601,49 @@ ok(searchApps("cohenseries")[0]?.id==="spaces" && searchApps("manufacturing")[0]
   && searchApps("cartridge")[0]?.id==="cartridges",
   "v1.2 audit: slug search finds Spaces, hebrew/cartridge un-stolen");
 const old11=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:11,shekels:40,achievementsSeen:["cart-11"],cartStamps:CARTRIDGES.slice(0,11).map(c=>c.id)});
-ok(old11.saveVersion===12 && old11.shekels===40 && old11.cartStamps.length===11
+ok(old11.saveVersion===13 && old11.shekels===40 && old11.cartStamps.length===11
   && earnedAchievements({cartStamps:old11.cartStamps,quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).includes("cart-11")
   && !earnedAchievements({cartStamps:CARTRIDGES.slice(0,16).map(c=>c.id),quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).includes("cart-full")
-  && main.includes('cart.id === "book" || cart.spaceSlug') && main.includes("Copy Space slug")
+  && main.includes('["book","game","duel","bible","hebrew"].includes(cart.id)') && main.includes("Copy Space slug")
   && main.includes("cart-divider") && css.includes(".cart-divider"),
   "v1.2 audit: v11 11-stamp save keeps trophy, 16 not full, Space opens filled, slug copy, shelf divider");
+
+/* v1.3 unified persistent upgrade */
+ok(UNIVERSE_PLACES.length===6 && UNIVERSE_GLYPHS.length===5 && UNIVERSE_OBJECTIVES.length===5
+  && UNIVERSE_MODES.map(m=>m.id).join("|")==="split|span" && universeMode("junk").id==="split"
+  && displayOrientation("junk").id==="auto" && nextDisplayOrientation("landscape")==="portrait"
+  && nextDisplayOrientation("portrait")==="auto" && nextDisplayOrientation("auto")==="landscape" && clampDeviceScale(9)===1.15 && clampDeviceScale(0)===0.55
+  && officeStyle("junk").id==="walnut-stone",
+  "v1.3 universe places/glyphs/objectives, split-span, layout rotate, scale, office style pure");
+const um=moveUniverse({x:18,y:72,glyphs:[],score:0,objective:0,loops:0},10,-14);
+ok(um.found?.includes("Alef") && um.glyphs.join()==="alef" && um.score===25 && um.objective>=2
+  && moveUniverse({x:96,y:96,glyphs:[],score:0,objective:0,loops:0},99,99).x===96
+  && moveUniverse({x:80,y:70,glyphs:["alef","bet","lamed"],score:75,objective:3,loops:0},6,4).loops===1 && moveUniverse({x:86,y:74,glyphs:["alef","bet","lamed"],score:75,objective:4,loops:1},0,0).score===75,
+  "v1.3 hoverboard move collects ally glyph, bounds, loop completes");
+const up=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:12,shekels:40,lastApp:"game",cartLoaded:"game",hingeDeg:135,deviceYaw:12,lookView:"office",deviceScale:0.8,displayOrientation:"landscape",fullscreenPref:true,screenFocus:true,universeMode:"span",universeX:44,universeY:46,universeGlyphs:["alef","junk","alef"],universeScore:125,universeObjective:3,universeLoops:2,officeStyle:"quiet-glass"});
+ok(up.saveVersion===13 && up.shekels===40 && up.lastApp==="game" && up.cartLoaded==="game" && up.hingeDeg===135
+  && up.lookView==="office" && up.deviceScale===0.8 && up.displayOrientation==="landscape" && up.fullscreenPref && up.screenFocus
+  && up.universeMode==="span" && up.universeGlyphs.join()==="alef" && up.universeScore===125 && up.universeLoops===2
+  && sanitizePrefs({lookView:"junk",universeX:"x",displayOrientation:"junk"}).lookView==="home",
+  "v1.3 persistent mode migrates v12: app/cart/hinge/camera/layout/fullscreen/universe kept, corrupt safe");
+ok(cartridge("game")?.name.includes("Cohen Laban Universe") && cartridge("duel")?.name.includes("Alef-Bet Dual Cluster War")
+  && cartridge("bible")?.name.includes("Cohen Academy Translucent Bible")
+  && searchApps("universe")[0]?.id==="game" && searchApps("hoverboard")[0]?.id==="game",
+  "v1.3 swappable Universe/Duel/Academy-Bible cartridges named, search universe first");
+ok(main.includes("renderUniverse(extra)") && main.includes("universe-left") && main.includes("drawUniverse")
+  && main.includes("Left: map, HUD, controls. Right: world") && main.includes("Span both displays")
+  && main.includes("requestFullscreen") && main.includes("exitFullscreen") && main.includes("screen-focus")
+  && main.includes("Rotate layout") && main.includes("renderApp(prefs.lastApp)")
+  && html.includes('id="dock-fullscreen"') && html.includes('id="universe-left"')
+  && css.includes(".universe-canvas") && css.includes("body.screen-focus") && css.includes('data-display-orientation="landscape"'),
+  "v1.3 native dual-screen Universe, fullscreen/screen-focus/layout rotate wired");
+ok(main.includes("matte walnut") || main.includes("walnut + veined stone")
+  && main.includes("cartridge tray") && main.includes("charging ring") && main.includes("speaker")
+  && PROJECT_NOTE.includes("v1.3") && PROJECT_NOTE.includes("Save version 13")
+  && PROJECT_NOTE.includes("not claimed as integrated")
+  && read("dist/app.js").includes("Cohen Laban Universe") && read("dist/app.js").includes("requestFullscreen")
+  && html.includes("v1.3 separate project"),
+  "v1.3 architectural office + shell details, honest external-assist note, bundle/label");
+
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
