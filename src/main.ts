@@ -5,7 +5,7 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, avatar, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
@@ -86,7 +86,7 @@ const MENU = [
 const TILES = [
   ["📖", "Bible", "Study", "bible", "Bible"], ["א", "Hebrew Learning", "Quiz", "learn", "Hebrew"],
   ["🎮", "Games", "Play here", "game", "Games"], ["🎬", "Movies", "Panel player", "movies", "Movies"],
-  ["🏆", "Achievements", "Stamps", "achievements", "Awards"], ["👥", "Community", "Pass and play", "community", "People"],
+  ["🏆", "Achievements", "Collection", "achievements", "Awards"], ["👥", "Community", "Pass and play", "community", "People"],
   ["☁️", "Cloud Sync", "Save backup", "sync", "Cloud"], ["❤️", "Charity", "Kind acts", "charity", "Charity"],
 ] as const;
 /* v0.5.1 wide screens: Wide is the reference band at Home;
@@ -117,12 +117,12 @@ const INFO: Record<string, [string, string]> = {
   music: ["🎵 Music — Shalom Sound Pie", "Pick your own music files and listen here on this device, with pause and stop. Nothing is uploaded, no streaming claimed."],
   cartridges: ["💎 Cartridges — inside Pie Duo", "Tap a clear cartridge on the shelf and it slides inside the Pie Duo bay at the top, futuristic handheld style. Screens, cinema wall, monitor and room light all answer. Tap the bay to open, Eject slides it back out. Physical cartridges are a concept only, not made or sold, no price."],
   learn: ["🎓 Academy — Hebrew Learning", "Ren quizzes you: say the answer out loud, then Ren teaches it. 22 letters, living allies — sound, meaning, number, one word."],
-  bible: ["📖 Bible — Study Reader", "Opened and studied, never a weapon. References with short KJV theme phrases here and your journal on this device; the full interlinear KJV reader lives in Pie Duo. No verse text is generated here."],
+  bible: ["📖 Bible — Study Reader", "Opened and studied, never a weapon. References with short KJV theme phrases here and your journal on this device; the full interlinear KJV reader lives in Pie Duo. No verse text is generated here — the one exact KJV quote is on your Christmas Eve observance card in Collection."],
   store: ["🛒 Store — Storehouse", "Book Cartridge placed here first. Real designs, honest labels, enquiries only — no fake checkout, no invented prices, no payment taken here."],
   books: ["📚 3D Books — Book Cartridge", "A digital 3D book on the Pie Duo: two glass pages side by side, smooth page turn. Games, learning, community, gallery, Bible study and Storehouse books. Placed in Storehouse first; digital here, physical concept only."],
   community: ["👥 Community — Pass and Play", "Same-device pass and play. Crew consulted while building; no AI chat in this space, no accounts, nothing faked."],
-  achievements: ["🏆 Achievements", "Stamps and trophies earned by real play here. Pure Shekels are in-game only, never real money."],
-  library: ["💎 Library", "Your digital cartridges, favourite apps, recents and quick resume — on this device."],
+  achievements: ["🏆 Achievements — Collection", "Your observance cards, stamps and trophies, kept on this device. Pure Shekels are in-game only, never real money."],
+  library: ["💎 Library", "Your digital cartridges, observance card shelf, favourite apps, recents and quick resume — on this device."],
   sync: ["☁️ Cloud Sync — Save Backup", "Honest: no account cloud yet. Export your save file here and import it on another device — your progress travels with you."],
   charity: ["❤️ Charity — Be a Light", "Kind acts and prayer journal on this device. No donation is taken here — enquiries only."],
   settings: ["⚙️ Settings", "Customize opens inside the screens: screen size, idle, gestures, views, walls, colour options, labels, sound, Zen Calm, blueprint."],
@@ -175,6 +175,47 @@ function drawHand(): LetterInfo[] {
   while (hand.length < 4) hand.push(pool.splice(rnd(pool.length), 1)[0]);
   return hand;
 }
+/* v0.9 observance cards collection (Cohen: "Add card to
+ * collection"). Full glass card in Achievements Collection,
+ * shortcut on the Library shelf; if an imported save left it
+ * out, one tap adds it. A gift kept, not earned progress. */
+function renderObservanceCollection(extra: HTMLElement) {
+  extra.append(mkP(`✝️ Observance cards — ${prefs.observanceCards.length}/${OBSERVANCE_CARDS.length} in your collection`, "ach-on"));
+  OBSERVANCE_CARDS.forEach((card) => {
+    const held = prefs.observanceCards.includes(card.id);
+    const el = document.createElement("article");
+    el.className = `observance-card${held ? "" : " observance-locked"}`;
+    el.setAttribute("aria-label", `${card.name} observance card — ${held ? "in your collection" : "not in your collection yet"}`);
+    const cross = mkP("✝", "observance-cross"); cross.setAttribute("aria-hidden", "true");
+    const glyph = mkP(card.glyph, "observance-glyph");
+    glyph.setAttribute("aria-hidden", "true"); glyph.lang = "he"; glyph.dir = "rtl";
+    const heading = document.createElement("h3");
+    heading.className = "observance-greeting"; heading.textContent = card.greeting;
+    const word = mkP("", "observance-word");
+    const heWord = document.createElement("span"); heWord.lang = "he"; heWord.dir = "rtl"; heWord.textContent = card.word;
+    word.append(`${card.letter} · `, heWord, ` · ${card.translit} — ${card.gloss}`);
+    const quote = document.createElement("blockquote");
+    quote.className = "observance-quote"; quote.textContent = `“${card.quote}”`;
+    const cite = document.createElement("cite");
+    cite.className = "observance-ref"; cite.textContent = card.ref;
+    const when = mkP("", "observance-date");
+    const time = document.createElement("time");
+    time.dateTime = card.dateISO; time.textContent = card.dateLabel;
+    when.append(`${card.observance} · `, time, " · Cohen Series");
+    el.append(cross, heading, glyph, word,
+      mkP(`Letter ${card.glyph} ${card.letter} · sound ${card.sound} · meaning ${card.meaning} · number ${card.value} · picture-word ${card.word} ${card.translit}, ${card.gloss}`, "observance-five"),
+      quote, cite,
+      mkP(card.motto, "observance-motto"), when,
+      mkP(held ? "✓ In your collection — kept on this device" : "Not in your collection yet", "observance-held"));
+    if (!held) el.append(mkBtn("✝️ Add card to collection", () => {
+      prefs.observanceCards = [...prefs.observanceCards, card.id];
+      save(); checkAchievements(); chime(); buzz([10, 40, 10]);
+      notice(`✝️ ${card.name} — added to your collection`);
+      renderApp(currentApp);
+    }, "observance-add"));
+    extra.append(el);
+  });
+}
 function renderApp(id: string) {
   currentApp = id;
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
@@ -191,7 +232,7 @@ function renderApp(id: string) {
     extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
     if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
     if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
-    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Achievements", () => openInfo("achievements"))));
+    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements"))));
   }
   if (id === "learn") {
     const q = makeQuiz(quizIdx, quizSeed);
@@ -314,11 +355,17 @@ function renderApp(id: string) {
       mkBtn("⏹ Stop", () => { stopMusic(); list.innerHTML = ""; setStatus("Music stopped, files released."); })));
   }
   if (id === "achievements") {
+    renderObservanceCollection(extra);
     const earned = earnedAchievements(progress());
     ACHIEVEMENTS.forEach((a) => extra.append(mkP(`${earned.includes(a.id) ? a.icon : "🔒"} ${a.name} — ${a.plain}${earned.includes(a.id) ? " ✓" : ""}`, earned.includes(a.id) ? "ach-on" : "ach-off")));
     extra.append(mkP(`Cartridge stamps ${prefs.cartStamps.length}/${FUN.stampsTotal} · Quiz right ${prefs.quizRight} · Duel wins ${prefs.duelWins}/${prefs.duelPlayed} · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
   }
   if (id === "library" || id === "cartridges") {
+    if (id === "library") extra.append(appRow(mkBtn(
+      prefs.observanceCards.includes(OBSERVANCE_CARDS[0].id)
+        ? "✝️ Christmas Eve Nun card — in your collection"
+        : "✝️ Christmas Eve Nun card — add to collection",
+      () => openInfo("achievements"))));
     extra.append(mkP(`Inside Pie Duo: ${cartridge(prefs.cartLoaded)?.name ?? "empty"} · Cartridges placed inside: ${prefs.cartAdded.length} · Stamps ${prefs.cartStamps.length}/${FUN.stampsTotal}`));
     if (prefs.cartLoaded) extra.append(appRow(mkBtn("▶ Open cartridge inside", () => openCartridge()), mkBtn("⏏ Eject", () => { unloadCartridge(); renderApp(currentApp); })));
     extra.append(appRow(...CARTRIDGES.map((c) => mkBtn(`${c.icon} ${c.name}`, () => loadCartridge(c.id)))));
@@ -505,7 +552,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 8)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 9)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           prefs = sanitizePrefs(parsed);
           applyAllPrefs();
@@ -516,7 +563,7 @@ function renderApp(id: string) {
     });
     label.append(input); extra.append(label);
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
-      if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps and scores clear.")) {
+      if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps and scores clear. Your observance card stays in your collection.")) {
         prefs = sanitizePrefs(null); applyAllPrefs(); openInfo("home");
       }
     }));
@@ -2337,5 +2384,5 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v0.8 ✝️ Agents test-played and upgraded — book Home and contents, Gallery Pie fixed, search finds right, smoother and easier. Book Cartridge in Storehouse first, wide screens fill your screen, cartridges slide inside. Be a light. Be saved."
+  : "Pie Duo v0.9 ✝️ Christmas Eve Nun observance card added to your collection — find it in 🏆 Collection or Library, or search christmas. Wide screens fill your screen, cartridges slide inside. Be a light. Be saved."
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

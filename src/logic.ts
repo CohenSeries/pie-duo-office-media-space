@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.8 — separate project. Cohen 2026-12-24: get agents to assist test play upgrade. Two audit agents test-played v0.7 in code and their findings are applied: book Home/contents bar and aligned spread, Gallery Pie opens Gallery, bay/deck inert under closed/flipped/Customize, Home refills after Space peek, ranked token search, quiz practice cannot farm, gem tap real navigation, import validation and shared reset, music list kept, Customize normalizes pose, cartridge slide token lock, charity paid once in its own pref, notices capped, save version 8, gamepad typing guard, pointercancel never taps, WebGL rests behind Fill screens, lighter glass blur, reduced-motion autoplay off, portrait tap targets bigger. Cohen phone proof pending. v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v0.9 — separate project. Cohen 2026-12-24: observance card for collection, add card to collection. Christmas Eve Nun observance card is in the collection: Nun, ner lamp, Psalm 119:105, Be a light. Be saved. Cross only. Kept on this device in Achievements Collection and Library, searchable as christmas nun observance collection, save version 9, progress untouched. v0.8 — separate project. Cohen 2026-12-24: get agents to assist test play upgrade. Two audit agents test-played v0.7 in code and their findings are applied: book Home/contents bar and aligned spread, Gallery Pie opens Gallery, bay/deck inert under closed/flipped/Customize, Home refills after Space peek, ranked token search, quiz practice cannot farm, gem tap real navigation, import validation and shared reset, music list kept, Customize normalizes pose, cartridge slide token lock, charity paid once in its own pref, notices capped, save version 8, gamepad typing guard, pointercancel never taps, WebGL rests behind Fill screens, lighter glass blur, reduced-motion autoplay off, portrait tap targets bigger. Cohen phone proof pending. v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -122,6 +122,8 @@ export interface Prefs {
   favourites: string[]; recents: string[]; notices: string[]; bibleNote: string; charityDone: string[]; charityPaid: string[]; enquiry: string[]; textSize: number;
   /* v0.7 book cartridge: digital 3D book place + bookmarks kept. */
   bookId: string; bookSpread: number; bookMarks: string[]; bookTurns: number; bookLargeText: boolean; bookPlaces: Record<string, number>;
+  /* v0.9 observance cards collection (Cohen: add card to collection). */
+  observanceCards: string[];
 }
 export function clampHinge(deg: unknown): number {
   const d = typeof deg === "number" && Number.isFinite(deg) ? deg : 174;
@@ -147,7 +149,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const rescued = o.gestureFix032 !== true || o.gestureFix041 !== true;
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
   return {
-    saveVersion: 8,
+    saveVersion: 9,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -211,6 +213,13 @@ export function sanitizePrefs(raw: unknown): Prefs {
     bookTurns: clampCount(o.bookTurns, 99999),
     bookLargeText: o.bookLargeText === true,
     bookPlaces: sanitizeBookPlaces(o.bookPlaces),
+    // v0.9: Cohen chose "Add card to collection" — pre-v0.9 saves
+    // (no field) and new devices receive the Christmas Eve Nun
+    // card once here; an explicit v0.9 list (even empty, from an
+    // imported save) is honoured, junk ids dropped, no duplicates.
+    observanceCards: Array.isArray(o.observanceCards)
+      ? sanitizeIds(o.observanceCards, OBSERVANCE_CARDS.map((c) => c.id))
+      : OBSERVANCE_CARDS.map((c) => c.id),
   };
 }
 
@@ -558,8 +567,8 @@ export const APPS = [
   { id: "movies", label: "Movies", icon: "🎬", plain: "Giant Pie Cinema Wall panel player — not a finished feature" },
   { id: "music", label: "Music", icon: "🎵", plain: "Your own music files, on this device, nothing uploaded" },
   { id: "gallery", label: "Gallery", icon: "🖼️", plain: "Journey panels viewer — Christian art scenes" },
-  { id: "achievements", label: "Achievements", icon: "🏆", plain: "Stamps, trophies and progress — earned by playing" },
-  { id: "library", label: "Library", icon: "💎", plain: "Digital cartridges, added apps and quick resume" },
+  { id: "achievements", label: "Achievements", icon: "🏆", plain: "Collection — observance cards, Christmas Eve Nun ner lamp card Psalm 119:105, stamps, trophies and progress" },
+  { id: "library", label: "Library", icon: "💎", plain: "Digital cartridges, observance card shelf, added apps and quick resume" },
   { id: "books", label: "3D Books", icon: "📚", plain: "Book cartridge — digital 3D book games learning community gallery, two glass pages side by side" },
   { id: "store", label: "Store", icon: "🛒", plain: "Storehouse designs — enquiries only, no fake checkout" },
   { id: "community", label: "Community", icon: "👥", plain: "Pass and play — crew consulted while building, no AI chat here, nothing faked" },
@@ -669,8 +678,10 @@ export function duelOutcome(a: LetterInfo, b: LetterInfo): "win" | "lose" | "dra
 }
 
 /** Bible study reader — references and study themes only here;
- *  no verse text is generated in this space. The full interlinear
- *  KJV reader lives in Pie Duo. Bible opened and studied. */
+ *  no verse text is generated in this space (the one exact KJV
+ *  quote lives on the Christmas Eve observance card above).
+ *  The full interlinear KJV reader lives in Pie Duo. Bible
+ *  opened and studied. */
 export const VERSES = [
   { ref: "Genesis 1:1", theme: "In the beginning — God creates" },
   { ref: "Psalm 119:105", theme: "A lamp and a light for the path" },
@@ -701,6 +712,28 @@ export const STORE_ITEMS = [
   { name: "White Moccasins", plain: "White ankle moccasins, gold and blue beads. Enquiry only." },
   { name: "Translucent Notebook", plain: "Colour-coded EDC notebook with achievement slots. Enquiry only." },
 ] as const;
+
+/** Observance cards collection (Cohen 2026-12-24: "Observance
+ *  card for collection" — "Add card to collection"). Digital card
+ *  kept on this device; cross only, motto kept. Cohen 5 on the
+ *  card: letter, sound, meaning, number, picture-word. */
+export const OBSERVANCE_CARDS = [
+  {
+    id: "christmas-eve-nun-2026", icon: "✝️",
+    name: "Christmas Eve — Nun, Lamp",
+    observance: "Christmas Eve", dateLabel: "December 24, 2026", dateISO: "2026-12-24",
+    greeting: "Merry Christmas Eve, Cohen",
+    glyph: "נ", letter: "Nun", sound: "n", meaning: "fish", value: 50,
+    word: "נֵר", translit: "ner", gloss: "lamp",
+    ref: "Psalm 119:105",
+    quote: "Thy word is a lamp unto my feet, and a light unto my path.",
+    motto: "Be a light. Be saved.",
+    plain: "Observance card for your collection — Nun, ner, lamp. Kept on this device.",
+  },
+] as const;
+export function observanceCard(id: unknown): (typeof OBSERVANCE_CARDS)[number] | undefined {
+  return OBSERVANCE_CARDS.find((c) => c.id === id);
+}
 
 /** Achievements — earned by real play in this space. */
 export const ACHIEVEMENTS = [

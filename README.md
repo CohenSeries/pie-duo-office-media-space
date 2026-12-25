@@ -5,6 +5,21 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v0.9** — Christmas Eve Nun observance card in collection
+(Cohen 2026-12-24: "Observance card for collection" — "Add card
+to collection"). The card Cohen received — Merry Christmas Eve,
+Nun נ, נֵר ner, lamp, "Thy word is a lamp unto my feet, and a
+light unto my path." Psalm 119:105, "Be a light. Be saved." —
+now lives in the collection: full glass card (cross only, Cohen 5:
+letter, sound, meaning, number 50, picture-word) in 🏆
+Achievements — Collection, with a shortcut on the Library shelf, searchable
+as christmas / nun / observance / collection (a gift kept,
+not earned progress, so no trophy is claimed for it). Pre-v0.9 saves receive it on first open (save
+version 9); an imported v0.9 list is honoured and one tap re-adds
+it; reset keeps the observance card and says so. Kept on this
+device, progress untouched. Cohen phone proof pending: card fit
+in portrait Fill.
+
 **v0.8** — agents assist test play upgrade
 (Cohen 2026-12-24: "Get agents to assist test play upgrade").
 Two audit agents test-played v0.7 in code (play paths +

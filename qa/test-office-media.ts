@@ -1,7 +1,7 @@
 // QA — Pie Duo Office / Media Space separate project.
 import { readFileSync, existsSync } from "node:fs";
 import {
-  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, FUN, GALLERY_PANELS, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, FUN, GALLERY_PANELS, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, OBSERVANCE_CARDS, STORE_ITEMS, VERSES, observanceCard,
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
   appBadge, appInfo, avatar, blueprintView, cartAction, cartridge, clampHinge, clampIndex, clampPitch, clampRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, inputAction, levelFromXp, makeQuiz, orbitClamp, pushNotice, recordRecent, searchApps, toggleId, xpTotal,
   dragRotate, foldAngle, pinchScale, sanitizeGestures, sanitizePrefs, shellColor, snapHinge, twistDelta, wallOption, zenBreath,
@@ -110,7 +110,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "0.8.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.8");
+ok(pkg.version === "0.9.0" && pkg.name === "pie-duo-office-media-space", "package separate v0.9");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -199,11 +199,11 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=080") && html.includes("dist/app.js?v=080") && html.includes("v0.8 separate project"), "cache-busted v0.8 assets");
+ok(html.includes("styles.css?v=090") && html.includes("dist/app.js?v=090") && html.includes("v0.9 separate project"), "cache-busted v0.9 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
-ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.8"), "bundle contains v0.3.2 fix + v0.8");
+ok(read("dist/app.js").includes("grab-handle") && read("dist/app.js").includes("gesture-toast") && read("dist/app.js").includes("v0.9"), "bundle contains v0.3.2 fix + v0.9");
 ok(main.includes('setCustomize(false); showGesture("✋ Try it now') && main.includes("applyView(v.id); setCustomize(false)"),
   "customize closes so gestures can be tried at once");
 ok(main.includes("pagehide") && css.includes("body,#device{touch-action:none}"), "no stale gesture state, browser cannot steal frame");
@@ -273,7 +273,7 @@ ok(main.includes("lostpointercapture") && main.includes("e.pointerId !== hingeDr
   "pointer ownership: second finger never steals hinge/handle");
 ok(main.includes("hold-then-release never taps tile") && logic.includes("release never sticks half-open"),
   "release snap + click suppression at pointerup");
-ok(read("dist/app.js").includes("v0.8") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
+ok(read("dist/app.js").includes("v0.9") && read("dist/app.js").includes("control-dock") && read("dist/app.js").includes("dock-fold") && read("dist/app.js").includes("dock-rotate"), "bundle contains v0.4.1 fix");
 
 /* v0.5 larger screens + idle + colours + flip + OS fixed + graphics aim */
 ok(SCREEN_SIZES.map(z=>z.id).join(",")==="fill,cozy,wide,large,max" && screenSize(null).id==="fill" && screenSize("huge").id==="fill" && screenSize("max").name==="Max", "screen sizes, Fill default v0.6");
@@ -341,7 +341,7 @@ ok(main.includes("applyLaptopMode") && main.includes("applyHinge(105, false)") &
   && main.includes("no fake keyboard") && !logic.includes("laptopMode:"), "laptop mode button, no drift pref, honest pose");
 ok(!("flipped" in sanitizePrefs({flipped:true} as never)) && !main.includes("prefs.flipped"), "flip session-only, never persisted");
 ok(!/\b(resolution|inches|nits|mAh)\b/.test(html) && logic.includes("not hardware specs"), "wide similar look, no fake hardware specs");
-ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v0.8"), "bundle contains v0.5.1 + v0.8");
+ok(read("dist/app.js").includes("btn-laptop") && read("dist/app.js").includes("rotate-hint") && read("dist/app.js").includes("v0.9"), "bundle contains v0.5.1 + v0.9");
 /* v0.6 wide fill screen + fix OS + cartridges inside Pie Duo */
 ok(screenLayout("fill",390,844).width===390 && screenLayout("fill",390,844).height===844
   && screenLayout("fill",844,390).width===844 && screenLayout("fill",844,390).height===390
@@ -368,10 +368,10 @@ ok(main.includes("applyOrientation") && main.includes("syncOrientations") && mai
   && main.includes("inside Pie Duo") && main.includes("fillPose") && main.includes("never drifts off-screen"),
   "orientation/bay/fill-space/idle wired");
 ok(!/Game ?Boy/i.test(html) && logic.includes("no copied branding"), "futuristic handheld original, no copied branding in UI");
-ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v0.8"), "bundle contains v0.8");
+ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v0.9"), "bundle contains v0.9");
 ok(sanitizePrefs({cartLoaded:"movie",cartAdded:[],cartStamps:[]}).cartAdded.join()==="movie"
   && sanitizePrefs({cartLoaded:"movie"}).cartStamps.join()==="movie"
-  && sanitizePrefs(null).saveVersion===8, "inside cart unioned placed/stamps, save versioned");
+  && sanitizePrefs(null).saveVersion===9, "inside cart unioned placed/stamps, save versioned");
 ok(main.includes("searchExpanded = false") && main.includes("visualViewport")
   && main.includes("cartBusyUntil") && main.includes("checkAchievements();\n  if (announce)"),
   "OS audit: search reset, resize, cart lock, achievements sync");
@@ -416,7 +416,7 @@ ok(main.includes("bookPlaces") && main.includes("your place is kept") && main.in
   && main.includes("STORE_ITEMS.slice(1)") && css.includes(".book-shelf .book-spine,.store-featured button{backdrop-filter:none"),
   "audit: per-book place, turn lock, no duplicate, smooth glass");
 ok(read("dist/app.js").includes("Book Cartridge") && read("dist/app.js").includes("Letters of Light")
-  && read("dist/app.js").includes("v0.8"), "bundle contains v0.8 book");
+  && read("dist/app.js").includes("v0.9"), "bundle contains v0.9 book");
 
 /* v0.8 agents test-play upgrade — two audit agents, findings applied */
 ok(cartridge("gallery")?.door==="gallery" && CARTRIDGES.every(c=>APPS.some(a=>a.id===c.door)),
@@ -426,7 +426,7 @@ ok(searchApps("community")[0]?.id==="community" && searchApps("games")[0]?.id===
   && searchApps("book")[0]?.id==="books", "v0.8 ranked token search finds right app first");
 const v08=sanitizePrefs({gestureFix032:true,gestureFix041:true,notices:["kind:pray","x".repeat(5000),"hello"],
   duelWins:50,duelPlayed:2,quizBest:99,quizRight:1,textSize:112});
-ok(v08.saveVersion===8 && v08.charityPaid.join()==="pray" && !v08.notices.some(n=>n.startsWith("kind:"))
+ok(v08.saveVersion===9 && v08.charityPaid.join()==="pray" && !v08.notices.some(n=>n.startsWith("kind:"))
   && v08.notices.every(n=>n.length<=140) && v08.duelWins===2 && v08.quizBest===1 && v08.textSize===112
   && sanitizePrefs({textSize:999}).textSize===100, "v0.8 charityPaid migrate, notices capped, invariants, text size");
 ok(pushNotice(["kind:pray"],"hi").join()==="hi" && pushNotice([],"y".repeat(500))[0].length===140,
@@ -442,10 +442,44 @@ ok(main.includes("Home refills after Space peek") && main.includes("zenPeekResto
   && main.includes("roomCovered") && main.includes("roomFailed"),
   "v0.8 home refill, zen peek, import/reset shared, music kept, cart token, perf fill, room-failed kept");
 ok(css.includes("button{backdrop-filter:none") && css.includes("v0.8 agents test-play")
-  && html.includes("v0.8 separate project") && html.includes('id="opt-text"') && html.includes("theme-color")
-  && main.includes("Pie Duo v0.8"), "v0.8 lighter glass, text size, labels honest");
+  && html.includes("v0.9 separate project") && html.includes('id="opt-text"') && html.includes("theme-color")
+  && main.includes("Pie Duo v0.9"), "v0.8 lighter glass kept, v0.9 label honest");
 ok(!main.includes("kind:${act.id}") && !logic.includes("AI helpers and community")
   && ACHIEVEMENTS.find(a=>a.id==="duel-1")?.plain.includes("quick match"),
   "v0.8 charity marker gone, AI copy honest, duel copy match");
+
+/* v0.9 Christmas Eve Nun observance card in collection */
+ok(OBSERVANCE_CARDS.length===1 && observanceCard("christmas-eve-nun-2026")?.glyph==="נ"
+  && OBSERVANCE_CARDS[0].word==="נֵר" && OBSERVANCE_CARDS[0].translit==="ner" && OBSERVANCE_CARDS[0].gloss==="lamp"
+  && OBSERVANCE_CARDS[0].value===50 && OBSERVANCE_CARDS[0].ref==="Psalm 119:105"
+  && OBSERVANCE_CARDS[0].quote.includes("lamp unto my feet") && OBSERVANCE_CARDS[0].motto==="Be a light. Be saved.",
+  "v0.9 observance card Cohen 5 + Psalm 119:105 + motto");
+ok(sanitizePrefs(null).observanceCards.join()==="christmas-eve-nun-2026"
+  && sanitizePrefs({saveVersion:8,shekels:40}).observanceCards.join()==="christmas-eve-nun-2026"
+  && sanitizePrefs({saveVersion:8,shekels:40}).shekels===40,
+  "v0.9 pre-v0.9 save receives card, progress untouched");
+ok(sanitizePrefs({observanceCards:[]}).observanceCards.length===0
+  && sanitizePrefs({observanceCards:["junk","christmas-eve-nun-2026","christmas-eve-nun-2026"]}).observanceCards.join()==="christmas-eve-nun-2026"
+  && sanitizePrefs({observanceCards:"junk"}).observanceCards.join()==="christmas-eve-nun-2026",
+  "v0.9 explicit list honoured, junk/duplicates dropped, corrupt grants card");
+ok(searchApps("christmas")[0]?.id==="achievements" && searchApps("christmas nun")[0]?.id==="achievements"
+  && searchApps("ner")[0]?.id==="achievements" && searchApps("psalm")[0]?.id==="achievements" && searchApps("nun card")[0]?.id==="achievements"
+  && searchApps("observance")[0]?.id==="achievements" && searchApps("collection")[0]?.id==="achievements",
+  "v0.9 search christmas/nun/observance/collection finds Collection first");
+ok(ACHIEVEMENTS.length===12 && !ACHIEVEMENTS.some(a=>a.id.includes("observance"))
+  && OBSERVANCE_CARDS[0].dateISO==="2026-12-24" && OBSERVANCE_CARDS[0].glyph===LETTERS[13].glyph
+  && OBSERVANCE_CARDS[0].word===LETTERS[13].word && OBSERVANCE_CARDS[0].ref===VERSES[1].ref,
+  "v0.9 gift card not mislabelled earned; letter/ref match canon data");
+ok(main.includes("renderObservanceCollection(extra)") && main.includes("Add card to collection")
+  && main.includes("In your collection") && main.includes("observance card stays in your collection")
+  && main.includes("parsed.saveVersion > 9") && main.includes("Pie Duo v0.9")
+  && main.includes('time.dateTime = card.dateISO') && main.includes('heWord.lang = "he"')
+  && main.includes('document.createElement("blockquote")'),
+  "v0.9 collection wired Collection+Library, re-add, reset keeps, import v9");
+ok(css.includes(".observance-card") && css.includes(".observance-glyph") && css.includes("prefers-reduced-transparency")
+  && PROJECT_NOTE.includes("v0.9") && PROJECT_NOTE.includes("observance card"),
+  "v0.9 glass card CSS + note honest");
+ok(read("dist/app.js").includes("Christmas Eve") && read("dist/app.js").includes("observance")
+  && read("dist/app.js").includes("v0.9"), "bundle contains v0.9 observance card");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
