@@ -773,3 +773,22 @@ body.holo-glitter .edge-fold,body.holo-glitter #hinge{filter:hue-rotate(var(--gl
 .edge-left::after{left:0}.edge-right::after{right:0}
 /* Space peek: deck counter-scales so dock taps stay real */
 #duo-deck{transform:scale(var(--deck-counter));transform-origin:center bottom}
+
+/* v1.8 Ren first Pie Duo bench: mini Duo folds + drag-spins */
+.first-duo-stage{min-height:150px;display:grid;place-items:center;perspective:700px;touch-action:pan-y; /* vertical scroll wins, sideways drag spins */cursor:grab;border:1px solid var(--glass-border,rgba(255,233,168,.55));border-radius:18px;background:radial-gradient(240px 130px at 50% 35%,rgba(56,189,248,.25),transparent 70%),linear-gradient(180deg,rgba(20,25,40,.55),rgba(5,11,30,.75));overflow:hidden}
+.first-duo-stage:active{cursor:grabbing}
+.first-duo{position:relative;display:flex;align-items:stretch;transform-style:preserve-3d;will-change:transform}
+.first-half{width:104px;height:118px;display:grid;place-items:center;border:2px solid rgba(242,201,76,.85);color:#08122b;font-weight:900;backface-visibility:hidden}
+.first-left{border-radius:16px 4px 4px 16px;transform-origin:right center}
+.first-right{border-radius:4px 16px 16px 4px;transform-origin:left center}
+.first-half i{font-style:normal;background:rgba(255,255,255,.78);border-radius:999px;padding:4px 8px;font-size:.78rem}
+.first-hinge{width:14px;border-radius:999px;background:linear-gradient(90deg,#8a6414,#ffe9a8 45%,#f2c94c 60%,#8a6414);box-shadow:0 0 16px rgba(242,201,76,.75)}
+#hinge.hinge-lit,body.holo-glitter #hinge.hinge-lit{filter:brightness(1.8) saturate(1.5);box-shadow:0 0 30px rgba(242,201,76,1)}
+@media (prefers-reduced-motion:reduce){.first-duo,.first-half{transition:none}}
+@media (max-width:640px){.first-half{width:86px;height:104px}.first-duo-stage{min-height:136px}}
+
+.first-back{position:absolute;left:50%;top:0;width:222px;height:118px;transform:translateX(-50%) rotateY(180deg);display:grid;place-items:center;border:2px solid rgba(242,201,76,.9);border-radius:16px;color:#08122b;font-weight:900;backface-visibility:hidden}
+.first-back i,.first-closed{font-style:normal;background:rgba(255,255,255,.82);border-radius:999px;padding:5px 10px}
+.first-closed{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#08122b;font-weight:900;white-space:nowrap}
+.first-duo-stage:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+@media (max-width:640px){.first-back{width:186px;height:104px}}

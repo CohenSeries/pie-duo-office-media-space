@@ -5,6 +5,26 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.8** — Ren first Pie Duo bench
+(Cohen supplied Claude code in chat 2026-12-24: Three.js
+scene/camera/renderer, lights, two halves, fold slider,
+drag spin, challenges — change body colour, gold hinge
+CylinderGeometry, button snap fold to 105). Design Studio
+gains a First Pie Duo bench first in the tab row: five plain
+steps, a mini translucent Duo that folds with the slider
+and drag-spins, and the three challenges done for real on
+the actual Duo — colour dresses the translucent shell,
+gold hinge lights the spine, Snap 105 folds to Laptop.
+Challenge progress kept on this device, cinematic brief
+shot list in the bench (direction only, no film claimed),
+audit fixes for bench input ownership, slider sync,
+search landing and real Laptop snap. Save version 18,
+progress untouched. Earlier Claude desk artifact code
+still not captured; this snippet is credited as supplied
+in chat, not claimed as an artifact download. Cohen phone
+proof pending: mini Duo drag-spin feel, fold slider,
+challenge taps in portrait Fill.
+
 **v1.7** — Holographic glitter + better interactive 3D
 (Cohen 2026-12-24: "Get this code" Claude desk prototype,
 "applying it for better interactive 3D Pie Duo", then

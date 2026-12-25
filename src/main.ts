@@ -5,9 +5,9 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId,
 } from "./logic";
 
@@ -37,6 +37,9 @@ let paintWallNorth: ((id: string) => void) | null = null;
 let paintWallEntry: ((id: string) => void) | null = null;
 let setZen3D: ((on: boolean) => void) | null = null;
 let shellMatRef: THREE.MeshStandardMaterial | null = null;
+let arShellMatRef: THREE.MeshStandardMaterial | null = null; // v1.8 AR Duo shell repaints with colour challenge
+let syncFirstDuoBench: (() => void) | null = null; // v1.8 bench slider/mini follow real hinge+shell
+let hingeLitTimer = 0;
 let markRoomDirty: (() => void) | null = null;
 let setStar3D: ((on: boolean) => void) | null = null;
 let setCart3D: ((cart: Cartridge | null) => void) | null = null;
@@ -131,7 +134,7 @@ const INFO: Record<string, [string, string]> = {
   gallery: ["🖼️ Gallery", "Journey panels viewer — Earth and stone city, clear cartridges, Zen garden, holy water capsule."],
   walls: ["🧱 Other walls", "Office stays one side, giant cinema stays the other. North and entry walls are yours — pick in Customize."],
   ar: ["🥽 AR Glasses — Pie Duo 3D", "Concept target specs, honest: no glasses made, sold or priced. AR Pie Duo 3D runs here — Anchor, Follow, Cinema, Study. Camera AR only after you tap and allow; nothing recorded or uploaded. WebXR only where browser and headset support it."],
-  design: ["📐 Design Studio — CAD · Graphic · Gaming · Room · Crew", "Design the Pie Duo here: CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Ren, Claude, Gemini, GPT, Copilot honest state, phone check, prompt packet. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
+  design: ["📐 Design Studio — First Pie Duo · CAD · Graphic · Gaming · Room · Crew", "Ren first Pie Duo bench first: supplied Claude code steps and challenges done on the real Duo. Then CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Ren, Claude, Gemini, GPT, Copilot honest state, phone check, prompt packet. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
   spaces: ["🧩 Muse Spaces — Space Cartridges", "Clear cartridges for your Meta Muse Spaces, placed inside the Pie Duo like every cartridge. Preview and place are kept here on the screens — this page cannot load, embed or sign into a Space, and no Space link is invented. Open the real Space in Muse, then come back to your cartridge."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
 };
@@ -337,6 +340,7 @@ function renderUniverse(extra: HTMLElement) {
 let currentApp = "home";
 let communityScore: [number, number] = [0, 0];
 let quizIdx = 0, quizStreak = 0, quizSeed = 1;
+let firstDuoYaw = 0; // v1.8 mini Duo drag-spin, session-only
 const quizAwarded = new Set<string>(); // v0.8 practice repeats never farm
 let duelHand: LetterInfo[] = [], duelScore = [0, 0], duelRound = 0, duelBusy = false, duelLast = "";
 let movieTimer = 0, panelPlaying = "", bookBusyUntil = 0; // app id auto-playing panels, survives re-render
@@ -847,7 +851,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 17)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 18)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -859,7 +863,7 @@ function renderApp(id: string) {
     });
     label.append(input); extra.append(label);
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
-      if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps and scores clear. Your observance card stays in your collection.")) {
+      if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores and First Pie Duo challenges clear. Your observance card stays in your collection.")) {
         prefs = sanitizePrefs(null); applyAllPrefs(); openInfo("home");
       }
     }));
@@ -921,11 +925,138 @@ function renderApp(id: string) {
 
   if (id === "design") {
     const tab = designTab(prefs.designTab);
-    extra.append(mkP("📐 Design Studio — CAD · graphic · gaming · flat-pack room · crew · asset pipeline. mm concept model, KTX2/GLB hooks, WebGPU preview. Digital concept; nothing made, sold or priced.", "teach"));
+    extra.append(mkP("📐 Design Studio — First Pie Duo · CAD · graphic · gaming · flat-pack room · crew · asset pipeline. mm concept model, KTX2/GLB hooks, WebGPU preview. Digital concept; nothing made, sold or priced.", "teach"));
     extra.append(appRow(...DESIGN_TABS.map((t) => {
       const b = mkBtn(`${t.icon} ${t.name}`, () => { prefs.designTab = t.id; save(); buzz(); renderApp("design"); setStatus(`${t.icon} ${t.name} — ${t.plain}`); });
       b.setAttribute("aria-pressed", String(tab.id === t.id)); b.title = t.plain; return b;
     })));
+    if (tab.id === "first") {
+      const prog = firstDuoProgress(prefs.firstDuoDone);
+      const shell = shellColor(prefs.shell);
+      extra.append(mkP("🥧 Ren first Pie Duo — Cohen supplied Claude code in chat: a small Three.js teaching prototype. Its steps and challenges live here in original bench code with a CSS mini-Duo preview, and every challenge happens on the real Duo. Earlier Claude desk artifact code still not captured; this snippet is credited as supplied.", "teach"));
+      extra.append(mkP(prog.plain));
+      const stage = document.createElement("div"); stage.className = "first-duo-stage";
+      stage.tabIndex = 0;
+      stage.setAttribute("role", "group");
+      stage.setAttribute("aria-label", "Mini Pie Duo preview — two translucent halves, gold hinge. Drag sideways or use arrow keys to spin, fold slider below");
+      stage.innerHTML = `<div class="first-duo" aria-hidden="true"><span class="first-back"><i>✝ Pie Duo</i></span><span class="first-half first-left"><i>✝ Pie OS</i></span><span class="first-hinge"></span><span class="first-half first-right"><i>Pie OS ✝</i></span><span class="first-closed" hidden>✝ Pie Duo folded</span></div>`;
+      const mini = stage.querySelector<HTMLElement>(".first-duo")!;
+      const leftHalf = stage.querySelector<HTMLElement>(".first-left")!;
+      const rightHalf = stage.querySelector<HTMLElement>(".first-right")!;
+      const backFace = stage.querySelector<HTMLElement>(".first-back")!;
+      const closedFace = stage.querySelector<HTMLElement>(".first-closed")!;
+      const paintMini = () => {
+        const nowShell = shellColor(prefs.shell); // never stale after Customize colour change
+        const fold = firstDuoFold(prefs.hingeDeg);
+        const tint = `color-mix(in srgb, ${nowShell.hex} ${Math.round(nowShell.opacity * 100)}%, transparent)`;
+        mini.style.transform = `rotateY(${firstDuoYaw}deg)`;
+        leftHalf.style.transform = `rotateY(${fold.leftDeg}deg)`;
+        rightHalf.style.transform = `rotateY(${fold.rightDeg}deg)`;
+        leftHalf.style.background = `linear-gradient(160deg, ${tint}, rgba(255,255,255,.18))`;
+        rightHalf.style.background = `linear-gradient(200deg, ${tint}, rgba(255,255,255,.18))`;
+        backFace.style.background = `linear-gradient(160deg, ${tint}, rgba(255,255,255,.22))`;
+        closedFace.hidden = fold.hingeDeg >= 20;
+        stage.setAttribute("aria-label", `Mini Pie Duo preview — hinge ${Math.round(fold.hingeDeg)} degrees, ${nowShell.name} translucent shell, gold hinge. Drag sideways or arrow keys to spin.`);
+      };
+      let spinPointer: number | null = null, spinLastX = 0;
+      stage.addEventListener("pointerdown", (e) => {
+        if (spinPointer !== null) return; // one owner — second finger never steals
+        if (prefs.gestureMode === "buttons") { setStatus("Buttons only — use ⟳ Turn mini Duo buttons or arrow keys here."); return; }
+        spinPointer = e.pointerId; spinLastX = e.clientX;
+        stage.setPointerCapture?.(e.pointerId);
+        document.getElementById("device")?.classList.add("gesturing"); // idle rests while dragging
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (spinPointer !== e.pointerId) return;
+        firstDuoYaw = firstDuoSpin(firstDuoYaw, e.clientX - spinLastX);
+        spinLastX = e.clientX; paintMini();
+      });
+      const endSpin = (e: PointerEvent) => {
+        if (spinPointer !== e.pointerId) return;
+        spinPointer = null;
+        document.getElementById("device")?.classList.remove("gesturing");
+      };
+      stage.addEventListener("pointerup", endSpin);
+      stage.addEventListener("pointercancel", endSpin); // cancel never taps, strands, or proves
+      stage.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        firstDuoYaw = firstDuoSpin(firstDuoYaw, e.key === "ArrowRight" ? 36 : -36);
+        paintMini(); showGesture("🥧 Mini Duo turn");
+      });
+      extra.append(stage);
+      extra.append(mkP("Drag the mini Duo sideways to spin it — step 5 (Buttons only: turn buttons or arrow keys). Fold slider moves the real Duo too, 20–180° here so the bench stays open; gold dock Close folds it shut:"));
+      const foldSlider = document.createElement("input");
+      foldSlider.type = "range"; foldSlider.min = "20"; // bench floor: slider never inerts its own bench foldSlider.max = "180"; foldSlider.step = "1";
+      foldSlider.value = String(Math.max(20, Math.round(prefs.hingeDeg)));
+      foldSlider.setAttribute("aria-label", "Fold angle — moves the real Pie Duo hinge");
+      const foldLabel = document.createElement("label");
+      foldLabel.append(`Fold ${Math.round(prefs.hingeDeg)}° `, foldSlider);
+      foldSlider.addEventListener("input", () => {
+        applyHinge(Number(foldSlider.value), false);
+        foldLabel.firstChild!.textContent = `Fold ${Math.round(prefs.hingeDeg)}° `;
+        paintMini(); showGesture(`🥧 Hinge ${Math.round(prefs.hingeDeg)}°`);
+      });
+      extra.append(foldLabel);
+      syncFirstDuoBench = () => {
+        if (!stage.isConnected) { syncFirstDuoBench = null; return; }
+        foldSlider.value = String(Math.max(20, Math.round(prefs.hingeDeg)));
+        foldLabel.firstChild!.textContent = `Fold ${Math.round(prefs.hingeDeg)}° `;
+        paintMini();
+      };
+      extra.append(appRow(
+        mkBtn("⟳ Turn mini Duo left", () => { firstDuoYaw = firstDuoSpin(firstDuoYaw, -36); paintMini(); }),
+        mkBtn("Turn mini Duo right ⟳", () => { firstDuoYaw = firstDuoSpin(firstDuoYaw, 36); paintMini(); })));
+      const steps = document.createElement("div"); steps.className = "ar-specs";
+      FIRST_DUO_STEPS.forEach((st) => {
+        const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("h3"); h.textContent = st.name;
+        card.append(h, mkP(st.plain)); steps.append(card);
+      });
+      extra.append(steps);
+      const markDone = (id: string) => {
+        if (!prefs.firstDuoDone.includes(id)) prefs.firstDuoDone = [...prefs.firstDuoDone, id];
+        save();
+      };
+      extra.append(mkP("Challenges for Ren — tap, it happens for real:"));
+      extra.append(appRow(...SHELL_COLORS.map((c) => {
+        const b = mkBtn(`${prefs.shell === c.id ? "✓ " : ""}${c.name}`, () => {
+          if (c.id !== prefs.shell) markDone("color"); // challenge is a real change, not re-tap
+          prefs.shell = c.id; applyShell(c.id); buzz(); renderApp("design");
+          setStatus(`🥧 Challenge 1 done — body colour ${c.name}, translucent. The real Pie Duo wears it now. ${firstDuoProgress(prefs.firstDuoDone).plain}`);
+        });
+        b.setAttribute("aria-pressed", String(prefs.shell === c.id));
+        b.setAttribute("aria-label", `Challenge 1 — change body colour to ${c.name} translucent`);
+        return b;
+      })));
+      extra.append(appRow(
+        mkBtn(`${prefs.firstDuoDone.includes("hinge") ? "✓ " : ""}✨ Gold hinge cylinder`, () => {
+          buzz(); renderApp("design"); markDone("hinge"); save();
+          document.getElementById("hinge")?.classList.add("hinge-lit");
+          window.clearTimeout(hingeLitTimer);
+          hingeLitTimer = window.setTimeout(() => document.getElementById("hinge")?.classList.remove("hinge-lit"), 2400);
+          showGesture("✨ Gold hinge");
+          setStatus(`✨ Challenge 2 done — gold hinge lit. CylinderGeometry in the snippet, gold spine on the real Duo here. ${firstDuoProgress(prefs.firstDuoDone).plain}`);
+        }),
+        mkBtn(`${prefs.firstDuoDone.includes("snap105") ? "✓ " : ""}💻 Snap fold to 105°`, () => {
+          applyLaptopMode(); markDone("snap105"); save(); renderApp("design");
+          setStatus(`💻 Challenge 3 done — Laptop mode, hinge 105°, wide screens on the deck. Both Pie OS screens live. ${firstDuoProgress(prefs.firstDuoDone).plain}`);
+        })));
+      extra.append(mkP(FIRST_DUO_CHALLENGES.map((c) =>
+        `${prefs.firstDuoDone.includes(c.id) ? "✓" : "○"} ${c.name}`).join(" · ")));
+      extra.append(appRow(mkBtn("📖 Book 135°", () => { applyHinge(135); renderApp("design"); }),
+        mkBtn("▭ Flat 180°", () => { applyHinge(180); renderApp("design"); }),
+        mkBtn("📐 CAD bench", () => { prefs.designTab = "cad"; save(); renderApp("design"); })));
+      extra.append(mkP("🎬 Cinematic brief — original Pie Duo reveal, shot by shot. Direction only, no film claimed:", "teach"));
+      const shots = document.createElement("div"); shots.className = "ar-specs";
+      CINEMATIC_BRIEF.forEach((sh) => {
+        const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("h3"); h.textContent = sh.shot;
+        card.append(h, mkP(sh.plain)); shots.append(card);
+      });
+      extra.append(shots);
+      paintMini();
+    }
     if (tab.id === "cad") {
       const view = cadView(prefs.cadView), shell = shellColor(prefs.shell);
       extra.append(mkP(`CAD bench — ${view.name}: ${view.plain}. Shell now ${shell.name} (translucent). Concept model dimensions only, not manufacturing specs; no hardware made or sold.`));
@@ -1262,12 +1393,13 @@ $("search").addEventListener("input", (e) => {
 $("search").addEventListener("keydown", (e) => {
   if (e.key !== "Enter") return;
   const input = e.target as HTMLInputElement;
-  const hits = searchApps(input.value);
+  const query = input.value;
+  const hits = searchApps(query);
   input.value = ""; // clear filter so Home never looks broken
   document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
     .forEach((b) => { b.style.display = ""; });
   input.blur();
-  if (hits.length) openInfo(hits[0].id);
+  if (hits.length) { if (hits[0].id === "design" && firstDuoSearch(query)) { prefs.designTab = "first"; save(); } openInfo(hits[0].id); }
 });
 $("search").addEventListener("blur", () => { searchExpanded = false; syncLayoutPose(); });
 window.addEventListener("resize", syncLayoutPose);
@@ -1396,7 +1528,7 @@ function applyHinge(deg: number, announce = true) {
   $("dock-fold").setAttribute("aria-expanded", String(open));
   if (announce && !open) $("btn-unfold").focus();
   $("btn-fold").setAttribute("aria-expanded", String(open));
-  syncOrientations();
+  syncOrientations(); syncFirstDuoBench?.();
   if (announce) setStatus(state === "open"
     ? `Hinge ${Math.round(hingeDeg)}° — Pie Duo open, Pie OS on the screens. Rotate it, it stays yours.`
     : state === "ajar"
@@ -1597,7 +1729,7 @@ window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
   const zone = t.closest(".edge-fold") ? "edge" : t === hingeEl ? "hinge" : t.closest("#closed") ? "closed" : t.closest("#back") ? "back"
     : t.closest("#grab-handle") ? "handle" : t.closest("#control-dock") ? "dock"
-    : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
+    : t.closest(".first-duo-stage") ? "bench" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
     : isFormControl(t) ? "form" : "screen";
   if (inputAction(zone) !== "pie-os" && inputAction(zone) !== "scroll") return; // strict UI vs camera separation
   const scroller = t.closest<HTMLElement>(".screen, #customize");
@@ -2273,6 +2405,8 @@ function applyShell(id: string) {
   $("shell-name").textContent = `${c.name} — clear translucent shell, gold trim. Idle glow follows this colour.`;
   if (flipped) $("back-color").textContent = `${c.name} translucent shell · Pie OS rests on the other side`;
   if (shellMatRef) { shellMatRef.color.set(c.hex); shellMatRef.opacity = c.opacity; }
+  if (arShellMatRef) { arShellMatRef.color.set(c.hex); arShellMatRef.opacity = c.opacity; }
+  syncFirstDuoBench?.();
   document.querySelectorAll<HTMLButtonElement>("#shell-colors button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shell === c.id)));
   markRoomDirty?.(); setStatus(`${c.name} — clear translucent shell frame and cartridges with gold trim.`);
@@ -2500,7 +2634,8 @@ try {
    * (canvas texture) — full Pie OS stays live on phone screens. */
   const arDuo = new THREE.Group(); arDuo.visible = false; scene.add(arDuo);
   {
-    const shellM = std(shellColor(prefs.shell).hex, 0.18, 0.25, 0.42);
+    const shellM = std(shellColor(prefs.shell).hex, 0.18, 0.25, shellColor(prefs.shell).opacity);
+    arShellMatRef = shellM; // colour challenge repaints AR Duo too
     const screenTex = (title: string, lines: string[]) => canvasTexture(512, 640, (g) => {
       const grad = g.createLinearGradient(0, 0, 0, 640);
       grad.addColorStop(0, "#0b1e5c"); grad.addColorStop(0.6, "#123a8a"); grad.addColorStop(1, "#1d1040");
@@ -3261,5 +3396,5 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.7 ✨ Holographic glitter over the clear shell — turn or fold and colours shift. Better interactive 3D: slow swipe looks around, Book and Laptop land by hand, edges open from closed. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v1.8 🥧 Ren first Pie Duo bench in Design Studio — supplied Claude code challenges done on the real Duo: colour, gold hinge, Snap 105. Holographic glitter kept. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));
