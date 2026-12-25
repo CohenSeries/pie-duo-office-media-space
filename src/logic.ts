@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v1.0 — separate project. Cohen 2026-12-24: Specs, Glasses AR, Pie Duo 3D, Both. AR glasses concept target specs and AR Pie Duo 3D built here: dual micro-OLED target 1920x1200 per eye, 52-58 degree field of view target, 90-120Hz target, under 90g target, 6DoF tracking target, phone or USB-C compute — concept targets only, no glasses made sold or priced, no hardware claimed. AR modes Anchor Follow Cinema Study, camera AR only after Cohen taps and allows, camera stops on exit and nothing is recorded or uploaded, WebXR immersive-ar tried only where the browser and headset support it with honest fallback, true 3D translucent Pie Duo model with gold hinge and cross, Pie OS still on both screens. Save version 10, progress untouched. v0.9 — separate project. Cohen 2026-12-24: observance card for collection, add card to collection. Christmas Eve Nun observance card is in the collection: Nun, ner lamp, Psalm 119:105, Be a light. Be saved. Cross only. Kept on this device in Achievements Collection and Library, searchable as christmas nun observance collection, save version 9, progress untouched. v0.8 — separate project. Cohen 2026-12-24: get agents to assist test play upgrade. Two audit agents test-played v0.7 in code and their findings are applied: book Home/contents bar and aligned spread, Gallery Pie opens Gallery, bay/deck inert under closed/flipped/Customize, Home refills after Space peek, ranked token search, quiz practice cannot farm, gem tap real navigation, import validation and shared reset, music list kept, Customize normalizes pose, cartridge slide token lock, charity paid once in its own pref, notices capped, save version 8, gamepad typing guard, pointercancel never taps, WebGL rests behind Fill screens, lighter glass blur, reduced-motion autoplay off, portrait tap targets bigger. Cohen phone proof pending. v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v1.1 — separate project. Cohen 2026-12-24: CAD design graphic designer gaming design flat-pack room type stuff. Design Studio built here: CAD blueprint bench with translucent colour shell options and concept model dimensions in Pie units (digital concept sketch, not for making hardware, no hardware made sold or priced), graphic designer poster bench with Cohen Series palettes and layouts, gaming design setup bench, flat-pack room planner with pieces footprint and assembly steps (original Cohen Series designs, flat-pack inspiration only, no copied store branding, no prices). Choices kept on this device, save version 11, progress untouched. GPT assist note: GPT was consulted and misread Pie Duo as literal pies, so nothing from GPT is used or claimed here — original code. v1.0 — separate project. Cohen 2026-12-24: Specs, Glasses AR, Pie Duo 3D, Both. AR glasses concept target specs and AR Pie Duo 3D built here: dual micro-OLED target 1920x1200 per eye, 52-58 degree field of view target, 90-120Hz target, under 90g target, 6DoF tracking target, phone or USB-C compute — concept targets only, no glasses made sold or priced, no hardware claimed. AR modes Anchor Follow Cinema Study, camera AR only after Cohen taps and allows, camera stops on exit and nothing is recorded or uploaded, WebXR immersive-ar tried only where the browser and headset support it with honest fallback, true 3D translucent Pie Duo model with gold hinge and cross, Pie OS still on both screens. Save version 10, progress untouched. v0.9 — separate project. Cohen 2026-12-24: observance card for collection, add card to collection. Christmas Eve Nun observance card is in the collection: Nun, ner lamp, Psalm 119:105, Be a light. Be saved. Cross only. Kept on this device in Achievements Collection and Library, searchable as christmas nun observance collection, save version 9, progress untouched. v0.8 — separate project. Cohen 2026-12-24: get agents to assist test play upgrade. Two audit agents test-played v0.7 in code and their findings are applied: book Home/contents bar and aligned spread, Gallery Pie opens Gallery, bay/deck inert under closed/flipped/Customize, Home refills after Space peek, ranked token search, quiz practice cannot farm, gem tap real navigation, import validation and shared reset, music list kept, Customize normalizes pose, cartridge slide token lock, charity paid once in its own pref, notices capped, save version 8, gamepad typing guard, pointercancel never taps, WebGL rests behind Fill screens, lighter glass blur, reduced-motion autoplay off, portrait tap targets bigger. Cohen phone proof pending. v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -126,6 +126,10 @@ export interface Prefs {
   observanceCards: string[];
   /* v1.0 AR glasses + AR Pie Duo 3D (Cohen: Both). */
   arMode: ArModeId; arDistance: number; arScale: number;
+  /* v1.1 Design Studio: CAD / graphic / gaming / flat-pack room. */
+  designTab: DesignTabId; cadView: CadViewId; cadExploded: boolean;
+  posterPalette: string; posterLayout: string; gameSetup: string;
+  roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
 }
 export function clampHinge(deg: unknown): number {
   const d = typeof deg === "number" && Number.isFinite(deg) ? deg : 174;
@@ -151,7 +155,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const rescued = o.gestureFix032 !== true || o.gestureFix041 !== true;
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
   return {
-    saveVersion: 10,
+    saveVersion: 11,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -225,6 +229,17 @@ export function sanitizePrefs(raw: unknown): Prefs {
     arMode: arMode(o.arMode).id,
     arDistance: clampArDistance(o.arDistance),
     arScale: clampArScale(o.arScale),
+    designTab: designTab(o.designTab).id,
+    cadView: cadView(o.cadView).id,
+    cadExploded: o.cadExploded === true,
+    posterPalette: designPalette(o.posterPalette).id,
+    posterLayout: posterLayout(o.posterLayout).id,
+    gameSetup: gameSetup(o.gameSetup).id,
+    roomPieces: sanitizeIds(o.roomPieces, ROOM_PIECES.map((x) => x.id)),
+    roomStepsDone: sanitizeIds(o.roomStepsDone, ROOM_PIECES.map((x) => x.id)),
+    designLetter: clampIndex(o.designLetter, LETTERS.length),
+    levelTiles: sanitizeLevelTiles(o.levelTiles),
+    levelTool: LEVEL_TOOLS.some((t) => t.id === o.levelTool) ? String(o.levelTool) : "path",
   };
 }
 
@@ -576,6 +591,7 @@ export const APPS = [
   { id: "library", label: "Library", icon: "💎", plain: "Digital cartridges, observance card shelf, added apps and quick resume" },
   { id: "books", label: "3D Books", icon: "📚", plain: "Book cartridge — digital 3D book games learning community gallery, two glass pages side by side" },
   { id: "ar", label: "AR Glasses", icon: "🥽", plain: "AR glasses specs concept targets and AR Pie Duo 3D — Anchor Follow Cinema Study, camera only with permission, WebXR where supported" },
+  { id: "design", label: "Design Studio", icon: "📐", plain: "CAD design graphic designer gaming design flat-pack room planner — translucent 3D Pie Duo colour options, blueprint parts, poster palettes, gaming setups, room pieces and assembly steps" },
   { id: "store", label: "Store", icon: "🛒", plain: "Storehouse designs — enquiries only, no fake checkout" },
   { id: "community", label: "Community", icon: "👥", plain: "Pass and play — crew consulted while building, no AI chat here, nothing faked" },
   { id: "sync", label: "Cloud Sync", icon: "☁️", plain: "Save export and import — no account cloud yet, honest" },
@@ -603,7 +619,8 @@ export function searchApps(query: unknown): (typeof APPS)[number][] {
     if (label === q) score -= 100;
     else if (label.startsWith(q)) score -= 50;
     else if (label.includes(q)) score -= 25;
-    for (const tok of tokens) { if (label === tok) score -= 10; else if (label.startsWith(tok)) score -= 6; else if (label.includes(tok)) score -= 3; }
+    for (const tok of tokens) { if (label === tok) score -= 10; else if (label.startsWith(tok)) score -= 6; else if (label.includes(tok)) score -= 3;
+      if (new RegExp(`\\b${tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(hay)) score -= 40; } // whole word beats substring (cad, not aCADemy)
     return { a, score };
   }).filter((x): x is { a: (typeof APPS)[number]; score: number } => x !== null);
   return scored.sort((x, y) => x.score - y.score).map((x) => x.a);
@@ -808,7 +825,7 @@ export function pushNotice(notices: string[], text: string): string[] {
 }
 /** Honesty badge per app — shown BEFORE the tap. */
 export function appBadge(id: string): string {
-  if (["game", "learn", "movies", "gallery", "achievements", "library", "books", "ar", "cartridges", "zen", "home", "settings", "walls"].includes(id)) return "Play here";
+  if (["game", "learn", "movies", "gallery", "achievements", "library", "books", "ar", "design", "cartridges", "zen", "home", "settings", "walls"].includes(id)) return "Play here";
   if (["music", "sync", "bible", "community"].includes(id)) return "On this device";
   return "Enquiries only";
 }
@@ -1027,4 +1044,149 @@ export function arPose(mode: unknown, distanceM: unknown, scale: unknown) {
   const base = { anchor: [0, 0, -d], follow: [0, 0.08, -Math.min(d, 1.8)], cinema: [0, 0.12, -Math.max(d, 2.4)], study: [0, -0.05, -Math.min(d, 1.2)] }[m.id];
   const size = sc * (m.id === "cinema" ? 1.35 : m.id === "study" ? 0.9 : 1);
   return { mode: m.id, x: base[0], y: base[1], z: base[2], scale: Math.round(size * 100) / 100, widthM: arScreenWidthM(d) };
+}
+
+/** v1.1 Design Studio (Cohen 2026-12-24: "CAD design graphic
+ * designer gaming design flat-pack type stuff"). Four benches in
+ * one Pie OS app. Honest: digital concept design only — CAD
+ * dimensions are model targets for the digital 3D Pie Duo, not
+ * manufacturing specs; no hardware/furniture made, sold or
+ * priced; flat-pack room is original Cohen Series design with
+ * flat-pack inspiration only, no copied store branding. GPT was
+ * consulted and misread Pie Duo as literal pies — nothing from
+ * GPT is used or claimed. Translucent colour shell + cross only. */
+export const DESIGN_TABS = [
+  { id: "cad", name: "CAD", icon: "📐", plain: "Blueprint bench — translucent Pie Duo, parts, hinge, cartridge bay" },
+  { id: "graphic", name: "Graphic", icon: "🎨", plain: "Poster bench — Cohen Series palettes and layouts, motto first" },
+  { id: "gaming", name: "Gaming", icon: "🎮", plain: "Gaming design bench — setups for play, duel, cinema, study" },
+  { id: "room", name: "Flat-pack Room", icon: "🪑", plain: "Room planner — pick pieces, see footprint, assembly steps" },
+] as const;
+export type DesignTabId = (typeof DESIGN_TABS)[number]["id"];
+export function designTab(id: unknown): (typeof DESIGN_TABS)[number] {
+  return DESIGN_TABS.find((t) => t.id === id) ?? DESIGN_TABS[0];
+}
+export const CAD_VIEWS = [
+  { id: "front", name: "Front", plain: "Both wide screens, gold hinge spine, deck" },
+  { id: "side", name: "Side", plain: "Hinge fold profile, thin translucent shell" },
+  { id: "top", name: "Top", plain: "Cartridge bay in the top spine, deck footprint" },
+  { id: "exploded", name: "Exploded", plain: "Parts pulled apart — shell, screens, hinge, bay, deck" },
+] as const;
+export type CadViewId = (typeof CAD_VIEWS)[number]["id"];
+export function cadView(id: unknown): (typeof CAD_VIEWS)[number] {
+  return CAD_VIEWS.find((v) => v.id === id) ?? CAD_VIEWS[0];
+}
+/** Concept model dimensions (digital 3D model targets only). */
+export const CAD_PARTS = [
+  { id: "shell", name: "Translucent shell", size: "2 × wide panels · concept 16.8 × 9.6 × 0.6 Pie units each", plain: "Colour-coded clear shell — Crystal Clear and Cohen colours, never opaque" },
+  { id: "screens", name: "Wide screens", size: "2 × concept 15.2 × 8.2 Pie units active", plain: "Pie OS live on both, side by side, never stacked" },
+  { id: "hinge", name: "Gold hinge spine", size: "0–180° · detents Closed/Laptop/Book/Flat", plain: "Open close rotate flip — the spine is the book spine too" },
+  { id: "bay", name: "Cartridge bay", size: "Concept 5.4 × 0.8 Pie units slot in top spine", plain: "Clear digital cartridges slide inside the Pie Duo" },
+  { id: "deck", name: "Deck", size: "Concept 34 × 2.8 × 1 Pie units", plain: "Attached base carrying the gold dock — part of the Duo, no outside button" },
+  { id: "emblem", name: "Cross emblem", size: "Gold cross + open book", plain: "Cross/logo only — no menorah, no Star, no eye button" },
+] as const;
+export const DESIGN_PALETTES = [
+  { id: "crystal-gold", name: "Crystal Gold", bg: "#0a1936", accent: "#f2c94c", glow: "#38bdf8", plain: "Reference look — deep blue, gold light, crystal" },
+  { id: "river-teal", name: "River Teal", bg: "#04231f", accent: "#2dd4bf", glow: "#f2c94c", plain: "Jordan water teal with gold" },
+  { id: "ember", name: "Ember Red", bg: "#2a0a12", accent: "#f87171", glow: "#fbbf24", plain: "Warm ember glow, gold trim" },
+  { id: "amethyst", name: "Crown Amethyst", bg: "#1e1038", accent: "#c084fc", glow: "#f2c94c", plain: "Violet crown night, gold cross" },
+  { id: "dawn", name: "Dawn Desert", bg: "#2a1c08", accent: "#fbbf24", glow: "#7dd3fc", plain: "Desert dawn gold, sky edge" },
+] as const;
+export function designPalette(id: unknown): (typeof DESIGN_PALETTES)[number] {
+  return DESIGN_PALETTES.find((x) => x.id === id) ?? DESIGN_PALETTES[0];
+}
+export const POSTER_LAYOUTS = [
+  { id: "hero", name: "Hero Duo", plain: "Pie Duo centre, motto under, tiles below" },
+  { id: "split", name: "Two Screens", plain: "Left menu, right Universe — like the reference" },
+  { id: "letter", name: "Letter Light", plain: "One Hebrew letter ally big, Cohen 5 under" },
+  { id: "book", name: "Open Book", plain: "Two pages side by side, gold spine centre" },
+] as const;
+export function posterLayout(id: unknown): (typeof POSTER_LAYOUTS)[number] {
+  return POSTER_LAYOUTS.find((x) => x.id === id) ?? POSTER_LAYOUTS[0];
+}
+export const GAME_SETUPS = [
+  { id: "desk-play", name: "Desk Play", plain: "Laptop angle on deck, controller near, cartridges in drawer", needs: ["desk", "drawer", "lamp"] },
+  { id: "cinema-duel", name: "Cinema Duel", plain: "Flat wide screens, bench seating, cinema wall behind", needs: ["bench", "shelf"] },
+  { id: "study-quest", name: "Study Quest", plain: "Book angle, Bible + Hebrew close, quiet lamp light", needs: ["desk", "shelf", "lamp"] },
+  { id: "zen-coop", name: "Zen Co-op", plain: "Garden corner, pass-and-play, calm breathing light", needs: ["zen", "bench"] },
+] as const;
+export function gameSetup(id: unknown): (typeof GAME_SETUPS)[number] {
+  return GAME_SETUPS.find((x) => x.id === id) ?? GAME_SETUPS[0];
+}
+/** Flat-pack room pieces — original Cohen Series concept pieces.
+ * footprint m² is planner maths for the concept, not a product. */
+export const ROOM_PIECES = [
+  { id: "desk", name: "Pie Desk", icon: "🖥️", footprint: 1.44, plain: "Desk for the Duo on its deck, monitor and lamp space", steps: ["Lay two side panels flat", "Slot the top panel in", "Gold cross caps on the corners"] },
+  { id: "shelf", name: "Cartridge Shelf", icon: "💎", footprint: 0.72, plain: "Clear shelves for cartridges, cards and books", steps: ["Stand the two uprights", "Slide three clear shelves in", "Letter gems along the top"] },
+  { id: "pedestal", name: "Duo Pedestal", icon: "🥧", footprint: 0.64, plain: "Lit round pedestal — Pie Duo centre, like the reference", steps: ["Join the ring halves", "Set the light disc inside", "Place the Duo, gold trim up"] },
+  { id: "bench", name: "Cinema Bench", icon: "🎬", footprint: 1.8, plain: "Two-seat bench facing the giant cinema wall", steps: ["Slot legs into the base", "Lay the cushion panels", "Armrests with cartridge slots"] },
+  { id: "drawer", name: "Library Drawer", icon: "🗄️", footprint: 0.54, plain: "Second drawer for added apps and book cartridges", steps: ["Fold the drawer box", "Slide it into the frame", "Gold pull with cross"] },
+  { id: "lamp", name: "Lamp of the Word", icon: "🪔", footprint: 0.16, plain: "Warm lamp — ner, a lamp unto my feet", steps: ["Stand the stem", "Fit the glass shade", "Warm light, never harsh"] },
+  { id: "zen", name: "Zen Corner", icon: "🌿", footprint: 1.2, plain: "Bamboo, stones, raked gravel rings only", steps: ["Lay the gravel tray", "Place stones and bamboo", "Rake the rings calm"] },
+  { id: "wall", name: "Wall Panels", icon: "🧱", footprint: 0.3, plain: "Other-wall panels — library, gallery, academy, garden", steps: ["Hang the rail level", "Clip panels on", "Swap any time, no tools"] },
+] as const;
+export function roomPiece(id: unknown): (typeof ROOM_PIECES)[number] | undefined {
+  return ROOM_PIECES.find((x) => x.id === id);
+}
+export function roomFootprintM2(ids: unknown): number {
+  const list = sanitizeIds(ids, ROOM_PIECES.map((x) => x.id));
+  return Math.round(list.reduce((sum, id) => sum + (roomPiece(id)?.footprint ?? 0), 0) * 100) / 100;
+}
+export function roomAssemblySteps(ids: unknown): string[] {
+  const list = sanitizeIds(ids, ROOM_PIECES.map((x) => x.id));
+  return list.flatMap((id) => { const pc = roomPiece(id); return pc ? pc.steps.map((st) => `${pc.name}: ${st}`) : []; });
+}
+export function setupRoomFit(setupId: unknown, ids: unknown): { ready: string[]; missing: string[] } {
+  const need = gameSetup(setupId).needs as readonly string[];
+  const have = sanitizeIds(ids, ROOM_PIECES.map((x) => x.id));
+  return { ready: need.filter((n) => have.includes(n)), missing: need.filter((n) => !have.includes(n)) };
+}
+
+/** Gaming bench level sketch: 8x6 tap-paint grid, pure validator.
+ * Tiles: . empty, # wall/tree, o path, g letter gem, S player
+ * start, T Tav goal gate, b green bad-bot start (sent home
+ * righteous in play, never killed). Letters are allies. */
+export const LEVEL_W = 8, LEVEL_H = 6;
+export const LEVEL_DEFAULT = "S..o..g." + ".##.o#.." + "..g.o.T." + ".#.##..." + "..o..b.." + ".g..o...";
+export const LEVEL_TOOLS = [
+  { id: "path", name: "Path", icon: "🛤️", tile: "o" },
+  { id: "wall", name: "Wall / tree", icon: "🌳", tile: "#" },
+  { id: "gem", name: "Letter gem", icon: "💎", tile: "g" },
+  { id: "start", name: "Player start", icon: "✝️", tile: "S" },
+  { id: "gate", name: "Tav gate", icon: "ת", tile: "T" },
+  { id: "bot", name: "Bad-bot start", icon: "🤖", tile: "b" },
+  { id: "erase", name: "Erase", icon: "🧽", tile: "." },
+] as const;
+export function sanitizeLevelTiles(raw: unknown): string {
+  const t = typeof raw === "string" ? raw.replace(/[^.#ogSTb]/g, "") : "";
+  return t.length === LEVEL_W * LEVEL_H ? t : LEVEL_DEFAULT;
+}
+export function paintLevelTile(tiles: unknown, index: unknown, toolId: unknown): string {
+  const grid = sanitizeLevelTiles(tiles).split("");
+  const i = typeof index === "number" && Number.isInteger(index) ? index : -1;
+  const tool = LEVEL_TOOLS.find((t) => t.id === toolId) ?? LEVEL_TOOLS[0];
+  if (i < 0 || i >= grid.length) return grid.join("");
+  if (tool.tile === "S" || tool.tile === "T") {
+    const old = grid.indexOf(tool.tile); if (old >= 0) grid[old] = ".";
+  }
+  grid[i] = tool.tile;
+  return grid.join("");
+}
+export function validateLevel(tiles: unknown): { ok: boolean; gems: number; plain: string } {
+  const grid = sanitizeLevelTiles(tiles);
+  const gems = [...grid].filter((c) => c === "g").length;
+  const start = grid.indexOf("S"), gate = grid.indexOf("T");
+  if (start < 0) return { ok: false, gems, plain: "No player start yet — paint ✝️ Player start." };
+  if (gate < 0) return { ok: false, gems, plain: "No Tav gate yet — paint ת Tav gate." };
+  const seen = new Set([start]); const queue = [start];
+  while (queue.length) {
+    const cur = queue.shift()!, x = cur % LEVEL_W, y = Math.floor(cur / LEVEL_W);
+    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]] as const) {
+      const nx = x + dx, ny = y + dy, ni = ny * LEVEL_W + nx;
+      if (nx < 0 || ny < 0 || nx >= LEVEL_W || ny >= LEVEL_H || seen.has(ni) || grid[ni] === "#") continue;
+      seen.add(ni); queue.push(ni);
+    }
+  }
+  return seen.has(gate)
+    ? { ok: true, gems, plain: `✓ Path to the Tav gate is open · ${gems} letter gem${gems === 1 ? "" : "s"} to collect. Playtest here; full Universe in Pie Duo.` }
+    : { ok: false, gems, plain: "No path to the gate yet — open one tile or move a wall." };
 }

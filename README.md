@@ -5,6 +5,30 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.1** — Design Studio: CAD · graphic · gaming · flat-pack room
+(Cohen 2026-12-24: "CAD design graphic designer gaming design
+ikia type stuff ect"; GPT assist was tried and GPT misread Pie
+Duo as literal pies, so nothing from GPT is used or claimed —
+original code, translucent colour options are Cohen canon).
+One Design Studio app (search cad / design / graphic / gaming /
+flat-pack, Home + Settings shortcuts), four benches: CAD
+blueprint (front/side/top/exploded, parts list, concept sizes in
+Pie units — digital concept sketch, not for making hardware,
+no hardware made/sold/priced; translucent shell colour picker
+dresses the actual 3D Pie Duo live); Graphic poster bench
+(5 Cohen Series palettes, 4 layouts, letter-ally card with
+Cohen 5, motto "Be a light. Be saved.", cross/logo only);
+Gaming bench (4 setups with room-fit check + tap-paint 8×6
+level sketch — path/wall/letter gem/start/Tav gate/green
+bad-bot start, pure path validator, bad bots sent home
+righteous, letters never attacked); Flat-pack Room planner
+(8 original Cohen Series concept pieces, footprint m²,
+assembly steps, built check-off — flat-pack inspiration only,
+no copied store branding, nothing sold or priced). Choices
+kept on this device (save version 11, progress untouched).
+Cohen phone proof pending: studio fit in portrait Fill, level
+grid tap targets, shell colour feel.
+
 **v1.0** — AR glasses specs + AR Pie Duo 3D
 (Cohen 2026-12-24: "Specs" — "Glasses AR" — "Pie Duo 3D" —
 "Both"). AR Glasses app (search ar / glasses / specs, Home and

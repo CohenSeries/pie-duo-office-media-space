@@ -650,3 +650,18 @@ body.ar-live #device{transform:perspective(1500px) translate(calc(-50% + var(--a
 #device[data-app="ar"] .screen-right .panel{background:rgba(7,18,44,.94)}
 @media (prefers-reduced-motion:reduce){body.ar-live #device{transition:none}}
 @media (prefers-reduced-transparency:reduce){.ar-spec{background:#0a265c}}
+
+/* v1.1 Design Studio: CAD blueprint figure + graphic poster,
+   glass and gold, readable in portrait Fill. */
+.cad-fig{margin:10px 0;padding:12px;border-radius:16px;background:rgba(7,18,44,.92);border:1.5px solid rgba(125,211,252,.55)}
+.cad-fig svg{width:100%;height:auto;display:block}
+.cad-fig figcaption{margin-top:8px;line-height:1.4}
+.design-poster{margin:10px 0;padding:20px 14px;border-radius:20px;border:2px solid #f2c94c;text-align:center;display:grid;gap:6px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.design-poster strong{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;color:#fff8e6}
+.design-poster small,.design-poster span{color:#e0f2fe;line-height:1.4}
+.design-poster em{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:1.1rem}
+.poster-cross{font-size:2.2rem;line-height:1;text-shadow:0 0 24px rgba(242,201,76,.7)}
+#device[data-app="design"] .screen-right .panel{background:rgba(7,18,44,.94)}
+@media (prefers-reduced-transparency:reduce){.cad-fig{background:#0a265c}.design-poster{background:#0a265c!important}}
+.level-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.level-cell{min-height:48px;font-size:1.15rem;border-radius:12px}

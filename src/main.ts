@@ -5,9 +5,9 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AR_GLASSES, AR_MODES, AR_SPECS, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AR_GLASSES, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, arMode, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
 
@@ -131,6 +131,7 @@ const INFO: Record<string, [string, string]> = {
   gallery: ["🖼️ Gallery", "Journey panels viewer — Earth and stone city, clear cartridges, Zen garden, holy water capsule."],
   walls: ["🧱 Other walls", "Office stays one side, giant cinema stays the other. North and entry walls are yours — pick in Customize."],
   ar: ["🥽 AR Glasses — Pie Duo 3D", "Concept target specs, honest: no glasses made, sold or priced. AR Pie Duo 3D runs here — Anchor, Follow, Cinema, Study. Camera AR only after you tap and allow; nothing recorded or uploaded. WebXR only where browser and headset support it."],
+  design: ["📐 Design Studio — CAD · Graphic · Gaming · Flat-pack Room", "Design the Pie Duo here: CAD blueprint with translucent colour options, graphic poster bench, gaming setups, and a flat-pack room planner. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
 };
 function progress(): ProgressState {
@@ -318,7 +319,7 @@ function renderApp(id: string) {
     extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
     if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
     if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
-    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar"))));
+    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design"))));
   }
   if (id === "learn") {
     const q = makeQuiz(quizIdx, quizSeed);
@@ -638,7 +639,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 10)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 11)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           prefs = sanitizePrefs(parsed);
           applyAllPrefs();
@@ -708,10 +709,136 @@ function renderApp(id: string) {
       mkBtn("🎮 Play in AR", () => { prefs.arMode = "anchor"; save(); syncArPose(); openInfo("game"); }),
       mkBtn("🛒 Storehouse enquiry", () => openInfo("store"))));
   }
+
+  if (id === "design") {
+    const tab = designTab(prefs.designTab);
+    extra.append(mkP("📐 Design Studio — CAD · graphic · gaming · flat-pack room. Digital concept design on the Pie Duo screens; nothing made, sold or priced here.", "teach"));
+    extra.append(appRow(...DESIGN_TABS.map((t) => {
+      const b = mkBtn(`${t.icon} ${t.name}`, () => { prefs.designTab = t.id; save(); buzz(); renderApp("design"); setStatus(`${t.icon} ${t.name} — ${t.plain}`); });
+      b.setAttribute("aria-pressed", String(tab.id === t.id)); b.title = t.plain; return b;
+    })));
+    if (tab.id === "cad") {
+      const view = cadView(prefs.cadView), shell = shellColor(prefs.shell);
+      extra.append(mkP(`CAD bench — ${view.name}: ${view.plain}. Shell now ${shell.name} (translucent). Concept model dimensions only, not manufacturing specs; no hardware made or sold.`));
+      extra.append(appRow(...CAD_VIEWS.map((v) => {
+        const b = mkBtn(v.name, () => { prefs.cadView = v.id; prefs.cadExploded = v.id === "exploded"; save(); buzz(); renderApp("design"); });
+        b.setAttribute("aria-pressed", String(view.id === v.id)); b.title = v.plain; return b;
+      })));
+      const fig = document.createElement("figure"); fig.className = "cad-fig";
+      fig.innerHTML = blueprintSvg(view.id === "exploded" ? "front" : view.id)
+        + `<figcaption>${view.name} — translucent ${esc(shell.name)} shell, gold hinge, cross emblem${view.id === "exploded" ? " · parts: shell / screens / hinge / bay / deck pulled apart in the parts list" : ""}</figcaption>`;
+      extra.append(fig);
+      extra.append(mkP("Translucent colour options — tap to dress the 3D Pie Duo:"));
+      extra.append(appRow(...SHELL_COLORS.map((c) => {
+        const b = mkBtn(`${prefs.shell === c.id ? "✓ " : ""}${c.name}`, () => { prefs.shell = c.id; save(); applyShell(c.id); buzz(); renderApp("design"); setStatus(`🥧 Shell — ${c.name}, translucent. The 3D Pie Duo wears it now.`); });
+        b.setAttribute("aria-pressed", String(prefs.shell === c.id)); return b;
+      })));
+      const parts = document.createElement("div"); parts.className = "ar-specs";
+      CAD_PARTS.forEach((part) => {
+        const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("h3"); h.textContent = part.name;
+        card.append(h, mkP(part.size, "ar-spec-value"), mkP(part.plain)); parts.append(card);
+      });
+      extra.append(parts);
+      extra.append(appRow(mkBtn("🥽 See it in AR 3D", () => openInfo("ar")),
+        mkBtn("🌍 3D room", () => applyView("desk")),
+        mkBtn("🎨 Customize colours", () => setCustomize(true))));
+    }
+    if (tab.id === "graphic") {
+      const pal = designPalette(prefs.posterPalette), lay = posterLayout(prefs.posterLayout);
+      extra.append(mkP(`Graphic bench — ${pal.name} palette, ${lay.name} layout. Original Cohen Series poster design; cross/logo only.`));
+      const poster = document.createElement("div"); poster.className = "design-poster";
+      poster.style.background = `radial-gradient(320px 200px at 50% 30%, ${pal.glow}55, transparent 65%), linear-gradient(180deg, ${pal.bg}, #050b1e)`;
+      poster.style.borderColor = pal.accent;
+      poster.innerHTML = `<div class="poster-cross" style="color:${pal.accent}">✝</div>`
+        + `<strong>Pie Duo</strong><small>Cohen Laban Series · ${esc(lay.name)}</small>`
+        + `<span>${lay.id === "letter" ? `${LETTERS[prefs.designLetter].glyph} ${LETTERS[prefs.designLetter].name} — ${LETTERS[prefs.designLetter].meaning}, ${LETTERS[prefs.designLetter].value} · ${LETTERS[prefs.designLetter].word} ${LETTERS[prefs.designLetter].translit}` : lay.id === "book" ? "📖 Two pages side by side" : lay.id === "split" ? "Home · Universe · Academy | Bible · Hebrew · Games" : "🥧 Two wide screens, one fun unity"}</span>`
+        + `<em style="color:${pal.accent}">Be a light. Be saved.</em>`;
+      extra.append(poster);
+      extra.append(mkP("Palette:"));
+      extra.append(appRow(...DESIGN_PALETTES.map((x) => {
+        const b = mkBtn(`${prefs.posterPalette === x.id ? "✓ " : ""}${x.name}`, () => { prefs.posterPalette = x.id; save(); buzz(); renderApp("design"); });
+        b.setAttribute("aria-pressed", String(pal.id === x.id)); b.title = x.plain; return b;
+      })));
+      extra.append(mkP("Layout:"));
+      extra.append(appRow(...POSTER_LAYOUTS.map((x) => {
+        const b = mkBtn(`${prefs.posterLayout === x.id ? "✓ " : ""}${x.name}`, () => { prefs.posterLayout = x.id; save(); buzz(); renderApp("design"); });
+        b.setAttribute("aria-pressed", String(lay.id === x.id)); b.title = x.plain; return b;
+      })));
+      extra.append(mkP(`Letter ally for the card: ${LETTERS[prefs.designLetter].glyph} ${LETTERS[prefs.designLetter].name} — sound ${LETTERS[prefs.designLetter].sound}, ${LETTERS[prefs.designLetter].meaning}, number ${LETTERS[prefs.designLetter].value}, ${LETTERS[prefs.designLetter].word} (${LETTERS[prefs.designLetter].translit}, ${LETTERS[prefs.designLetter].gloss}). Letters are allies, never attacked.`));
+      extra.append(appRow(mkBtn("◀ Prev letter", () => { prefs.designLetter = clampIndex(prefs.designLetter - 1, LETTERS.length); save(); renderApp("design"); }),
+        mkBtn("Next letter ▶", () => { prefs.designLetter = clampIndex(prefs.designLetter + 1, LETTERS.length); save(); renderApp("design"); }),
+        mkBtn("🎓 Academy quiz", () => openInfo("learn"))));
+      extra.append(appRow(mkBtn("🖼️ Gallery panels", () => openInfo("gallery")),
+        mkBtn("🏆 Collection card", () => openInfo("achievements"))));
+    }
+    if (tab.id === "gaming") {
+      const setup = gameSetup(prefs.gameSetup), fit = setupRoomFit(setup.id, prefs.roomPieces);
+      extra.append(mkP(`Gaming bench — ${setup.name}: ${setup.plain}. Original setup design; play here now, full Universe in Pie Duo.`));
+      extra.append(appRow(...GAME_SETUPS.map((x) => {
+        const b = mkBtn(`${prefs.gameSetup === x.id ? "✓ " : ""}🎮 ${x.name}`, () => { prefs.gameSetup = x.id; save(); buzz(); renderApp("design"); });
+        b.setAttribute("aria-pressed", String(setup.id === x.id)); b.title = x.plain; return b;
+      })));
+      extra.append(mkP(fit.missing.length
+        ? `Room fit: ready ${fit.ready.map((n) => roomPiece(n)?.name).join(", ") || "none yet"} · still to add in Flat-pack Room: ${fit.missing.map((n) => roomPiece(n)?.name).join(", ")}.`
+        : `Room fit: ✓ every piece for ${setup.name} is in your room plan.`));
+      const verdict = validateLevel(prefs.levelTiles);
+      extra.append(mkP(`Level sketch — tap a tool, tap a tile. ${verdict.plain}`));
+      extra.append(appRow(...LEVEL_TOOLS.map((t) => {
+        const b = mkBtn(`${t.icon} ${t.name}`, () => { prefs.levelTool = t.id; save(); renderApp("design"); });
+        b.setAttribute("aria-pressed", String(prefs.levelTool === t.id)); return b;
+      })));
+      const grid = document.createElement("div"); grid.className = "level-grid";
+      grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "Level sketch grid, 8 by 6");
+      const tileIcon: Record<string, string> = { ".": "·", "#": "🌳", o: "🛤️", g: "💎", S: "✝️", T: "ת", b: "🤖" };
+      [...prefs.levelTiles].forEach((tile, i) => {
+        const cell = mkBtn(tileIcon[tile] ?? "·", () => {
+          prefs.levelTiles = paintLevelTile(prefs.levelTiles, i, prefs.levelTool); save(); buzz(8); renderApp("design");
+        }, "level-cell");
+        cell.setAttribute("aria-label", `Row ${Math.floor(i / LEVEL_W) + 1}, column ${(i % LEVEL_W) + 1}, ${tile === "." ? "empty" : tile} — tap to paint ${prefs.levelTool}`);
+        grid.append(cell);
+      });
+      extra.append(grid);
+      extra.append(mkP("Green bad bots are sent home righteous, never killed. Letters deliver light and are never attacked."));
+      extra.append(appRow(mkBtn("🎮 Play Cluster Dual", () => openInfo("game")),
+        mkBtn("🪑 Plan the room", () => { prefs.designTab = "room"; save(); renderApp("design"); }),
+        mkBtn("🎬 Cinema wall", () => openInfo("movies"))));
+    }
+    if (tab.id === "room") {
+      const steps = roomAssemblySteps(prefs.roomPieces);
+      extra.append(mkP(`Flat-pack room planner — original Cohen Series concept pieces, flat-pack inspiration only, no copied store branding, nothing sold or priced. Pieces ${prefs.roomPieces.length}/${ROOM_PIECES.length} · footprint ${roomFootprintM2(prefs.roomPieces)} m² of floor.`));
+      extra.append(appRow(...ROOM_PIECES.map((pc) => {
+        const inRoom = prefs.roomPieces.includes(pc.id);
+        const b = mkBtn(`${inRoom ? "✓" : "+"} ${pc.icon} ${pc.name}`, () => {
+          prefs.roomPieces = toggleId(prefs.roomPieces, pc.id);
+          if (!prefs.roomPieces.includes(pc.id)) prefs.roomStepsDone = prefs.roomStepsDone.filter((x) => x !== pc.id);
+          save(); buzz(); renderApp("design");
+          setStatus(inRoom ? `${pc.icon} ${pc.name} taken out of the room plan.` : `${pc.icon} ${pc.name} added — ${pc.plain}`);
+        });
+        b.setAttribute("aria-pressed", String(inRoom)); b.title = `${pc.plain} · ${pc.footprint} m²`; return b;
+      })));
+      if (prefs.roomPieces.length) {
+        extra.append(mkP("Assembly steps — tap a piece when it is built in your plan:"));
+        extra.append(appRow(...prefs.roomPieces.map((pid) => {
+          const pc = roomPiece(pid)!; const done = prefs.roomStepsDone.includes(pid);
+          return mkBtn(`${done ? "✓ Built" : "○ Build"} ${pc.icon} ${pc.name}`, () => {
+            prefs.roomStepsDone = toggleId(prefs.roomStepsDone, pid); save(); buzz(); renderApp("design");
+          });
+        })));
+        steps.forEach((st, i) => extra.append(mkP(`${i + 1}. ${st}`)));
+        extra.append(mkP(prefs.roomStepsDone.length >= prefs.roomPieces.length
+          ? "✓ Room plan built — Pie Duo centre, Pie OS on both screens. Be a light. Be saved. ✝️"
+          : `Built ${prefs.roomStepsDone.length} of ${prefs.roomPieces.length} pieces in the plan.`));
+      } else extra.append(mkP("Tap pieces above to plan the room around Pie Duo — desk, pedestal, shelf, bench, zen corner."));
+      extra.append(appRow(mkBtn("🌍 See the 3D room", () => applyView("desk")),
+        mkBtn("🧱 Other walls", () => openInfo("walls")),
+        mkBtn("🛒 Storehouse enquiry", () => openInfo("store"))));
+    }
+  }
   if (id === "settings") {
     extra.append(appRow(mkBtn("⚙️ Open Settings / Customize", () => setCustomize(true)),
       mkBtn("✋ Gestures guide", () => setCustomize(true, "gesture-guide")),
-      mkBtn("🎮 Controller", () => setStatus(controllerStatus)), mkBtn("🥽 AR Glasses", () => openInfo("ar"))));
+      mkBtn("🎮 Controller", () => setStatus(controllerStatus)), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design"))));
   }
   if (id === "zen") extra.append(appRow(mkBtn("🌿 Zen Calm on", () => { applyZen(true); applyView("zen"); }),
     mkBtn("Zen off", () => applyZen(false))));
@@ -2574,5 +2701,5 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.0 🥽 AR Glasses specs + AR Pie Duo 3D — search ar, or tap AR Glasses. Camera only with permission, WebXR where supported. Christmas Eve Nun card in Collection. Be a light. Be saved."
+  : "Pie Duo v1.1 📐 Design Studio — CAD, graphic, gaming, flat-pack room. Search design, or tap Design Studio. Translucent 3D Pie Duo colours, honest concept labels. Be a light. Be saved."
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));
