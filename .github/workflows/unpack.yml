@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'pie-duo-office-media-space-v130.zip'
+      - 'pie-duo-office-media-space-v140.zip'
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import zipfile, os, shutil, pathlib
-          z='pie-duo-office-media-space-v130.zip'
+          z='pie-duo-office-media-space-v140.zip'
           tmp=pathlib.Path('_unpack_tmp')
           if tmp.exists(): shutil.rmtree(tmp)
           tmp.mkdir()
@@ -38,7 +38,7 @@ jobs:
       - name: Commit unpacked files
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Unpack project zip"
+          git commit -m "Unpack project zip" || echo "Nothing to commit"
           git push
