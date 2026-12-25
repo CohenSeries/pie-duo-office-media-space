@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'pie-duo-office-media-space-v170.zip'
+      - 'pie-duo-office-media-space-v180.zip'
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import zipfile, os, shutil, pathlib
-          z='pie-duo-office-media-space-v170.zip'
+          z='pie-duo-office-media-space-v180.zip'
           tmp=pathlib.Path('_unpack_tmp')
           if tmp.exists(): shutil.rmtree(tmp)
           tmp.mkdir()
