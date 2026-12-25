@@ -665,3 +665,13 @@ body.ar-live #device{transform:perspective(1500px) translate(calc(-50% + var(--a
 @media (prefers-reduced-transparency:reduce){.cad-fig{background:#0a265c}.design-poster{background:#0a265c!important}}
 .level-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
 .level-cell{min-height:48px;font-size:1.15rem;border-radius:12px}
+
+/* v1.2 Meta Muse Space cartridges: glass preview + Space shelf */
+.space-preview{border:2px solid var(--cart,#f2c94c);border-radius:18px;padding:12px;margin:8px 0;background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#f2c94c) 26%,transparent),rgba(10,25,55,.55));box-shadow:0 0 22px color-mix(in srgb,var(--cart,#f2c94c) 45%,transparent)}
+.space-preview h3{margin:0 0 4px;font-size:1.05rem}
+.space-slug{font-weight:700;color:#ffe9a8;overflow-wrap:anywhere}
+.space-shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:8px 0}
+.space-cart{min-height:52px;border:2px solid var(--cart);border-radius:14px;background:linear-gradient(165deg,color-mix(in srgb,var(--cart) 32%,transparent),rgba(10,25,55,.5));font-weight:700}
+.space-cart[aria-pressed="true"]{box-shadow:0 0 0 2px #fff inset,0 0 18px var(--cart)}
+@media (max-width:640px){.space-shelf{grid-template-columns:1fr 1fr}.space-cart{min-height:56px}}
+.cart-divider{grid-column:1/-1;font-weight:900;color:#ffe9a8;text-align:center;padding:4px 0 0}

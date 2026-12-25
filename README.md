@@ -5,6 +5,25 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.2** — Meta Muse Space cartridges
+(Cohen 2026-12-24: "What if a pie Duo could have cartridges
+for meta Muse spaces" — "Space cartridges"). Six clear Space
+cartridges, one for each of Cohen's Muse Spaces (Cohen Series,
+Biblical Hebrew, Biblical Hearts RPG, Shalom Town 3D,
+COHEN LABAN YouTube Study, Manufacturing Study), slide inside
+the Pie Duo bay like every cartridge — stamps, cinema/monitor/
+room light and the 3D shelf (Space row behind the Pie row)
+answer — and open a Muse Spaces preview on the screens with
+the exact Space name and a copy button. Honest: this static
+page cannot load, embed or sign into a Meta Muse Space and no
+Space link is invented — preview and place kept here, open the
+real Space in Muse. Digital cartridges here, physical concept
+only not made or sold, no price. Search spaces / muse / meta
+finds it first. Save version 12, progress untouched; Eleven
+Stamps kept, Full Shelf is now all 17 stamps. Cohen phone
+proof pending: Space shelf fit in portrait Fill, 3D back-row
+tap targets.
+
 **v1.1** — Design Studio: CAD · graphic · gaming · flat-pack room
 (Cohen 2026-12-24: "CAD design graphic designer gaming design
 ikia type stuff ect"; GPT assist was tried and GPT misread Pie
