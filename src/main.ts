@@ -8,7 +8,8 @@ import {
   ACHIEVEMENTS, APPS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
-  ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId,
+  ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
+  COHESIVE_MERGE, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -71,8 +72,49 @@ function chime() {
   } catch { /* sound is polish, never break play */ }
 }
 function buzz(pattern: number | number[] = 12) {
+  if (!prefs.haptics) return; // v1.9 haptics toggle owns every buzz
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try { navigator.vibrate?.(pattern); } catch { /* visual only */ }
+}
+function buzzKind(kind: HapticKind) {
+  const pattern = hapticPattern(kind, prefs.haptics,
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (pattern.length) buzz(pattern);
+}
+/* v1.9 Lock view: fold/rotate/orbit/flip/zoom freeze, Pie OS
+ * taps, apps and cartridges never do. Internal restores
+ * (boot, import, Handheld exit) run under withPoseForce. */
+let poseForceDepth = 0, lockToastAt = 0;
+function withPoseForce<T>(fn: () => T): T {
+  poseForceDepth++;
+  try { return fn(); } finally { poseForceDepth--; }
+}
+function poseBlocked(action: PoseAction): boolean {
+  if (!prefs.viewLock || poseForceDepth > 0 || lockAllows(true, action)) return false;
+  const now = performance.now();
+  if (now - lockToastAt > 900) {
+    lockToastAt = now;
+    showGesture("🔒 View locked — tap 🔒 Locked to unlock");
+    setStatus("View locked — fold, turn and room stay put. Screen taps, apps and cartridges still work. Tap 🔒 Locked in the gold dock to unlock.");
+  }
+  return true;
+}
+function syncLockUi() {
+  const dev = document.getElementById("device");
+  dev?.classList.toggle("view-locked", prefs.viewLock);
+  if (dev) dev.dataset.viewLock = String(prefs.viewLock);
+  const dock = document.getElementById("dock-lock");
+  if (dock) { dock.textContent = lockLabel(prefs.viewLock); dock.setAttribute("aria-pressed", String(prefs.viewLock)); }
+  const opt = document.getElementById("opt-lock");
+  if (opt) { opt.textContent = prefs.viewLock ? "🔒 Locked view" : "🔓 Lock view"; opt.setAttribute("aria-pressed", String(prefs.viewLock)); }
+}
+function setViewLock(on: boolean) {
+  prefs.viewLock = on; save(); syncLockUi();
+  if (on) buzzKind("lock");
+  showGesture(on ? "🔒 View locked — taps still Pie OS" : "🔓 Unlocked — drag to turn and fold");
+  setStatus(on
+    ? "View locked in this orientation — it stays this way until you unlock. Screen taps, apps and cartridges still work."
+    : "Unlocked — drag the gold hinge or edge to fold, hold ✋ Drag to turn, twist sideways for Handheld.");
 }
 
 /* ---------- Pie OS on the screens ---------- */
@@ -315,7 +357,7 @@ function renderUniverse(extra: HTMLElement) {
     const next = moveUniverse(universeState(), dx, dy);
     prefs.universeX = next.x; prefs.universeY = next.y; prefs.universeGlyphs = next.glyphs;
     prefs.universeScore = next.score; prefs.universeObjective = next.objective; prefs.universeLoops = next.loops;
-    if (next.found) { prefs.shekels += 5; notice(`✨ ${next.found} ally joined — +5 Pure Shekels`); chime(); sparkles(); }
+    if (next.found) { prefs.shekels += 5; notice(`✨ ${next.found} ally joined — +5 Pure Shekels`); chime(); buzzKind("collect"); sparkles(); }
     save(); setStatus(`🛹 ${label} — near ${next.place}. ${UNIVERSE_OBJECTIVES[prefs.universeObjective]}.`);
     renderApp("game");
   };
@@ -851,7 +893,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 18)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 19)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -933,7 +975,7 @@ function renderApp(id: string) {
     if (tab.id === "first") {
       const prog = firstDuoProgress(prefs.firstDuoDone);
       const shell = shellColor(prefs.shell);
-      extra.append(mkP("🥧 Ren first Pie Duo — Cohen supplied Claude code in chat: a small Three.js teaching prototype. Its steps and challenges live here in original bench code with a CSS mini-Duo preview, and every challenge happens on the real Duo. Earlier Claude desk artifact code still not captured; this snippet is credited as supplied.", "teach"));
+      extra.append(mkP("🥧 Ren first Pie Duo — Cohen supplied Claude code in chat: a small Three.js teaching prototype. Its steps and challenges live here in original bench code with a CSS mini-Duo preview, and every challenge happens on the real Duo. Claude exact desk code was supplied by Cohen in chat and its mechanics merged cohesively in v1.9.", "teach"));
       extra.append(mkP(prog.plain));
       const stage = document.createElement("div"); stage.className = "first-duo-stage";
       stage.tabIndex = 0;
@@ -1275,13 +1317,14 @@ function renderApp(id: string) {
 }
 let controllerStatus = "No controller connected — connect a gamepad, or use touch and keyboard. D-pad moves, A opens, B back, LB/RB move focus, Start Settings.";
 function openInfo(id: string) {
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then open Pie OS apps."); return; }
   const app = appInfo(id);
   if (arLive && app.id !== "ar") stopAr(false); // camera never follows navigation
   const searchEl = document.getElementById("search") as HTMLInputElement | null;
   if (searchEl && searchEl.value) { searchEl.value = "";
     document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
       .forEach((b) => { b.style.display = ""; }); }
-  if (app.id === "home" || app.id === "books") { // v0.8 Home refills after Space peek
+  if ((app.id === "home" || app.id === "books") && !prefs.viewLock) { // v0.8 Home refills after Space peek; locked pose stays
     if (typeof viewScale !== "undefined") { viewScale = 1; applyDeviceScale(); }
     if (zenPeekRestore !== null) { const z = zenPeekRestore; zenPeekRestore = null; if (prefs.zenCalm !== z) applyZen(z, false); }
     if (typeof lookView !== "undefined" && lookView !== "home") { lookView = "home"; prefs.lookView = "home"; targetBaseYaw = 0; } // camera agrees Home
@@ -1399,7 +1442,9 @@ $("search").addEventListener("keydown", (e) => {
   document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
     .forEach((b) => { b.style.display = ""; });
   input.blur();
-  if (hits.length) { if (hits[0].id === "design" && firstDuoSearch(query)) { prefs.designTab = "first"; save(); } openInfo(hits[0].id); }
+  if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
+  else if (cohesiveSearch(query)) { openInfo("settings"); setCustomize(true); setStatus("🔒 Lock view and 📳 Haptics live in Customize → Options; 🎮 Pad and ⚓ Dock are in the gold dock."); }
+  else if (hits.length) { if (hits[0].id === "design" && firstDuoSearch(query)) { prefs.designTab = "first"; save(); } openInfo(hits[0].id); }
 });
 $("search").addEventListener("blur", () => { searchExpanded = false; syncLayoutPose(); });
 window.addEventListener("resize", syncLayoutPose);
@@ -1431,6 +1476,7 @@ function moveFocus(dir: number) {
 }
 let padPrev: boolean[] = [], padTimer = 0, padAxisAt = 0, padAxisDir = 0;
 function pollPad() {
+  if (handheldOn) return; // pad screen owns play; physical pad rests
   const pad = [...(navigator.getGamepads?.() ?? [])].find(Boolean);
   if (!pad) { window.clearInterval(padTimer); padTimer = 0; return; }
   const typing = (document.activeElement as HTMLElement | null)?.closest?.("input, textarea, select");
@@ -1488,9 +1534,9 @@ function syncOverlayInert() {
   // v1.7 gold outer edges stay live when closed: drag outward to open.
   document.querySelectorAll<HTMLElement>(".edge-fold")
     .forEach((el) => { el.inert = flipped || custOpen; });
-  const bay = document.getElementById("cart-bay"); if (bay) bay.inert = overlay; // v0.8 bay never acts behind overlays
+  const bay = document.getElementById("cart-bay"); if (bay) bay.inert = overlay || handheldOn; // v0.8/v1.9 bay never acts behind overlays or Handheld
   const deck = document.getElementById("duo-deck"); if (deck) deck.inert = custOpen;
-  const props = document.getElementById("desk-props"); if (props) props.inert = overlay;
+  const props = document.getElementById("desk-props"); if (props) props.inert = overlay || handheldOn;
   closedEl.inert = flipped || closedEl.hidden;
   backEl.inert = !flipped;
   backEl.setAttribute("aria-hidden", String(!flipped));
@@ -1509,6 +1555,8 @@ function syncGlitter() {
   if (b) b.setAttribute("aria-pressed", String(g.on));
 }
 function applyHinge(deg: number, announce = true) {
+  if (handheldOn && poseForceDepth === 0) { showGesture("🎮 Exit handheld first"); return; }
+  if (poseBlocked("fold")) { ($("hinge-slider") as HTMLInputElement).value = String(hingeDeg); return; }
   hingeDeg = clampHinge(deg); prefs.hingeDeg = hingeDeg; save();
   device.dataset.hinge = String(Math.round(hingeDeg)); device.dataset.state = hingeState(hingeDeg);
   const fold = foldAngle(hingeDeg); // v0.4.1: fold you can SEE
@@ -1536,6 +1584,8 @@ function applyHinge(deg: number, announce = true) {
       : "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time.");
 }
 const toggleFold = () => {
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld on the pad screen, then fold Pie Duo."); return; }
+  if (poseBlocked("fold")) return;
   if (flipped) { showGesture("↻ Flip back first — gold dock"); setStatus("Pie Duo is flipped — tap ↻ Flip in the gold dock, then open or close."); return; }
   buzz([10, 30, 10]); applyHinge(hingeDeg >= 70 ? 0 : 174);
   showGesture(hingeDeg >= 70 ? `🥧 Pie Duo open ${Math.round(hingeDeg)}°` : "🥧 Pie Duo closed — tap ◐ Open"); };
@@ -1548,6 +1598,8 @@ $("btn-unfold").addEventListener("click", () => applyHinge(174));
  * always lands on the screens, never stuck flipped. */
 let flipped = false, flipTimer = 0;
 function setFlipped(on: boolean, announce = true) {
+  if (announce && handheldOn && on !== flipped) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then flip Pie Duo to its clear back."); return; }
+  if (announce && on !== flipped && poseBlocked("flip")) return;
   if (on && hingeState(hingeDeg) === "closed") { setStatus("Pie Duo is closed — open it first, then flip."); return; }
   // v0.5.1 flip clean smooth: back always rendered pre-rotated,
   // backface-hidden — no hidden swap, no blank gap, no mirrored
@@ -1692,7 +1744,7 @@ document.querySelectorAll<HTMLButtonElement>(".edge-fold").forEach((edge) => {
       return;
     }
     if (!prefs.gestures.hingeSwipe) return;
-    if (proofNetChange(startDeg, snapHinge(hingeDeg, vel), 12)) proofGesture("edge"); buzz();
+    if (proofNetChange(startDeg, snapHinge(hingeDeg, vel), 12)) proofGesture("edge"); buzzKind("foldSnap");
     applyHinge(snapHinge(hingeDeg, vel));
     showGesture(`🥧 Edge fold ${Math.round(hingeDeg)}° · Pie OS on both screens`);
   };
@@ -1713,7 +1765,7 @@ interface ScreenPointer { x: number; y: number; startX: number; startY: number;
   axis: "scroll" | "room" | null; scroller: HTMLElement | null; form: boolean }
 const pointers = new Map<number, ScreenPointer>();
 let pinchDist = 0, pinchAngle = 0, deviceScale = 1, viewScale = 1, twoFinger = false, twistResidual = 0;
-let pinchStartScale = 1, twistStartYaw = 0; // v1.7 phone check: net change only, wiggle never proves
+let pinchStartScale = 1, twistStartYaw = 0, twistTotal = 0; // v1.9 twist far = sideways Handheld // v1.7 phone check: net change only, wiggle never proves
 const applyDeviceScale = () => { deviceScale = clampDeviceScale(deviceScale); prefs.deviceScale = deviceScale;
   const eff = effectiveScale(device.dataset.layout, viewScale, deviceScale);
   document.documentElement.style.setProperty("--device-scale", String(eff.scale));
@@ -1729,7 +1781,8 @@ window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
   const zone = t.closest(".edge-fold") ? "edge" : t === hingeEl ? "hinge" : t.closest("#closed") ? "closed" : t.closest("#back") ? "back"
     : t.closest("#grab-handle") ? "handle" : t.closest("#control-dock") ? "dock"
-    : t.closest(".first-duo-stage") ? "bench" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
+    : t.closest("#cart-bay") ? "cartBay" : t.closest("#cart-shelf") ? "cartShelf"
+    : t.closest(".first-duo-stage") ? "bench" : t.closest("#handheld-pad") ? "handheldPad" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
     : isFormControl(t) ? "form" : "screen";
   if (inputAction(zone) !== "pie-os" && inputAction(zone) !== "scroll") return; // strict UI vs camera separation
   const scroller = t.closest<HTMLElement>(".screen, #customize");
@@ -1737,9 +1790,10 @@ window.addEventListener("pointerdown", (e) => {
     lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), velX: 0,
     axis: null, scroller, form: isFormControl(t) });
   const [first] = [...pointers.values()];
-  if (pointers.size === 2 && !t.closest("#customize") && !isFormControl(t) && !first.form
+  if (pointers.size === 2 && prefs.viewLock && !t.closest("#customize")) poseBlocked("zoom");
+  if (pointers.size === 2 && !prefs.viewLock && !t.closest("#customize") && !isFormControl(t) && !first.form
       && (prefs.gestures.pinch || prefs.gestures.twist)) {
-    twoFinger = true; twistResidual = 0; pinchStartScale = deviceScale; twistStartYaw = prefs.deviceYaw; pinchBaseline();
+    twoFinger = true; twistResidual = 0; twistTotal = 0; pinchStartScale = deviceScale; twistStartYaw = prefs.deviceYaw; pinchBaseline();
     device.classList.add("gesturing");
     suppressClickUntil = performance.now() + 600;
     showGesture("🤏 Pinch bigger/smaller · twist to turn");
@@ -1759,7 +1813,11 @@ window.addEventListener("pointermove", (e) => {
     if (pinchDist > 0) {
       const pro = prefs.gestureMode === "pro";
       if (prefs.gestures.twist) {
-        twistResidual += twistDelta(pinchAngle, angle); // slow twist accumulates, never discarded
+        const td = twistDelta(pinchAngle, angle);
+        twistTotal += td; // v1.9 far twist turns sideways
+        document.documentElement.style.setProperty("--device-roll",
+          `${Math.max(-16, Math.min(16, twistTotal * 0.28))}deg`); // roll preview, seen happening
+        twistResidual += td; // slow twist accumulates, never discarded
         if (Math.abs(twistResidual) > 0.3) {
           applyRotate(prefs.deviceYaw + twistResidual * (pro ? 1.6 : 1.15), prefs.devicePitch, false);
           twistResidual = 0;
@@ -1785,6 +1843,8 @@ window.addEventListener("pointermove", (e) => {
   suppressClickUntil = now + 140; // only the drag-end click, next tap is free
   if (p.axis === "scroll") {
     if (p.scroller) p.scroller.scrollTop -= wasLocked ? stepY : e.clientY - p.startY;
+  } else if (prefs.viewLock) {
+    if (p.scroller) p.scroller.scrollTop -= wasLocked ? stepY : e.clientY - p.startY; // locked: sideways still scrolls Pie OS, room never orbits
   } else if (prefs.gestures.roomFlick) {
     orbitRoomBy?.(wasLocked ? stepX : e.clientX - p.startX, 0, 0);
     showGesture("🧭 Looking around the space");
@@ -1796,6 +1856,10 @@ const endPointer = (e: PointerEvent) => {
   if (twoFinger && pointers.size === 2) { pinchBaseline(); twistResidual = 0; return; } // third finger lifted
   if (twoFinger && pointers.size < 2) {
     twoFinger = false; pinchDist = 0; device.classList.remove("gesturing");
+    document.documentElement.style.setProperty("--device-roll", "0deg");
+    const sideways = prefs.gestures.twist ? twistSideways(twistTotal, handheldOn) : "rotate";
+    if (sideways === "enter") enterHandheld(twistStartYaw);
+    else if (sideways === "exit") exitHandheld();
     suppressClickUntil = performance.now() + 400;
     if (proofNetChange(pinchStartScale, deviceScale, 0.04)) proofGesture("pinch");
     if (proofNetChange(twistStartYaw, prefs.deviceYaw, 4)) proofGesture("twist");
@@ -1816,11 +1880,16 @@ const endPointer = (e: PointerEvent) => {
 window.addEventListener("pointerup", endPointer);
 window.addEventListener("pointercancel", (e) => { // cancel never taps, glides, or proves
   pointers.delete(e.pointerId);
-  if (pointers.size < 2) { twoFinger = false; pinchDist = 0; device.classList.remove("gesturing"); }
+  if (pointers.size < 2) { twoFinger = false; pinchDist = 0; twistTotal = 0;
+    document.documentElement.style.setProperty("--device-roll", "0deg"); device.classList.remove("gesturing"); }
   pointers.forEach((q) => { q.startX = q.x; q.startY = q.y; q.axis = null; });
 });
 const clearGestures = () => {
-  pointers.clear(); twoFinger = false; pinchDist = 0; hingeDrag = null;
+  pointers.clear(); twoFinger = false; pinchDist = 0; hingeDrag = null; twistTotal = 0;
+  document.documentElement.style.setProperty("--device-roll", "0deg");
+  document.querySelectorAll(".cart-ghost").forEach((g) => g.remove());
+  document.getElementById("cart-bay")?.classList.remove("drag-near", "drag-out");
+  hhHeld.clear(); hhJump = false;
   device.classList.remove("gesturing");
 };
 window.addEventListener("blur", clearGestures);
@@ -1830,6 +1899,8 @@ window.addEventListener("pageshow", clearGestures);
 /* ---------- v0.3 rotate Pie Duo + gesture options + cartridges ---------- */
 let customizePoseTouched = false;
 function applyRotate(yaw: number, pitch: number, announce = true) {
+  if (handheldOn && poseForceDepth === 0) { showGesture("🎮 Exit handheld first"); return; }
+  if (poseBlocked("rotate")) { ($("rotate-slider") as HTMLInputElement).value = String(prefs.deviceYaw); ($("tilt-slider") as HTMLInputElement).value = String(prefs.devicePitch); return; }
   if (!$("customize").hidden) customizePoseTouched = true; // user changed pose inside Customize: keep it
   prefs.deviceYaw = clampRotate(yaw); prefs.devicePitch = clampPitch(pitch); save();
   device.dataset.yaw = String(Math.round(prefs.deviceYaw)); device.dataset.pitch = String(Math.round(prefs.devicePitch));
@@ -1848,6 +1919,7 @@ function applyRotate(yaw: number, pitch: number, announce = true) {
     : `Pie Duo rotated ${Math.round(prefs.deviceYaw)}°, tilt ${Math.round(prefs.devicePitch)}° — pick it up, OS stays on its screens.`);
 }
 function funSpin() {
+  if (poseBlocked("rotate")) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) { applyRotate(0, 0); setStatus("Fun spin rests under Reduced Motion — Pie Duo front, calm."); return; }
   device.classList.add("spinning");
@@ -1914,6 +1986,8 @@ $("btn-spin").addEventListener("click", funSpin);
  * hinge 105 laptop angle, both Pie OS screens live — honest
  * pose, no fake keyboard. Derived from hinge, no extra pref. */
 function applyLaptopMode() {
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); return; }
+  if (poseBlocked("fold")) return;
   if (flipped) setFlipped(false, false);
   $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false");
   if (prefs.screenSize !== "wide") applyScreenSize("wide", false);
@@ -1930,6 +2004,7 @@ function applyLaptopMode() {
 $("btn-laptop").addEventListener("click", applyLaptopMode);
 $("rotate-hint").addEventListener("click", () => { rotateHintDismissed = true; syncLayoutPose(); });
 const zoomBy = (f: number) => {
+  if (poseBlocked("zoom")) return;
   deviceScale = pinchScale(deviceScale, f, effectiveScale(device.dataset.layout, viewScale, deviceScale).pinchMax); applyDeviceScale(); buzz(); showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`);
   setStatus(`Pie Duo ${Math.round(deviceScale * 100)}% size — pinch does this too, buttons always work.`);
 };
@@ -1986,7 +2061,8 @@ function syncGestureUi() {
   if (g.twist) parts.push("twist to rotate");
   if (g.hingeSwipe) parts.push("drag gold hinge or outer edge to fold", "hold gold ✋ handle to turn");
   if (g.roomFlick) parts.push("flick sideways for the room");
-  if (g.tapCart3d) parts.push("tap a 3D cartridge (Look at desk)");
+  if (g.tapCart3d) parts.push("tap or drag a cartridge into the bay");
+  parts.push(prefs.viewLock ? "🔒 locked — tap Locked to unlock" : "🔓 Lock freezes the pose, 🎮 Pad handheld");
   if (parts.length === 1) parts.push("buttons do every move");
   $("gesture-hint").textContent = `${parts.join(" · ")}. Guide + switches: Customize.`;
 }
@@ -2055,6 +2131,11 @@ document.addEventListener("keydown", (e) => {
 
 /* v0.8 shared import/reset apply — one path, no drift. */
 function applyAllPrefs() {
+  if (handheldOn) exitHandheld(false);
+  withPoseForce(() => applyAllPrefsInner());
+  syncLockUi(); syncPickupUi(); syncWater();
+}
+function applyAllPrefsInner() {
   stopAr(false); stopMusic(); panelPlaying = ""; window.clearInterval(movieTimer);
   duelHand = []; duelLast = ""; duelBusy = false; quizAwarded.clear(); communityScore = [0, 0];
   viewScale = 1; deviceScale = prefs.deviceScale; applyDeviceScale(); zenPeekRestore = null;
@@ -2138,7 +2219,7 @@ function loadCartridge(id: string, announce = true) {
       window.setTimeout(() => { if (token === cartAnimToken) bay.dataset.phase = "inserting"; }, action === "swap" ? 260 : 0);
       window.setTimeout(() => { if (token === cartAnimToken) bay.dataset.phase = "inside"; }, action === "swap" ? 620 : 380);
     }
-    buzz([14, 35, 14, 35, 22]); chime(); sparkles();
+    buzzKind("insert"); chime(); sparkles();
     setStatus(`${action === "swap" ? "Swapped" : "Loaded"} ${cart.icon} ${cart.name} ${cart.letter} — ${cart.integration}.${newStamp ? ` Stamp ${prefs.cartStamps.length}/${FUN.stampsTotal}!` : ""} Tap the bay or Open cartridge.`);
     showGesture(`💎 ${cart.name} inside Pie Duo`);
     if (["home", "cartridges", "library", "books", "store", "spaces"].includes(currentApp)) renderApp(currentApp);
@@ -2159,7 +2240,7 @@ function unloadCartridge() {
   prefs.cartLoaded = null; save();
   window.setTimeout(syncCartridgeUi, bay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 0);
   setCart3D?.(null); paintCinemaCart?.(null); paintMonitorCart?.(null);
-  buzz([18, 30, 10]); syncProfile();
+  buzzKind("eject"); syncProfile();
   setStatus(`Ejected ${loaded.name} — back on the shelf, stamp kept. Nothing lost.`);
   if (currentApp === "spaces" && loaded.door === "spaces") renderApp("spaces"); // eject never kicks you out of the Space shelf
   else if (currentApp === loaded.door) openInfo("home");
@@ -2190,6 +2271,7 @@ CARTRIDGES.forEach((c) => {
   b.title = `${c.name} — ${c.plain}`;
   b.innerHTML = `<span class="cart-letter" lang="he">${c.letter}</span><small>${c.icon} ${c.name.replace(" Pie", "")}</small>`;
   b.addEventListener("click", () => loadCartridge(c.id));
+  attachCartDrag(b, c); // v1.9 drag into the glowing bay; tap still loads
   $("cart-shelf").append(b);
 });
 document.getElementById("cart-bay")?.addEventListener("click", () => {
@@ -2197,9 +2279,301 @@ document.getElementById("cart-bay")?.addEventListener("click", () => {
   if (prefs.cartLoaded) openCartridge();
   else { openInfo("cartridges"); setStatus("Cartridge bay empty — tap a clear cartridge on the shelf and it slides inside Pie Duo."); }
 });
+
+/* ---------- v1.9 better cohesive merge ----------
+ * Claude desk mechanics as one Pie OS: Handheld sideways,
+ * pick up / set on dock, drag cartridge into the bay.
+ * Lock view + haptics live with buzz() up top. */
+let handheldOn = false;
+let handheldPrior: { hingeDeg: number; screenSize: string; yaw: number; pitch: number;
+  app: string; view: OfficeViewId; flipped: boolean; laptopPose: boolean;
+  deviceScale: number; viewScale: number; searchExpanded: boolean } | null = null;
+let hh = handheldStart(prefs.handheldCoins);
+let hhRaf = 0, hhJump = false;
+const hhHeld = new Set<string>();
+function syncPickupUi() {
+  const pose = pickupPose(prefs.pickedUp);
+  document.body.classList.toggle("picked-up", prefs.pickedUp);
+  document.body.classList.toggle("on-dock", !prefs.pickedUp);
+  const b = document.getElementById("dock-pickup");
+  if (b) { b.textContent = pose.label; b.setAttribute("aria-pressed", String(prefs.pickedUp)); }
+  device.dataset.pickedUp = String(prefs.pickedUp);
+}
+function setPickedUp(on: boolean) {
+  if (poseBlocked("pickup")) return;
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld is in your hands — Exit handheld, then set Pie Duo on its dock."); return; }
+  prefs.pickedUp = on; save();
+  applyView(pickupPose(on).view); // syncs pickedUp + label
+  if (on) applyRotate(0, 0, false);
+  buzzKind(on ? "collect" : "foldSnap");
+  showGesture(on ? "✋ Picked up — Pie OS in your hands" : "⚓ On the dock — room around Pie Duo");
+  setStatus(pickupPose(on).plain);
+}
+document.getElementById("dock-pickup")?.addEventListener("click", () => setPickedUp(!prefs.pickedUp));
+document.getElementById("dock-lock")?.addEventListener("click", () => setViewLock(!prefs.viewLock));
+document.getElementById("dock-handheld")?.addEventListener("click", () => toggleHandheld());
+function toggleHandheld() { if (handheldOn) exitHandheld(); else enterHandheld(); }
+function syncHandheldUi() {
+  device.classList.toggle("handheld", handheldOn);
+  device.dataset.handheld = String(handheldOn);
+  const game = document.getElementById("handheld-game"), pad = document.getElementById("handheld-pad");
+  if (game) game.hidden = !handheldOn;
+  if (pad) pad.hidden = !handheldOn;
+  const dock = document.getElementById("dock-handheld");
+  if (dock) dock.setAttribute("aria-pressed", String(handheldOn));
+  const opt = document.getElementById("opt-handheld");
+  if (opt) opt.setAttribute("aria-pressed", String(handheldOn));
+  const coins = document.getElementById("handheld-coins");
+  if (coins) coins.textContent = `· 🪙 ${hh.coins} letter coins`;
+  syncOverlayInert();
+}
+function enterHandheld(priorYaw?: number) {
+  if (handheldOn) return;
+  if (poseBlocked("handheld")) return;
+  if (flipped) withPoseForce(() => setFlipped(false, false));
+  handheldPrior = { hingeDeg, screenSize: prefs.screenSize,
+    yaw: priorYaw ?? prefs.deviceYaw, pitch: prefs.devicePitch,
+    app: currentApp, view: lookView, flipped, laptopPose,
+    deviceScale, viewScale, searchExpanded };
+  handheldOn = true;
+  hh = handheldStart(prefs.handheldCoins);
+  hhHeld.clear(); hhJump = false;
+  setCustomize(false);
+  laptopPose = false; searchExpanded = false;
+  withPoseForce(() => {
+    applyScreenSize("fill", false);
+    applyHinge(125, false); // sideways book angle, screens top + bottom
+    applyRotate(0, 0, false);
+    applyView("home");
+  });
+  viewScale = 1; deviceScale = 1; applyDeviceScale(); // Handheld fills the screen
+  syncHandheldUi(); drawHandheld();
+  cancelAnimationFrame(hhRaf); hhRaf = requestAnimationFrame(handheldTick);
+  buzzKind("collect");
+  document.getElementById("btn-handheld-exit")?.focus();
+  showGesture("🎮 Handheld — hold the pad to ride");
+  setStatus("Handheld sideways — Shalom Town ride on the top screen, translucent gamepad below. Hold ◀ ▶ to ride, A/B/X/Y jump, collect the letter coin. Exit handheld returns your exact posture.");
+}
+function exitHandheld(announce = true) {
+  if (!handheldOn) return;
+  handheldOn = false;
+  cancelAnimationFrame(hhRaf); hhHeld.clear();
+  const prior = handheldPrior; handheldPrior = null;
+  syncHandheldUi();
+  if (prior) withPoseForce(() => {
+    applyScreenSize(prior.screenSize, false);
+    applyHinge(prior.hingeDeg, false);
+    applyRotate(prior.yaw, prior.pitch, false);
+    applyView(prior.view);
+    if (prior.flipped) setFlipped(true, false);
+  });
+  if (prior) { laptopPose = prior.laptopPose; searchExpanded = prior.searchExpanded;
+    viewScale = prior.viewScale; deviceScale = prior.deviceScale; applyDeviceScale();
+    renderApp(prior.app);
+    const [t, b] = INFO[prior.app] ?? INFO.home; infoTitle.textContent = t; infoBody.textContent = b; }
+  syncLayoutPose(); syncOverlayInert();
+  if (announce) {
+    buzzKind("foldSnap");
+    document.getElementById("dock-handheld")?.focus();
+    showGesture("🥧 Back — your posture restored");
+    setStatus("Handheld off — Pie Duo back exactly as you left it, Pie OS on both wide screens. Letter coins kept.");
+  }
+}
+document.getElementById("btn-handheld-exit")?.addEventListener("click", () => exitHandheld());
+function handheldDir(): number {
+  let d = 0;
+  hhHeld.forEach((k) => { d += k === "left" ? -1 : k === "right" ? 1 : 0; });
+  return Math.sign(d);
+}
+function handheldTick() {
+  if (!handheldOn) return;
+  const next = handheldStep(hh, handheldDir(), hhJump);
+  hhJump = false;
+  hh = next;
+  if (next.jumped) buzzKind("jump");
+  if (next.collected) {
+    prefs.handheldCoins = hh.coins; if (hh.coins <= 22) prefs.shekels += 1; save(); // first 22 coins pay, then coins are the reward
+    buzzKind("collect"); chime(); sparkles(); syncProfile(); syncHandheldUi();
+    showGesture(hh.coins <= 22 ? `🪙 Letter coin ${hh.coins} — +1 Pure Shekel` : `🪙 Letter coin ${hh.coins}`);
+    setStatus(hh.coins <= 22
+      ? `Letter coin collected — ${hh.coins} in Handheld, +1 Pure Shekel (in-game only). Ride on, Be a light.`
+      : `Letter coin collected — ${hh.coins} in Handheld. Shekel payout rests after 22; coins are the reward. Be a light.`);
+  }
+  drawHandheld();
+  hhRaf = requestAnimationFrame(handheldTick);
+}
+function drawHandheld() {
+  const canvas = document.getElementById("handheld-canvas") as HTMLCanvasElement | null;
+  const g = canvas?.getContext("2d"); if (!canvas || !g) return;
+  const w = canvas.width, h = canvas.height, floor = h - 64;
+  const sky = g.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, "#123a8f"); sky.addColorStop(.6, "#38bdf8"); sky.addColorStop(1, "#f2c94c");
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  g.fillStyle = "rgba(255,233,168,.95)"; g.beginPath(); g.arc(w * .86, h * .16, 26, 0, Math.PI * 2); g.fill();
+  // Shalom Town stone towers + gold dome, cross only.
+  const towers: [number, number, string][] = [[.03, .42, "#d6c7a8"], [.16, .30, "#9db8d2"], [.30, .48, "#e7d8b7"], [.58, .34, "#b8c7dd"], [.72, .46, "#e2cf9f"], [.86, .32, "#a9c6de"]];
+  towers.forEach(([x, th, c]) => { g.fillStyle = c; g.fillRect(w * x, floor - h * th, w * .09, h * th);
+    g.fillStyle = "rgba(255,243,196,.95)";
+    for (let r = 0; r < 4; r++) for (let col = 0; col < 3; col++) g.fillRect(w * (x + .014 + col * .028), floor - h * th + 12 + r * 22, 6, 8); });
+  g.fillStyle = "#f2c94c"; g.beginPath(); g.arc(w * .5, floor - h * .34, 44, Math.PI, 0); g.fill();
+  g.fillRect(w * .5 - 46, floor - h * .34, 92, h * .34);
+  g.fillStyle = "#7c2d12"; g.font = "900 30px system-ui"; g.textAlign = "center";
+  g.fillText("✝", w * .5, floor - h * .34 - 52);
+  g.fillStyle = "#6d665c"; g.fillRect(0, floor, w, 64);
+  g.fillStyle = "#0e7490"; g.fillRect(0, floor + 40, w, 24);
+  // Letter coin to collect.
+  const cx = hh.coinX * w, cy = floor - 44;
+  g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(cx, cy, 20, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#b8860b"; g.lineWidth = 4; g.stroke();
+  g.fillStyle = "#7c2d12"; g.font = "900 24px system-ui"; g.fillText("א", cx, cy + 8);
+  // Rider on hoverboard.
+  const px = hh.x * w, py = floor - hh.y * h * 1.6;
+  g.fillStyle = "rgba(56,189,248,.45)"; g.beginPath(); g.ellipse(px, py + 4, 34, 8, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#1fd1c1"; g.fillRect(px - 42, py - 8, 84, 11);
+  g.font = "44px system-ui"; g.fillText("🧑🏽‍🦱", px, py - 14);
+  g.fillStyle = "rgba(4,20,50,.82)"; g.fillRect(10, 10, 330, 40);
+  g.fillStyle = "#ffe9a8"; g.textAlign = "left"; g.font = "900 17px system-ui";
+  g.fillText(`Shalom Town · 🪙 ${hh.coins} · hold pad to ride`, 20, 36);
+}
+/* Translucent knobs: hold dpad/stick to ride, ABXY jump.
+ * Pointer capture per knob; release/cancel always frees. */
+document.querySelectorAll<HTMLButtonElement>("[data-pad]").forEach((b) => {
+  const kind = b.dataset.pad ?? "";
+  const release = () => { b.classList.remove("held"); if (kind === "left" || kind === "right") hhHeld.delete(kind); };
+  b.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); e.stopPropagation(); // both thumbs belong to the pad
+    try { b.setPointerCapture(e.pointerId); } catch { /* mouse */ }
+    b.classList.add("held");
+    if (kind === "left" || kind === "right") hhHeld.add(kind);
+    else if (kind === "jump" || kind === "up") hhJump = true;
+    else if (kind === "down" && hh.y > 0) hh = { ...hh, vy: Math.min(hh.vy, -0.03) };
+  });
+  b.addEventListener("pointerup", release);
+  b.addEventListener("pointercancel", release);
+  b.addEventListener("lostpointercapture", release);
+  b.addEventListener("click", (e) => { if (e.detail === 0 && (kind === "jump" || kind === "up")) hhJump = true; });
+});
+document.querySelectorAll<HTMLButtonElement>("[data-stick]").forEach((b) => {
+  let active = 0;
+  const setDir = (e: PointerEvent) => {
+    const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2);
+    hhHeld.delete("left"); hhHeld.delete("right");
+    b.classList.toggle("held-left", dx < -8); b.classList.toggle("held-right", dx > 8);
+    if (dx < -8) hhHeld.add("left"); else if (dx > 8) hhHeld.add("right");
+  };
+  const release = () => { active = 0; hhHeld.delete("left"); hhHeld.delete("right"); b.classList.remove("held-left", "held-right"); };
+  b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); active = e.pointerId;
+    try { b.setPointerCapture(e.pointerId); } catch { /* mouse */ } setDir(e); });
+  b.addEventListener("pointermove", (e) => { if (e.pointerId === active) setDir(e); });
+  b.addEventListener("pointerup", release);
+  b.addEventListener("pointercancel", release);
+  b.addEventListener("lostpointercapture", release);
+});
+window.addEventListener("keydown", (e) => {
+  if (!handheldOn) return;
+  const t = e.target as HTMLElement;
+  if (t.tagName === "INPUT" || t.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowLeft") { hhHeld.add("left"); e.preventDefault(); e.stopPropagation(); }
+  else if (e.key === "ArrowRight") { hhHeld.add("right"); e.preventDefault(); e.stopPropagation(); }
+  else if (e.key === " " || e.key === "ArrowUp") { hhJump = true; e.preventDefault(); e.stopPropagation(); }
+  else if (e.key === "Escape") exitHandheld();
+}, true);
+window.addEventListener("keyup", (e) => {
+  if (e.key === "ArrowLeft") hhHeld.delete("left");
+  if (e.key === "ArrowRight") hhHeld.delete("right");
+});
+/* Drag a clear cartridge into the glowing bay; drag the bay
+ * cartridge out to eject. Tap keeps its old meaning. */
+function cartGhost(cart: Cartridge, x: number, y: number): HTMLElement {
+  const el = document.createElement("div");
+  el.className = "cart-ghost"; el.setAttribute("aria-hidden", "true"); el.style.setProperty("--cart", cart.color);
+  el.style.left = `${x}px`; el.style.top = `${y}px`;
+  el.innerHTML = `<span lang="he">${cart.letter}</span><small>${cart.icon} ${cart.name}</small>`;
+  document.body.append(el); return el;
+}
+function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
+  let drag: { id: number; x: number; y: number; lastY: number; moved: number; ghost: HTMLElement | null; scroll: boolean } | null = null;
+  btn.addEventListener("pointerdown", (e) => {
+    if (drag) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastY: e.clientY, moved: 0, ghost: null, scroll: false };
+    try { btn.setPointerCapture(e.pointerId); } catch { /* mouse */ }
+  });
+  btn.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+    // Vertical-first swipe scrolls Pie OS; drag up/sideways carries the cartridge.
+    if (!drag.ghost && !drag.scroll && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.4 && dy > 0) drag.scroll = true;
+    if (drag.scroll) {
+      const scroller = btn.closest<HTMLElement>(".screen");
+      if (scroller) scroller.scrollTop -= e.clientY - drag.lastY;
+      drag.lastY = e.clientY; suppressClickUntil = performance.now() + 300; return;
+    }
+    drag.lastY = e.clientY;
+    if (drag.moved <= 10) return;
+    suppressClickUntil = performance.now() + 400;
+    drag.ghost ??= cartGhost(cart, e.clientX, e.clientY);
+    drag.ghost.style.left = `${e.clientX}px`; drag.ghost.style.top = `${e.clientY}px`;
+    const bay = document.getElementById("cart-bay");
+    if (bay) bay.classList.toggle("drag-near", cartNearBay(e.clientX, e.clientY, bay.getBoundingClientRect()));
+    showGesture(`💎 Drag ${cart.name} into the glowing bay`);
+  });
+  const end = (e: PointerEvent, cancelled: boolean) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const moved = drag.scroll ? 0 : drag.moved; drag.ghost?.remove(); drag = null;
+    const bay = document.getElementById("cart-bay");
+    bay?.classList.remove("drag-near");
+    if (cancelled || moved <= 10) return; // tap loads, cancel never loads
+    suppressClickUntil = performance.now() + 400;
+    const near = bay ? cartNearBay(e.clientX, e.clientY, bay.getBoundingClientRect()) : false;
+    const outcome = cartDragOutcome(moved, near, prefs.cartLoaded, cart.id);
+    if (outcome === "insert") loadCartridge(cart.id);
+    else if (outcome === "already") openCartridge();
+    else { buzzKind("tap"); showGesture("💎 Back on the shelf — drag to the glowing bay");
+      setStatus(`${cart.name} back on the shelf — drag it up into the glowing bay at the top and let go, or tap to place it inside.`); }
+  };
+  btn.addEventListener("pointerup", (e) => end(e, false));
+  btn.addEventListener("pointercancel", (e) => end(e, true));
+  btn.addEventListener("lostpointercapture", (e) => end(e, true));
+}
+{
+  const bay = document.getElementById("cart-bay");
+  let drag: { id: number; x: number; y: number; moved: number; ghost: HTMLElement | null } | null = null;
+  bay?.addEventListener("pointerdown", (e) => {
+    if (drag || !prefs.cartLoaded) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, ghost: null };
+    try { bay.setPointerCapture(e.pointerId); } catch { /* mouse */ }
+  });
+  bay?.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.x, e.clientY - drag.y));
+    if (drag.moved <= 10) return;
+    const loaded = cartridge(prefs.cartLoaded); if (!loaded) return;
+    suppressClickUntil = performance.now() + 400;
+    drag.ghost ??= cartGhost(loaded, e.clientX, e.clientY);
+    drag.ghost.style.left = `${e.clientX}px`; drag.ghost.style.top = `${e.clientY}px`;
+    bay.classList.toggle("drag-out", !cartNearBay(e.clientX, e.clientY, bay.getBoundingClientRect()));
+    showGesture("⏏ Let go away from the bay to eject");
+  });
+  const endBay = (e: PointerEvent, cancelled: boolean) => {
+    if (!drag || e.pointerId !== drag.id || !bay) return;
+    const moved = drag.moved, loadedId = prefs.cartLoaded;
+    drag.ghost?.remove(); drag = null; bay.classList.remove("drag-out");
+    if (cancelled || moved <= 10) return; // tap opens, cancel never ejects
+    suppressClickUntil = performance.now() + 400;
+    const near = cartNearBay(e.clientX, e.clientY, bay.getBoundingClientRect());
+    if (cartDragOutcome(moved, near, loadedId, loadedId) === "eject") unloadCartridge();
+    else showGesture("💎 Still inside Pie Duo");
+  };
+  bay?.addEventListener("pointerup", (e) => endBay(e, false));
+  bay?.addEventListener("pointercancel", (e) => endBay(e, true));
+  bay?.addEventListener("lostpointercapture", (e) => endBay(e, true));
+}
+
 /* Deck Space peek: Fill -> desk -> office -> cinema -> Zen -> Fill. */
 const SPACE_CYCLE: OfficeViewId[] = ["home", "desk", "office", "cinema", "zen"];
 document.getElementById("dock-space")?.addEventListener("click", () => {
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld is in your hands — Exit handheld, then peek at the space."); return; }
   const next = SPACE_CYCLE[(SPACE_CYCLE.indexOf(lookView) + 1) % SPACE_CYCLE.length];
   applyView(next);
   showGesture(next === "home" ? "🥧 Fill your screen" : `🌍 Space peek — ${next}`);
@@ -2230,6 +2604,7 @@ function applyScreenFocus(announce = true) {
   if (announce) setStatus(prefs.screenFocus ? "Screen-focus on — desk hidden, Pie Duo screens fill your view. Tap Full in dock to exit." : "Screen-focus off — office and cinema space back.");
 }
 async function toggleFullscreen() {
+  if (poseBlocked("zoom")) return;
   try {
     if (document.fullscreenElement) { await document.exitFullscreen(); prefs.fullscreenPref = false; }
     else { await document.documentElement.requestFullscreen(); prefs.fullscreenPref = true; }
@@ -2242,8 +2617,9 @@ async function toggleFullscreen() {
 document.addEventListener("fullscreenchange", syncDisplayButtons);
 document.getElementById("dock-fullscreen")?.addEventListener("click", () => { void toggleFullscreen(); });
 document.getElementById("btn-fullscreen")?.addEventListener("click", () => { void toggleFullscreen(); });
-document.getElementById("btn-screen-focus")?.addEventListener("click", () => { prefs.screenFocus = !prefs.screenFocus; applyScreenFocus(); });
+document.getElementById("btn-screen-focus")?.addEventListener("click", () => { if (poseBlocked("zoom")) return; prefs.screenFocus = !prefs.screenFocus; applyScreenFocus(); });
 document.getElementById("btn-rotate-layout")?.addEventListener("click", () => {
+  if (poseBlocked("orbit")) return;
   prefs.displayOrientation = nextDisplayOrientation(prefs.displayOrientation); applyDisplayOrientation(); showGesture(`↻ ${displayOrientation(prefs.displayOrientation).name} layout`);
 });
 document.getElementById("btn-office-style")?.addEventListener("click", () => {
@@ -2256,13 +2632,15 @@ document.getElementById("btn-office-style")?.addEventListener("click", () => {
 const customizeEl = $("customize");
 let preCustomizeYaw = 0, preCustomizePitch = 0; // audit: Customize must not destroy saved rotate
 const setCustomize = (open: boolean, targetId?: string) => {
+  if (open && handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then Customize."); return; }
   if (open && (flipped || hingeState(hingeDeg) === "closed")) {
     showGesture(flipped ? "↻ Flip back first — gold dock" : "◐ Open Pie Duo first — gold dock");
     setStatus(flipped ? "Pie Duo is flipped — tap ↻ Flip in the gold dock, then Customize." : "Pie Duo is closed — tap ◐ Open in the gold dock, then Customize.");
     return;
   }
   customizeEl.hidden = !open;
-  if (open) { preCustomizeYaw = prefs.deviceYaw; preCustomizePitch = prefs.devicePitch; customizePoseTouched = false; laptopPose = false; viewScale = 1; deviceScale = prefs.deviceScale; applyDeviceScale();
+  if (open && prefs.viewLock) { preCustomizeYaw = prefs.deviceYaw; preCustomizePitch = prefs.devicePitch; customizePoseTouched = true; } // locked: Customize never straightens the Duo
+  else if (open) { preCustomizeYaw = prefs.deviceYaw; preCustomizePitch = prefs.devicePitch; customizePoseTouched = false; laptopPose = false; viewScale = 1; deviceScale = prefs.deviceScale; applyDeviceScale();
     const r = document.documentElement.style; r.setProperty("--device-yaw", "0deg"); r.setProperty("--device-pitch", "0deg");
     $("rotate-deg").textContent = "0°"; $("tilt-deg").textContent = "0°";
     ($("rotate-slider") as HTMLInputElement).value = "0"; ($("tilt-slider") as HTMLInputElement).value = "0"; } // v1.7 view-only: saved rotate never destroyed
@@ -2292,7 +2670,8 @@ const VIEW_YAW: Record<OfficeViewId, number> = {
   screen: 0, desk: 0, office: 0.52, cinema: -0.52, walls: Math.PI, zen: 0, home: 0,
 };
 function applyView(id: OfficeViewId) {
-  lookView = id; prefs.lookView = id; save();
+  if (poseBlocked("orbit")) return;
+  lookView = id; prefs.lookView = id; prefs.pickedUp = id === "home" || id === "screen"; save(); syncPickupUi();
   if (id === "zen") { if (zenPeekRestore === null) zenPeekRestore = prefs.zenCalm; applyZen(true, false); }
   else if (zenPeekRestore !== null && id === "home") { const z = zenPeekRestore; zenPeekRestore = null; if (prefs.zenCalm !== z) applyZen(z, false); }
   // Shortest turn: walls (pi) back to home (0) must not sweep long way.
@@ -2330,6 +2709,7 @@ function openDeskProp(id: string) {
 }
 /* v1.5 Claude desk lesson: Reset view lands Book 135 front. */
 function resetView() {
+  if (poseBlocked("fold")) return;
   const pose = resetViewPose();
   setFlipped(false, false);
   viewScale = 1; deviceScale = 1; applyDeviceScale(); // known good pose: full size again
@@ -2398,11 +2778,17 @@ GLASS_THEMES.forEach((t) => {
   b.addEventListener("click", () => { buzz(); applyGlass(t.id); });
   $("glass-themes").append(b);
 });
+function syncWater() {
+  const layer = document.getElementById("holy-water"); if (!layer) return;
+  layer.innerHTML = waterBubbles(prefs.shell).map((b) =>
+    `<span class="bubble" style="left:${b.x}%;top:${b.y}%;width:${b.r * 2}px;height:${b.r * 2}px;animation-delay:${b.delay}s"></span>`).join("");
+  layer.dataset.shell = prefs.shell;
+}
 function applyShell(id: string) {
-  const c = shellColor(id); prefs.shell = c.id; save();
+  const c = shellColor(id); prefs.shell = c.id; save(); syncWater();
   document.documentElement.style.setProperty("--shell", c.hex);
   document.documentElement.style.setProperty("--shell-glow", c.hex);
-  $("shell-name").textContent = `${c.name} — clear translucent shell, gold trim. Idle glow follows this colour.`;
+  $("shell-name").textContent = `${c.name} — clear translucent shell, gold trim, holy-water bubbles inside. Idle glow follows this colour.`;
   if (flipped) $("back-color").textContent = `${c.name} translucent shell · Pie OS rests on the other side`;
   if (shellMatRef) { shellMatRef.color.set(c.hex); shellMatRef.opacity = c.opacity; }
   if (arShellMatRef) { arShellMatRef.color.set(c.hex); arShellMatRef.opacity = c.opacity; }
@@ -2420,6 +2806,7 @@ SHELL_COLORS.forEach((c) => {
 });
 /* v0.5 larger screens + idle style + colour options easier to reach. */
 function applyScreenSize(id: string, announce = true) {
+  if (announce && poseBlocked("zoom")) return;
   const z = screenSize(id); prefs.screenSize = z.id; save();
   device.dataset.screenSize = z.id;
   document.querySelectorAll<HTMLButtonElement>("#screen-sizes button")
@@ -2441,6 +2828,8 @@ function syncOrientations() {
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.orientation === cur)));
 }
 function applyOrientation(id: string) {
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); return; }
+  if (poseBlocked("fold")) return;
   const o = ORIENTATIONS.find((x) => x.id === id) ?? ORIENTATIONS.find((x) => x.id === "book")!; // junk never closes the Duo
   if (flipped) setFlipped(false, false);
   laptopPose = o.id === "laptop";
@@ -2488,7 +2877,7 @@ function idleTick(now: number) {
   idleRaf = requestAnimationFrame(idleTick);
   if (now - lastIdleAt < 50) return; lastIdleAt = now;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const busy = document.hidden || !customizeEl.hidden || !closedEl.hidden || flipped || laptopPose
+  const busy = document.hidden || prefs.viewLock || handheldOn || !customizeEl.hidden || !closedEl.hidden || flipped || laptopPose
     || device.classList.contains("gesturing") || device.classList.contains("spinning")
     || now - lastTouchAt < 2600;
   const rawPose = busy ? idlePose(0, "still", true) : idlePose(now, prefs.idleStyle, reduced);
@@ -2507,6 +2896,7 @@ idleRaf = requestAnimationFrame(idleTick);
 
 /* Zen Calm: DOM softens, 3D garden appears. Registrar declared up top. */
 function applyZen(on: boolean, announce = true) {
+  if (announce && on !== prefs.zenCalm && poseBlocked("orbit")) { applyOptions(); return; }
   prefs.zenCalm = on; save();
   document.body.classList.toggle("zen-calm", on);
   $("opt-zen").setAttribute("aria-pressed", String(on));
@@ -2524,7 +2914,11 @@ function applyOptions() {
   $("opt-sound").setAttribute("aria-pressed", String(prefs.sound));
   $("opt-starfield").setAttribute("aria-pressed", String(prefs.starfield));
   ($("starfield") as HTMLCanvasElement).style.display = prefs.starfield ? "" : "none";
-  syncGlitter();
+  syncGlitter(); syncLockUi();
+  const oh = document.getElementById("opt-haptics");
+  if (oh) oh.setAttribute("aria-pressed", String(prefs.haptics));
+  const ohh = document.getElementById("opt-handheld");
+  if (ohh) ohh.setAttribute("aria-pressed", String(handheldOn));
   document.documentElement.style.fontSize = `${prefs.textSize}%`;
   const ot = document.getElementById("opt-text"); if (ot) ot.textContent = `Aa Text ${prefs.textSize}%`;
   save();
@@ -2538,6 +2932,16 @@ $("opt-text").addEventListener("click", () => {
   applyOptions(); $("opt-text").textContent = `Aa Text ${prefs.textSize}%`;
   setStatus(`Text size ${prefs.textSize}% — bigger words, same Pie Duo.`);
 });
+document.getElementById("opt-haptics")?.addEventListener("click", () => {
+  prefs.haptics = !prefs.haptics; applyOptions();
+  if (prefs.haptics) buzzKind("collect"); // feel the yes
+  setStatus(prefs.haptics
+    ? "📳 Haptics on — gentle buzz on cartridge insert, collect, jump and fold snap. Still under Reduced Motion."
+    : "Haptics off — no buzz anywhere. Visual toasts still show every gesture.");
+  showGesture(prefs.haptics ? "📳 Haptics on" : "Haptics off");
+});
+document.getElementById("opt-lock")?.addEventListener("click", () => setViewLock(!prefs.viewLock));
+document.getElementById("opt-handheld")?.addEventListener("click", () => { setCustomize(false); toggleHandheld(); });
 document.getElementById("opt-glitter")?.addEventListener("click", () => {
   prefs.holoGlitter = !prefs.holoGlitter; applyOptions(); buzz();
   setStatus(prefs.holoGlitter ? "✨ Holographic glitter on — rainbow sheen over the clear shell. Turn or fold Pie Duo, colours shift." : "Holographic glitter off — clear shell, quiet glass.");
@@ -3276,7 +3680,8 @@ try {
     if (!dragging || e.pointerId !== dragId || twoFinger) return;
     const now = performance.now(), dt = Math.max(1, now - lastT);
     velX = (e.clientX - lastX) / dt; lastT = now;
-    if (prefs.gestures.roomFlick) { orbitRoomBy?.(e.clientX - lastX, e.clientY - lastY, 0); if (Math.abs(e.clientX - downX) > 18) showGesture("🧭 Looking around the space"); }
+    if (prefs.viewLock) { if (Math.abs(e.clientX - downX) > 18) poseBlocked("orbit"); }
+    else if (prefs.gestures.roomFlick) { orbitRoomBy?.(e.clientX - lastX, e.clientY - lastY, 0); if (Math.abs(e.clientX - downX) > 18) showGesture("🧭 Looking around the space"); }
     lastX = e.clientX; lastY = e.clientY;
   });
   stage.addEventListener("pointerup", (e) => {
@@ -3293,7 +3698,7 @@ try {
       if (id) loadCartridge(id);
       return;
     }
-    const vel = performance.now() - lastT > 80 ? 0
+    const vel = performance.now() - lastT > 80 || prefs.viewLock ? 0
       : flickVelocity(velX * 16, 16, prefs.gestures.roomFlick);
     if (vel !== 0) { velYaw = vel; dirty = true; }
   });
@@ -3322,6 +3727,7 @@ try {
     if (!renderer.xr.isPresenting) requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (document.hidden) return;
+    if (prefs.viewLock) velYaw = 0; // locked room never glides
     if (!dragging && velYaw !== 0) {
       yaw = orbitClamp(yaw + velYaw * dt * 60, -0.65, 0.65);
       velYaw *= reduced ? 0 : 0.82; if (Math.abs(velYaw) < 0.0004) velYaw = 0; dirty = true;
@@ -3391,10 +3797,10 @@ applyZen(prefs.zenCalm, false);
 applyRotate(prefs.deviceYaw, prefs.devicePitch, false);
 syncGestureUi(); syncCartridgeUi(); syncProfile(); checkAchievements(); document.body.dataset.officeStyle=prefs.officeStyle; applyDisplayOrientation(false); applyScreenFocus(false); deviceScale=prefs.deviceScale; applyDeviceScale(); renderApp(prefs.lastApp); infoTitle.textContent=(INFO[prefs.lastApp]??INFO.home)[0]; infoBody.textContent=(INFO[prefs.lastApp]??INFO.home)[1];
 if (prefs.cartLoaded) loadCartridge(prefs.cartLoaded, false);
-syncDeskProps(); syncPhoneCheck(); applyView(prefs.zenCalm && prefs.lookView === "home" ? "zen" : prefs.lookView);
-applyHinge(prefs.hingeDeg, false);
+syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.zenCalm && prefs.lookView === "home" ? "zen" : prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
+syncLockUi(); syncPickupUi(); syncWater();
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.8 🥧 Ren first Pie Duo bench in Design Studio — supplied Claude code challenges done on the real Duo: colour, gold hinge, Snap 105. Holographic glitter kept. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v1.9 🥧 Better cohesive — Lock view, haptics, Handheld gamepad, drag cartridge into the bay, twist sideways, pick up or dock, holy-water bubbles. One Pie OS, both wide screens. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

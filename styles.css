@@ -792,3 +792,97 @@ body.holo-glitter .edge-fold,body.holo-glitter #hinge{filter:hue-rotate(var(--gl
 .first-closed{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#08122b;font-weight:900;white-space:nowrap}
 .first-duo-stage:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
 @media (max-width:640px){.first-back{width:186px;height:104px}}
+
+/* v1.9 better cohesive: holy-water bubbles in shell, lock
+   state, handheld sideways, drag cartridge ghost + bay glow,
+   pick up / dock lift. One Pie OS, controls never cover play. */
+#holy-water{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:24px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(125,211,252,.10),rgba(56,189,248,.16) 78%,rgba(14,116,144,.22));
+  box-shadow:inset 0 -26px 34px rgba(56,189,248,.20),inset 0 10px 22px rgba(255,255,255,.10)}
+#holy-water .bubble{position:absolute;border-radius:50%;border:1px solid rgba(224,242,254,.85);
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(186,230,253,.28) 55%,rgba(56,189,248,.12));
+  animation:bubble-rise 7s ease-in-out infinite alternate}
+@keyframes bubble-rise{from{transform:translateY(7px)}to{transform:translateY(-11px)}}
+@media (prefers-reduced-motion:reduce){#holy-water .bubble{animation:none}}
+@media (prefers-reduced-transparency:reduce){#holy-water{display:none}}
+#device.view-locked{box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 0 3px rgba(242,201,76,.85),0 0 58px color-mix(in srgb,var(--shell-glow) 42%,transparent),inset 0 2px 0 rgba(255,255,255,.9)}
+#dock-lock[aria-pressed="true"],#opt-lock[aria-pressed="true"]{background:linear-gradient(160deg,#f2c94c,#b8860b);color:#241a00;font-weight:900}
+#dock-handheld[aria-pressed="true"],#opt-handheld[aria-pressed="true"]{background:linear-gradient(160deg,#7dd3fc,#2563eb);color:#fff;font-weight:900}
+body.picked-up #device{filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+body.on-dock #pedestal{display:block}
+/* Handheld sideways: hinge horizontal, game screen on top,
+   gamepad screen below — both wide screens, one Duo. */
+#device.handheld #duo-body{flex-direction:column}
+#device.handheld #hinge{flex:0 0 14px;width:auto;height:14px;cursor:ns-resize;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.30) 0 22px,transparent 22px 44px),linear-gradient(180deg,#6b4e12,#f2c94c 30%,#7dd3fc 50%,#fff3c4 64%,#8a6a1f)}
+#device.handheld .screen-left{transform:rotateX(calc(var(--fold) * -1));transform-origin:center bottom;border-radius:24px 24px 6px 6px;flex:1.15 1 0}
+#device.handheld .screen-right{transform:rotateX(var(--fold));transform-origin:center top;border-radius:6px 6px 24px 24px;flex:1 1 0}
+#device.handheld .edge-fold{display:none}
+#device.handheld .screen-left>*:not(#handheld-game),
+#device.handheld .screen-right>*:not(#handheld-pad){display:none!important}
+#handheld-game[hidden],#handheld-pad[hidden]{display:none!important}
+#handheld-game{display:flex;flex-direction:column;gap:6px;height:100%}
+.handheld-head{margin:2px 0;font-weight:900;color:#ffe9a8}
+.handheld-head span{color:#bae6fd}
+#handheld-canvas{width:100%;flex:1;min-height:0;display:block;border-radius:18px;border:2px solid var(--accent);background:#123a8f}
+.handheld-plain{margin:0;font-size:.84rem;opacity:.92}
+#handheld-pad{display:flex;align-items:center;justify-content:space-between;gap:8px;height:100%;padding:6px 2px}
+.pad-cluster{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}
+.dpad-up{grid-column:2}.dpad-left{grid-column:1;grid-row:2}.dpad-centre{grid-column:2;grid-row:2;display:grid;place-items:center;color:#ffe9a8;font-weight:900}
+.dpad-right{grid-column:3;grid-row:2}.dpad-down{grid-column:2;grid-row:3}
+.abxy{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px)}
+.abxy-x{grid-column:2}.abxy-y{grid-column:1;grid-row:2}.abxy-a{grid-column:3;grid-row:2}.abxy-b{grid-column:2;grid-row:3}
+.pad-btn{min-width:44px;min-height:44px;border-radius:50%;font-weight:900;font-size:1rem;color:#fff8e6;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(125,211,252,.34) 46%,rgba(10,25,55,.72));
+  border:2px solid rgba(186,230,253,.85);box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 2px 5px rgba(255,255,255,.7);touch-action:none}
+.pad-btn:active,.pad-btn.held{background:radial-gradient(circle at 34% 28%,#fff,#f2c94c 55%,#b8860b);color:#241a00;transform:scale(.94)}
+.pad-stick{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;touch-action:none;
+  background:radial-gradient(circle,rgba(10,25,55,.72) 0 34%,rgba(125,211,252,.30) 36% 68%,rgba(255,233,168,.5));
+  border:2px solid rgba(186,230,253,.8)}
+.pad-stick span{width:38px;height:38px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 28%,#fff,rgba(125,211,252,.75) 52%,rgba(10,25,55,.9));
+  box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform .12s ease}
+.pad-stick.held-left span{transform:translateX(-13px)}
+.pad-stick.held-right span{transform:translateX(13px)}
+.pad-centre{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pad-centre p{margin:0;font-weight:900;color:#ffe9a8}
+#btn-handheld-exit{min-height:48px;font-weight:900;border-radius:999px;padding:.55rem 1rem}
+@media (max-width:640px){
+  .dpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}
+  .abxy{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}
+  .pad-stick{width:64px;height:64px}.pad-stick span{width:32px;height:32px}
+  .pad-centre p{font-size:.82rem}
+}
+/* Drag cartridge: ghost follows finger, bay glows near. */
+#cart-shelf button,#cart-bay{touch-action:none}
+.cart-ghost{position:fixed;z-index:40;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);
+  display:grid;justify-items:center;gap:1px;padding:10px 14px;border-radius:14px;font-weight:900;color:#fff8e6;
+  border:2px solid var(--cart,#f2c94c);background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#f2c94c) 46%,transparent),rgba(10,25,55,.78));
+  box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 26px var(--cart,#f2c94c)}
+#cart-bay.drag-near{box-shadow:0 0 0 3px #fff3c4,0 0 34px rgba(125,211,252,.95);filter:brightness(1.25)}
+#cart-bay.drag-out{filter:brightness(1.18)}
+@media (prefers-reduced-motion:reduce){.cart-ghost{transform:translate(-50%,-50%)}.pad-stick span{transition:none}}
+:root{--device-roll:0deg}
+#device{transform:perspective(1500px) translate(-50%,-50%) translateY(var(--idle-y)) scale(var(--device-scale)) rotateZ(var(--device-roll)) rotateY(calc(var(--device-yaw) + var(--idle-yaw))) rotateX(calc(var(--device-pitch) + var(--idle-pitch)))}
+
+/* v1.9 audit fixes: water behind screens in the shell,
+   two-row portrait deck, pad fits 360px, handheld no scroll. */
+#holy-water{z-index:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#device.handheld .screen{overflow:hidden}
+#handheld-game,#handheld-pad{box-sizing:border-box;max-height:100%}
+@media (max-width:640px) and (orientation:portrait){
+  #duo-deck{flex-wrap:wrap}
+  #desk-props{flex:1 1 100%;justify-content:center}
+  #control-dock{flex:1 1 100%;flex-wrap:wrap;justify-content:center}
+  #control-dock button{flex:1 1 auto;min-height:44px}
+  #device[data-layout="fill"] #customize{inset:48px 6px 176px}
+  #customize{inset:8px 8px 176px}
+  .dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px)}
+  .abxy{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}
+  .pad-btn{min-width:36px;min-height:36px}
+  .pad-stick{width:56px;height:56px}.pad-stick span{width:28px;height:28px}
+  #handheld-pad{gap:4px}
+  .pad-centre{min-width:0}
+  #btn-handheld-exit{padding:.5rem .6rem;white-space:nowrap}
+}

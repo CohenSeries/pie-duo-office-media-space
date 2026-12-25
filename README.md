@@ -5,6 +5,42 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.9** — Better cohesive merge
+(Cohen 2026-12-25: "Make it better cohesive", after supplying
+Claude's exact Pie Duo desk prototype code in chat — the first
+time the exact code was captured; earlier builds applied
+lessons from inspecting the artifact only). Its mechanics are
+merged here in original project code as one Pie OS, not bolted
+on: Lock view in the gold dock and Customize freezes fold,
+turn, room orbit, flip and zoom while screen taps, apps and
+cartridges stay live, persisted with a clear 🔒 Locked state;
+Haptics on/off in Customize → Options owns every buzz
+(cartridge insert/eject, collect, jump, fold snap), still
+silent under Reduced Motion; Handheld (🎮 Pad in the dock, or
+twist two fingers far sideways) turns the Duo sideways —
+Shalom Town ride on the top wide screen, translucent gamepad
+(d-pad, two sticks, A/B/X/Y knobs) on the bottom screen, hold
+to ride, jump, collect letter coins for Pure Shekels, Exit
+handheld restores the exact prior posture, app and view;
+clear cartridges drag from the shelf into the glowing bay
+(near-slot highlight, snap-in) and drag out of the bay to
+eject, tap unchanged, canon and Space cartridges kept; pick
+up / set on dock in the gold dock (in hands fills the screen,
+on dock the room shows around the Duo), persisted; holy-water
+layer with rising bubbles inside the translucent shell for
+every canon colour, strongest in Crystal Clear. Canon kept
+over the prototype: translucent colour-coded shell, never
+opaque navy; wide screens filling the user's screen; real
+apps, no "isn't built yet"; Cohen's cartridge set; cross
+only; motto "Be a light. Be saved." Save version 19, v18
+saves migrate with progress, cartridge and Space preview
+kept. QA executed in qa/test-office-media.ts (lock table,
+haptic patterns, Handheld played hold-collect-jump-land,
+cart-drag outcomes, twist/pickup, bubbles counted, migration).
+Cohen phone proof pending: lock feel, Handheld pad hold and
+jump in portrait, drag cartridge to bay, twist sideways,
+dock/pick-up, bubbles in the shell, fps and heat.
+
 **v1.8** — Ren first Pie Duo bench
 (Cohen supplied Claude code in chat 2026-12-24: Three.js
 scene/camera/renderer, lights, two halves, fold slider,
@@ -419,20 +455,22 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
 
 ## Merge, honest
 
-- **Claude** Pie Duo Office Desk artifact: verified working in the
-  browser — 3D office desk, fold/drag/pinch, Look at screen, Options
-  labels/sound, live Pie OS screen.
+- **Claude** Pie Duo desk prototype: Cohen supplied the exact code
+  in chat 2026-12-24/25; v1.9 merges its mechanics (Lock view,
+  haptics, Handheld gamepad, drag cartridge, twist sideways,
+  pick up/dock, holy-water bubbles) in original project code.
 - **Gemini** Pie Duo Textures Canvas: translucent glass, live colour
   themes, starfield, SVG views — preview rendered blank, unproven.
-- Their downloads could not be captured, so **no code or assets are
-  copied**. Original Cohen code and geometry take Claude's working
-  office interaction and Gemini's glass material ideas into one space.
+- Gemini downloads could not be captured and its preview was blank,
+  so no Gemini code or assets are claimed. Original Cohen code and
+  geometry take Claude's mechanics and Gemini's glass material
+  ideas into one space, canon first.
 
 ## What's inside
 
 - **Office side (left):** marble desk, monitor, desk lamp, books,
   plant, skyline window, chair, rug, floor lamp, clear cartridges.
-- **Cinema side (right):** IMAX-type giant Pie Cinema Wall
+- **Cinema side (right):** giant Pie Cinema Wall
   (original, not IMAX) — curtains, speakers, cinema seats,
   projector beam. Game / Movies / Music doors on the screens.
 - **Other walls — your choice:** north wall (behind Pie Duo) and
@@ -450,19 +488,20 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
   0/105/135/180, slider, keyboard arrows, translucent closed shell.
 - Rotate Pie Duo: Rotate button, presets, sliders, two-finger
   twist, hinge swipe left/right, fun spin — OS stays on screens.
-- Wide screens (Wide default / Cozy / Large / Max), gentle 3D idle Float or
+- Wide screens (Fill default / Wide / Cozy / Large / Max), gentle 3D idle Float or
   Glow when untouched (stops on touch, still under Reduced
   Motion), colour options named with shell glow following your
   colour, real 3D flip to the translucent cross-emblem back —
-  gold dock Open Close Drag Rotate Flip always on the Duo.
+  gold dock Close, Drag, Turn, Space, Full, Flip, Lock, Pad
+  (Handheld) and Dock/Pick up always on the Duo.
 - Gesture options in Customize: plain-words gestures guide
   (five gestures + choose your hands, live On/Off), Gentle / Fun
   for people / Pro hands / Buttons only, toggles for pinch,
   twist, hinge swipe, room flick, tap 3D cartridges. Screen taps
   always Pie OS; one finger scrolls, horizontal flicks the room,
   two fingers pinch/twist.
-- Digital 3D cartridges x10 (Game, Movie, Music, Bible, Hebrew,
-  Cluster Dual, Gallery, Storehouse, Zen Calm, Community): tap
+- Digital 3D cartridges (canon set + Book Pie + Space cartridges):
+  tap or drag into the glowing bay, drag out to eject; tap
   shelf or the 3D cartridge in the space to load — slot pedestal
   cartridge rises and glows, screens + cinema wall + office
   monitor + room light answer, app joins Added-by-cartridge
@@ -475,7 +514,8 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
   options,
   screen size, idle style, colour options — glass themes (Crystal Gold, Electric Cobalt, Magenta Sunset,
   Emerald Abyss, Amber Neon), 8 translucent shell colours, labels /
-  sound / starfield / Zen Calm options, SVG blueprint views front/side/top.
+  sound / starfield / Zen Calm / glitter / haptics / lock view /
+  handheld options, SVG blueprint views front/side/top.
 - Music door picks your own files, played on-device, nothing uploaded.
 - Prefs kept on this device only (`pie-duo-office-media-v01`).
 

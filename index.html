@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=180">
+<link rel="stylesheet" href="./styles.css?v=190">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -30,6 +30,11 @@
       <span class="clock"><strong id="clock-time">--:--</strong><small id="clock-date"></small></span>
     </header>
     <p class="motto">Be a light. Be saved. <small>— Cohen Laban</small></p>
+    <div id="handheld-game" hidden>
+      <p class="handheld-head">🎮 Handheld — Shalom Town ride <span id="handheld-coins"></span></p>
+      <canvas id="handheld-canvas" width="720" height="360" role="img" aria-label="Handheld Shalom Town ride — hold the gamepad to ride, A B X Y to jump, collect the letter coin"></canvas>
+      <p class="handheld-plain">Hold ◀ ▶ on the pad to ride · A/B/X/Y jump · collect the letter coin. Twist far on the game screen, or Exit handheld, to come back.</p>
+    </div>
     <div id="book-left" hidden aria-live="polite"></div>
     <div id="universe-left" hidden aria-live="polite"></div>
     <div class="earth" aria-hidden="true"><span class="earth-globe">🌍</span><span class="earth-city">🏰✝</span><span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small></span></div>
@@ -41,7 +46,7 @@
       <div class="media-doors" id="media-doors" role="group" aria-label="Game, Movies, Music and Cartridges doors"></div>
     </div>
     <label class="search"><span>Type to search — try “universe”, “claude”, “copilot”</span>
-      <input id="search" type="search" placeholder="Type here…" autocomplete="off" aria-label="Type to search Pie OS places">
+      <input id="search" type="search" placeholder="Type here — try handheld, lock, haptics…" autocomplete="off" aria-label="Type to search Pie OS places">
     </label>
     <p class="status" id="status" aria-live="polite">Office left, giant cinema right ✝️ Pie OS on both screens — tap a tile or type to search.</p>
     <div class="device-btns" role="group" aria-label="Pie Duo in your hands">
@@ -68,7 +73,32 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.8 separate project</small></p>
+    <div id="handheld-pad" hidden role="group" aria-label="Handheld gamepad — translucent controls on the Pie Duo screen">
+      <div class="pad-cluster pad-left">
+        <div class="dpad" role="group" aria-label="D-pad">
+          <button type="button" class="pad-btn dpad-up" data-pad="up" aria-label="D-pad up — jump">▲</button>
+          <button type="button" class="pad-btn dpad-left" data-pad="left" aria-label="D-pad left — hold to ride left">◀</button>
+          <span class="dpad-centre" aria-hidden="true">✝</span>
+          <button type="button" class="pad-btn dpad-right" data-pad="right" aria-label="D-pad right — hold to ride right">▶</button>
+          <button type="button" class="pad-btn dpad-down" data-pad="down" aria-label="D-pad down — settle">▼</button>
+        </div>
+        <button type="button" class="pad-stick" data-stick="left" aria-label="Left stick — hold a side to ride"><span></span></button>
+      </div>
+      <div class="pad-centre">
+        <p>✝ Pie Duo Handheld</p>
+        <button type="button" id="btn-handheld-exit">Exit handheld</button>
+      </div>
+      <div class="pad-cluster pad-right">
+        <div class="abxy" role="group" aria-label="A B X Y jump buttons">
+          <button type="button" class="pad-btn abxy-x" data-pad="jump" aria-label="X — jump">X</button>
+          <button type="button" class="pad-btn abxy-y" data-pad="jump" aria-label="Y — jump">Y</button>
+          <button type="button" class="pad-btn abxy-a" data-pad="jump" aria-label="A — jump">A</button>
+          <button type="button" class="pad-btn abxy-b" data-pad="jump" aria-label="B — jump">B</button>
+        </div>
+        <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
+      </div>
+    </div>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.9 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -87,9 +117,9 @@
       <div id="info-extra"></div>
     </div>
     <div class="panel cart-panel">
-      <h2>💎 Cartridges — place inside Pie Duo</h2>
+      <h2>💎 Cartridges — tap or drag into the bay</h2>
       <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
-      <div class="cart-shelf" id="cart-shelf" role="group" aria-label="Cartridge shelf — tap a clear cartridge to place it inside the Pie Duo"></div>
+      <div class="cart-shelf" id="cart-shelf" role="group" aria-label="Cartridge shelf — tap a clear cartridge, or drag it into the glowing bay, to place it inside the Pie Duo"></div>
       <div class="cart-actions">
         <button type="button" id="btn-cart-open">▶ Open cartridge</button>
         <button type="button" id="btn-cart-unload">⏏ Eject</button>
@@ -104,6 +134,7 @@
   </section>
 
   <button type="button" class="edge-fold edge-right" data-edge="right" aria-label="Gold right outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
+  <div id="holy-water" aria-hidden="true"></div>
   <div id="holo-glitter" aria-hidden="true"></div>
   <div id="closed" hidden>
     <span class="emblem big" aria-hidden="true">✝</span>
@@ -126,13 +157,16 @@
     <button type="button" data-desk-prop="psalms-quest" aria-label="Psalms Quest — open Bible study book">📖 Psalms</button>
     <button type="button" data-desk-prop="scholar-academy" aria-label="Scholar Academy — open Hebrew learning">🎓 Scholar</button>
   </div>
-  <div id="control-dock" role="group" aria-label="Pie Duo controls — open close, drag to rotate, rotate step, flip over">
+  <div id="control-dock" role="group" aria-label="Pie Duo controls — open close, drag to rotate, rotate step, flip over, lock view, handheld, pick up or dock">
     <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
     <button type="button" id="dock-space" aria-label="Space — peek at office, cinema and Zen around Pie Duo, tap again to fill screen">🌍 Space</button>
     <button type="button" id="dock-fullscreen" aria-pressed="false" aria-label="Full screen Pie Duo">⛶ Full</button>
     <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
+    <button type="button" id="dock-lock" aria-pressed="false" aria-label="Lock view — freeze fold, turn and room; screen taps still work. Tap again to unlock.">🔓 Lock</button>
+    <button type="button" id="dock-handheld" aria-pressed="false" aria-label="Handheld — turn Pie Duo sideways, game on one screen, gamepad on the other">🎮 Pad</button>
+    <button type="button" id="dock-pickup" aria-pressed="true" aria-label="Set Pie Duo on its desk dock, or pick it up into your hands">⚓ Dock</button>
   </div>
   </div>
 
@@ -212,6 +246,9 @@
         <button type="button" id="opt-starfield" aria-pressed="true">Starfield</button>
         <button type="button" id="opt-zen" aria-pressed="false">🌿 Zen Calm</button>
         <button type="button" id="opt-glitter" aria-pressed="true">✨ Holographic glitter</button>
+        <button type="button" id="opt-haptics" aria-pressed="true">📳 Haptics</button>
+        <button type="button" id="opt-lock" aria-pressed="false">🔓 Lock view</button>
+        <button type="button" id="opt-handheld" aria-pressed="false">🎮 Handheld</button>
         <button type="button" id="opt-text" aria-label="Text size — tap to make words bigger">Aa Text 100%</button>
       </div>
     </div>
@@ -222,6 +259,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=180"></script>
+<script type="module" src="./dist/app.js?v=190"></script>
 </body>
 </html>
