@@ -5,9 +5,9 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AR_GLASSES, AR_MODES, AR_SPECS, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, avatar, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, arMode, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
 
@@ -45,6 +45,8 @@ let paintMonitorCart: ((cart: Cartridge | null) => void) | null = null;
 /* Room orbit from screen horizontal flick (device covers the stage
  * on a phone, so the space must be reachable from the screens). */
 let orbitRoomBy: ((dx: number, dy: number, releaseVel: number) => void) | null = null;
+let startXrAr: ((session: unknown) => Promise<void>) | null = null;
+let syncArDuo3D: (() => void) | null = null;
 const musicEls: { el: HTMLAudioElement; url: string; name: string }[] = [];
 let musicCurrent: HTMLAudioElement | null = null;
 function stopMusic() {
@@ -128,6 +130,7 @@ const INFO: Record<string, [string, string]> = {
   settings: ["⚙️ Settings", "Customize opens inside the screens: screen size, idle, gestures, views, walls, colour options, labels, sound, Zen Calm, blueprint."],
   gallery: ["🖼️ Gallery", "Journey panels viewer — Earth and stone city, clear cartridges, Zen garden, holy water capsule."],
   walls: ["🧱 Other walls", "Office stays one side, giant cinema stays the other. North and entry walls are yours — pick in Customize."],
+  ar: ["🥽 AR Glasses — Pie Duo 3D", "Concept target specs, honest: no glasses made, sold or priced. AR Pie Duo 3D runs here — Anchor, Follow, Cinema, Study. Camera AR only after you tap and allow; nothing recorded or uploaded. WebXR only where browser and headset support it."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
 };
 function progress(): ProgressState {
@@ -216,6 +219,89 @@ function renderObservanceCollection(extra: HTMLElement) {
     extra.append(el);
   });
 }
+
+/* v1.0 AR Pie Duo 3D: camera only after explicit tap + browser
+ * permission, audio never requested, tracks stop on exit, no
+ * recording/upload. WebXR immersive-ar only where supported. */
+let arStream: MediaStream | null = null;
+let arLive = false;
+let arOrientHandler: ((e: DeviceOrientationEvent) => void) | null = null;
+function syncArPose() {
+  const pose = arPose(prefs.arMode, prefs.arDistance, prefs.arScale);
+  document.documentElement.style.setProperty("--ar-scale", String(pose.scale));
+  document.body.dataset.arMode = pose.mode;
+  syncArDuo3D?.();
+  return pose;
+}
+function stopAr(announce = true) {
+  arStream?.getTracks().forEach((t) => t.stop()); arStream = null;
+  const video = document.getElementById("ar-camera") as HTMLVideoElement | null;
+  if (video) { video.pause(); video.srcObject = null; video.hidden = true; }
+  if (arOrientHandler) { window.removeEventListener("deviceorientation", arOrientHandler); arOrientHandler = null; }
+  arLive = false; document.body.classList.remove("ar-live");
+  const stopBtn = document.getElementById("ar-stop") as HTMLButtonElement | null; if (stopBtn) stopBtn.hidden = true;
+  document.documentElement.style.setProperty("--ar-x", "0px");
+  document.documentElement.style.setProperty("--ar-y", "0px");
+  if (announce) setStatus("AR off — camera stopped, nothing recorded or uploaded. Pie Duo is home.");
+  if (currentApp === "ar") renderApp("ar");
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && arLive) stopAr(false); });
+window.addEventListener("pagehide", () => { if (arLive) stopAr(false); });
+async function startCameraAr() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    setStatus("Camera AR is not available in this browser — Pie Duo 3D room still works. Try Chrome on Android over HTTPS.");
+    showGesture("🥽 Camera AR not available here"); return;
+  }
+  try {
+    setStatus("Asking camera permission — AR only, no recording, no upload, no microphone.");
+    arStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    const video = document.getElementById("ar-camera") as HTMLVideoElement;
+    video.srcObject = arStream; video.hidden = false;
+    await video.play();
+    arLive = true; document.body.classList.add("ar-live"); syncArPose();
+    const stopBtn = document.getElementById("ar-stop") as HTMLButtonElement | null; if (stopBtn) stopBtn.hidden = false;
+    const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+    if (DOE?.requestPermission) { try { await DOE.requestPermission(); } catch { /* drag still works */ } }
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let baseGamma: number | null = null, baseBeta: number | null = null;
+      arOrientHandler = (e) => {
+        if (e.gamma === null || e.beta === null) return;
+        baseGamma ??= e.gamma; baseBeta ??= e.beta;
+        const x = Math.max(-26, Math.min(26, (e.gamma - baseGamma) * 1.1));
+        const y = Math.max(-18, Math.min(18, (e.beta - baseBeta) * 0.8));
+        document.documentElement.style.setProperty("--ar-x", `${x}px`);
+        document.documentElement.style.setProperty("--ar-y", `${y}px`);
+      };
+      window.addEventListener("deviceorientation", arOrientHandler);
+    }
+    buzz([10, 40, 10]); chime();
+    setStatus(`🥽 Camera view — Pie Duo floats over your room (not anchored tracking) — ${arMode(prefs.arMode).name}, ${prefs.arDistance.toFixed(1)} m, screens about ${arScreenWidthM(prefs.arDistance)} m wide. Camera on this device only; tap Stop AR to end.`);
+    renderApp("ar");
+  } catch {
+    stopAr(false);
+    setStatus("Camera permission was not given — AR stayed off, nothing recorded. Pie Duo 3D room still works.");
+    showGesture("🥽 Camera off — permission needed");
+  }
+}
+async function startWebXrAr() {
+  const xr = (navigator as unknown as { xr?: { isSessionSupported?: (m: string) => Promise<boolean>; requestSession?: (m: string, o?: unknown) => Promise<unknown> } }).xr;
+  if (!xr?.isSessionSupported || !xr.requestSession || !startXrAr) {
+    setStatus("WebXR AR is not supported in this browser/headset — use Camera AR here, honest fallback.");
+    showGesture("🥽 WebXR not supported here"); return;
+  }
+  try {
+    if (!(await xr.isSessionSupported("immersive-ar"))) {
+      setStatus("This device does not offer immersive-ar WebXR — use Camera AR here, honest fallback.");
+      showGesture("🥽 WebXR AR not offered here"); return;
+    }
+    const session = await xr.requestSession("immersive-ar", { optionalFeatures: ["local-floor", "dom-overlay"], domOverlay: { root: document.getElementById("device") } });
+    await startXrAr(session);
+    setStatus("🥽 WebXR AR live — translucent Pie Duo 3D in your space. Exit AR in the headset to return.");
+  } catch {
+    setStatus("WebXR AR could not start — nothing changed. Camera AR still works here.");
+    showGesture("🥽 WebXR could not start");
+  }
+}
 function renderApp(id: string) {
   currentApp = id;
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
@@ -232,7 +318,7 @@ function renderApp(id: string) {
     extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
     if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
     if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
-    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements"))));
+    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar"))));
   }
   if (id === "learn") {
     const q = makeQuiz(quizIdx, quizSeed);
@@ -552,7 +638,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 9)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 10)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           prefs = sanitizePrefs(parsed);
           applyAllPrefs();
@@ -582,10 +668,50 @@ function renderApp(id: string) {
     a.textContent = "✉️ Charity enquiry email — no donation taken here";
     extra.append(a);
   }
+
+  if (id === "ar") {
+    const pose = syncArPose();
+    extra.append(mkP(`🥽 ${AR_GLASSES.name} — ${AR_GLASSES.plain}`, "teach"));
+    extra.append(mkP(`Now: ${arMode(prefs.arMode).icon} ${arMode(prefs.arMode).name} · ${prefs.arDistance.toFixed(1)} m away · screens about ${pose.widthM} m wide · size ${Math.round(prefs.arScale * 100)}%${arLive ? " · 📷 Camera AR live on this device" : ""}`));
+    extra.append(appRow(
+      arLive ? mkBtn("⏹ Stop AR — camera off", () => stopAr()) : mkBtn("📷 Camera view — allow camera", () => { void startCameraAr(); }),
+      mkBtn("🥽 Start WebXR AR", () => { void startWebXrAr(); }),
+      mkBtn("🌍 3D room", () => { stopAr(false); applyView("desk"); })));
+    extra.append(mkP("AR mode — how Pie Duo sits in your space:"));
+    extra.append(appRow(...AR_MODES.map((m) => {
+      const b = mkBtn(`${m.icon} ${m.name}`, () => { prefs.arMode = m.id; save(); syncArPose(); buzz(); renderApp("ar"); setStatus(`🥽 ${m.name} — ${m.plain}`); });
+      b.setAttribute("aria-pressed", String(prefs.arMode === m.id)); b.title = m.plain; return b;
+    })));
+    const dist = document.createElement("input"); dist.type = "range"; dist.min = "0.8"; dist.max = "4"; dist.step = "0.1";
+    dist.value = String(prefs.arDistance); dist.setAttribute("aria-label", "AR distance in metres");
+    dist.addEventListener("input", () => { prefs.arDistance = clampArDistance(Number(dist.value)); save(); syncArPose(); });
+    dist.addEventListener("change", () => renderApp("ar"));
+    const distLabel = document.createElement("label"); distLabel.append(`Distance ${prefs.arDistance.toFixed(1)} m`, dist);
+    const scale = document.createElement("input"); scale.type = "range"; scale.min = "0.6"; scale.max = "1.8"; scale.step = "0.05";
+    scale.value = String(prefs.arScale); scale.setAttribute("aria-label", "AR Pie Duo size");
+    scale.addEventListener("input", () => { prefs.arScale = clampArScale(Number(scale.value)); save(); syncArPose(); });
+    scale.addEventListener("change", () => renderApp("ar"));
+    const scaleLabel = document.createElement("label"); scaleLabel.append(`Size ${Math.round(prefs.arScale * 100)}%`, scale);
+    extra.append(distLabel, scaleLabel);
+    extra.append(mkP("👓 AR glasses specs — concept targets, not hardware for sale:"));
+    const specs = document.createElement("div"); specs.className = "ar-specs";
+    AR_SPECS.forEach((sp) => {
+      const card = document.createElement("article"); card.className = "ar-spec";
+      const h = document.createElement("h3"); h.textContent = sp.name;
+      card.append(h, mkP(sp.value, "ar-spec-value"), mkP(sp.plain));
+      specs.append(card);
+    });
+    extra.append(specs);
+    extra.append(mkP("Before camera: it shows your room behind Pie Duo. Nothing is recorded, saved or sent; no microphone. Ask people nearby first. Camera uses battery."));
+    extra.append(mkP("Safety: sit down, clear space, grown-up nearby for children; not tested on children. Sit or stand still, clear space around you, take breaks, stop if dizzy. Camera/mic off by default; no recording or upload; children with a parent. Be a light. Be saved. ✝️"));
+    extra.append(appRow(mkBtn("📖 Study in AR", () => { prefs.arMode = "study"; save(); syncArPose(); openInfo("bible"); }),
+      mkBtn("🎮 Play in AR", () => { prefs.arMode = "anchor"; save(); syncArPose(); openInfo("game"); }),
+      mkBtn("🛒 Storehouse enquiry", () => openInfo("store"))));
+  }
   if (id === "settings") {
     extra.append(appRow(mkBtn("⚙️ Open Settings / Customize", () => setCustomize(true)),
       mkBtn("✋ Gestures guide", () => setCustomize(true, "gesture-guide")),
-      mkBtn("🎮 Controller", () => setStatus(controllerStatus))));
+      mkBtn("🎮 Controller", () => setStatus(controllerStatus)), mkBtn("🥽 AR Glasses", () => openInfo("ar"))));
   }
   if (id === "zen") extra.append(appRow(mkBtn("🌿 Zen Calm on", () => { applyZen(true); applyView("zen"); }),
     mkBtn("Zen off", () => applyZen(false))));
@@ -599,6 +725,7 @@ function renderApp(id: string) {
 let controllerStatus = "No controller connected — connect a gamepad, or use touch and keyboard. D-pad moves, A opens, B back, LB/RB move focus, Start Settings.";
 function openInfo(id: string) {
   const app = appInfo(id);
+  if (arLive && app.id !== "ar") stopAr(false); // camera never follows navigation
   const searchEl = document.getElementById("search") as HTMLInputElement | null;
   if (searchEl && searchEl.value) { searchEl.value = "";
     document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
@@ -1281,7 +1408,7 @@ document.addEventListener("keydown", (e) => {
 
 /* v0.8 shared import/reset apply — one path, no drift. */
 function applyAllPrefs() {
-  stopMusic(); panelPlaying = ""; window.clearInterval(movieTimer);
+  stopAr(false); stopMusic(); panelPlaying = ""; window.clearInterval(movieTimer);
   duelHand = []; duelLast = ""; duelBusy = false; quizAwarded.clear(); communityScore = [0, 0];
   viewScale = 1; deviceScale = 1; applyDeviceScale(); zenPeekRestore = null;
   save(); syncProfile(); syncCartridgeUi(); syncGestureUi();
@@ -1444,6 +1571,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !customizeEl.hidden) setCustomize(false);
 });
 $("btn-customize").addEventListener("click", () => setCustomize(customizeEl.hidden));
+$("btn-ar-customize").addEventListener("click", () => { setCustomize(false); openInfo("ar"); });
+document.getElementById("ar-stop")?.addEventListener("click", () => stopAr());
 $("btn-customize-close").addEventListener("click", () => setCustomize(false));
 
 let lookView: OfficeViewId = "home";
@@ -1752,6 +1881,62 @@ try {
   let dirty = true;
   const add = (m: THREE.Object3D, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); room.add(m); return m; };
   const box = (w: number, h: number, d: number, mat: THREE.Material) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+
+  /* v1.0 AR Pie Duo 3D model: true translucent dual-screen Duo
+   * for WebXR / space view. Screens show a simple Pie OS picture
+   * (canvas texture) — full Pie OS stays live on phone screens. */
+  const arDuo = new THREE.Group(); arDuo.visible = false; scene.add(arDuo);
+  {
+    const shellM = std(shellColor(prefs.shell).hex, 0.18, 0.25, 0.42);
+    const screenTex = (title: string, lines: string[]) => canvasTexture(512, 640, (g) => {
+      const grad = g.createLinearGradient(0, 0, 0, 640);
+      grad.addColorStop(0, "#0b1e5c"); grad.addColorStop(0.6, "#123a8a"); grad.addColorStop(1, "#1d1040");
+      g.fillStyle = grad; g.fillRect(0, 0, 512, 640);
+      g.fillStyle = "#f2c94c"; g.font = "900 92px system-ui,sans-serif"; g.textAlign = "center";
+      g.fillText("✝", 256, 130);
+      g.fillStyle = "#fff"; g.font = "900 44px Georgia,serif"; g.fillText(title, 256, 205);
+      g.font = "800 30px system-ui,sans-serif"; g.fillStyle = "#bae6fd";
+      lines.forEach((line, i) => g.fillText(line, 256, 290 + i * 62));
+      g.fillStyle = "#ffe9a8"; g.font = "900 30px Georgia,serif";
+      g.fillText("Be a light. Be saved.", 256, 580);
+    });
+    const mkScreen = (x: number, title: string, lines: string[]) => {
+      const panel = box(1.05, 1.32, 0.07, shellM); panel.position.set(x, 0, 0); arDuo.add(panel);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 1.2),
+        new THREE.MeshBasicMaterial({ map: screenTex(title, lines), toneMapped: false }));
+      face.position.set(x, 0, 0.045); arDuo.add(face);
+      const trim = box(1.09, 0.05, 0.09, gold); trim.position.set(x, 0.685, 0); arDuo.add(trim);
+      const trimB = box(1.09, 0.05, 0.09, gold); trimB.position.set(x, -0.685, 0); arDuo.add(trimB);
+    };
+    mkScreen(-0.56, "Pie Duo", ["Home · Universe", "Academy · Gallery", "Store · Settings"]);
+    mkScreen(0.56, "Pie OS", ["Bible · Hebrew", "Games · Movies", "Achievements · Charity"]);
+    const hinge3d = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.36, 20), gold);
+    arDuo.add(hinge3d);
+    const deck3d = box(2.3, 0.09, 0.42, std("#141c38", 0.35, 0.6, 0.92));
+    deck3d.position.set(0, -0.78, 0.1); arDuo.add(deck3d);
+    const cart3d = box(0.34, 0.42, 0.05, std("#e8f4ff", 0.15, 0.2, 0.5));
+    cart3d.position.set(0.72, 0.82, 0); arDuo.add(cart3d);
+    const glowRing = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.025, 10, 72),
+      new THREE.MeshBasicMaterial({ color: 0xf2c94c, transparent: true, opacity: 0.75 }));
+    glowRing.rotation.x = Math.PI / 2; glowRing.position.y = -0.92; arDuo.add(glowRing);
+  }
+  syncArDuo3D = () => {
+    const pose = arPose(prefs.arMode, prefs.arDistance, prefs.arScale);
+    arDuo.position.set(pose.x, 1.25 + pose.y, pose.z);
+    arDuo.scale.setScalar(0.62 * pose.scale);
+    dirty = true;
+  };
+  syncArDuo3D();
+  renderer.xr.enabled = true;
+  startXrAr = async (session) => {
+    room.visible = false; arDuo.visible = true; syncArDuo3D?.();
+    const sess = session as { addEventListener?: (t: string, f: () => void) => void };
+    sess.addEventListener?.("end", () => {
+      room.visible = true; arDuo.visible = false; dirty = true;
+      setStatus("WebXR AR ended — Pie Duo home, progress kept. Full Pie OS on your screens.");
+    });
+    await renderer.xr.setSession(session as never);
+  };
 
   // Other walls: north + entry are Cohen's choice (Customize).
   // West side = office, east side = IMAX-type giant cinema.
@@ -2312,7 +2497,7 @@ try {
   motionQuery.addEventListener?.("change", (e) => { reduced = e.matches; dirty = true; });
   let last = performance.now(), lastZenRender = 0, camDist = 11.5;
   const tick = (now: number) => {
-    requestAnimationFrame(tick);
+    if (!renderer.xr.isPresenting) requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (document.hidden) return;
     if (!dragging && velYaw !== 0) {
@@ -2351,6 +2536,10 @@ try {
       slotGlowMat.opacity = 0.72 + Math.sin(now / 500) * 0.2;
       if (now - lastZenRender > 66) { lastZenRender = now; dirty = true; }
     }
+    if (renderer.xr.isPresenting) {
+      if (!reduced) arDuo.rotation.y = Math.sin(now / 2400) * 0.08; // gentle, never spin
+      renderer.render(scene, camera); return;
+    }
     const totalYaw = yaw + baseYaw;
     camera.position.set(Math.sin(totalYaw) * camDist, 0.6 + pitch * 8, Math.cos(totalYaw) * camDist);
     camera.lookAt(0, 0.4, 0);
@@ -2358,6 +2547,7 @@ try {
     dirty = false; renderer.render(scene, camera);
   };
   requestAnimationFrame(tick);
+  renderer.setAnimationLoop((t) => { if (renderer.xr.isPresenting) tick(t); });
   // Glass panels follow theme accent
   let lastAccent = "";
   window.setInterval(() => {
@@ -2384,5 +2574,5 @@ applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v0.9 ✝️ Christmas Eve Nun observance card added to your collection — find it in 🏆 Collection or Library, or search christmas. Wide screens fill your screen, cartridges slide inside. Be a light. Be saved."
+  : "Pie Duo v1.0 🥽 AR Glasses specs + AR Pie Duo 3D — search ar, or tap AR Glasses. Camera only with permission, WebXR where supported. Christmas Eve Nun card in Collection. Be a light. Be saved."
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

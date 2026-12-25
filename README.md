@@ -5,6 +5,33 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.0** — AR glasses specs + AR Pie Duo 3D
+(Cohen 2026-12-24: "Specs" — "Glasses AR" — "Pie Duo 3D" —
+"Both"). AR Glasses app (search ar / glasses / specs, Home and
+Settings shortcuts, Customize button): concept target specs —
+dual micro-OLED 1920×1200 per eye, 52–58° FOV, 90–120 Hz,
+1,000+ nits perceived, 6DoF target with 3DoF fallback, under
+90 g glasses-only (excludes cable/phone), phone/USB-C compute,
+open-ear audio, IPD/prescription fit, privacy off-by-default,
+translucent shell with gold cross. Concept target — not made,
+not sold, not measured, no price, no preorder; targets to
+explore, not simultaneously achieved. AR Pie Duo 3D modes
+Anchor / Follow / Cinema / Study with distance + size kept
+(save version 10, progress untouched). Camera view floats Pie
+Duo over your room (not anchored tracking) only after tap +
+browser permission: rear camera capped 720p, no microphone,
+nothing recorded/saved/uploaded, always-visible Stop, auto-stop
+on tab hide/pagehide/navigation. Tilt parallax small and still
+under Reduced Motion. WebXR immersive-ar tried only where
+browser/headset support it (optional features, session-end
+restore) with a true translucent 3D Pie Duo model — gold hinge,
+cross, simple Pie OS picture on its screens; full Pie OS stays
+live on phone screens. Honest fallback where unsupported
+(incl. iPhone Safari: camera view only). Safety copy: sit down,
+clear space, grown-up nearby for children, not tested on
+children, stop if dizzy. Cohen phone/headset proof pending:
+camera permission + Stop, tilt feel, WebXR on ARCore/headset.
+
 **v0.9** — Christmas Eve Nun observance card in collection
 (Cohen 2026-12-24: "Observance card for collection" — "Add card
 to collection"). The card Cohen received — Merry Christmas Eve,

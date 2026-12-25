@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v0.9 — separate project. Cohen 2026-12-24: observance card for collection, add card to collection. Christmas Eve Nun observance card is in the collection: Nun, ner lamp, Psalm 119:105, Be a light. Be saved. Cross only. Kept on this device in Achievements Collection and Library, searchable as christmas nun observance collection, save version 9, progress untouched. v0.8 — separate project. Cohen 2026-12-24: get agents to assist test play upgrade. Two audit agents test-played v0.7 in code and their findings are applied: book Home/contents bar and aligned spread, Gallery Pie opens Gallery, bay/deck inert under closed/flipped/Customize, Home refills after Space peek, ranked token search, quiz practice cannot farm, gem tap real navigation, import validation and shared reset, music list kept, Customize normalizes pose, cartridge slide token lock, charity paid once in its own pref, notices capped, save version 8, gamepad typing guard, pointercancel never taps, WebGL rests behind Fill screens, lighter glass blur, reduced-motion autoplay off, portrait tap targets bigger. Cohen phone proof pending. v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
+  "Pie Duo Office / Media Space v1.0 — separate project. Cohen 2026-12-24: Specs, Glasses AR, Pie Duo 3D, Both. AR glasses concept target specs and AR Pie Duo 3D built here: dual micro-OLED target 1920x1200 per eye, 52-58 degree field of view target, 90-120Hz target, under 90g target, 6DoF tracking target, phone or USB-C compute — concept targets only, no glasses made sold or priced, no hardware claimed. AR modes Anchor Follow Cinema Study, camera AR only after Cohen taps and allows, camera stops on exit and nothing is recorded or uploaded, WebXR immersive-ar tried only where the browser and headset support it with honest fallback, true 3D translucent Pie Duo model with gold hinge and cross, Pie OS still on both screens. Save version 10, progress untouched. v0.9 — separate project. Cohen 2026-12-24: observance card for collection, add card to collection. Christmas Eve Nun observance card is in the collection: Nun, ner lamp, Psalm 119:105, Be a light. Be saved. Cross only. Kept on this device in Achievements Collection and Library, searchable as christmas nun observance collection, save version 9, progress untouched. v0.8 — separate project. Cohen 2026-12-24: get agents to assist test play upgrade. Two audit agents test-played v0.7 in code and their findings are applied: book Home/contents bar and aligned spread, Gallery Pie opens Gallery, bay/deck inert under closed/flipped/Customize, Home refills after Space peek, ranked token search, quiz practice cannot farm, gem tap real navigation, import validation and shared reset, music list kept, Customize normalizes pose, cartridge slide token lock, charity paid once in its own pref, notices capped, save version 8, gamepad typing guard, pointercancel never taps, WebGL rests behind Fill screens, lighter glass blur, reduced-motion autoplay off, portrait tap targets bigger. Cohen phone proof pending. v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
 export const PREFS_KEY = "pie-duo-office-media-v01";
 
@@ -124,6 +124,8 @@ export interface Prefs {
   bookId: string; bookSpread: number; bookMarks: string[]; bookTurns: number; bookLargeText: boolean; bookPlaces: Record<string, number>;
   /* v0.9 observance cards collection (Cohen: add card to collection). */
   observanceCards: string[];
+  /* v1.0 AR glasses + AR Pie Duo 3D (Cohen: Both). */
+  arMode: ArModeId; arDistance: number; arScale: number;
 }
 export function clampHinge(deg: unknown): number {
   const d = typeof deg === "number" && Number.isFinite(deg) ? deg : 174;
@@ -149,7 +151,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const rescued = o.gestureFix032 !== true || o.gestureFix041 !== true;
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
   return {
-    saveVersion: 9,
+    saveVersion: 10,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -220,6 +222,9 @@ export function sanitizePrefs(raw: unknown): Prefs {
     observanceCards: Array.isArray(o.observanceCards)
       ? sanitizeIds(o.observanceCards, OBSERVANCE_CARDS.map((c) => c.id))
       : OBSERVANCE_CARDS.map((c) => c.id),
+    arMode: arMode(o.arMode).id,
+    arDistance: clampArDistance(o.arDistance),
+    arScale: clampArScale(o.arScale),
   };
 }
 
@@ -570,6 +575,7 @@ export const APPS = [
   { id: "achievements", label: "Achievements", icon: "🏆", plain: "Collection — observance cards, Christmas Eve Nun ner lamp card Psalm 119:105, stamps, trophies and progress" },
   { id: "library", label: "Library", icon: "💎", plain: "Digital cartridges, observance card shelf, added apps and quick resume" },
   { id: "books", label: "3D Books", icon: "📚", plain: "Book cartridge — digital 3D book games learning community gallery, two glass pages side by side" },
+  { id: "ar", label: "AR Glasses", icon: "🥽", plain: "AR glasses specs concept targets and AR Pie Duo 3D — Anchor Follow Cinema Study, camera only with permission, WebXR where supported" },
   { id: "store", label: "Store", icon: "🛒", plain: "Storehouse designs — enquiries only, no fake checkout" },
   { id: "community", label: "Community", icon: "👥", plain: "Pass and play — crew consulted while building, no AI chat here, nothing faked" },
   { id: "sync", label: "Cloud Sync", icon: "☁️", plain: "Save export and import — no account cloud yet, honest" },
@@ -802,7 +808,7 @@ export function pushNotice(notices: string[], text: string): string[] {
 }
 /** Honesty badge per app — shown BEFORE the tap. */
 export function appBadge(id: string): string {
-  if (["game", "learn", "movies", "gallery", "achievements", "library", "books", "cartridges", "zen", "home", "settings", "walls"].includes(id)) return "Play here";
+  if (["game", "learn", "movies", "gallery", "achievements", "library", "books", "ar", "cartridges", "zen", "home", "settings", "walls"].includes(id)) return "Play here";
   if (["music", "sync", "bible", "community"].includes(id)) return "On this device";
   return "Enquiries only";
 }
@@ -964,4 +970,61 @@ export function sanitizeBookPlaces(raw: unknown): Record<string, number> {
   const out: Record<string, number> = {};
   for (const b of BOOKS) if (b.id in o) out[b.id] = clampSpread(o[b.id], b);
   return out;
+}
+
+
+/** v1.0 AR glasses specs + AR Pie Duo 3D (Cohen 2026-12-24:
+ * "Specs" — "Glasses AR" — "Pie Duo 3D" — "Both").
+ * Specs are CONCEPT TARGETS informed by current display-glasses
+ * class (dual micro-OLED, ~50-58° FOV, 90-120Hz, 62-90g):
+ * no glasses are made, sold, priced or claimed here. */
+export const AR_GLASSES = {
+  name: "Pie Duo AR Glasses — concept",
+  plain: "Concept target — not made, not sold, not measured, no price, no preorder. Targets to explore, not simultaneously achieved. AR Pie Duo 3D runs here on your phone; WebXR only where browser and headset support it.",
+  motto: "Be a light. Be saved.",
+} as const;
+export const AR_SPECS = [
+  { id: "display", name: "Display target", value: "Dual micro-OLED · 1920 × 1200 per eye", plain: "Two wide Pie OS screens, one per eye — Bible pages side by side, never stacked." },
+  { id: "fov", name: "Field of view target", value: "52–58° diagonal", plain: "Wide enough for both screens and the room around them; comfort before size." },
+  { id: "refresh", name: "Refresh target", value: "90–120 Hz", plain: "Smooth page turns, duel light and gentle idle; still under Reduced Motion." },
+  { id: "brightness", name: "Brightness target", value: "1,000+ nits perceived · electrochromic dimming", plain: "Readable indoors and shade; dimming protects eyes and battery." },
+  { id: "tracking", name: "Tracking target", value: "6DoF inside-out · 3DoF fallback", plain: "Anchor the Duo to a desk, or Follow gently; no room scan uploaded." },
+  { id: "weight", name: "Weight target", value: "Under 90 g target, glasses only", plain: "Excludes cable and phone/puck. Targets to explore together — not measured, not simultaneously achieved." },
+  { id: "compute", name: "Compute target", value: "Phone / USB-C puck · Pie OS companion", plain: "Pie Duo stays parent; glasses are a window, never a second OS." },
+  { id: "audio", name: "Audio target", value: "Open-ear speakers · 4-mic array", plain: "Hear the room and Ren; microphones off unless Cohen turns them on." },
+  { id: "fit", name: "Fit target", value: "IPD adjustment · prescription inserts · myopia dial option", plain: "Clear for more eyes; no medical claim, optician inserts stay separate." },
+  { id: "privacy", name: "Privacy rule", value: "Camera/mic off by default · on-device only", plain: "No recording, no upload, no open chat for children; parent gate for settings." },
+  { id: "shell", name: "Shell target", value: "Translucent colour-coded · gold cross emblem", plain: "Crystal Clear and Cohen colours; cross/logo only, never an eye button." },
+  { id: "battery", name: "Battery target", value: "2–4 hours glasses · puck extends", plain: "Honest session target, not a promise; USB-C charging in case." },
+] as const;
+export const AR_MODES = [
+  { id: "anchor", name: "Anchor", icon: "⚓", plain: "Pie Duo stays in one place in your room — desk, table, pedestal." },
+  { id: "follow", name: "Follow", icon: "🧭", plain: "Pie Duo follows gently, always in reach, never spinning." },
+  { id: "cinema", name: "Cinema", icon: "🎬", plain: "Wide screens big and calm — movies, gallery, Universe." },
+  { id: "study", name: "Study", icon: "📖", plain: "Bible and Hebrew close and clear — two pages side by side." },
+] as const;
+export type ArModeId = (typeof AR_MODES)[number]["id"];
+export function arMode(id: unknown): (typeof AR_MODES)[number] {
+  return AR_MODES.find((m) => m.id === id) ?? AR_MODES[0];
+}
+export function clampArDistance(v: unknown): number {
+  const n = typeof v === "number" && Number.isFinite(v) ? v : 1.6;
+  return Math.round(Math.max(0.8, Math.min(4, n)) * 10) / 10;
+}
+export function clampArScale(v: unknown): number {
+  const n = typeof v === "number" && Number.isFinite(v) ? v : 1;
+  return Math.round(Math.max(0.6, Math.min(1.8, n)) * 100) / 100;
+}
+/** Virtual screen width (m) from distance + FOV — pure, QA-pinned.
+ * 52° at 1.6m ≈ 1.56m wide: both Pie screens with room to spare. */
+export function arScreenWidthM(distanceM: unknown, fovDeg = 52): number {
+  const d = clampArDistance(distanceM);
+  const f = Math.max(20, Math.min(80, Number.isFinite(fovDeg) ? fovDeg : 52));
+  return Math.round(2 * d * Math.tan((f * Math.PI / 180) / 2) * 100) / 100;
+}
+export function arPose(mode: unknown, distanceM: unknown, scale: unknown) {
+  const m = arMode(mode), d = clampArDistance(distanceM), sc = clampArScale(scale);
+  const base = { anchor: [0, 0, -d], follow: [0, 0.08, -Math.min(d, 1.8)], cinema: [0, 0.12, -Math.max(d, 2.4)], study: [0, -0.05, -Math.min(d, 1.2)] }[m.id];
+  const size = sc * (m.id === "cinema" ? 1.35 : m.id === "study" ? 0.9 : 1);
+  return { mode: m.id, x: base[0], y: base[1], z: base[2], scale: Math.round(size * 100) / 100, widthM: arScreenWidthM(d) };
 }
