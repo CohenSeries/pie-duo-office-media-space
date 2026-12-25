@@ -5,6 +5,27 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.5** — Claude desk lessons + Copilot blocked
+(Cohen 2026-12-24: "Update with co-pilot and Claude").
+Claude's Pie Duo desk prototype was inspected: gold dual
+screens on a pedestal, sunset skyline, left menu, right
+Universe tiles, Psalms Quest + Scholar Academy book props,
+drag-hinge fold / drag-device turn / pinch zoom, Closed /
+Laptop / Flat / Reset to Book 135°. Lessons applied here in
+original code — desk book props on the Duo deck opening real
+apps (3D Books / Academy), Crew bench in Design Studio,
+Reset view to Book 135° front, posture row, plain drag
+instructions, and narrow framing fixed so the scene fills,
+props stay inside, controls keep safe-area room, and no
+striped gap sits below. Claude code was not captured or
+copied. Copilot remains blocked by human verification — no
+Copilot answer or code was received, so Copilot is not
+claimed as integrated; a copyable Copilot prompt packet is
+kept in the Crew bench for when verification passes. Save
+version 15, progress untouched. Cohen phone proof pending:
+deck props fit in portrait Fill, Reset view feel, Crew bench
+readability.
+
 **v1.4** — Complete target build
 (Cohen 2026-12-24: "Target: Complete Pie Duo × Cohen Laban
 Universe 3D build (persistent mode)" + Claude/GPT/Gemini/

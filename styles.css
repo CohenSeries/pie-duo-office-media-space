@@ -702,3 +702,33 @@ body[data-office-style="quiet-glass"]{background:radial-gradient(900px 520px at 
 /* v1.4 complete target: WebGPU preview + scholar sheets */
 .webgpu-preview{width:100%;height:auto;display:block;border-radius:16px;border:2px solid var(--accent);background:#050a1c;margin:8px 0}
 .scholar-sheet svg{max-height:300px}
+
+/* v1.5 Claude desk + Copilot crew: props inside deck, safe
+   controls, scene fills narrow screens, no striped gap. */
+html,body{min-height:100dvh}
+body{background-attachment:fixed}
+#duo-deck{flex:0 0 auto;flex-wrap:wrap;gap:6px;padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));min-height:54px}
+#desk-props{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#desk-props[hidden]{display:none}
+#desk-props button{min-height:44px;font-weight:900;border-radius:12px 12px 12px 4px;background:linear-gradient(160deg,rgba(255,233,168,.92),rgba(242,201,76,.72));color:#3a2a00;border-color:#fff3c4}
+.crew-card{margin:10px 0;padding:14px;border-radius:18px;background:rgba(7,18,44,.94);border:2px solid rgba(255,233,168,.7)}
+.crew-card h3{margin:0 0 6px;color:#ffe9a8}
+@media (max-width:640px) and (orientation:portrait){
+  #device{width:calc(100dvw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));top:50%}
+  #pedestal{display:none}
+  #desk-props button{min-height:44px;padding:.35rem .55rem;font-size:.86rem}
+  #control-dock{gap:5px;max-width:100%}
+  #control-dock button{min-height:44px;padding:.4rem .5rem}
+}
+@media (prefers-reduced-transparency:reduce){.crew-card{background:#0a265c}}
+
+/* v1.5 audit: compact portrait deck, Customize clears it */
+@media (max-width:640px) and (orientation:portrait){
+  #duo-deck{flex-wrap:nowrap;gap:4px;padding-left:6px;padding-right:6px}
+  #desk-props{flex-wrap:nowrap;gap:4px}
+  #desk-props button{padding:.35rem .45rem;font-size:.8rem;white-space:nowrap}
+  #control-dock{flex-wrap:nowrap;gap:4px}
+  #control-dock button{padding:.4rem .42rem;font-size:.86rem;white-space:nowrap}
+  #device[data-layout="fill"] #customize{inset:48px 6px 118px}
+  #customize{inset:8px 8px 118px}
+}

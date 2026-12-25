@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=140">
+<link rel="stylesheet" href="./styles.css?v=150">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -39,7 +39,7 @@
       <h2>Office one side · Cinema other side</h2>
       <div class="media-doors" id="media-doors" role="group" aria-label="Game, Movies, Music and Cartridges doors"></div>
     </div>
-    <label class="search"><span>Type to search — try “universe”, “spaces”, “design”</span>
+    <label class="search"><span>Type to search — try “universe”, “claude”, “copilot”</span>
       <input id="search" type="search" placeholder="Type here…" autocomplete="off" aria-label="Type to search Pie OS places">
     </label>
     <p class="status" id="status" aria-live="polite">Office left, giant cinema right ✝️ Pie OS on both screens — tap a tile or type to search.</p>
@@ -67,7 +67,7 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.4 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.5 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -99,7 +99,7 @@
     <div class="gems" aria-label="Eight letter gems, Alef to Tav — living allies, tap to learn" id="gems"></div>
     <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
     <div class="motto-bar"><span><em>Be a light. Be saved.</em><small>— Cohen Laban</small></span><span class="emblem emblem-book" aria-hidden="true"><span class="emblem-cross">✝</span><span class="emblem-book-icon">📖</span></span></div>
-    <p class="hint" id="gesture-hint">✋ Hold the gold handle and move — Pie Duo turns · pinch anywhere bigger/smaller · twist to turn · drag space to look.</p>
+    <p class="hint" id="gesture-hint">✋ Drag the gold hinge to fold · drag the device to turn · pinch to zoom · screen taps stay Pie OS.</p>
   </section>
 
   <div id="closed" hidden>
@@ -119,6 +119,10 @@
   <button type="button" id="rotate-hint" hidden>↻ Turn phone sideways — widest screens ✕</button>
   <div id="duo-deck">
   <span id="deck-name" aria-hidden="true">✝ Pie Duo</span>
+  <div id="desk-props" role="group" aria-label="Desk book props on the Pie Duo deck">
+    <button type="button" data-desk-prop="psalms-quest" aria-label="Psalms Quest — open Bible study book">📖 Psalms</button>
+    <button type="button" data-desk-prop="scholar-academy" aria-label="Scholar Academy — open Hebrew learning">🎓 Scholar</button>
+  </div>
   <div id="control-dock" role="group" aria-label="Pie Duo controls — open close, drag to rotate, rotate step, flip over">
     <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
@@ -144,6 +148,7 @@
         <button type="button" id="btn-screen-focus" aria-pressed="false">◐ Screen focus</button>
         <button type="button" id="btn-rotate-layout">↻ Rotate layout — Auto layout</button>
         <button type="button" id="btn-office-style">🏛 Office style</button>
+        <button type="button" id="btn-reset-view">⌂ Reset view — Book 135°</button>
       </div>
       <p class="wall-note">Persistent mode: last app, cartridge, hinge, orientation, camera view, layout and Universe progress stay on this device. Fullscreen preference is kept; browsers need one tap to enter.</p>
       <div id="idle-styles" role="group" aria-label="Pie Duo idle style"></div>
@@ -212,6 +217,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=140"></script>
+<script type="module" src="./dist/app.js?v=150"></script>
 </body>
 </html>

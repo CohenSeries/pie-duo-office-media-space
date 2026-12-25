@@ -5,9 +5,9 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, assetQuality, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, assetQuality, crewAssist, deskFrame, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState,
 } from "./logic";
 
@@ -131,7 +131,7 @@ const INFO: Record<string, [string, string]> = {
   gallery: ["🖼️ Gallery", "Journey panels viewer — Earth and stone city, clear cartridges, Zen garden, holy water capsule."],
   walls: ["🧱 Other walls", "Office stays one side, giant cinema stays the other. North and entry walls are yours — pick in Customize."],
   ar: ["🥽 AR Glasses — Pie Duo 3D", "Concept target specs, honest: no glasses made, sold or priced. AR Pie Duo 3D runs here — Anchor, Follow, Cinema, Study. Camera AR only after you tap and allow; nothing recorded or uploaded. WebXR only where browser and headset support it."],
-  design: ["📐 Design Studio — CAD · Graphic · Gaming · Flat-pack Room", "Design the Pie Duo here: CAD blueprint with translucent colour options, graphic poster bench, gaming setups, and a flat-pack room planner. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
+  design: ["📐 Design Studio — CAD · Graphic · Gaming · Room · Crew", "Design the Pie Duo here: CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Claude desk lessons applied, Copilot prompt packet honest. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
   spaces: ["🧩 Muse Spaces — Space Cartridges", "Clear cartridges for your Meta Muse Spaces, placed inside the Pie Duo like every cartridge. Preview and place are kept here on the screens — this page cannot load, embed or sign into a Space, and no Space link is invented. Open the real Space in Muse, then come back to your cartridge."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
 };
@@ -830,7 +830,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 14)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 15)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           prefs = sanitizePrefs(parsed);
           applyAllPrefs();
@@ -903,7 +903,7 @@ function renderApp(id: string) {
 
   if (id === "design") {
     const tab = designTab(prefs.designTab);
-    extra.append(mkP("📐 Design Studio — CAD · graphic · gaming · flat-pack room · asset pipeline. mm concept model, KTX2/GLB hooks, WebGPU preview. Digital concept; nothing made, sold or priced.", "teach"));
+    extra.append(mkP("📐 Design Studio — CAD · graphic · gaming · flat-pack room · crew · asset pipeline. mm concept model, KTX2/GLB hooks, WebGPU preview. Digital concept; nothing made, sold or priced.", "teach"));
     extra.append(appRow(...DESIGN_TABS.map((t) => {
       const b = mkBtn(`${t.icon} ${t.name}`, () => { prefs.designTab = t.id; save(); buzz(); renderApp("design"); setStatus(`${t.icon} ${t.name} — ${t.plain}`); });
       b.setAttribute("aria-pressed", String(tab.id === t.id)); b.title = t.plain; return b;
@@ -1072,6 +1072,41 @@ function renderApp(id: string) {
       extra.append(appRow(mkBtn("🌍 See the 3D room", () => applyView("desk")),
         mkBtn("🧱 Other walls", () => openInfo("walls")),
         mkBtn("🛒 Storehouse enquiry", () => openInfo("store"))));
+    }
+    if (tab.id === "crew") {
+      extra.append(mkP("🫡 Crew bench — Claude desk prototype inspected, lessons applied in original code. Copilot blocked by human verification, no answer received, not integrated. Honest crew state, nothing faked.", "teach"));
+      extra.append(appRow(...CREW_ASSISTS.map((c) => {
+        const b = mkBtn(`${prefs.crewAt === c.id ? "✓ " : ""}${c.name}`, () => { prefs.crewAt = c.id; save(); buzz(); renderApp("design"); setStatus(c.plain); });
+        b.setAttribute("aria-pressed", String(prefs.crewAt === c.id)); return b;
+      })));
+      const crew = crewAssist(prefs.crewAt);
+      const card = document.createElement("article"); card.className = "crew-card";
+      const h = document.createElement("h3"); h.textContent = crew.name;
+      card.append(h, mkP(crew.plain), mkP(`Status: ${crew.status}`)); extra.append(card);
+      extra.append(mkP("Drag the gold hinge to fold · drag the device to turn · pinch to zoom. Screen taps stay Pie OS — strict input separation."));
+      extra.append(appRow(
+        mkBtn("● Closed 0°", () => applyHinge(0)),
+        mkBtn("💻 Laptop 105°", () => applyHinge(105)),
+        mkBtn("📖 Book 135°", () => applyHinge(135)),
+        mkBtn("▭ Flat 180°", () => applyHinge(180)),
+        mkBtn("⌂ Reset view", () => resetView())));
+      extra.append(mkP("Desk book props on the Duo deck — tap one, it opens for real:"));
+      extra.append(appRow(...DESK_PROPS.map((d) => mkBtn(`${d.icon} ${d.name}`, () => openDeskProp(d.id)))));
+      extra.append(appRow(mkBtn(prefs.deskProps ? "✓ Desk props on deck" : "Desk props hidden", () => {
+        prefs.deskProps = !prefs.deskProps; save(); syncDeskProps(); renderApp("design");
+        setStatus(prefs.deskProps ? "Desk book props on the Duo deck — Psalms Quest and Scholar Academy." : "Desk book props hidden — turn them back on here any time.");
+      })));
+      const frame = deskFrame(window.innerWidth, window.innerHeight);
+      extra.append(mkP(`Framing now: ${frame.mode} — scene fills, props inside the deck, controls keep ${frame.controlInsetPx}px safe room, no striped gap below.`));
+      extra.append(mkP("Copilot prompt packet — ready to send when human verification passes:"));
+      const packet = document.createElement("textarea"); packet.readOnly = true; packet.rows = 5;
+      packet.value = COPILOT_PROMPT; packet.setAttribute("aria-label", "Copilot prompt packet");
+      extra.append(packet);
+      extra.append(appRow(mkBtn("📋 Copy Copilot prompt", () => {
+        const done = () => setStatus("Copilot prompt copied — send it when Copilot verification passes. No Copilot answer claimed yet.");
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(COPILOT_PROMPT).then(done).catch(() => { packet.select(); setStatus("Copilot prompt selected — copy it to send when verification passes."); });
+        else { packet.select(); setStatus("Copilot prompt selected — copy it to send when verification passes."); }
+      })));
     }
   }
   if (id === "settings") {
@@ -1301,6 +1336,7 @@ function syncOverlayInert() {
     .forEach((el) => { el.inert = overlay; });
   const bay = document.getElementById("cart-bay"); if (bay) bay.inert = overlay; // v0.8 bay never acts behind overlays
   const deck = document.getElementById("duo-deck"); if (deck) deck.inert = custOpen;
+  const props = document.getElementById("desk-props"); if (props) props.inert = overlay;
   closedEl.inert = flipped || closedEl.hidden;
   backEl.inert = !flipped;
   backEl.setAttribute("aria-hidden", String(!flipped));
@@ -1380,6 +1416,7 @@ function setFlipped(on: boolean, announce = true) {
 const toggleFlip = () => setFlipped(!flipped);
 $("btn-flip").addEventListener("click", toggleFlip);
 $("dock-flip").addEventListener("click", toggleFlip);
+document.querySelectorAll<HTMLButtonElement>("[data-desk-prop]").forEach((b) => b.addEventListener("click", () => { const d = DESK_PROPS.find((x) => x.id === b.dataset.deskProp); if (d) openDeskProp(d.id); }));
 $("btn-flip-back").addEventListener("click", () => setFlipped(false));
 /* ---------- Gestures happen real (v0.3.1) ----------
  * Screens are touch-action:none (CSS) so the browser cannot steal
@@ -1715,7 +1752,7 @@ function syncGestureUi() {
   const g = prefs.gestures, parts: string[] = ["Tap to use"];
   if (g.pinch) parts.push("pinch anywhere bigger/smaller");
   if (g.twist) parts.push("twist to rotate");
-  if (g.hingeSwipe) parts.push("hold gold ✋ handle to turn");
+  if (g.hingeSwipe) parts.push("drag gold hinge to fold", "hold gold ✋ handle to turn");
   if (g.roomFlick) parts.push("flick sideways for the room");
   if (g.tapCart3d) parts.push("tap a 3D cartridge (Look at desk)");
   if (parts.length === 1) parts.push("buttons do every move");
@@ -1796,7 +1833,7 @@ function applyAllPrefs() {
   applyGlass(prefs.glass); applyShell(prefs.shell);
   applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false);
   applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false);
-  applyIdleStyle(prefs.idleStyle, false); applyDisplayOrientation(false); applyScreenFocus(false); applyView(prefs.lookView); setFlipped(false, false);
+  applyIdleStyle(prefs.idleStyle, false); applyDisplayOrientation(false); applyScreenFocus(false); syncDeskProps(); applyView(prefs.lookView); setFlipped(false, false);
 }
 /* Sparkles: fun, never punishment, off under Reduced Motion. */
 function sparkles() {
@@ -2042,6 +2079,33 @@ function applyView(id: OfficeViewId) {
     : "Home view — screens to you, Pie OS live, office left and cinema right.");
   if (id !== "zen") { buzz(); chime(); } // Zen entry stays quiet
 }
+function openDeskProp(id: string) {
+  const d = DESK_PROPS.find((x) => x.id === id); if (!d) return;
+  if (d.id === "psalms-quest") { // named destination: Bible-study book, place kept
+    prefs.bookId = "bible-study-companion";
+    prefs.bookSpread = prefs.bookPlaces[prefs.bookId] ?? 0; save();
+  }
+  openInfo(d.door);
+}
+/* v1.5 Claude desk lesson: Reset view lands Book 135 front. */
+function resetView() {
+  const pose = resetViewPose();
+  setFlipped(false, false);
+  viewScale = 1; applyDeviceScale(); // saved pinch zoom preserved
+  applyRotate(pose.yaw, pose.pitch, false);
+  applyView(pose.view);
+  applyHinge(pose.hingeDeg, false);
+  buzz(); showGesture("⌂ Reset view — Book 135°, screens to you");
+  setStatus("Reset view — Pie Duo Book 135°, front, home view, Pie OS live on both screens.");
+}
+function syncDeskProps() {
+  const el = document.getElementById("desk-props");
+  if (el) el.hidden = !prefs.deskProps;
+  const frame = deskFrame(window.innerWidth, window.innerHeight);
+  device.dataset.frame = frame.mode;
+}
+window.addEventListener("resize", syncDeskProps);
+document.getElementById("btn-reset-view")?.addEventListener("click", () => { setCustomize(false); resetView(); });
 OFFICE_VIEWS.forEach((v) => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = v.label;
   b.dataset.view = v.id; b.title = v.plain; b.setAttribute("aria-pressed", String(v.id === "home"));
@@ -2995,9 +3059,8 @@ try {
   let aspectDist = 1;
   const resize = () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.fov = camera.aspect < 0.8 ? 57 : camera.aspect < 1.1 ? 47 : 38;
-    aspectDist = camera.aspect < 0.8 ? 1.32 : camera.aspect < 1.1 ? 1.14 : 1;
+    const frame = deskFrame(window.innerWidth, window.innerHeight);
+    camera.aspect = frame.aspect; camera.fov = frame.fov; aspectDist = frame.distanceScale;
     camera.updateProjectionMatrix(); dirty = true;
   };
   resize(); window.addEventListener("resize", resize);
@@ -3078,10 +3141,10 @@ applyZen(prefs.zenCalm, false);
 applyRotate(prefs.deviceYaw, prefs.devicePitch, false);
 syncGestureUi(); syncCartridgeUi(); syncProfile(); checkAchievements(); document.body.dataset.officeStyle=prefs.officeStyle; applyDisplayOrientation(false); applyScreenFocus(false); deviceScale=prefs.deviceScale; applyDeviceScale(); renderApp(prefs.lastApp); infoTitle.textContent=(INFO[prefs.lastApp]??INFO.home)[0]; infoBody.textContent=(INFO[prefs.lastApp]??INFO.home)[1];
 if (prefs.cartLoaded) loadCartridge(prefs.cartLoaded, false);
-applyView(prefs.zenCalm && prefs.lookView === "home" ? "zen" : prefs.lookView);
+syncDeskProps(); applyView(prefs.zenCalm && prefs.lookView === "home" ? "zen" : prefs.lookView);
 applyHinge(prefs.hingeDeg, false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.4 🥧 Complete target — Universe native, modular rig, mm concept model, asset hooks, WebGPU preview where supported. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v1.5 🫡 Claude desk lessons applied — desk book props, Reset view Book 135°, narrow framing fixed. Copilot blocked by verification, prompt packet in Design Studio Crew. Be a light. Be saved." + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));
