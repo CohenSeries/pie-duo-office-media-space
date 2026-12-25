@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, IMAX-type giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=150">
+<link rel="stylesheet" href="./styles.css?v=160">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -22,6 +22,7 @@
     <span class="bay-eject" id="bay-eject" aria-hidden="true">⏏</span>
   </button>
   <div id="duo-body">
+  <button type="button" class="edge-fold edge-left" data-edge="left" aria-label="Gold left outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
   <section class="screen screen-left" aria-label="Left screen — menu, clock, office and media">
     <header class="brand">
       <span class="emblem emblem-book" aria-hidden="true"><span class="emblem-cross">✝</span><span class="emblem-book-icon">📖</span></span>
@@ -67,7 +68,7 @@
   <button type="button" id="hinge" aria-label="Gold hinge — drag up to open, down to close, sideways to rotate. Tap opens if shut and never closes by accident. Arrow keys work too." title="Gold hinge — tap or drag"></button>
 
   <section class="screen screen-right" aria-label="Right screen — Pie OS tiles, cinema wall and other walls">
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.5 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v1.6 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -99,9 +100,10 @@
     <div class="gems" aria-label="Eight letter gems, Alef to Tav — living allies, tap to learn" id="gems"></div>
     <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
     <div class="motto-bar"><span><em>Be a light. Be saved.</em><small>— Cohen Laban</small></span><span class="emblem emblem-book" aria-hidden="true"><span class="emblem-cross">✝</span><span class="emblem-book-icon">📖</span></span></div>
-    <p class="hint" id="gesture-hint">✋ Drag the gold hinge to fold · drag the device to turn · pinch to zoom · screen taps stay Pie OS.</p>
+    <p class="hint" id="gesture-hint">✋ Drag the gold hinge or a gold outer edge to fold · drag the device to turn · pinch to zoom · screen taps stay Pie OS.</p>
   </section>
 
+  <button type="button" class="edge-fold edge-right" data-edge="right" aria-label="Gold right outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
   <div id="closed" hidden>
     <span class="emblem big" aria-hidden="true">✝</span>
     <strong>Pie Duo folded</strong><small>Pie OS rests inside.</small>
@@ -160,6 +162,7 @@
         <summary>✝️ Pie Duo Gestures — plain words</summary>
         <div id="gesture-guide-body"></div>
       </details>
+      <p class="wall-note" id="phone-check" aria-live="polite">📱 Phone check — gestures that happen on this device will tick here.</p>
       <div id="gesture-modes"></div>
       <div id="gesture-toggles"></div>
       <p class="wall-note">Taps and typing belong to Pie OS. Buttons only: gesture switches off, every move has a button or slider. Keyboard: O open/close, R rotate, F flip, arrows turn, Escape closes Customize.</p>
@@ -217,6 +220,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=150"></script>
+<script type="module" src="./dist/app.js?v=160"></script>
 </body>
 </html>

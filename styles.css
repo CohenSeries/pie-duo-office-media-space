@@ -732,3 +732,21 @@ body{background-attachment:fixed}
   #device[data-layout="fill"] #customize{inset:48px 6px 118px}
   #customize{inset:8px 8px 118px}
 }
+
+/* v1.6 outer-edge fold rails + phone check */
+.edge-fold{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;top:6%;bottom:6%;width:14px;z-index:6;border:none;padding:0;cursor:ew-resize;touch-action:none;border-radius:8px;background:linear-gradient(180deg,transparent,#f2c94c 18%,#fff3c4 50%,#f2c94c 82%,transparent);box-shadow:0 0 12px rgba(242,201,76,.75);opacity:.9}
+.edge-left{left:1px}.edge-right{right:1px}
+.edge-fold:focus-visible{outline:3px solid var(--accent);outline-offset:1px;opacity:1}
+.edge-fold:active{opacity:1;width:18px}
+#phone-check{font-weight:800;color:#ffe9a8}
+@media (max-width:640px){.edge-fold{width:12px;top:8%;bottom:8%}}
+@media (prefers-reduced-transparency:reduce){.edge-fold{background:#f2c94c;opacity:1}}
+
+/* v1.6 audit: deck buttons shrink inside narrow portrait, never clip */
+@media (max-width:640px) and (orientation:portrait){
+  #duo-deck{max-width:100%}
+  #desk-props{flex:0 1 auto;min-width:0}
+  #desk-props button{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
+  #control-dock{flex:1 1 auto;min-width:0}
+  #control-dock button{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
+}

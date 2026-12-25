@@ -5,6 +5,28 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v1.6** — Crew complete + edge fold + phone check
+(Cohen 2026-12-24: "Gemini Ren GPT Claude", "Do this with
+co-pilot and Claude", "Intellectual persistent mode").
+Copilot finally answered after human verification passed,
+but looked for a market device called Pie Duo — Pie Duo is
+Cohen's own digital device, so nothing from that answer is
+adopted; GPT likewise misread Pie Duo (literal pies) and
+nothing from GPT is used. Crew bench now honestly lists
+Ren (builder), Claude (desk lessons applied, code not
+captured/copied), Gemini (glass consulted, preview blank),
+GPT and Copilot (answered, misread, not adopted), with an
+improved Copilot prompt packet that says Pie Duo is not a
+product to look up. Outer-edge fold is now real: drag
+either gold outer edge inward to fold, outward to open;
+tap only teaches, vertical scroll can never close it.
+Phone check records which gestures actually happened on
+this device — hinge drag, edge fold, drag turn, pinch,
+twist, flip — counts only, on-device, shown in Customize
+and the Crew bench, so Cohen's phone proof is seen, not
+guessed. Save version 16, progress untouched. Cohen phone
+proof pending: edge fold feel, phone check ticks.
+
 **v1.5** — Claude desk lessons + Copilot blocked
 (Cohen 2026-12-24: "Update with co-pilot and Claude").
 Claude's Pie Duo desk prototype was inspected: gold dual
