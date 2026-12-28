@@ -14,6 +14,19 @@ const read = (f: string) => f === "dist/app.js"
   ? readdirSync("dist").filter((x) => x.endsWith(".js")).map((x) => readFileSync(`dist/${x}`, "utf8")).join("\n")
   : readFileSync(f, "utf8");
 
+const bibleSource = read("src/bible-cartridge.ts");
+ok(bibleSource.includes('id: "genesis-1-1"') && bibleSource.includes('id: "john-1-1"')
+  && bibleSource.includes("בְּרֵאשִׁית") && bibleSource.includes("Ἐν ἀρχῇ")
+  && bibleSource.includes("King James Version") && bibleSource.includes("word-level alignment")
+  && bibleSource.includes("aria-label") && bibleSource.includes("localStorage"),
+  "Bible cartridge source integrity: Hebrew + Greek samples, KJV, accessible controls, local progress");
+ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"')
+  && main.includes('id = "bible-cartridge-reader"') && main.includes("renderBibleCartridge(reader)")
+  && css.includes(".bible-spread") && css.includes(".bible-page")
+  && css.includes("@media(prefers-reduced-motion:reduce)"),
+  "Bible cartridge wired into Pie OS Bible app with translucent responsive pages and reduced-motion support");
+
+
 // Glass themes: Gemini four + Crystal Gold default.
 ok(GLASS_THEMES.length === 5 && GLASS_THEMES[0].id === "crystal-gold"
   && GLASS_THEMES.map((t) => t.name).join("|") ===
