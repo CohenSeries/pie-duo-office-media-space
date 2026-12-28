@@ -1,6 +1,6 @@
 # Pie Duo — Crystal Architecture / Office & Cinema Environment
 
-Standalone browser-based Pie Duo digital platform prototype.
+Supporting Pie Duo Office/Cinema workbench — a visual and interaction prototype. The canonical interactive 3D Device Lab and Shalom Town experiences are maintained in `CohenSeries/shalom-town-3d`.
 
 **v2.1 — Crystal Architecture design system**
 
@@ -458,8 +458,7 @@ cartridges integrated all around. Office one side, IMAX-type
 giant Pie Cinema Wall the other (original, not IMAX), other-wall
 options and 3D Zen Calm kept.
 
-This is a **standalone project**. It does not change Pie Duo v4.8 live
-at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
+This repository is the supporting **Office/Cinema workbench**, not a second canonical Pie Duo build. The canonical interactive 3D Device Lab and Shalom Town experience live in the [Pie Duo Device Lab](https://cohenseries.github.io/shalom-town-3d/duo-lab/). Keep device geometry, display modes, and cartridge behavior authoritative in `CohenSeries/shalom-town-3d`; port reviewed Office/Cinema and Pie OS improvements into that project through its integration pull requests. This workbench has a separate GitHub Pages workflow, but its browser route and real-device behavior are not independently verified by this README.
 
 ## Merge, honest
 
