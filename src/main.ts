@@ -4,6 +4,7 @@
 // index.html, 3D room in try/catch — if WebGL fails, Pie OS on the
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
+import { renderBibleCartridge } from "./bible-cartridge";
 import {
   ACHIEVEMENTS, APPS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
@@ -590,22 +591,11 @@ function renderApp(id: string) {
     extra.append(handRow, result);
   }
   if (id === "bible") {
-    const v = VERSES[clampIndex(prefs.bibleAt, VERSES.length)];
-    const marked = prefs.bibleMarks.includes(prefs.bibleAt);
-    extra.append(mkP(`📖 ${v.ref} — ${v.theme}. Open your Bible and study it there; full interlinear reader in Pie Duo.`, "teach"));
-    extra.append(appRow(
-      mkBtn("◀ Prev", () => { prefs.bibleAt = clampIndex(prefs.bibleAt - 1, VERSES.length); save(); renderApp("bible"); }),
-      mkBtn(marked ? "🔖 Bookmarked" : "🔖 Bookmark", () => {
-        prefs.bibleMarks = marked ? prefs.bibleMarks.filter((x) => x !== prefs.bibleAt) : [...prefs.bibleMarks, prefs.bibleAt];
-        save(); checkAchievements(); renderApp("bible");
-      }),
-      mkBtn("Next ▶", () => { prefs.bibleAt = clampIndex(prefs.bibleAt + 1, VERSES.length); save(); renderApp("bible"); })));
-    const note = document.createElement("textarea");
-    note.value = prefs.bibleNote; note.maxLength = 500; note.placeholder = "Study journal — what did you learn? (on this device)";
-    note.setAttribute("aria-label", "Bible study journal on this device");
-    note.addEventListener("input", () => { prefs.bibleNote = note.value.slice(0, 500); save(); setStatus("Study journal saved on this device."); });
-    extra.append(note);
-    if (prefs.bibleMarks.length) extra.append(mkP("Bookmarks: " + prefs.bibleMarks.map((i) => VERSES[i].ref).join(" · ")));
+    const reader = document.createElement("div");
+    reader.id = "bible-cartridge-reader";
+    reader.setAttribute("aria-label", "Cohen Series translucent Bible cartridge reader");
+    extra.append(reader);
+    renderBibleCartridge(reader);
   }
   if (id === "movies" || id === "gallery") {
     const panels = id === "movies" ? MOVIE_PANELS : GALLERY_PANELS;
