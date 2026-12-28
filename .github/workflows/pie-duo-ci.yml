@@ -1,0 +1,33 @@
+name: Pie Duo build and QA
+
+on:
+  push:
+    branches:
+      - main
+      - feat/pie-duo-multitasking-workspace
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build, typecheck, and regression QA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install
+      - name: Build browser bundle
+        run: bun run build
+      - name: TypeScript strict typecheck
+        run: bun run typecheck
+      - name: Run regression and cartridge QA
+        run: bun run qa
