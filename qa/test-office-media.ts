@@ -203,7 +203,7 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=190") && html.includes("dist/app.js?v=190") && html.includes("v2.0 separate project"), "cache-busted v1.2 assets");
+ok(html.includes("styles.css?v=200") && html.includes("dist/app.js?v=200") && html.includes("v2.0 separate project"), "cache-busted v1.2 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
@@ -701,7 +701,7 @@ ok(main.includes("drawWebGpuPreview") && main.includes("requestAdapter") && main
 ok(PROJECT_NOTE.includes("v1.4") && PROJECT_NOTE.includes("Save version 14")
   && PROJECT_NOTE.includes("not claimed as captured") && PROJECT_NOTE.includes("targets not present")
   && read("dist/app.js").includes("deviceRig") && read("dist/app.js").includes("WebGPU")
-  && html.includes("v2.0 separate project") && html.includes("?v=190"),
+  && html.includes("v2.0 separate project") && html.includes("?v=200"),
   "v1.4 honesty note + bundle + label + cache bust");
 
 /* v1.5 Claude desk + Copilot crew */
@@ -741,7 +741,7 @@ ok(main.includes("Crew bench") && main.includes("resetView") && main.includes("C
 ok(PROJECT_NOTE.includes("v1.6") && PROJECT_NOTE.includes("Save version 15")
   && PROJECT_NOTE.includes("Copilot") && PROJECT_NOTE.includes("not claimed as integrated")
   && read("dist/app.js").includes("Psalms Quest") && read("dist/app.js").includes("Copilot prompt")
-  && html.includes("v2.0 separate project") && html.includes("?v=190"),
+  && html.includes("v2.0 separate project") && html.includes("?v=200"),
   "v1.5 honesty note + bundle + label + cache bust");
 
 /* v1.6 crew complete + edge fold + phone check */
@@ -773,7 +773,7 @@ ok(main.includes("edge-fold") && main.includes("edgeFoldDeg") && main.includes("
 ok(PROJECT_NOTE.includes("v1.6") && PROJECT_NOTE.includes("Save version 16")
   && PROJECT_NOTE.includes("nothing from either is adopted") && !main.includes("Copilot blocked")
   && read("dist/app.js").includes("Phone check") && read("dist/app.js").includes("outer edge")
-  && html.includes("v2.0 separate project") && html.includes("?v=190"),
+  && html.includes("v2.0 separate project") && html.includes("?v=200"),
   "v1.6 honesty note + bundle + label + cache bust");
 
 ok(main.includes("preCustomizeYaw") && main.includes("pinchStartScale") && main.includes("twistStartYaw")
@@ -814,7 +814,7 @@ ok(html.includes('id="holo-glitter"') && html.includes('id="opt-glitter"') && cs
 ok(PROJECT_NOTE.includes("v1.7") && PROJECT_NOTE.includes("Holographic glitter")
   && PROJECT_NOTE.includes("code still not captured") && PROJECT_NOTE.includes("Save version 17")
   && read("dist/app.js").includes("Holographic glitter") && html.includes("v2.0 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && html.includes("?v=200") && !html.includes("IMAX-type"),
   "v1.7 honesty note + bundle + label + cache bust, cinema not IMAX-type");
 
 
@@ -847,7 +847,7 @@ ok(PROJECT_NOTE.includes("v1.8") && PROJECT_NOTE.includes("supplied Claude code 
   && PROJECT_NOTE.includes("CylinderGeometry") && PROJECT_NOTE.includes("Save version 18")
   && PROJECT_NOTE.includes("code still not captured")
   && read("dist/app.js").includes("Ren first Pie Duo") && html.includes("v2.0 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && html.includes("?v=200") && !html.includes("IMAX-type"),
   "v1.8 honesty note + bundle + label + cache bust, supplied not artifact download");
 
 
@@ -933,7 +933,7 @@ ok(PROJECT_NOTE.includes("v1.9") && PROJECT_NOTE.includes("exact Pie Duo desk pr
   && PROJECT_NOTE.includes("never opaque navy") && PROJECT_NOTE.includes("Save version 20")
   && PROJECT_NOTE.includes("phone verdict unverified")
   && read("dist/app.js").includes("Better cohesive") && html.includes("v2.0 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && html.includes("?v=200") && !html.includes("IMAX-type"),
   "v1.9 honesty note + bundle + label + cache bust");
 
 ok(inputAction("handheldPad")==="none" && main.includes('closest("#handheld-pad") ? "handheldPad"')
