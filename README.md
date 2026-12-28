@@ -558,3 +558,12 @@ Cohen phone proof pending — not claimed verified.
 - Each inserted cartridge has its own eject control; ejection preserves the collection and progress.
 - Legacy v1.9 single-cartridge saves migrate into the new inserted-cartridge list.
 - The current prototype limits simultaneous insertion to four; this is a software prototype limit, not a physical hardware specification.
+
+
+## v2.1.1 orientation consistency fix
+
+The display-orientation control now changes the screen geometry, not only the outer device frame:
+- **Portrait:** the two live Pie OS panels stack vertically with the hinge as a horizontal divider.
+- **Landscape:** the two panels remain side by side with the hinge as a vertical divider.
+- **Auto:** follows the browser viewport orientation and reflows when the viewport changes.
+- The orientation status text describes the selected layout accurately. The app remains a browser prototype; real-device touch, rotation, and performance still require device testing.
