@@ -60,7 +60,7 @@ const PASSAGES: Passage[] = [
 const fresh = (): ReaderState => ({ index: 0, bookmarks: [], notes: {}, fontScale: 1 });
 function load(): ReaderState {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<ReaderState> | null;
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? "null") as (Partial<ReaderState> & { note?: unknown }) | null;
     if (!raw) return fresh();
     return {
       index: Number.isInteger(raw.index) ? Math.max(0, Math.min(PASSAGES.length - 1, raw.index as number)) : 0,
