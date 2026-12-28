@@ -60,6 +60,7 @@ export function renderBibleCartridge(root: HTMLElement): void {
   const paint = () => {
     const p = PASSAGES[state.index];
     const selectedBook = BIBLE_BOOKS.find(book => book.id === state.selectedBookId) ?? BIBLE_BOOKS[0];
+    const hasSelectedSample = p.book === selectedBook.name;
     root.replaceChildren();
     root.classList.add("bible-cartridge");
     const top = el("header", "bible-top");
@@ -71,7 +72,7 @@ export function renderBibleCartridge(root: HTMLElement): void {
 
     const toolbar = el("div", "bible-toolbar");
     const selector = el("select", "bible-passage-select") as HTMLSelectElement;
-    selector.setAttribute("aria-label", "Choose sample Bible passage");
+    selector.setAttribute("aria-label", "Choose verified sample Bible passage");
     PASSAGES.forEach((passage, i) => {
       const option = el("option", "", passage.book + " " + passage.chapter + ":" + passage.verse) as HTMLOptionElement;
       option.value = String(i); selector.append(option);
@@ -110,16 +111,16 @@ export function renderBibleCartridge(root: HTMLElement): void {
     spread.setAttribute("aria-label", "Translucent two-page Bible reader");
     const sourcePage = el("article", "bible-page bible-source-page");
     sourcePage.style.setProperty("--book-tint", selectedBook.color);
-    sourcePage.append(el("div", "bible-page-kicker", p.book.toUpperCase() + " · " + p.sourceLabel.toUpperCase()));
-    sourcePage.append(el("h3", "bible-reference", p.book + " " + p.chapter + ":" + p.verse));
-    sourcePage.append(el("div", "bible-original", p.sourceText));
-    sourcePage.append(el("div", "bible-transliteration", p.transliteration));
-    sourcePage.append(el("p", "bible-page-note", p.note));
+    sourcePage.append(el("div", "bible-page-kicker", selectedBook.name.toUpperCase() + " · " + (hasSelectedSample ? p.sourceLabel.toUpperCase() : selectedBook.testament.toUpperCase())));
+    sourcePage.append(el("h3", "bible-reference", hasSelectedSample ? p.book + " " + p.chapter + ":" + p.verse : selectedBook.name + " · " + selectedBook.chapters + " chapters"));
+    sourcePage.append(el("div", "bible-original", hasSelectedSample ? p.sourceText : "Verified original-language text pack not yet installed."));
+    sourcePage.append(el("div", "bible-transliteration", hasSelectedSample ? p.transliteration : "Transliteration will appear here when the source text is verified."));
+    sourcePage.append(el("p", "bible-page-note", hasSelectedSample ? p.note : "This book is included in the complete 66-book catalog. Its verse-level source text is still being prepared."));
     const englishPage = el("article", "bible-page bible-english-page");
     englishPage.style.setProperty("--book-tint", selectedBook.color);
     englishPage.append(el("div", "bible-page-kicker", "KING JAMES VERSION · ENGLISH"));
-    englishPage.append(el("h3", "bible-reference", p.book + " " + p.chapter + ":" + p.verse));
-    const verse = el("p", "bible-kjv", p.kjv);
+    englishPage.append(el("h3", "bible-reference", hasSelectedSample ? p.book + " " + p.chapter + ":" + p.verse : selectedBook.name));
+    const verse = el("p", "bible-kjv", hasSelectedSample ? p.kjv : "The verified KJV text pack for this book is not yet installed.");
     verse.style.fontSize = (1.16 * state.fontScale) + "rem";
     englishPage.append(verse, el("div", "bible-page-foot", "Cohen Series · Be a light. Be saved."));
     spread.append(sourcePage, el("div", "bible-page-spine", ""), englishPage);
@@ -142,9 +143,9 @@ export function renderBibleCartridge(root: HTMLElement): void {
     const tools = el("section", "bible-study-tools");
     tools.append(el("h3", "", "Study desk"));
     const language = el("div", "bible-language-state");
-    language.append(el("span", "bible-language-chip", p.sourceLanguage + " source"),
+    language.append(el("span", "bible-language-chip", hasSelectedSample ? p.sourceLanguage + " source" : "Original-language layer pending"),
       el("span", "bible-language-chip", "KJV English"),
-      el("span", "bible-language-chip bible-language-pending", p.sourceLanguage === "Hebrew" ? "Greek NT layer · select John 1:1" : "Hebrew OT layer · select Genesis 1:1"));
+      el("span", "bible-language-chip bible-language-pending", hasSelectedSample ? (p.sourceLanguage === "Hebrew" ? "Greek NT layer · select John 1:1" : "Hebrew OT layer · select Genesis 1:1") : "Verified source-language pack pending"));
     tools.append(language);
     tools.append(el("p", "bible-integrity-note", "The catalog includes all 66 books (39 Old Testament, 27 New Testament). The two current sample passages are parallel source-language/KJV readings, not word-by-word interlinear alignment. Complete verse text, verified lexicon, Strong’s concordance, and audio packs remain to be integrated."));
     const noteLabel = el("label", "bible-note-label", "Personal study notes");
