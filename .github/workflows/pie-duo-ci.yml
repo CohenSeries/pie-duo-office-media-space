@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - feat/pie-duo-multitasking-workspace
+      - "feat/**"
   pull_request:
     branches:
       - main
