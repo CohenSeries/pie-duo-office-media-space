@@ -3474,10 +3474,29 @@ try {
     const rowI = spaceRow ? SPACE_CARTRIDGES.indexOf(cart) : i;
     const x = spaceRow ? -1.4 + rowI * 0.56 : -2.8 + i * 0.56; // Book Pie first; Space cartridges back row
     const grp = new THREE.Group(); grp.position.set(x, spaceRow ? -2.68 : -3.52, spaceRow ? 4.12 : 4.6); grp.rotation.y = 0.04; shelfGroup.add(grp);
-    const body = box(0.42, 0.78, 0.09, shellMatRef!); body.userData.cartId = cart.id; grp.add(body);
+    // Each cartridge is its own tinted translucent glass object; its
+    // identity colour is independent from the selected Pie Duo shell.
+    const cartridgeGlass = new THREE.MeshPhysicalMaterial({
+      color: cart.color, roughness: 0.12, metalness: 0.12, transparent: true,
+      opacity: 0.52, clearcoat: 0.95, clearcoatRoughness: 0.08,
+      side: THREE.DoubleSide, depthWrite: false
+    });
+    const body = box(0.42, 0.78, 0.09, cartridgeGlass); body.userData.cartId = cart.id; grp.add(body);
+    const innerCore = box(0.19, 0.54, 0.035, std("#102c45", 0.22, 0.42, 0.72));
+    innerCore.position.z = 0.012; grp.add(innerCore);
+    const railMat = std("#d4af37", 0.2, 0.82);
+    for (const side of [-1, 1]) {
+      const rail = box(0.018, 0.72, 0.018, railMat);
+      rail.position.set(side * 0.19, 0, 0.061); grp.add(rail);
+    }
     const faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.72),
-      new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false }));
-    faceMesh.position.z = 0.055; faceMesh.userData.cartId = cart.id; grp.add(faceMesh);
+      new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false, depthWrite: false }));
+    faceMesh.position.z = 0.067; faceMesh.userData.cartId = cart.id; grp.add(faceMesh);
+    // Gold contact pads make the cartridge read as an insertable module.
+    for (let pin = 0; pin < 4; pin++) {
+      const contact = box(0.045, 0.018, 0.012, railMat);
+      contact.position.set(-0.105 + pin * 0.07, -0.385, 0.055); grp.add(contact);
+    }
     // Phone-size invisible hit proxy: a clear cartridge is a small
     // target; fingers need the whole shelf slot to count as a tap.
     const hitProxy = box(0.48, 0.9, 0.34,
@@ -3534,12 +3553,27 @@ try {
   CARTRIDGES.slice(0, 4).forEach((cart, i) => {
     const cartridgeModel = new THREE.Group(); cartridgeModel.position.set(-1.08 + i * 0.72, 0.19, 0); heroCartDock.add(cartridgeModel);
     const glass = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.82, 0.12),
-      new THREE.MeshStandardMaterial({ color: cart.color, roughness: 0.12, metalness: 0.16, transparent: true, opacity: 0.68 }));
+      new THREE.MeshPhysicalMaterial({
+        color: cart.color, roughness: 0.1, metalness: 0.12, transparent: true,
+        opacity: 0.48, clearcoat: 1, clearcoatRoughness: 0.06,
+        side: THREE.DoubleSide, depthWrite: false
+      }));
     cartridgeModel.add(glass);
+    // Visible internal spine and gold side rails give each clear shell depth.
+    const core = box(0.2, 0.57, 0.035, std("#102c45", 0.2, 0.45, 0.68));
+    core.position.z = 0.012; cartridgeModel.add(core);
+    for (const side of [-1, 1]) {
+      const rail = box(0.018, 0.75, 0.018, heroEdge);
+      rail.position.set(side * 0.218, 0, 0.066); cartridgeModel.add(rail);
+    }
     const inlay = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.73),
-      new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false }));
-    inlay.position.z = 0.066; cartridgeModel.add(inlay);
+      new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false, depthWrite: false }));
+    inlay.position.z = 0.069; cartridgeModel.add(inlay);
     const cap = box(0.44, 0.045, 0.13, heroEdge); cap.position.y = 0.4; cartridgeModel.add(cap);
+    for (let pin = 0; pin < 4; pin++) {
+      const contact = box(0.05, 0.018, 0.012, heroEdge);
+      contact.position.set(-0.12 + pin * 0.08, -0.405, 0.062); cartridgeModel.add(contact);
+    }
   });
   const heroHalo = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.025, 8, 96),
     new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.58 }));
