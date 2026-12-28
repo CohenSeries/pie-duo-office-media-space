@@ -973,3 +973,11 @@ ok(logic.includes('Stack both screens vertically') && main.includes('displayOrie
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
 
+
+
+// Cohen Series Bible cartridge reader — honest scope + word-level study alignment.
+const bibleReader = read("src/bible-cartridge.ts");
+ok(bibleReader.includes("renderBibleCartridge") && bibleReader.includes("Word-by-word study"), "Bible cartridge reader module exists and renders");
+ok(bibleReader.includes("בְּרֵאשִׁית") && bibleReader.includes("Ἐν") && bibleReader.includes("transliteration") && bibleReader.includes("gloss"), "Hebrew and Greek source tokens include transliteration and gloss");
+ok(bibleReader.includes("KJV: ") && bibleReader.includes("direct-object marker") && bibleReader.includes("not a claim that source and English grammar match one-to-one"), "interlinear display labels KJV phrase and explains alignment limits");
+ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"') && main.includes("renderBibleCartridge(extra)"), "Bible cartridge reader is wired into Pie OS Bible app");
