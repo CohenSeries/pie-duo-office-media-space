@@ -1,6 +1,7 @@
 // QA — Pie Duo Office / Media Space separate project.
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { BIBLE_BOOKS, OLD_TESTAMENT_BOOKS, NEW_TESTAMENT_BOOKS } from "../src/bible-books";
+import { alignmentCoverage, classifyAlignment, validateInterlinearPassage, type InterlinearPassage } from "../src/bible-interlinear";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, FUN, GALLERY_PANELS, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, OBSERVANCE_CARDS, STORE_ITEMS, VERSES, observanceCard,
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
@@ -999,6 +1000,45 @@ ok(logic.includes('Stack both screens vertically') && main.includes('displayOrie
   && css.includes('body[data-display-orientation="landscape"] #duo-body')
   && css.includes('body[data-display-orientation="auto"] #duo-body'),
   "v2.1.1 orientation controls reflow both live displays; Auto follows viewport and status matches layout");
+// Bible interlinear engine contract — synthetic fixtures test structure, not scripture correctness.
+ok(classifyAlignment(1, 1) === "one-to-one"
+  && classifyAlignment(1, 2) === "one-to-many"
+  && classifyAlignment(2, 1) === "many-to-one"
+  && classifyAlignment(1, 0) === "source-only"
+  && classifyAlignment(0, 1) === "target-only"
+  && classifyAlignment(0, 0) === null,
+  "interlinear engine classifies all five alignment relationship shapes");
+
+const interlinearFixture: InterlinearPassage = {
+  id: "qa-synthetic-alignment",
+  sourceLanguage: "Hebrew",
+  targetLanguage: "English",
+  sourceTokens: ["s1", "s2", "s3", "s4", "s5"].map(id => ({ id, surface: id, language: "Hebrew" })),
+  targetTokens: ["t1", "t2", "t3", "t4", "t5"].map(id => ({ id, surface: id, language: "English" })),
+  links: [
+    { id: "l1", sourceTokenIds: ["s1"], targetTokenIds: ["t1"], relation: "one-to-one", status: "verified" },
+    { id: "l2", sourceTokenIds: ["s2"], targetTokenIds: ["t2", "t3"], relation: "one-to-many", status: "review" },
+    { id: "l3", sourceTokenIds: ["s3", "s4"], targetTokenIds: ["t4"], relation: "many-to-one", status: "unverified" },
+    { id: "l4", sourceTokenIds: ["s5"], targetTokenIds: [], relation: "source-only", status: "review" },
+    { id: "l5", sourceTokenIds: [], targetTokenIds: ["t5"], relation: "target-only", status: "review" },
+  ],
+};
+const interlinearCoverage = alignmentCoverage(interlinearFixture);
+ok(validateInterlinearPassage(interlinearFixture).length === 0
+  && interlinearCoverage.complete && interlinearCoverage.source === 1
+  && interlinearCoverage.target === 1 && interlinearCoverage.links === 5
+  && interlinearCoverage.verifiedLinks === 1,
+  "interlinear validator accepts complete many-to-many fixture and reports verification status separately");
+
+const invalidInterlinear: InterlinearPassage = {
+  ...interlinearFixture,
+  links: [{ id: "bad", sourceTokenIds: ["missing"], targetTokenIds: ["t1", "t2"], relation: "one-to-one", status: "unverified" }],
+};
+const invalidCodes = validateInterlinearPassage(invalidInterlinear).map(issue => issue.code);
+ok(invalidCodes.includes("UNKNOWN_SOURCE_TOKEN") && invalidCodes.includes("RELATION_MISMATCH")
+  && invalidCodes.includes("UNMAPPED_SOURCE_TOKEN") && invalidCodes.includes("UNMAPPED_TARGET_TOKEN"),
+  "interlinear validator detects unknown references, false relation labels, and uncovered tokens");
+
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
 
