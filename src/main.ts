@@ -893,7 +893,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 19)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 20)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -2168,8 +2168,8 @@ function syncCartridgeUi() {
   slot.classList.toggle("loaded", Boolean(loaded));
   if (loaded) slot.style.setProperty("--cart", loaded.color); else slot.style.removeProperty("--cart");
   slot.innerHTML = loaded
-    ? `<span class="slot-cart" lang="he">${loaded.letter}</span><span><strong>${loaded.icon} ${loaded.name} — inside Pie Duo</strong><small>${loaded.integration}</small></span>`
-    : `<span class="slot-cart">💎</span><span><strong>Cartridge bay empty</strong><small>Tap a clear cartridge below — it slides inside the Pie Duo, nothing lost.</small></span>`;
+    ? `<span class="slot-cart" lang="he">${loaded.letter}</span><span><strong>${loaded.icon} ${loaded.name} — active inside Pie Duo</strong><small>${prefs.cartInserted.length}/4 cartridges inserted · ${loaded.integration}</small></span>`
+    : `<span class="slot-cart">💎</span><span><strong>No active cartridge</strong><small>${prefs.cartInserted.length}/4 inserted · choose one below or eject it independently.</small></span>`;
   document.querySelectorAll<HTMLButtonElement>("#cart-shelf button")
     .forEach((b) => { const inserted = prefs.cartInserted.includes(b.dataset.cart ?? ""); b.setAttribute("aria-pressed", String(inserted)); b.classList.toggle("inserted", inserted); });
   const rack = document.getElementById("cart-inserted");
