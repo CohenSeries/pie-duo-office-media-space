@@ -592,7 +592,7 @@ function renderApp(id: string) {
   }
   if (id === "bible") {
     renderBibleCartridge(extra);
-    setStatus("Cohen Series Bible Cartridge — verified sample passages; Hebrew/Greek word study and KJV reading.");
+    setStatus("Cohen Series Bible Cartridge — two preliminary sample passages; Hebrew/Greek word study and KJV reading. Scholarly verification pending.");
   }
   if (id === "movies" || id === "gallery") {
     const panels = id === "movies" ? MOVIE_PANELS : GALLERY_PANELS;
