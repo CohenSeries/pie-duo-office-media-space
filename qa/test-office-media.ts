@@ -978,6 +978,7 @@ ok(bibleReader.includes("KJV phrase (context): ") && bibleReader.includes("not n
 ok(bibleReader.includes("require scholarly review before publication") && bibleReader.includes("not a certified interlinear edition"), "reader discloses language-review status");
 ok(bibleReader.includes("בְּרֵאשִׁית") && bibleReader.includes("Ἐν") && bibleReader.includes("transliteration") && bibleReader.includes("gloss"), "Hebrew and Greek sample tokens include transliteration and gloss fields");
 ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"') && main.includes("renderBibleCartridge(extra)"), "Bible cartridge reader is wired into Pie OS Bible app");
+ok(!main.includes("verified sample passages") && main.includes("Scholarly verification pending"), "Pie OS does not overstate scholarly verification of Bible samples");
 
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
