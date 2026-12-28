@@ -1,5 +1,6 @@
 // QA — Pie Duo Office / Media Space separate project.
 import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { BIBLE_BOOKS, OLD_TESTAMENT_BOOKS, NEW_TESTAMENT_BOOKS } from "../src/bible-books";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, FUN, GALLERY_PANELS, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, OBSERVANCE_CARDS, STORE_ITEMS, VERSES, observanceCard,
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
@@ -13,6 +14,22 @@ let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " :
 const read = (f: string) => f === "dist/app.js"
   ? readdirSync("dist").filter((x) => x.endsWith(".js")).map((x) => readFileSync(`dist/${x}`, "utf8")).join("\n")
   : readFileSync(f, "utf8");
+
+// Cohen Series Bible cartridge — complete 66-book catalog.
+const bibleCatalogSource = read("src/bible-books.ts");
+const bibleReaderSource = read("src/bible-cartridge.ts");
+ok(BIBLE_BOOKS.length === 66 && OLD_TESTAMENT_BOOKS.length === 39 && NEW_TESTAMENT_BOOKS.length === 27,
+  "Bible catalog contains the complete 66-book Protestant canon: 39 OT + 27 NT");
+ok(BIBLE_BOOKS[0].name === "Genesis" && BIBLE_BOOKS[38].name === "Malachi"
+  && BIBLE_BOOKS[39].name === "Matthew" && BIBLE_BOOKS[65].name === "Revelation"
+  && BIBLE_BOOKS.every(book => book.chapters > 0 && /^hsl\\(/.test(book.color)),
+  "Bible catalog order, chapter counts, and translucent per-book color identities");
+ok(bibleCatalogSource.includes("66-book Protestant canon")
+  && bibleReaderSource.includes("Browse all 66 books of the Bible")
+  && bibleReaderSource.includes("selectedBookId")
+  && bibleReaderSource.includes("verified KJV text pack is not yet installed"),
+  "Bible reader exposes all-book navigation and honest missing-text states");
+
 
 // Glass themes: Gemini four + Crystal Gold default.
 ok(GLASS_THEMES.length === 5 && GLASS_THEMES[0].id === "crystal-gold"
