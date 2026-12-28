@@ -1,0 +1,62 @@
+name: Pie Duo build and QA
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+    paths-ignore:
+      - "dist/**"
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - "dist/**"
+
+concurrency:
+  group: pie-duo-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-test:
+    name: Build, typecheck, and regression QA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install
+      - name: Build browser bundle
+        run: bun run build
+      - name: TypeScript strict typecheck
+        run: bun run typecheck
+      - name: Run regression and cartridge QA
+        run: bun run qa
+      - name: Commit the fresh browser bundle for GitHub Pages
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if ! git diff --cached --quiet; then
+            git commit -m "Build Pie Duo v2.1 browser bundle"
+            git push
+          fi
+      - name: Upload browser build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pie-duo-v2.1-browser-build
+          path: |
+            index.html
+            styles.css
+            dist/
+          if-no-files-found: error
+          retention-days: 14

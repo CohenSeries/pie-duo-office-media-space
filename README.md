@@ -1,11 +1,19 @@
-# Pie Duo Office / Media Space — separate project
+# Pie Duo — Crystal Architecture / Office & Cinema Environment
+
+Standalone browser-based Pie Duo digital platform prototype.
+
+**v2.1 — Crystal Architecture design system**
+
+Deployment rule: `dist/` is generated from `src/` on each feature/main push and committed by CI; the GitHub Pages site serves this verified browser bundle rather than an out-of-date checked-in build.
+
+The default Crystal Gold glass theme now uses a luminous opal surface with champagne-gold trim and teal light. Electric Cobalt, Magenta Sunset, Emerald Abyss and Amber Neon remain selectable; their contrast adapts with the theme. The four-slot cartridge magazine from v2.0 is preserved: up to four cartridges can be inserted, selected independently and ejected individually. Product hierarchy is explicit: Pie Duo is the digital platform, Pie OS is its operating system, and Cohen Laban Universe, learning, games and cartridges run inside it. Typecheck, browser build and regression QA are automated in GitHub Actions. The workflow rebuilds the browser bundle from a clean dist folder and commits the generated bundle on feature/main pushes so GitHub Pages serves the tested code; phone-specific interaction and performance still require real-device verification.
 
 Cohen, 2026-12-23: "Take their codes to make a Pie Duo/ office/ media
 space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
-**v1.9** — Better cohesive merge
+**v2.0** — Better cohesive merge
 (Cohen 2026-12-25: "Make it better cohesive", after supplying
 Claude's exact Pie Duo desk prototype code in chat — the first
 time the exact code was captured; earlier builds applied
@@ -32,7 +40,7 @@ every canon colour, strongest in Crystal Clear. Canon kept
 over the prototype: translucent colour-coded shell, never
 opaque navy; wide screens filling the user's screen; real
 apps, no "isn't built yet"; Cohen's cartridge set; cross
-only; motto "Be a light. Be saved." Save version 19, v18
+only; motto "Be a light. Be saved." Save version 20, v18
 saves migrate with progress, cartridge and Space preview
 kept. QA executed in qa/test-office-media.ts (lock table,
 haptic patterns, Handheld played hold-collect-jump-land,
@@ -456,7 +464,7 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
 ## Merge, honest
 
 - **Claude** Pie Duo desk prototype: Cohen supplied the exact code
-  in chat 2026-12-24/25; v1.9 merges its mechanics (Lock view,
+  in chat 2026-12-24/25; v2.0 merges its mechanics (Lock view,
   haptics, Handheld gamepad, drag cartridge, twist sideways,
   pick up/dock, holy-water bubbles) in original project code.
 - **Gemini** Pie Duo Textures Canvas: translucent glass, live colour
@@ -501,11 +509,13 @@ at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
   always Pie OS; one finger scrolls, horizontal flicks the room,
   two fingers pinch/twist.
 - Digital 3D cartridges (canon set + Book Pie + Space cartridges):
-  tap or drag into the glowing bay, drag out to eject; tap
-  shelf or the 3D cartridge in the space to load — slot pedestal
-  cartridge rises and glows, screens + cinema wall + office
-  monitor + room light answer, app joins Added-by-cartridge
-  drawer, stamp collected. Open / unload / swap, nothing lost.
+  insert up to four cartridges simultaneously into independent
+  sockets; inserting one never ejects another. Select any inserted
+  cartridge as active, open it, or eject any one independently.
+  The bay and cartridge rack show all inserted pieces; each has
+  its own eject control. Old single-cartridge saves migrate safely;
+  collection, stamps, and progress remain. Four slots are a current
+  prototype limit, not a hardware specification.
   Physical cartridges concept only, not made/sold, no price.
 - Fun for people: sparkles, stamps, tap letter gems to learn,
   pass and play, no losing.
@@ -539,3 +549,12 @@ bun run serve # http://localhost:8091
 
 Static files: `index.html`, `styles.css`, `dist/app.js`.
 Cohen phone proof pending — not claimed verified.
+
+
+## v2.0 cartridge magazine QA
+
+- Four independent cartridge slots; insertion never swaps out an existing cartridge.
+- Any inserted cartridge can be selected as active and opened.
+- Each inserted cartridge has its own eject control; ejection preserves the collection and progress.
+- Legacy v1.9 single-cartridge saves migrate into the new inserted-cartridge list.
+- The current prototype limits simultaneous insertion to four; this is a software prototype limit, not a physical hardware specification.

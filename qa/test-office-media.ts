@@ -114,7 +114,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "1.9.0" && pkg.name === "pie-duo-office-media-space", "package separate v1.9");
+ok(pkg.version === "2.1.0" && pkg.name === "pie-duo-office-media-space", "package separate v2.0");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -203,7 +203,7 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=190") && html.includes("dist/app.js?v=190") && html.includes("v1.9 separate project"), "cache-busted v1.2 assets");
+ok(html.includes("styles.css?v=210") && html.includes("dist/app.js?v=210") && html.includes("Pie OS · v2.1 · Office / Cinema Environment"), "cache-busted v1.2 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
@@ -375,7 +375,7 @@ ok(!/Game ?Boy/i.test(html) && logic.includes("no copied branding"), "futuristic
 ok(read("dist/app.js").includes("cart-bay") && read("dist/app.js").includes("orientations") && read("dist/app.js").includes("v1.9"), "bundle contains v0.9");
 ok(sanitizePrefs({cartLoaded:"movie",cartAdded:[],cartStamps:[]}).cartAdded.join()==="movie"
   && sanitizePrefs({cartLoaded:"movie"}).cartStamps.join()==="movie"
-  && sanitizePrefs(null).saveVersion===19, "inside cart unioned placed/stamps, save versioned");
+  && sanitizePrefs(null).saveVersion===20, "inside cart unioned placed/stamps, save versioned");
 ok(main.includes("searchExpanded = false") && main.includes("visualViewport")
   && main.includes("cartBusyUntil") && main.includes("checkAchievements();\n  if (announce)"),
   "OS audit: search reset, resize, cart lock, achievements sync");
@@ -430,7 +430,7 @@ ok(searchApps("community")[0]?.id==="community" && searchApps("games")[0]?.id===
   && searchApps("book")[0]?.id==="books", "v0.8 ranked token search finds right app first");
 const v08=sanitizePrefs({gestureFix032:true,gestureFix041:true,notices:["kind:pray","x".repeat(5000),"hello"],
   duelWins:50,duelPlayed:2,quizBest:99,quizRight:1,textSize:112});
-ok(v08.saveVersion===19 && v08.charityPaid.join()==="pray" && !v08.notices.some(n=>n.startsWith("kind:"))
+ok(v08.saveVersion===20 && v08.charityPaid.join()==="pray" && !v08.notices.some(n=>n.startsWith("kind:"))
   && v08.notices.every(n=>n.length<=140) && v08.duelWins===2 && v08.quizBest===1 && v08.textSize===112
   && sanitizePrefs({textSize:999}).textSize===100, "v0.8 charityPaid migrate, notices capped, invariants, text size");
 ok(pushNotice(["kind:pray"],"hi").join()==="hi" && pushNotice([],"y".repeat(500))[0].length===140,
@@ -446,8 +446,8 @@ ok(main.includes("Home refills after Space peek") && main.includes("zenPeekResto
   && main.includes("roomCovered") && main.includes("roomFailed"),
   "v0.8 home refill, zen peek, import/reset shared, music kept, cart token, perf fill, room-failed kept");
 ok(css.includes("button{backdrop-filter:none") && css.includes("v0.8 agents test-play")
-  && html.includes("v1.9 separate project") && html.includes('id="opt-text"') && html.includes("theme-color")
-  && main.includes("Pie Duo v1.9"), "v0.8 lighter glass kept, v0.9 label honest");
+  && html.includes("Pie OS · v2.1 · Office / Cinema Environment") && html.includes('id="opt-text"') && html.includes("theme-color")
+  && main.includes("Pie Duo v2.0"), "v0.8 lighter glass kept, v0.9 label honest");
 ok(!main.includes("kind:${act.id}") && !logic.includes("AI helpers and community")
   && ACHIEVEMENTS.find(a=>a.id==="duel-1")?.plain.includes("quick match"),
   "v0.8 charity marker gone, AI copy honest, duel copy match");
@@ -476,7 +476,7 @@ ok(ACHIEVEMENTS.length===13 && !ACHIEVEMENTS.some(a=>a.id.includes("observance")
   "v0.9 gift card not mislabelled earned; letter/ref match canon data");
 ok(main.includes("renderObservanceCollection(extra)") && main.includes("Add card to collection")
   && main.includes("In your collection") && main.includes("observance card stays in your collection")
-  && main.includes("parsed.saveVersion > 19") && main.includes("Pie Duo v1.9")
+  && main.includes("parsed.saveVersion > 20") && main.includes("Pie Duo v2.0")
   && main.includes('time.dateTime = card.dateISO') && main.includes('heWord.lang = "he"')
   && main.includes('document.createElement("blockquote")'),
   "v0.9 collection wired, import cap v10");
@@ -497,7 +497,7 @@ ok(AR_MODES.map(m=>m.name).join("|")==="Anchor|Follow|Cinema|Study" && arMode("j
   && arScreenWidthM(1.6)>1.4 && arScreenWidthM(1.6)<1.7 && arPose("cinema",1.6,1).z<=-2.4 && arPose("study",3,1).z>=-1.2,
   "v1.0 AR modes/distance/size/pose pure + bounded");
 const arp=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:9,shekels:40,arMode:"cinema",arDistance:2.5,arScale:1.2});
-ok(arp.saveVersion===19 && arp.shekels===40 && arp.arMode==="cinema" && arp.arDistance===2.5 && arp.arScale===1.2
+ok(arp.saveVersion===20 && arp.shekels===40 && arp.arMode==="cinema" && arp.arDistance===2.5 && arp.arScale===1.2
   && sanitizePrefs({arMode:"junk",arDistance:"x"}).arMode==="anchor",
   "v1.2 save v12 migrates, AR prefs kept, progress untouched, corrupt safe");
 ok(searchApps("ar")[0]?.id==="ar" && searchApps("glasses")[0]?.id==="ar" && searchApps("specs")[0]?.id==="ar"
@@ -542,7 +542,7 @@ ok(validateLevel(LEVEL_DEFAULT).ok && validateLevel(LEVEL_DEFAULT).gems>=3
   && sanitizeLevelTiles("junk")===LEVEL_DEFAULT && sanitizeLevelTiles(LEVEL_DEFAULT)===LEVEL_DEFAULT,
   "v1.1 level sketch validator BFS + paint + sanitize");
 const dsp=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:10,shekels:40,designTab:"room",cadView:"top",posterPalette:"ember",gameSetup:"zen-coop",roomPieces:["desk","junk","desk"],roomStepsDone:["desk"],designLetter:13,levelTool:"gem"});
-ok(dsp.saveVersion===19 && dsp.shekels===40 && dsp.designTab==="room" && dsp.cadView==="top"
+ok(dsp.saveVersion===20 && dsp.shekels===40 && dsp.designTab==="room" && dsp.cadView==="top"
   && dsp.posterPalette==="ember" && dsp.roomPieces.join()==="desk" && dsp.designLetter===13
   && dsp.levelTiles===LEVEL_DEFAULT && sanitizePrefs({designTab:"junk",roomPieces:"x"}).designTab==="cad",
   "v1.2 save v12 migrates, design prefs kept, progress untouched, corrupt safe");
@@ -570,7 +570,7 @@ ok(SPACE_CARTRIDGES.length===6 && CARTRIDGES.length===17 && FUN.stampsTotal===17
   && museSpace("biblical-hebrew")?.id==="space-biblical-hebrew" && museSpace("junk")===null,
   "v1.2 six Space cartridges, exact slugs, unique letters, preview-honest plain");
 const spp=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:11,shekels:40,cartLoaded:"space-shalom-town-3d",spaceAt:"biblical-hebrew",cartStamps:CARTRIDGES.slice(0,11).map(c=>c.id)});
-ok(spp.saveVersion===19 && spp.shekels===40 && spp.cartLoaded==="space-shalom-town-3d"
+ok(spp.saveVersion===20 && spp.shekels===40 && spp.cartLoaded==="space-shalom-town-3d"
   && spp.spaceAt==="space-biblical-hebrew" && spp.cartStamps.length===12
   && sanitizePrefs({spaceAt:"junk"}).spaceAt==="space-cohenseries",
   "v1.2 save v12 migrates, Space inside unioned stamp, preview kept, corrupt safe");
@@ -587,13 +587,13 @@ ok(searchApps("space")[0]?.id==="spaces" && searchApps("spaces")[0]?.id==="space
   "v1.2 search space/spaces/muse/meta first, community/games/design un-stolen, honest badge");
 ok(main.includes('id === "spaces"') && main.includes("space-preview") && main.includes("Copy Space slug")
   && main.includes("cannot load, embed or sign into") && main.includes("no Space link is invented")
-  && main.includes("eject never kicks you out") && main.includes("Space cartridges back row")
+  && main.includes('mkBtn("⏏ Eject Space cartridge", () => { unloadCartridge(); renderApp("spaces"); })') && main.includes("Space cartridges back row")
   && css.includes(".space-shelf") && css.includes(".space-preview")
   && !/https?:\/\/[^"\s]*muse/i.test(main+logic),
   "v1.2 spaces wired: preview, copy name, eject stays, 3D back row, no invented Space link");
 ok(PROJECT_NOTE.includes("v1.2") && PROJECT_NOTE.includes("cartridges for Meta Muse Spaces")
   && PROJECT_NOTE.includes("Save version 12") && read("dist/app.js").includes("Muse Spaces")
-  && read("dist/app.js").includes("space-cohenseries") && html.includes("v1.9 separate project"),
+  && read("dist/app.js").includes("space-cohenseries") && html.includes("Pie OS · v2.1 · Office / Cinema Environment"),
   "v1.2 note + bundle + label contain Space cartridges");
 
 ok(new Set(CARTRIDGES.map(c=>c.color)).size===17 && new Set(CARTRIDGES.map(c=>c.letter)).size===17
@@ -605,7 +605,7 @@ ok(searchApps("cohenseries")[0]?.id==="spaces" && searchApps("manufacturing")[0]
   && searchApps("cartridge")[0]?.id==="cartridges",
   "v1.2 audit: slug search finds Spaces, hebrew/cartridge un-stolen");
 const old11=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:11,shekels:40,achievementsSeen:["cart-11"],cartStamps:CARTRIDGES.slice(0,11).map(c=>c.id)});
-ok(old11.saveVersion===19 && old11.shekels===40 && old11.cartStamps.length===11
+ok(old11.saveVersion===20 && old11.shekels===40 && old11.cartStamps.length===11
   && earnedAchievements({cartStamps:old11.cartStamps,quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).includes("cart-11")
   && !earnedAchievements({cartStamps:CARTRIDGES.slice(0,16).map(c=>c.id),quizRight:0,quizBest:0,duelWins:0,gemsSeen:[],bibleMarks:[],zenCalm:false}).includes("cart-full")
   && main.includes('["book","game","duel","bible","hebrew"].includes(cart.id)') && main.includes("Copy Space slug")
@@ -625,7 +625,7 @@ ok(um.found?.includes("Alef") && um.glyphs.join()==="alef" && um.score===25 && u
   && moveUniverse({x:80,y:70,glyphs:["alef","bet","lamed"],score:75,objective:3,loops:0},6,4).loops===1 && moveUniverse({x:86,y:74,glyphs:["alef","bet","lamed"],score:75,objective:4,loops:1},0,0).score===75,
   "v1.3 hoverboard move collects ally glyph, bounds, loop completes");
 const up=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:12,shekels:40,lastApp:"game",cartLoaded:"game",hingeDeg:135,deviceYaw:12,lookView:"office",deviceScale:0.8,displayOrientation:"landscape",fullscreenPref:true,screenFocus:true,universeMode:"span",universeX:44,universeY:46,universeGlyphs:["alef","junk","alef"],universeScore:125,universeObjective:3,universeLoops:2,officeStyle:"quiet-glass"});
-ok(up.saveVersion===19 && up.shekels===40 && up.lastApp==="game" && up.cartLoaded==="game" && up.hingeDeg===135
+ok(up.saveVersion===20 && up.shekels===40 && up.lastApp==="game" && up.cartLoaded==="game" && up.hingeDeg===135
   && up.lookView==="office" && up.deviceScale===0.8 && up.displayOrientation==="landscape" && up.fullscreenPref && up.screenFocus
   && up.universeMode==="span" && up.universeGlyphs.join()==="alef" && up.universeScore===125 && up.universeLoops===2
   && sanitizePrefs({lookView:"junk",universeX:"x",displayOrientation:"junk"}).lookView==="home",
@@ -646,7 +646,7 @@ ok(main.includes("matte walnut") || main.includes("walnut + veined stone")
   && PROJECT_NOTE.includes("v1.3") && PROJECT_NOTE.includes("Save version 13")
   && PROJECT_NOTE.includes("not claimed as integrated")
   && read("dist/app.js").includes("Cohen Laban Universe") && read("dist/app.js").includes("requestFullscreen")
-  && html.includes("v1.9 separate project"),
+  && html.includes("Pie OS · v2.1 · Office / Cinema Environment"),
   "v1.3 architectural office + shell details, honest external-assist note, bundle/label");
 
 /* v1.4 complete target build */
@@ -686,7 +686,7 @@ ok(SCHOLAR_VIEWS.map(v=>v.id).join("|")==="front|side|back|bracer" && scholarVie
   && searchApps("scholar turnaround")[0]?.id==="design" && searchApps("games")[0]?.id==="game",
   "v1.4 scholar views + search webgpu/ktx2/scholar finds Design, games un-stolen");
 const v14=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:13,shekels:40,observanceCards:[],renderMode:"webgpu",assetQuality:"pack-ready",scholarView:"bracer",cartLoaded:"game",universeScore:99});
-ok(v14.saveVersion===19 && v14.shekels===40 && v14.observanceCards.length===0 && v14.renderMode==="webgpu"
+ok(v14.saveVersion===20 && v14.shekels===40 && v14.observanceCards.length===0 && v14.renderMode==="webgpu"
   && v14.assetQuality==="pack-ready" && v14.scholarView==="bracer" && v14.universeScore===99
   && sanitizePrefs({renderMode:"junk",scholarView:"x"}).renderMode==="auto",
   "v1.4 save v13 migrates: progress + explicit empty observance kept, new prefs kept");
@@ -701,7 +701,7 @@ ok(main.includes("drawWebGpuPreview") && main.includes("requestAdapter") && main
 ok(PROJECT_NOTE.includes("v1.4") && PROJECT_NOTE.includes("Save version 14")
   && PROJECT_NOTE.includes("not claimed as captured") && PROJECT_NOTE.includes("targets not present")
   && read("dist/app.js").includes("deviceRig") && read("dist/app.js").includes("WebGPU")
-  && html.includes("v1.9 separate project") && html.includes("?v=190"),
+  && html.includes("Pie OS · v2.1 · Office / Cinema Environment") && html.includes("?v=210"),
   "v1.4 honesty note + bundle + label + cache bust");
 
 /* v1.5 Claude desk + Copilot crew */
@@ -728,7 +728,7 @@ ok(searchApps("claude")[0]?.id==="design" && searchApps("copilot")[0]?.id==="des
   && DESIGN_TABS.map(t=>t.id).join("|")==="first|cad|graphic|gaming|room|crew",
   "v1.5 search claude/copilot/psalms finds Design Crew, games un-stolen");
 const v15=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:14,shekels:40,observanceCards:[],crewAt:"copilot",deskProps:false,cartLoaded:"game",universeScore:99});
-ok(v15.saveVersion===19 && v15.shekels===40 && v15.observanceCards.length===0 && v15.crewAt==="copilot"
+ok(v15.saveVersion===20 && v15.shekels===40 && v15.observanceCards.length===0 && v15.crewAt==="copilot"
   && v15.deskProps===false && v15.universeScore===99
   && sanitizePrefs({crewAt:"junk"}).crewAt==="ren" && sanitizePrefs(null).deskProps===true,
   "v1.5 save v14 migrates: progress kept, crew/desk prefs kept, corrupt safe");
@@ -741,7 +741,7 @@ ok(main.includes("Crew bench") && main.includes("resetView") && main.includes("C
 ok(PROJECT_NOTE.includes("v1.6") && PROJECT_NOTE.includes("Save version 15")
   && PROJECT_NOTE.includes("Copilot") && PROJECT_NOTE.includes("not claimed as integrated")
   && read("dist/app.js").includes("Psalms Quest") && read("dist/app.js").includes("Copilot prompt")
-  && html.includes("v1.9 separate project") && html.includes("?v=190"),
+  && html.includes("Pie OS · v2.1 · Office / Cinema Environment") && html.includes("?v=210"),
   "v1.5 honesty note + bundle + label + cache bust");
 
 /* v1.6 crew complete + edge fold + phone check */
@@ -758,7 +758,7 @@ ok(PROOF_GESTURES.map(g=>g.id).join("|")==="hinge|edge|drag|pinch|twist|flip"
   && sanitizeGestureProof({pinch:1.9}).pinch===1,
   "v1.6 phone check proof: six gestures, counts sanitized, summary honest");
 const v16=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:15,shekels:40,observanceCards:[],crewAt:"copilot",deskProps:false,gestureProof:{hinge:3,flip:1},cartLoaded:"game",universeScore:99});
-ok(v16.saveVersion===19 && v16.shekels===40 && v16.observanceCards.length===0 && v16.crewAt==="copilot"
+ok(v16.saveVersion===20 && v16.shekels===40 && v16.observanceCards.length===0 && v16.crewAt==="copilot"
   && v16.gestureProof.hinge===3 && v16.gestureProof.edge===0 && v16.universeScore===99
   && sanitizePrefs(null).gestureProof.flip===0,
   "v1.6 save v15 migrates: progress + proof kept, corrupt safe");
@@ -773,7 +773,7 @@ ok(main.includes("edge-fold") && main.includes("edgeFoldDeg") && main.includes("
 ok(PROJECT_NOTE.includes("v1.6") && PROJECT_NOTE.includes("Save version 16")
   && PROJECT_NOTE.includes("nothing from either is adopted") && !main.includes("Copilot blocked")
   && read("dist/app.js").includes("Phone check") && read("dist/app.js").includes("outer edge")
-  && html.includes("v1.9 separate project") && html.includes("?v=190"),
+  && html.includes("Pie OS · v2.1 · Office / Cinema Environment") && html.includes("?v=210"),
   "v1.6 honesty note + bundle + label + cache bust");
 
 ok(main.includes("preCustomizeYaw") && main.includes("pinchStartScale") && main.includes("twistStartYaw")
@@ -804,7 +804,7 @@ ok(HOLO_GLITTER.name==="Holographic glitter" && glitterPose(0,135,true,false).on
   && sanitizePrefs(null).holoGlitter===true && sanitizePrefs({holoGlitter:false}).holoGlitter===false,
   "v1.7 holographic glitter pose shifts with turn/fold, toggle, reduced still");
 const v17=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:16,shekels:40,observanceCards:[],gestureProof:{hinge:3},cartLoaded:"game",universeScore:99});
-ok(v17.saveVersion===19 && v17.shekels===40 && v17.gestureProof.hinge===3 && v17.holoGlitter===true
+ok(v17.saveVersion===20 && v17.shekels===40 && v17.gestureProof.hinge===3 && v17.holoGlitter===true
   && searchApps("holographic glitter")[0]?.id==="design" && searchApps("games")[0]?.id==="game",
   "v1.7 save v16 migrates, glitter search finds Design, games un-stolen");
 ok(html.includes('id="holo-glitter"') && html.includes('id="opt-glitter"') && css.includes("#holo-glitter")
@@ -813,8 +813,8 @@ ok(html.includes('id="holo-glitter"') && html.includes('id="opt-glitter"') && cs
   "v1.7 wired: glitter layer/toggle, deck counter, edge hit area, Customize pose safe");
 ok(PROJECT_NOTE.includes("v1.7") && PROJECT_NOTE.includes("Holographic glitter")
   && PROJECT_NOTE.includes("code still not captured") && PROJECT_NOTE.includes("Save version 17")
-  && read("dist/app.js").includes("Holographic glitter") && html.includes("v1.9 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && read("dist/app.js").includes("Holographic glitter") && html.includes("Pie OS · v2.1 · Office / Cinema Environment")
+  && html.includes("?v=210") && !html.includes("IMAX-type"),
   "v1.7 honesty note + bundle + label + cache bust, cinema not IMAX-type");
 
 
@@ -833,7 +833,7 @@ ok(firstDuoSpin(0,40)===20 && firstDuoSpin(170,40)===-170 && firstDuoSpin(NaN,Na
   && firstDuoProgress(["color","hinge","snap105"]).plain.includes("all 3 challenges"),
   "v1.8 drag-spin wrap-safe, challenge progress honest");
 const v18=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:17,shekels:40,observanceCards:[],gestureProof:{hinge:3},holoGlitter:false,firstDuoDone:["color","junk","snap105"],cartLoaded:"game",universeScore:99,designTab:"first"});
-ok(v18.saveVersion===19 && v18.shekels===40 && v18.gestureProof.hinge===3 && v18.holoGlitter===false
+ok(v18.saveVersion===20 && v18.shekels===40 && v18.gestureProof.hinge===3 && v18.holoGlitter===false
   && v18.firstDuoDone.join()==="color,snap105" && v18.designTab==="first" && v18.universeScore===99
   && sanitizePrefs(null).firstDuoDone.length===0
   && searchApps("first pie duo")[0]?.id==="design" && searchApps("claude code")[0]?.id==="design"
@@ -846,8 +846,8 @@ ok(main.includes("first-duo-stage") && main.includes("firstDuoFold") && main.inc
 ok(PROJECT_NOTE.includes("v1.8") && PROJECT_NOTE.includes("supplied Claude code in chat")
   && PROJECT_NOTE.includes("CylinderGeometry") && PROJECT_NOTE.includes("Save version 18")
   && PROJECT_NOTE.includes("code still not captured")
-  && read("dist/app.js").includes("Ren first Pie Duo") && html.includes("v1.9 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && read("dist/app.js").includes("Ren first Pie Duo") && html.includes("Pie OS · v2.1 · Office / Cinema Environment")
+  && html.includes("?v=210") && !html.includes("IMAX-type"),
   "v1.8 honesty note + bundle + label + cache bust, supplied not artifact download");
 
 
@@ -913,7 +913,7 @@ ok(waterBubbles("crystal-clear").length===26 && waterBubbles("river-teal").lengt
 const v19=sanitizePrefs({gestureFix032:true,gestureFix041:true,saveVersion:18,shekels:40,observanceCards:[],
   gestureProof:{hinge:3},holoGlitter:false,firstDuoDone:["color","snap105"],cartLoaded:"space-shalom-town-3d",
   universeScore:99,viewLock:true,haptics:false,pickedUp:false,handheldCoins:12});
-ok(v19.saveVersion===19 && v19.shekels===40 && v19.universeScore===99 && v19.cartLoaded==="space-shalom-town-3d"
+ok(v19.saveVersion===20 && v19.shekels===40 && v19.universeScore===99 && v19.cartLoaded==="space-shalom-town-3d"
   && v19.viewLock===true && v19.haptics===false && v19.pickedUp===false && v19.handheldCoins===12
   && sanitizePrefs(null).viewLock===false && sanitizePrefs(null).haptics===true
   && sanitizePrefs(null).pickedUp===true && sanitizePrefs(null).handheldCoins===0
@@ -930,10 +930,10 @@ ok(html.includes('id="dock-lock"') && html.includes('id="dock-handheld"') && htm
   && css.includes("#holy-water .bubble") && css.includes("#cart-bay.drag-near"),
   "v1.9 wired: dock lock/pad/pickup, handheld screens, water, drag ghost, twist");
 ok(PROJECT_NOTE.includes("v1.9") && PROJECT_NOTE.includes("exact Pie Duo desk prototype code in chat")
-  && PROJECT_NOTE.includes("never opaque navy") && PROJECT_NOTE.includes("Save version 19")
+  && PROJECT_NOTE.includes("never opaque navy") && PROJECT_NOTE.includes("Save version 20")
   && PROJECT_NOTE.includes("phone verdict unverified")
-  && read("dist/app.js").includes("Better cohesive") && html.includes("v1.9 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && read("dist/app.js").includes("Better cohesive") && html.includes("Pie OS · v2.1 · Office / Cinema Environment")
+  && html.includes("?v=210") && !html.includes("IMAX-type"),
   "v1.9 honesty note + bundle + label + cache bust");
 
 ok(inputAction("handheldPad")==="none" && main.includes('closest("#handheld-pad") ? "handheldPad"')
@@ -945,5 +945,24 @@ ok(inputAction("handheldPad")==="none" && main.includes('closest("#handheld-pad"
   && main.includes("lostpointercapture") && main.includes("Vertical-first swipe scrolls"),
   "v1.9 audit: pad owns thumbs, locked orbit/glides frozen, handheld sealed, water in shell, portrait deck");
 
+const multiLegacy = sanitizePrefs({saveVersion:19,cartLoaded:"game",cartAdded:[],cartStamps:[]});
+const multi = sanitizePrefs({saveVersion:19,cartLoaded:"book",cartInserted:["game","book","music","bible","junk","game"],cartAdded:[],cartStamps:[]});
+const multiCap = sanitizePrefs({cartInserted:CARTRIDGES.slice(0,6).map(c=>c.id)});
+ok(multiLegacy.cartInserted.join()==="game" && multiLegacy.cartLoaded==="game"
+  && multiLegacy.cartAdded.includes("game") && multiLegacy.cartStamps.includes("game")
+  && multi.cartInserted.join()==="game,book,music,bible" && multi.cartLoaded==="book"
+  && multi.cartAdded.length===4 && multi.cartStamps.length===4
+  && multiCap.cartInserted.length===4 && multiCap.cartLoaded===multiCap.cartInserted[0]
+  && sanitizePrefs({cartLoaded:"junk",cartInserted:["junk"]}).cartLoaded===null,
+  "v2.0 four-slot cartridge migration, dedupe, capacity, active selection, safe corrupt state");
+ok(html.includes('id="cart-inserted"') && main.includes("function activateCartridge")
+  && main.includes("function ejectCartridge") && main.includes("All four cartridge slots are occupied")
+  && main.includes("prefs.cartInserted = prefs.cartInserted.filter")
+  && css.includes(".inserted-cart") && css.includes(".bay-mini-cart"),
+  "v2.0 four-slot cartridge rack, individual eject controls and bay visuals wired");
+// v2.1 crystal finish keeps every selectable glass theme and the 4-slot magazine.
+ok(logic.includes('glassBg: "rgba(250,249,245,0.70)"') && main.includes('t.id === "crystal-gold" ? "#202a32" : "#f5f7fb"') && css.includes("PIE DUO v2.1 — CRYSTAL ARCHITECTURE DESIGN SYSTEM"), "v2.1 crystal-gold finish with contrast-safe theme switching");
+ok(html.includes("Pie Duo is the digital platform") && html.includes("four-slot collectible cartridge magazine") && html.includes("styles.css?v=210") && html.includes("dist/app.js?v=210"), "v2.1 product hierarchy and cache bust");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
+
