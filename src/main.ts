@@ -46,6 +46,7 @@ let hingeLitTimer = 0;
 let markRoomDirty: (() => void) | null = null;
 let setStar3D: ((on: boolean) => void) | null = null;
 let setCart3D: ((cart: Cartridge | null) => void) | null = null;
+let syncCartridgeRack3D: ((ids: string[], activeId: string | null) => void) | null = null;
 let paintCinemaCart: ((cart: Cartridge | null) => void) | null = null;
 let paintMonitorCart: ((cart: Cartridge | null) => void) | null = null;
 /* Room orbit from screen horizontal flick (device covers the stage
@@ -2191,6 +2192,7 @@ function syncCartridgeUi() {
     if (lbl) lbl.textContent = loaded ? `${prefs.cartInserted.length}/4 loaded · Active: ${loaded.icon} ${loaded.name}` : "💎 Four-slot cartridge bay — insert up to four cartridges";
   }
   device.dataset.cart = prefs.cartLoaded ?? "";
+  syncCartridgeRack3D?.(prefs.cartInserted, prefs.cartLoaded);
 }
 let cartBusyUntil = 0, cartAnimToken = 0;
 function loadCartridge(id: string, announce = true) {
@@ -3628,6 +3630,54 @@ try {
   slotCart.position.y = slotY;
   setSlotCart(cartridge(prefs.cartLoaded));
   slotY = slotTargetY; slotCart.position.y = slotY;
+
+  // Four physical-looking 3D magazine sockets: each inserted
+  // cartridge remains visible independently; active selection gets
+  // its own gold-lit socket. This mirrors the persistent Pie OS rack.
+  const magazine = new THREE.Group();
+  magazine.position.set(0, -0.48, -0.92);
+  slotGroup.add(magazine);
+  const magazineSlots: { root: THREE.Group; contents: THREE.Group; glow: THREE.MeshBasicMaterial }[] = [];
+  for (let i = 0; i < 4; i++) {
+    const root = new THREE.Group();
+    root.position.x = -1.38 + i * 0.92;
+    magazine.add(root);
+    const base = box(0.72, 0.12, 0.58, std("#18243a", 0.28, 0.68));
+    base.position.y = -0.02; root.add(base);
+    const rimMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.32 });
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.018, 6, 32), rimMat);
+    rim.rotation.x = Math.PI / 2; rim.position.y = 0.055; root.add(rim);
+    const contents = new THREE.Group(); contents.position.y = 0.12; root.add(contents);
+    magazineSlots.push({ root, contents, glow: rimMat });
+  }
+  syncCartridgeRack3D = (ids, activeId) => {
+    magazineSlots.forEach(({ contents, glow }, index) => {
+      contents.clear();
+      const cart = cartridge(ids[index] ?? null);
+      glow.color.set(cart ? (cart.id === activeId ? "#f2c94c" : cart.color) : "#d4af37");
+      glow.opacity = cart ? (cart.id === activeId ? 0.95 : 0.62) : 0.22;
+      if (!cart) return;
+      const glass = new THREE.MeshPhysicalMaterial({
+        color: cart.color, roughness: 0.14, metalness: 0.12, transparent: true,
+        opacity: 0.68, clearcoat: 1, clearcoatRoughness: 0.06,
+        side: THREE.DoubleSide, depthWrite: false
+      });
+      const body = box(0.34, 0.58, 0.065, glass);
+      contents.add(body);
+      const faceMat = new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false });
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.53), faceMat);
+      face.position.z = 0.037; contents.add(face);
+      const core = box(0.12, 0.36, 0.025, std("#102c45", 0.18, 0.4, 0.75));
+      core.position.z = -0.006; contents.add(core);
+      if (cart.id === activeId) {
+        const activeHalo = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.018, 6, 32),
+          new THREE.MeshBasicMaterial({ color: 0xf2c94c, transparent: true, opacity: 0.95 }));
+        activeHalo.position.z = 0.06; contents.add(activeHalo);
+      }
+    });
+    dirty = true;
+  };
+  syncCartridgeRack3D(prefs.cartInserted, prefs.cartLoaded);
 
   /* v1.4 asset pack hooks: only when Cohen chooses pack-ready.
    * Same-origin assets/manifest.json, sanitized slots, dynamic
