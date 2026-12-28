@@ -39,6 +39,7 @@ let paintWallNorth: ((id: string) => void) | null = null;
 let paintWallEntry: ((id: string) => void) | null = null;
 let setZen3D: ((on: boolean) => void) | null = null;
 let shellMatRef: THREE.MeshStandardMaterial | null = null;
+let heroShellMatRef: THREE.MeshStandardMaterial | null = null; // selectable translucent outer case on 3D hero model
 let arShellMatRef: THREE.MeshStandardMaterial | null = null; // v1.8 AR Duo shell repaints with colour challenge
 let syncFirstDuoBench: (() => void) | null = null; // v1.8 bench slider/mini follow real hinge+shell
 let hingeLitTimer = 0;
@@ -2804,6 +2805,7 @@ function applyShell(id: string) {
   $("shell-name").textContent = `${c.name} — clear translucent shell, gold trim, holy-water bubbles inside. Idle glow follows this colour.`;
   if (flipped) $("back-color").textContent = `${c.name} translucent shell · Pie OS rests on the other side`;
   if (shellMatRef) { shellMatRef.color.set(c.hex); shellMatRef.opacity = c.opacity; }
+  if (heroShellMatRef) { heroShellMatRef.color.set(c.hex); heroShellMatRef.opacity = Math.max(0.38, c.opacity); heroShellMatRef.needsUpdate = true; }
   if (arShellMatRef) { arShellMatRef.color.set(c.hex); arShellMatRef.opacity = c.opacity; }
   syncFirstDuoBench?.();
   document.querySelectorAll<HTMLButtonElement>("#shell-colors button")
@@ -3492,6 +3494,7 @@ try {
     transparent: true, opacity: Math.max(0.38, shellC.opacity), envMapIntensity: 1.8,
     side: THREE.DoubleSide
   });
+  heroShellMatRef = heroShell;
   const heroEdge = std("#d4af37", 0.22, 0.88);
   const heroScreen = (heading: string, rows: string[]) => canvasTexture(512, 384, (g) => {
     const bg = g.createLinearGradient(0, 0, 512, 384);
