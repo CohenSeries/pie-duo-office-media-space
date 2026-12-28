@@ -1,6 +1,6 @@
 /**
  * Cohen Series Bible Cartridge — reader surface.
- * Verified sample passages only; this is not a complete Bible text pack.
+ * Two illustrative sample passages only; not a complete Bible text pack or a scholarly-verified interlinear edition.
  * Progress is stored locally under a versioned key and never overwrites Pie OS saves.
  */
 type WordUnit = { source: string; transliteration: string; gloss: string; kjv: string };
@@ -91,7 +91,7 @@ export function renderBibleCartridge(root: HTMLElement): void {
     const brand = el("div", "bible-brand");
     brand.append(el("span", "bible-seal", "✝"), el("div", "bible-brand-copy", "COHEN SERIES · BIBLE CARTRIDGE"));
     brand.append(el("small", "bible-subtitle", "A translucent, color-coded study reader"));
-    top.append(brand, el("span", "bible-pack-status", "VERIFIED SAMPLE · 2 PASSAGES"));
+    top.append(brand, el("span", "bible-pack-status", "SAMPLE TEXT · 2 PASSAGES"));
     root.append(top);
 
     const toolbar = el("div", "bible-toolbar");
@@ -134,7 +134,7 @@ export function renderBibleCartridge(root: HTMLElement): void {
     const interlinear = el("section", "bible-interlinear");
     interlinear.append(el("h3", "", "Word-by-word study"));
     interlinear.append(el("p", "bible-integrity-note",
-      "Read each source token with its transliteration, concise literal gloss, and corresponding KJV phrase. These are study alignments, not a claim that source and English grammar match one-to-one."));
+      "Each source token is shown with transliteration, a preliminary study gloss, and a contextual KJV phrase. The KJV phrase is not necessarily a one-to-one translation of that source token. Hebrew/Greek glosses and transliterations require scholarly review before publication."));
     const wordGrid = el("div", "bible-interlinear-grid");
     wordGrid.style.display = "grid";
     wordGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(132px, 1fr))";
@@ -157,7 +157,7 @@ export function renderBibleCartridge(root: HTMLElement): void {
       const gloss = el("div", "bible-word-gloss", word.gloss);
       gloss.style.fontWeight = "650";
       gloss.style.marginTop = ".35rem";
-      const kjvWord = el("div", "bible-word-kjv", "KJV: " + word.kjv);
+      const kjvWord = el("div", "bible-word-kjv", "KJV phrase (context): " + word.kjv);
       kjvWord.style.fontSize = ".88rem";
       kjvWord.style.marginTop = ".35rem";
       tile.setAttribute("aria-label", "Word " + (index + 1) + ": " + word.transliteration + ", " + word.gloss + ", KJV " + word.kjv);
@@ -174,7 +174,7 @@ export function renderBibleCartridge(root: HTMLElement): void {
       el("span", "bible-language-chip", "KJV English"),
       el("span", "bible-language-chip bible-language-pending", p.sourceLanguage === "Hebrew" ? "Greek NT layer · select John 1:1" : "Hebrew OT layer · select Genesis 1:1"));
     tools.append(language);
-    tools.append(el("p", "bible-integrity-note", "The source-language passage and KJV are displayed as parallel reading, not falsely presented as word-by-word interlinear alignment. Verified lexicon, Strong’s concordance, complete book text, and audio packs remain to be integrated."));
+    tools.append(el("p", "bible-integrity-note", "The two-page spread provides parallel source-language and KJV reading. The word cards provide preliminary token-level study alignment, not a certified interlinear edition. Source text, transliteration, and glosses require independent Hebrew/Greek scholarly review. Verified lexicon, Strong’s concordance, complete book text, and audio packs remain to be integrated."));
     const noteLabel = el("label", "bible-note-label", "Personal study notes");
     const note = el("textarea", "bible-note", "") as HTMLTextAreaElement;
     note.value = state.note; note.maxLength = 1200; note.placeholder = "Write an observation, question, or cross-reference…";
