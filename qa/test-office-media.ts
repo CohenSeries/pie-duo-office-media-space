@@ -114,7 +114,9 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "1.9.0" && pkg.name === "pie-duo-office-media-space", "package separate v1.9");
+ok(pkg.version === "1.10.0" && pkg.name === "pie-duo-office-media-space", "package cohesive v1.10");
+ok(css.includes("--glass-bg:rgba(250,249,245,.70)") && css.includes("--gold:#c49a50") && css.includes("PIE DUO — COHESIVE CRYSTAL DESIGN SYSTEM"), "cohesive crystal-glass design tokens");
+ok(html.includes("<title>Pie Duo · Pie OS — Office & Cinema Environment</title>") && html.includes("Pie Duo platform") && html.includes("Pie OS runs across its dual displays"), "product hierarchy and browser identity");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
