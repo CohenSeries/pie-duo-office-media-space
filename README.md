@@ -1,9 +1,15 @@
-# Pie Duo Office / Media Space — separate project
+# Pie Duo — Office & Cinema Environment
+
+Standalone companion environment for the Pie Duo digital platform.
 
 Cohen, 2026-12-23: "Take their codes to make a Pie Duo/ office/ media
 space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
+
+**v1.10** — Cohesive crystal-glass identity
+
+The visual system now uses one luminous opal/crystal material language with warm precision-gold details across the shell, hinge, Pie OS surfaces, controls and room UI. The former dark-navy / saturated-blue treatment is replaced by a lighter, readable glass palette. Product hierarchy is explicit: Pie Duo is the platform; Pie OS operates across its two displays; Cohen Laban Universe, learning, games and digital cartridges live inside Pie OS. This is a visual/identity pass, not a claim of new hardware or new gameplay. Fresh build, automated QA and real-phone interaction checks remain required.
 
 **v1.9** — Better cohesive merge
 (Cohen 2026-12-25: "Make it better cohesive", after supplying
