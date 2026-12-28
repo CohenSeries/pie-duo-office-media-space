@@ -3648,6 +3648,11 @@ try {
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.018, 6, 32), rimMat);
     rim.rotation.x = Math.PI / 2; rim.position.y = 0.055; root.add(rim);
     const contents = new THREE.Group(); contents.position.y = 0.12; root.add(contents);
+    // Generous invisible target makes each small socket reliable on phones.
+    const socketHit = box(0.82, 0.86, 0.72,
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    socketHit.userData.cartSlotIndex = i;
+    root.add(socketHit); cartMeshes.push(socketHit);
     magazineSlots.push({ root, contents, glow: rimMat });
   }
   syncCartridgeRack3D = (ids, activeId) => {
@@ -3659,7 +3664,10 @@ try {
         mesh.geometry.dispose();
         const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         materials.forEach((material) => {
-          if (material.map) material.map.dispose();
+          if ("map" in material) {
+            const texture = (material as THREE.MeshBasicMaterial).map;
+            texture?.dispose();
+          }
           material.dispose();
         });
       });
@@ -3840,7 +3848,7 @@ try {
   // the screens — device covers the stage on a phone). Clamped,
   // damped, no idle spin; glide only when Room flick is on.
   let yaw = 0, pitch = 0, velYaw = 0, dragging = false, dragId = -1;
-  let lastX = 0, lastY = 0, downX = 0, downY = 0, lastT = 0, velX = 0;
+  let lastX = 0, lastY = 0, downX = 0, downY = 0, lastT = 0, downAt = 0, velX = 0;
   orbitRoomBy = (dx, dy, releaseVel) => {
     if (releaseVel !== 0) { velYaw = releaseVel; dirty = true; return; }
     yaw = orbitClamp(yaw + dx * (prefs.gestureMode === "pro" ? 0.008 : 0.006), -0.65, 0.65);
@@ -3850,7 +3858,7 @@ try {
   stage.addEventListener("pointerdown", (e) => {
     if (dragging) return;
     dragging = true; dragId = e.pointerId;
-    lastX = downX = e.clientX; lastY = downY = e.clientY; lastT = performance.now(); velX = 0;
+    lastX = downX = e.clientX; lastY = downY = e.clientY; lastT = downAt = performance.now(); velX = 0;
     try { stage.setPointerCapture(e.pointerId); } catch { /* mouse */ }
   });
   stage.addEventListener("pointermove", (e) => {
@@ -3872,7 +3880,19 @@ try {
       const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
       const hit = ray.intersectObjects(cartMeshes, false)[0];
       const id = hit?.object.userData.cartId as string | undefined;
-      if (id) loadCartridge(id);
+      const slotIndex = hit?.object.userData.cartSlotIndex as number | undefined;
+      if (slotIndex !== undefined) {
+        const slotId = prefs.cartInserted[slotIndex];
+        if (!slotId) {
+          openInfo("cartridges");
+          setStatus("Empty 3D socket — choose a cartridge from the shelf to insert it.");
+        } else if (performance.now() - downAt >= 600) {
+          ejectCartridge(slotId);
+        } else {
+          activateCartridge(slotId);
+          if (prefs.cartLoaded === slotId) openCartridge();
+        }
+      } else if (id) loadCartridge(id);
       return;
     }
     const vel = performance.now() - lastT > 80 || prefs.viewLock ? 0
