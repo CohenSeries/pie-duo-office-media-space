@@ -3827,5 +3827,5 @@ syncLockUi(); syncPickupUi(); syncWater();
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v1.9 🥧 Better cohesive — Lock view, haptics, Handheld gamepad, drag cartridge into the bay, twist sideways, pick up or dock, holy-water bubbles. One Pie OS, both wide screens. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v2.0 🥧 Better cohesive — Lock view, haptics, Handheld gamepad, drag cartridge into the bay, twist sideways, pick up or dock, holy-water bubbles. One Pie OS, both wide screens. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));
