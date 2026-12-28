@@ -2263,7 +2263,7 @@ function ejectCartridge(id: string) {
   setCart3D?.(active); paintCinemaCart?.(active); paintMonitorCart?.(active);
   buzzKind("eject"); syncProfile();
   setStatus(`Ejected ${cart.name}. ${prefs.cartInserted.length} cartridge(s) remain inserted. Collection and progress preserved.`);
-  if (currentApp === "spaces" && cart.door === "spaces") renderApp("spaces");
+  if (currentApp === "spaces" && cart.door === "spaces") renderApp("spaces"); // Eject never kicks you out of the Space shelf.
   else if (currentApp === cart.door && prefs.cartLoaded !== id) openInfo("home");
   else if (["cartridges", "library"].includes(currentApp)) renderApp(currentApp);
 }
