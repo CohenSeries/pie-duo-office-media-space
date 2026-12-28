@@ -3890,7 +3890,6 @@ try {
           ejectCartridge(slotId);
         } else {
           activateCartridge(slotId);
-          if (prefs.cartLoaded === slotId) openCartridge();
         }
       } else if (id) loadCartridge(id);
       return;
