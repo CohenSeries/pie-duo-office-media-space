@@ -886,3 +886,16 @@ body.on-dock #pedestal{display:block}
   .pad-centre{min-width:0}
   #btn-handheld-exit{padding:.5rem .6rem;white-space:nowrap}
 }
+
+
+/* v2.0 — four independently removable digital cartridge sockets. */
+.cart-inserted{display:grid;gap:6px;margin:10px 0;padding:10px;border:1px solid rgba(255,233,168,.35);border-radius:14px;background:rgba(5,15,38,.38)}
+.inserted-cart{display:flex;gap:6px;align-items:stretch;border:1px solid color-mix(in srgb,var(--cart) 55%,transparent);border-radius:10px;padding:4px;background:color-mix(in srgb,var(--cart) 10%,transparent)}
+.inserted-cart.active{box-shadow:inset 0 0 0 1px var(--cart),0 0 14px color-mix(in srgb,var(--cart) 28%,transparent)}
+.inserted-cart-select{flex:1;text-align:left;min-width:0;font-size:.82rem;overflow-wrap:anywhere}
+.inserted-cart-eject{flex:0 0 44px;min-width:44px;font-weight:900}
+.rack-note{margin:3px 0 0;font-size:.76rem;color:#d8e6ff;line-height:1.4}
+#cart-bay .bay-cart{display:flex;gap:3px;align-items:center;justify-content:flex-start;min-width:0;max-width:44%;overflow:hidden;background:transparent;box-shadow:none;padding:0;transform:none}
+.bay-mini-cart{display:grid;place-items:center;flex:0 0 23px;width:23px;height:27px;border-radius:5px 5px 2px 2px;border:1px solid color-mix(in srgb,var(--cart) 80%,white);background:linear-gradient(160deg,rgba(255,255,255,.8),color-mix(in srgb,var(--cart) 70%,transparent));color:#10233f;font-size:.72rem;font-weight:900;box-shadow:0 0 8px color-mix(in srgb,var(--cart) 55%,transparent)}
+.bay-mini-cart.active{outline:2px solid #fff3c4;transform:translateY(-3px)}
+#cart-shelf button.inserted{outline:2px solid var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent)}
