@@ -1,0 +1,139 @@
+/**
+ * Cohen Series Bible Cartridge — reader surface.
+ * Verified sample passages only; this is not a complete Bible text pack.
+ * Progress is stored locally under a versioned key and never overwrites Pie OS saves.
+ */
+type Passage = {
+  id: string; book: string; chapter: number; verse: number; color: string;
+  sourceLanguage: "Hebrew" | "Greek"; sourceLabel: string; sourceText: string;
+  transliteration: string; kjv: string; note: string;
+};
+type ReaderState = { index: number; bookmarks: string[]; note: string; fontScale: number };
+const KEY = "cohen-series-bible-cartridge-v1";
+const PASSAGES: Passage[] = [
+  {
+    id: "genesis-1-1", book: "Genesis", chapter: 1, verse: 1, color: "#d6b45c",
+    sourceLanguage: "Hebrew", sourceLabel: "Biblical Hebrew",
+    sourceText: "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",
+    transliteration: "Bereshit bara Elohim et hashamayim ve'et ha'aretz",
+    kjv: "In the beginning God created the heaven and the earth.",
+    note: "Hebrew source text with the King James Version alongside it. Word-level alignment and verified Strong’s links are not yet enabled."
+  },
+  {
+    id: "john-1-1", book: "John", chapter: 1, verse: 1, color: "#77b9c2",
+    sourceLanguage: "Greek", sourceLabel: "Koine Greek",
+    sourceText: "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
+    transliteration: "En archē ēn ho logos, kai ho logos ēn pros ton theon, kai theos ēn ho logos.",
+    kjv: "In the beginning was the Word, and the Word was with God, and the Word was God.",
+    note: "Greek source text with the King James Version alongside it. Word-level alignment and verified Strong’s links are not yet enabled."
+  }
+];
+const fresh = (): ReaderState => ({ index: 0, bookmarks: [], note: "", fontScale: 1 });
+function load(): ReaderState {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<ReaderState> | null;
+    if (!raw) return fresh();
+    return {
+      index: Number.isInteger(raw.index) ? Math.max(0, Math.min(PASSAGES.length - 1, raw.index as number)) : 0,
+      bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter((x): x is string => typeof x === "string" && PASSAGES.some(p => p.id === x)) : [],
+      note: typeof raw.note === "string" ? raw.note.slice(0, 1200) : "",
+      fontScale: typeof raw.fontScale === "number" ? Math.max(.85, Math.min(1.35, raw.fontScale)) : 1
+    };
+  } catch { return fresh(); }
+}
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const btn = (label: string, action: () => void, extra = "") => {
+  const b = el("button", "bible-action " + extra, label);
+  b.type = "button"; b.addEventListener("click", action); return b;
+};
+export function renderBibleCartridge(root: HTMLElement): void {
+  const state = load();
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private browsing: reader remains usable */ } };
+  const paint = () => {
+    const p = PASSAGES[state.index];
+    root.replaceChildren();
+    root.classList.add("bible-cartridge");
+    const top = el("header", "bible-top");
+    const brand = el("div", "bible-brand");
+    brand.append(el("span", "bible-seal", "✝"), el("div", "bible-brand-copy", "COHEN SERIES · BIBLE CARTRIDGE"));
+    brand.append(el("small", "bible-subtitle", "A translucent, color-coded study reader"));
+    top.append(brand, el("span", "bible-pack-status", "VERIFIED SAMPLE · 2 PASSAGES"));
+    root.append(top);
+
+    const toolbar = el("div", "bible-toolbar");
+    const selector = el("select", "bible-passage-select") as HTMLSelectElement;
+    selector.setAttribute("aria-label", "Choose sample Bible passage");
+    PASSAGES.forEach((passage, i) => {
+      const option = el("option", "", passage.book + " " + passage.chapter + ":" + passage.verse) as HTMLOptionElement;
+      option.value = String(i); selector.append(option);
+    });
+    selector.value = String(state.index);
+    selector.addEventListener("change", () => { state.index = Number(selector.value); persist(); paint(); });
+    toolbar.append(selector,
+      btn("A−", () => { state.fontScale = Math.max(.85, state.fontScale - .05); persist(); paint(); }),
+      btn("A+", () => { state.fontScale = Math.min(1.35, state.fontScale + .05); persist(); paint(); }),
+      btn(state.bookmarks.includes(p.id) ? "★ Saved" : "☆ Bookmark", () => {
+        state.bookmarks = state.bookmarks.includes(p.id) ? state.bookmarks.filter(x => x !== p.id) : [...state.bookmarks, p.id];
+        persist(); paint();
+      }, "bible-bookmark"));
+    root.append(toolbar);
+
+    const spread = el("section", "bible-spread");
+    spread.setAttribute("aria-label", "Translucent two-page Bible reader");
+    const sourcePage = el("article", "bible-page bible-source-page");
+    sourcePage.style.setProperty("--book-tint", p.color);
+    sourcePage.append(el("div", "bible-page-kicker", p.book.toUpperCase() + " · " + p.sourceLabel.toUpperCase()));
+    sourcePage.append(el("h3", "bible-reference", p.book + " " + p.chapter + ":" + p.verse));
+    sourcePage.append(el("div", "bible-original", p.sourceText));
+    sourcePage.append(el("div", "bible-transliteration", p.transliteration));
+    sourcePage.append(el("p", "bible-page-note", p.note));
+    const englishPage = el("article", "bible-page bible-english-page");
+    englishPage.style.setProperty("--book-tint", p.color);
+    englishPage.append(el("div", "bible-page-kicker", "KING JAMES VERSION · ENGLISH"));
+    englishPage.append(el("h3", "bible-reference", p.book + " " + p.chapter + ":" + p.verse));
+    const verse = el("p", "bible-kjv", p.kjv);
+    verse.style.fontSize = (1.16 * state.fontScale) + "rem";
+    englishPage.append(verse, el("div", "bible-page-foot", "Cohen Series · Be a light. Be saved."));
+    spread.append(sourcePage, el("div", "bible-page-spine", ""), englishPage);
+    root.append(spread);
+
+    const tools = el("section", "bible-study-tools");
+    tools.append(el("h3", "", "Study desk"));
+    const language = el("div", "bible-language-state");
+    language.append(el("span", "bible-language-chip", p.sourceLanguage + " source"),
+      el("span", "bible-language-chip", "KJV English"),
+      el("span", "bible-language-chip bible-language-pending", p.sourceLanguage === "Hebrew" ? "Greek NT layer · select John 1:1" : "Hebrew OT layer · select Genesis 1:1"));
+    tools.append(language);
+    tools.append(el("p", "bible-integrity-note", "The source-language passage and KJV are displayed as parallel reading, not falsely presented as word-by-word interlinear alignment. Verified lexicon, Strong’s concordance, complete book text, and audio packs remain to be integrated."));
+    const noteLabel = el("label", "bible-note-label", "Personal study notes");
+    const note = el("textarea", "bible-note", "") as HTMLTextAreaElement;
+    note.value = state.note; note.maxLength = 1200; note.placeholder = "Write an observation, question, or cross-reference…";
+    note.setAttribute("aria-label", "Personal Bible study notes");
+    note.addEventListener("input", () => { state.note = note.value; persist(); });
+    noteLabel.append(note); tools.append(noteLabel);
+    if (state.bookmarks.length) {
+      const saved = el("div", "bible-saved-list");
+      saved.append(el("strong", "", "Saved passages"));
+      state.bookmarks.forEach(id => {
+        const item = PASSAGES.find(x => x.id === id);
+        if (item) saved.append(btn(item.book + " " + item.chapter + ":" + item.verse, () => {
+          state.index = PASSAGES.findIndex(x => x.id === id); persist(); paint();
+        }));
+      });
+      tools.append(saved);
+    }
+    root.append(tools);
+
+    const footer = el("footer", "bible-navigation");
+    footer.append(btn("← Previous passage", () => { state.index = (state.index + PASSAGES.length - 1) % PASSAGES.length; persist(); paint(); }),
+      el("span", "bible-page-count", (state.index + 1) + " / " + PASSAGES.length),
+      btn("Next passage →", () => { state.index = (state.index + 1) % PASSAGES.length; persist(); paint(); }));
+    root.append(footer);
+  };
+  paint();
+}
