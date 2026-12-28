@@ -3510,10 +3510,12 @@ try {
   // The room centres the dual-screen platform; the live DOM Pie OS remains
   // interactive while this model supplies its spatial 3D counterpart.
   const heroDuo = new THREE.Group(); heroDuo.position.set(0, -1.05, 0.45); room.add(heroDuo);
-  const heroShell = new THREE.MeshStandardMaterial({
-    color: shellC.hex, roughness: 0.16, metalness: 0.22,
-    transparent: true, opacity: Math.max(0.38, shellC.opacity), envMapIntensity: 1.8,
-    side: THREE.DoubleSide
+  // Clear-coated crystal polymer: subtle tint, crisp reflections and visible depth.
+  const heroShell = new THREE.MeshPhysicalMaterial({
+    color: shellC.hex, roughness: 0.11, metalness: 0.07,
+    transparent: true, opacity: Math.max(0.28, shellC.opacity),
+    clearcoat: 1, clearcoatRoughness: 0.045, reflectivity: 0.92,
+    envMapIntensity: 2.0, side: THREE.DoubleSide, depthWrite: false
   });
   heroShellMatRef = heroShell;
   const heroEdge = std("#d4af37", 0.22, 0.88);
@@ -3530,16 +3532,55 @@ try {
   });
   const makeHeroHalf = (x: number, heading: string, rows: string[]) => {
     const half = new THREE.Group(); half.position.x = x; heroDuo.add(half);
-    half.add(box(1.34, 1.94, 0.13, heroShell));
-    const rimTop = box(1.31, 0.045, 0.15, heroEdge); rimTop.position.y = 0.95; half.add(rimTop);
-    const rimBottom = box(1.31, 0.045, 0.15, heroEdge); rimBottom.position.y = -0.95; half.add(rimBottom);
-    const rimOuter = box(0.045, 1.86, 0.15, heroEdge); rimOuter.position.x = x < 0 ? -0.65 : 0.65; half.add(rimOuter);
-    const display = new THREE.Mesh(new THREE.PlaneGeometry(1.19, 1.68),
+    // Rounded, bevelled enclosure: a manufactured shell rather than a sharp box.
+    const w = 1.34, h = 1.94, r = 0.105, depth = 0.13;
+    const outline = new THREE.Shape();
+    outline.moveTo(-w / 2 + r, -h / 2);
+    outline.lineTo(w / 2 - r, -h / 2); outline.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+    outline.lineTo(w / 2, h / 2 - r); outline.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+    outline.lineTo(-w / 2 + r, h / 2); outline.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+    outline.lineTo(-w / 2, -h / 2 + r); outline.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+    const shellGeometry = new THREE.ExtrudeGeometry(outline, {
+      depth, bevelEnabled: true, bevelSegments: 5, steps: 1,
+      bevelSize: 0.022, bevelThickness: 0.018, curveSegments: 10
+    });
+    shellGeometry.translate(0, 0, -depth / 2 - 0.018);
+    const shellMesh = new THREE.Mesh(shellGeometry, heroShell);
+    shellMesh.castShadow = true; shellMesh.receiveShadow = true; half.add(shellMesh);
+
+    // Recessed graphite gasket and floating glass display create real material layering.
+    const gasket = box(1.225, 1.705, 0.018, std("#07111e", 0.32, 0.28));
+    gasket.position.z = 0.071; half.add(gasket);
+    const display = new THREE.Mesh(new THREE.PlaneGeometry(1.17, 1.65),
       new THREE.MeshBasicMaterial({ map: heroScreen(heading, rows), toneMapped: false }));
-    display.position.z = 0.073; half.add(display);
-    const cameraDot = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8),
-      new THREE.MeshBasicMaterial({ color: 0xd4af37 }));
-    cameraDot.position.set(0, 0.88, 0.09); half.add(cameraDot);
+    display.position.z = 0.083; half.add(display);
+    const displayGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.185, 1.665),
+      new THREE.MeshPhysicalMaterial({ color: "#d9f5ff", roughness: 0.075, metalness: 0.02,
+        transparent: true, opacity: 0.075, clearcoat: 1, clearcoatRoughness: 0.035,
+        depthWrite: false, side: THREE.DoubleSide }));
+    displayGlass.position.z = 0.086; half.add(displayGlass);
+
+    // Gold edge rails and discreet side controls.
+    const railTop = box(1.22, 0.014, 0.014, heroEdge); railTop.position.set(0, 0.96, 0.015); half.add(railTop);
+    const railBottom = box(1.22, 0.014, 0.014, heroEdge); railBottom.position.set(0, -0.96, 0.015); half.add(railBottom);
+    const outerRail = box(0.014, 1.78, 0.014, heroEdge); outerRail.position.set(x < 0 ? -0.665 : 0.665, 0, 0.015); half.add(outerRail);
+    const buttonMat = std("#b8c7d9", 0.24, 0.72);
+    [-0.34, -0.12].forEach((y) => {
+      const control = box(0.035, 0.12, 0.045, buttonMat);
+      control.position.set(x < 0 ? -0.675 : 0.675, y, 0.005); half.add(control);
+    });
+    // Camera lenses and status indicator.
+    [-0.045, 0.045].forEach((dx, i) => {
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 20),
+        new THREE.MeshPhysicalMaterial({ color: "#101a2a", roughness: 0.08, metalness: 0.45, clearcoat: 1 }));
+      lens.rotation.x = Math.PI / 2; lens.position.set(dx, 0.88, 0.085); half.add(lens);
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 6),
+        new THREE.MeshBasicMaterial({ color: i ? 0x7dd3fc : 0xd4af37 }));
+      glint.position.set(dx - 0.006, 0.885, 0.096); half.add(glint);
+    });
+    const status = new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8),
+      new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+    status.position.set(0.095, 0.88, 0.087); half.add(status);
   };
   makeHeroHalf(-0.69, "Pie Duo", ["Office · Cinema · Studio", "One platform · two displays"]);
   makeHeroHalf(0.69, "Pie OS", ["Learn · Play · Create", "Cohen Laban Universe"]);
