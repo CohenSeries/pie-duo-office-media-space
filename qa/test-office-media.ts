@@ -1,5 +1,7 @@
 // QA — Pie Duo Office / Media Space separate project.
 import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { BIBLE_BOOKS, OLD_TESTAMENT_BOOKS, NEW_TESTAMENT_BOOKS } from "../src/bible-books";
+import { alignmentCoverage, classifyAlignment, validateInterlinearPassage, type InterlinearPassage } from "../src/bible-interlinear";
 import {
   ACHIEVEMENTS, APPS, AVATARS, BLUEPRINT_VIEWS, CARTRIDGES, CHARITY_ACTS, FUN, GALLERY_PANELS, GESTURES, GESTURE_GUIDE, GESTURE_MODES, GLASS_THEMES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OFFICE_VIEWS, OBSERVANCE_CARDS, STORE_ITEMS, VERSES, observanceCard,
   PROJECT_NOTE, ROTATE_PRESETS, SHELL_COLORS, SPACE, WALL_OPTIONS, WALL_SIDES, ZEN_CALM,
@@ -13,6 +15,22 @@ let fail = 0; const ok = (c: boolean, m: string) => { console.log((c ? "PASS " :
 const read = (f: string) => f === "dist/app.js"
   ? readdirSync("dist").filter((x) => x.endsWith(".js")).map((x) => readFileSync(`dist/${x}`, "utf8")).join("\n")
   : readFileSync(f, "utf8");
+
+// Cohen Series Bible cartridge — complete 66-book catalog.
+const bibleCatalogSource = read("src/bible-books.ts");
+const bibleReaderSource = read("src/bible-cartridge.ts");
+ok(BIBLE_BOOKS.length === 66 && OLD_TESTAMENT_BOOKS.length === 39 && NEW_TESTAMENT_BOOKS.length === 27,
+  "Bible catalog contains the complete 66-book Protestant canon: 39 OT + 27 NT");
+ok(BIBLE_BOOKS[0].name === "Genesis" && BIBLE_BOOKS[38].name === "Malachi"
+  && BIBLE_BOOKS[39].name === "Matthew" && BIBLE_BOOKS[65].name === "Revelation"
+  && BIBLE_BOOKS.every(book => book.chapters > 0 && book.color.startsWith("hsl(")),
+  "Bible catalog order, chapter counts, and translucent per-book color identities");
+ok(bibleCatalogSource.includes("66-book Protestant canon")
+  && bibleReaderSource.includes("Browse all 66 books of the Bible")
+  && bibleReaderSource.includes("selectedBookId")
+  && bibleReaderSource.includes("verified KJV text pack for this book is not yet installed"),
+  "Bible reader exposes all-book navigation and honest missing-text states");
+
 
 // Glass themes: Gemini four + Crystal Gold default.
 ok(GLASS_THEMES.length === 5 && GLASS_THEMES[0].id === "crystal-gold"
@@ -72,6 +90,18 @@ ok(SPACE.media.some((m) => m.includes("Movies")) && SPACE.glass.some((g) => g.in
 
 // Wiring: separate project, OS on screens, room behind.
 const html = read("index.html"), css = read("styles.css"), main = read("src/main.ts"), logic = read("src/logic.ts");
+
+const bibleSource = read("src/bible-cartridge.ts");
+ok(bibleSource.includes('id: "genesis-1-1"') && bibleSource.includes('id: "john-1-1"')
+  && bibleSource.includes("בְּרֵאשִׁית") && bibleSource.includes("Ἐν ἀρχῇ")
+  && bibleSource.includes("King James Version") && bibleSource.includes("Word-level alignment")
+  && bibleSource.includes("aria-label") && bibleSource.includes("localStorage"),
+  "Bible cartridge source integrity: Hebrew + Greek samples, KJV, accessible controls, local progress");
+ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"')
+  && main.includes('id = "bible-cartridge-reader"') && main.includes("renderBibleCartridge(reader)")
+  && css.includes(".bible-spread") && css.includes(".bible-page")
+  && css.includes("@media(prefers-reduced-motion:reduce)"),
+  "Bible cartridge wired into Pie OS Bible app with translucent responsive pages and reduced-motion support");
 ok(html.includes("Office / Cinema Space") && html.includes('id="device"') && html.includes("screen-left")
   && html.includes("screen-right") && html.includes('id="hinge"'), "device + both screens + hinge");
 ok(html.includes("Holy water capsule") && html.includes("Shores of Sharon"), "holy water, no sand");
@@ -970,6 +1000,45 @@ ok(logic.includes('Stack both screens vertically') && main.includes('displayOrie
   && css.includes('body[data-display-orientation="landscape"] #duo-body')
   && css.includes('body[data-display-orientation="auto"] #duo-body'),
   "v2.1.1 orientation controls reflow both live displays; Auto follows viewport and status matches layout");
+// Bible interlinear engine contract — synthetic fixtures test structure, not scripture correctness.
+ok(classifyAlignment(1, 1) === "one-to-one"
+  && classifyAlignment(1, 2) === "one-to-many"
+  && classifyAlignment(2, 1) === "many-to-one"
+  && classifyAlignment(1, 0) === "source-only"
+  && classifyAlignment(0, 1) === "target-only"
+  && classifyAlignment(0, 0) === null,
+  "interlinear engine classifies all five alignment relationship shapes");
+
+const interlinearFixture: InterlinearPassage = {
+  id: "qa-synthetic-alignment",
+  sourceLanguage: "Hebrew",
+  targetLanguage: "English",
+  sourceTokens: ["s1", "s2", "s3", "s4", "s5"].map(id => ({ id, surface: id, language: "Hebrew" })),
+  targetTokens: ["t1", "t2", "t3", "t4", "t5"].map(id => ({ id, surface: id, language: "English" })),
+  links: [
+    { id: "l1", sourceTokenIds: ["s1"], targetTokenIds: ["t1"], relation: "one-to-one", status: "verified" },
+    { id: "l2", sourceTokenIds: ["s2"], targetTokenIds: ["t2", "t3"], relation: "one-to-many", status: "review" },
+    { id: "l3", sourceTokenIds: ["s3", "s4"], targetTokenIds: ["t4"], relation: "many-to-one", status: "unverified" },
+    { id: "l4", sourceTokenIds: ["s5"], targetTokenIds: [], relation: "source-only", status: "review" },
+    { id: "l5", sourceTokenIds: [], targetTokenIds: ["t5"], relation: "target-only", status: "review" },
+  ],
+};
+const interlinearCoverage = alignmentCoverage(interlinearFixture);
+ok(validateInterlinearPassage(interlinearFixture).length === 0
+  && interlinearCoverage.complete && interlinearCoverage.source === 1
+  && interlinearCoverage.target === 1 && interlinearCoverage.links === 5
+  && interlinearCoverage.verifiedLinks === 1,
+  "interlinear validator accepts complete many-to-many fixture and reports verification status separately");
+
+const invalidInterlinear: InterlinearPassage = {
+  ...interlinearFixture,
+  links: [{ id: "bad", sourceTokenIds: ["missing"], targetTokenIds: ["t1", "t2"], relation: "one-to-one", status: "unverified" }],
+};
+const invalidCodes = validateInterlinearPassage(invalidInterlinear).map(issue => issue.code);
+ok(invalidCodes.includes("UNKNOWN_SOURCE_TOKEN") && invalidCodes.includes("RELATION_MISMATCH")
+  && invalidCodes.includes("UNMAPPED_SOURCE_TOKEN") && invalidCodes.includes("UNMAPPED_TARGET_TOKEN"),
+  "interlinear validator detects unknown references, false relation labels, and uncovered tokens");
+
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
 
