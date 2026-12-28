@@ -966,8 +966,9 @@ ok(main.includes("syncCartridgeRack3D") && main.includes("magazineSlots")
   "v2.2 four independent 3D magazine sockets track inserted and active cartridges and release replaced GPU assets");
 ok(main.includes("cartSlotIndex") && main.includes("activateCartridge(slotId)")
   && main.includes("performance.now() - downAt >= 600")
-  && main.includes("ejectCartridge(slotId)") && main.includes("Empty 3D socket"),
-  "v2.3 3D sockets respond to touch: tap activates, long-press ejects, empty socket opens cartridge shelf");
+  && main.includes("ejectCartridge(slotId)") && main.includes("Empty 3D socket")
+  && !main.includes("activateCartridge(slotId);\\n          if (prefs.cartLoaded === slotId) openCartridge();"),
+  "v2.3 3D sockets respond to touch: tap activates without surprise launch, long-press ejects, empty socket opens shelf");
 ok(main.includes('if ("map" in material)') && main.includes("texture?.dispose()"),
   "v2.3 Three.js material texture cleanup uses safe type narrowing");
 // v2.1 crystal finish keeps every selectable glass theme and the 4-slot magazine.
