@@ -27,7 +27,7 @@ ok(BIBLE_BOOKS[0].name === "Genesis" && BIBLE_BOOKS[38].name === "Malachi"
 ok(bibleCatalogSource.includes("66-book Protestant canon")
   && bibleReaderSource.includes("Browse all 66 books of the Bible")
   && bibleReaderSource.includes("selectedBookId")
-  && bibleReaderSource.includes("verified KJV text pack is not yet installed"),
+  && bibleReaderSource.includes("verified KJV text pack for this book is not yet installed"),
   "Bible reader exposes all-book navigation and honest missing-text states");
 
 
