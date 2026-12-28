@@ -1093,3 +1093,16 @@ body[data-display-orientation="portrait"] .screen-right{grid-column:1;grid-row:3
 @keyframes bible-page-arrive{from{opacity:.55;transform:rotateY(-7deg) translateY(3px)}to{opacity:1;transform:rotateY(0) translateY(0)}}
 @media(max-width:560px){.bible-spread{grid-template-columns:minmax(0,1fr)}.bible-page{min-height:unset;padding:14px}.bible-page-spine{display:none}.bible-source-page,.bible-english-page{border-radius:14px}.bible-page-foot{position:static;margin-top:16px}.bible-top{align-items:flex-start}.bible-pack-status{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){.bible-page{animation:none}}
+
+
+/* 66-book canon browser and per-book translucent identity. */
+.bible-toolbar .bible-book-select{flex:1.2;min-width:150px}
+.bible-catalog-card{display:grid;gap:7px;padding:12px 14px;border:1px solid rgba(43,89,105,.2);border-radius:15px;background:rgba(255,255,255,.57);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bible-catalog-heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bible-book-swatch{width:17px;height:17px;flex:0 0 17px;border-radius:50%;border:1px solid rgba(35,54,67,.24);box-shadow:0 0 0 4px rgba(255,255,255,.5)}
+.bible-catalog-title{font-weight:900;color:#233a48}
+.bible-catalog-testament{padding:4px 7px;border-radius:999px;font-size:.65rem;font-weight:800;color:#526875;background:rgba(255,255,255,.75)}
+.bible-catalog-meta,.bible-catalog-status{margin:0;font-size:.75rem;line-height:1.5;color:#536773}
+.bible-catalog-status{padding-top:6px;border-top:1px solid rgba(43,89,105,.12)}
+.bible-toolbar select{min-width:0}
+@media(max-width:560px){.bible-toolbar .bible-book-select{flex-basis:100%;width:100%}}
