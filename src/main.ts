@@ -3652,6 +3652,17 @@ try {
   }
   syncCartridgeRack3D = (ids, activeId) => {
     magazineSlots.forEach(({ contents, glow }, index) => {
+      // Release per-cartridge GPU resources before rebuilding a slot.
+      contents.traverse((node) => {
+        const mesh = node as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        mesh.geometry.dispose();
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        materials.forEach((material) => {
+          if (material.map) material.map.dispose();
+          material.dispose();
+        });
+      });
       contents.clear();
       const cart = cartridge(ids[index] ?? null);
       glow.color.set(cart ? (cart.id === activeId ? "#f2c94c" : cart.color) : "#d4af37");
