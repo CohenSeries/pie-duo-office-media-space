@@ -931,7 +931,7 @@ body{
 }
 .screen h1,.screen h2,.screen h3,.screen strong,.screen p,.screen small,
 .screen label,.screen .kicker,.screen .motto,.screen .hint{ text-shadow:none; }
-.motto,.kicker,.panel h2{color:#76551f}
+.motto,.kicker,.panel h2{color:var(--surface-text)}
 .panel,.earth,.bottombar,.dock,.cart-panel{
   color:var(--surface-text);
   background:var(--glass-bg);
@@ -977,8 +977,9 @@ button[aria-pressed="true"]{
   background-color:rgba(255,255,255,.34);
 }
 #closed,#back{
-  color:#26343b;
-  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(223,239,239,.68));
+  color:var(--surface-text);
+  background:linear-gradient(145deg,rgba(255,255,255,.24),var(--glass-bg));
+  border-color:var(--glass-border);
 }
 #status,.status,.hint{color:var(--surface-text)}
 :focus-visible{outline-color:#a8792f}
