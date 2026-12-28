@@ -2792,6 +2792,7 @@ function applyGlass(id: string) {
   const t = glassTheme(id); prefs.glass = t.id; save();
   const r = document.documentElement.style;
   r.setProperty("--glass-bg", t.glassBg); r.setProperty("--glass-border", t.glassBorder);
+  r.setProperty("--surface-text", t.id === "crystal-gold" ? "#202a32" : "#f5f7fb");
   r.setProperty("--accent", t.accent); r.setProperty("--glow", t.glow);
   document.querySelectorAll<HTMLButtonElement>("#glass-themes button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.glass === t.id)));
