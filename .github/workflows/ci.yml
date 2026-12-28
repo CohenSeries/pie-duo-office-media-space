@@ -1,0 +1,55 @@
+name: Pie Duo build and QA
+
+on:
+  push:
+    branches:
+      - main
+      - "design/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pie-duo-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Typecheck, build and regression QA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Typecheck TypeScript
+        run: bun run typecheck
+
+      - name: Build browser bundle
+        run: bun run build
+
+      - name: Run regression suite
+        run: bun run qa
+
+      - name: Upload browser build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pie-duo-browser-build
+          path: |
+            index.html
+            styles.css
+            dist/
+          if-no-files-found: error
+          retention-days: 14
