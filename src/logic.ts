@@ -673,7 +673,7 @@ export function idlePose(tMs: number, style: unknown, reducedMotion: boolean):
 export const DISPLAY_ORIENTATIONS = [
   { id: "auto", name: "Auto layout", plain: "Follow your phone or window shape" },
   { id: "landscape", name: "Landscape", plain: "Rotate layout wide — both screens side by side, widest world" },
-  { id: "portrait", name: "Portrait", plain: "Rotate layout tall — both screens still side by side, easier one-hand reach" },
+  { id: "portrait", name: "Portrait", plain: "Stack both screens vertically for a tall layout and easier one-hand reach" },
 ] as const;
 export type DisplayOrientationId = (typeof DISPLAY_ORIENTATIONS)[number]["id"];
 export function displayOrientation(id: unknown): (typeof DISPLAY_ORIENTATIONS)[number] {

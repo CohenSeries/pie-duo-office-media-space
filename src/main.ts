@@ -2622,7 +2622,7 @@ function syncDisplayButtons() {
 }
 function applyDisplayOrientation(announce = true) {
   prefs.displayOrientation = displayOrientation(prefs.displayOrientation).id; save(); syncDisplayButtons(); syncLayoutPose();
-  if (announce) setStatus(`${displayOrientation(prefs.displayOrientation).name} — ${displayOrientation(prefs.displayOrientation).plain}. Both screens side by side.`);
+  if (announce) setStatus(`${displayOrientation(prefs.displayOrientation).name} — ${displayOrientation(prefs.displayOrientation).plain}.`);
 }
 function applyScreenFocus(announce = true) {
   save(); syncDisplayButtons(); syncLayoutPose();
