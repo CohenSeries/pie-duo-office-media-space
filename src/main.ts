@@ -3483,6 +3483,65 @@ try {
     hitProxy.userData.cartId = cart.id; grp.add(hitProxy);
     cartMeshes.push(hitProxy, body, faceMesh);
   });
+  // v2.2 — 3D Pie Duo hero model and four-cartridge presentation dock.
+  // The room centres the dual-screen platform; the live DOM Pie OS remains
+  // interactive while this model supplies its spatial 3D counterpart.
+  const heroDuo = new THREE.Group(); heroDuo.position.set(0, -1.05, 0.45); room.add(heroDuo);
+  const heroShell = new THREE.MeshStandardMaterial({
+    color: shellC.hex, roughness: 0.16, metalness: 0.22,
+    transparent: true, opacity: Math.max(0.38, shellC.opacity), envMapIntensity: 1.8,
+    side: THREE.DoubleSide
+  });
+  const heroEdge = std("#d4af37", 0.22, 0.88);
+  const heroScreen = (heading: string, rows: string[]) => canvasTexture(512, 384, (g) => {
+    const bg = g.createLinearGradient(0, 0, 512, 384);
+    bg.addColorStop(0, "#102c59"); bg.addColorStop(0.55, "#15506b"); bg.addColorStop(1, "#17133d");
+    g.fillStyle = bg; g.fillRect(0, 0, 512, 384);
+    g.strokeStyle = "rgba(212,175,55,.9)"; g.lineWidth = 7; g.strokeRect(12, 12, 488, 360);
+    g.textAlign = "center"; g.fillStyle = "#d4af37"; g.font = "900 54px Georgia,serif"; g.fillText("✝", 256, 86);
+    g.fillStyle = "#f8fbff"; g.font = "900 35px system-ui,sans-serif"; g.fillText(heading, 256, 142);
+    g.fillStyle = "#b9edf2"; g.font = "700 23px system-ui,sans-serif";
+    rows.forEach((line, i) => g.fillText(line, 256, 205 + i * 43));
+    g.fillStyle = "#ffe9a8"; g.font = "700 19px Georgia,serif"; g.fillText("Be a light. Be saved.", 256, 345);
+  });
+  const makeHeroHalf = (x: number, heading: string, rows: string[]) => {
+    const half = new THREE.Group(); half.position.x = x; heroDuo.add(half);
+    half.add(box(1.34, 1.94, 0.13, heroShell));
+    const rimTop = box(1.31, 0.045, 0.15, heroEdge); rimTop.position.y = 0.95; half.add(rimTop);
+    const rimBottom = box(1.31, 0.045, 0.15, heroEdge); rimBottom.position.y = -0.95; half.add(rimBottom);
+    const rimOuter = box(0.045, 1.86, 0.15, heroEdge); rimOuter.position.x = x < 0 ? -0.65 : 0.65; half.add(rimOuter);
+    const display = new THREE.Mesh(new THREE.PlaneGeometry(1.19, 1.68),
+      new THREE.MeshBasicMaterial({ map: heroScreen(heading, rows), toneMapped: false }));
+    display.position.z = 0.073; half.add(display);
+    const cameraDot = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8),
+      new THREE.MeshBasicMaterial({ color: 0xd4af37 }));
+    cameraDot.position.set(0, 0.88, 0.09); half.add(cameraDot);
+  };
+  makeHeroHalf(-0.69, "Pie Duo", ["Office · Cinema · Studio", "One platform · two displays"]);
+  makeHeroHalf(0.69, "Pie OS", ["Learn · Play · Create", "Cohen Laban Universe"]);
+  const heroHinge = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1.98, 24), heroEdge);
+  heroHinge.position.z = 0.015; heroDuo.add(heroHinge);
+  const hingeGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.0, 16),
+    new THREE.MeshBasicMaterial({ color: 0x7dd3fc, toneMapped: false }));
+  hingeGlow.position.z = 0.09; heroDuo.add(hingeGlow);
+  // Four individual glass cartridges sit in a dedicated presentation dock.
+  const heroCartDock = new THREE.Group(); heroCartDock.position.set(0, -1.34, 1.12); heroDuo.add(heroCartDock);
+  const dockBase = box(2.95, 0.13, 0.68, std("#18243b", 0.24, 0.72)); heroCartDock.add(dockBase);
+  const dockLip = box(3.02, 0.035, 0.72, heroEdge); dockLip.position.y = 0.085; heroCartDock.add(dockLip);
+  CARTRIDGES.slice(0, 4).forEach((cart, i) => {
+    const cartridgeModel = new THREE.Group(); cartridgeModel.position.set(-1.08 + i * 0.72, 0.19, 0); heroCartDock.add(cartridgeModel);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.82, 0.12),
+      new THREE.MeshStandardMaterial({ color: cart.color, roughness: 0.12, metalness: 0.16, transparent: true, opacity: 0.68 }));
+    cartridgeModel.add(glass);
+    const inlay = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.73),
+      new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false }));
+    inlay.position.z = 0.066; cartridgeModel.add(inlay);
+    const cap = box(0.44, 0.045, 0.13, heroEdge); cap.position.y = 0.4; cartridgeModel.add(cap);
+  });
+  const heroHalo = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.025, 8, 96),
+    new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.58 }));
+  heroHalo.rotation.x = Math.PI / 2; heroHalo.position.y = -1.12; heroDuo.add(heroHalo);
+
   // v0.4 reference: lit circular pedestal under Pie Duo, chrome-gold ring.
   const pedestal = new THREE.Group(); pedestal.position.set(0, -4.35, 1.2); room.add(pedestal);
   const pedDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.7, 0.28, 56), std("#141a2a", 0.3, 0.75));
