@@ -9,7 +9,7 @@ type Passage = {
   sourceLanguage: "Hebrew" | "Greek"; sourceLabel: string; sourceText: string;
   transliteration: string; kjv: string; note: string; words: WordUnit[];
 };
-type ReaderState = { index: number; bookmarks: string[]; note: string; fontScale: number };
+type ReaderState = { index: number; bookmarks: string[]; notes: Record<string, string>; fontScale: number };
 const KEY = "cohen-series-bible-cartridge-v1";
 const PASSAGES: Passage[] = [
   {
@@ -57,7 +57,7 @@ const PASSAGES: Passage[] = [
     ]
   }
 ];
-const fresh = (): ReaderState => ({ index: 0, bookmarks: [], note: "", fontScale: 1 });
+const fresh = (): ReaderState => ({ index: 0, bookmarks: [], notes: {}, fontScale: 1 });
 function load(): ReaderState {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<ReaderState> | null;
@@ -65,7 +65,11 @@ function load(): ReaderState {
     return {
       index: Number.isInteger(raw.index) ? Math.max(0, Math.min(PASSAGES.length - 1, raw.index as number)) : 0,
       bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter((x): x is string => typeof x === "string" && PASSAGES.some(p => p.id === x)) : [],
-      note: typeof raw.note === "string" ? raw.note.slice(0, 1200) : "",
+      notes: raw.notes && typeof raw.notes === "object" && !Array.isArray(raw.notes)
+        ? Object.fromEntries(Object.entries(raw.notes).filter(([id, value]) => PASSAGES.some(p => p.id === id) && typeof value === "string").map(([id, value]) => [id, (value as string).slice(0, 1200)]))
+        : typeof raw.note === "string" && raw.note.length
+          ? { [PASSAGES[Number.isInteger(raw.index) ? Math.max(0, Math.min(PASSAGES.length - 1, raw.index as number)) : 0].id]: raw.note.slice(0, 1200) }
+          : {},
       fontScale: typeof raw.fontScale === "number" ? Math.max(.85, Math.min(1.35, raw.fontScale)) : 1
     };
   } catch { return fresh(); }
@@ -177,9 +181,9 @@ export function renderBibleCartridge(root: HTMLElement): void {
     tools.append(el("p", "bible-integrity-note", "The two-page spread provides parallel source-language and KJV reading. The word cards provide preliminary token-level study alignment, not a certified interlinear edition. Source text, transliteration, and glosses require independent Hebrew/Greek scholarly review. Verified lexicon, Strong’s concordance, complete book text, and audio packs remain to be integrated."));
     const noteLabel = el("label", "bible-note-label", "Personal study notes");
     const note = el("textarea", "bible-note", "") as HTMLTextAreaElement;
-    note.value = state.note; note.maxLength = 1200; note.placeholder = "Write an observation, question, or cross-reference…";
+    note.value = state.notes[p.id] ?? ""; note.maxLength = 1200; note.placeholder = "Write an observation, question, or cross-reference…";
     note.setAttribute("aria-label", "Personal Bible study notes");
-    note.addEventListener("input", () => { state.note = note.value; persist(); });
+    note.addEventListener("input", () => { state.notes[p.id] = note.value; persist(); });
     noteLabel.append(note); tools.append(noteLabel);
     if (state.bookmarks.length) {
       const saved = el("div", "bible-saved-list");
