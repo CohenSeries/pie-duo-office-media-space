@@ -3,10 +3,11 @@
  * Verified sample passages only; this is not a complete Bible text pack.
  * Progress is stored locally under a versioned key and never overwrites Pie OS saves.
  */
+type WordUnit = { source: string; transliteration: string; gloss: string; kjv: string };
 type Passage = {
   id: string; book: string; chapter: number; verse: number; color: string;
   sourceLanguage: "Hebrew" | "Greek"; sourceLabel: string; sourceText: string;
-  transliteration: string; kjv: string; note: string;
+  transliteration: string; kjv: string; note: string; words: WordUnit[];
 };
 type ReaderState = { index: number; bookmarks: string[]; note: string; fontScale: number };
 const KEY = "cohen-series-bible-cartridge-v1";
@@ -17,7 +18,16 @@ const PASSAGES: Passage[] = [
     sourceText: "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",
     transliteration: "Bereshit bara Elohim et hashamayim ve'et ha'aretz",
     kjv: "In the beginning God created the heaven and the earth.",
-    note: "Hebrew source text with the King James Version alongside it. Word-level alignment and verified Strong’s links are not yet enabled."
+    note: "Hebrew source text with the King James Version. The word cards show a study gloss and the corresponding KJV phrase; אֵת is a grammatical object marker and has no separate English word.",
+    words: [
+      { source: "בְּרֵאשִׁית", transliteration: "Bereshit", gloss: "beginning", kjv: "In the beginning" },
+      { source: "בָּרָא", transliteration: "bara", gloss: "created", kjv: "created" },
+      { source: "אֱלֹהִים", transliteration: "Elohim", gloss: "God", kjv: "God" },
+      { source: "אֵת", transliteration: "et", gloss: "direct-object marker", kjv: "(not separately translated)" },
+      { source: "הַשָּׁמַיִם", transliteration: "hashamayim", gloss: "the heavens", kjv: "the heaven" },
+      { source: "וְאֵת", transliteration: "ve'et", gloss: "and + direct-object marker", kjv: "and" },
+      { source: "הָאָרֶץ", transliteration: "ha'aretz", gloss: "the earth", kjv: "the earth" }
+    ]
   },
   {
     id: "john-1-1", book: "John", chapter: 1, verse: 1, color: "#77b9c2",
@@ -25,7 +35,26 @@ const PASSAGES: Passage[] = [
     sourceText: "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
     transliteration: "En archē ēn ho logos, kai ho logos ēn pros ton theon, kai theos ēn ho logos.",
     kjv: "In the beginning was the Word, and the Word was with God, and the Word was God.",
-    note: "Greek source text with the King James Version alongside it. Word-level alignment and verified Strong’s links are not yet enabled."
+    note: "Koine Greek source text with the King James Version. Each token has a concise lexical gloss; articles and word order do not map one-to-one to English grammar.",
+    words: [
+      { source: "Ἐν", transliteration: "En", gloss: "in", kjv: "In" },
+      { source: "ἀρχῇ", transliteration: "archē", gloss: "beginning", kjv: "the beginning" },
+      { source: "ἦν", transliteration: "ēn", gloss: "was", kjv: "was" },
+      { source: "ὁ", transliteration: "ho", gloss: "the (masculine article)", kjv: "the" },
+      { source: "λόγος", transliteration: "logos", gloss: "word / Logos", kjv: "Word" },
+      { source: "καὶ", transliteration: "kai", gloss: "and", kjv: "and" },
+      { source: "ὁ", transliteration: "ho", gloss: "the (masculine article)", kjv: "the" },
+      { source: "λόγος", transliteration: "logos", gloss: "word / Logos", kjv: "Word" },
+      { source: "ἦν", transliteration: "ēn", gloss: "was", kjv: "was" },
+      { source: "πρὸς", transliteration: "pros", gloss: "toward / with", kjv: "with" },
+      { source: "τὸν", transliteration: "ton", gloss: "the (masculine accusative article)", kjv: "the" },
+      { source: "θεόν", transliteration: "theon", gloss: "God", kjv: "God" },
+      { source: "καὶ", transliteration: "kai", gloss: "and", kjv: "and" },
+      { source: "θεὸς", transliteration: "theos", gloss: "God", kjv: "God" },
+      { source: "ἦν", transliteration: "ēn", gloss: "was", kjv: "was" },
+      { source: "ὁ", transliteration: "ho", gloss: "the (masculine article)", kjv: "the" },
+      { source: "λόγος.", transliteration: "logos", gloss: "Word", kjv: "Word." }
+    ]
   }
 ];
 const fresh = (): ReaderState => ({ index: 0, bookmarks: [], note: "", fontScale: 1 });
@@ -101,6 +130,42 @@ export function renderBibleCartridge(root: HTMLElement): void {
     englishPage.append(verse, el("div", "bible-page-foot", "Cohen Series · Be a light. Be saved."));
     spread.append(sourcePage, el("div", "bible-page-spine", ""), englishPage);
     root.append(spread);
+
+    const interlinear = el("section", "bible-interlinear");
+    interlinear.append(el("h3", "", "Word-by-word study"));
+    interlinear.append(el("p", "bible-integrity-note",
+      "Read each source token with its transliteration, concise literal gloss, and corresponding KJV phrase. These are study alignments, not a claim that source and English grammar match one-to-one."));
+    const wordGrid = el("div", "bible-interlinear-grid");
+    wordGrid.style.display = "grid";
+    wordGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(132px, 1fr))";
+    wordGrid.style.gap = "0.55rem";
+    p.words.forEach((word, index) => {
+      const tile = el("article", "bible-word-tile");
+      tile.style.border = "1px solid rgba(190, 160, 100, .34)";
+      tile.style.borderRadius = "12px";
+      tile.style.padding = ".7rem";
+      tile.style.background = "linear-gradient(145deg, rgba(255,255,255,.78), rgba(220,205,170,.16))";
+      const source = el("div", "bible-word-source", word.source);
+      source.dir = p.sourceLanguage === "Hebrew" ? "rtl" : "ltr";
+      source.lang = p.sourceLanguage === "Hebrew" ? "he" : "el";
+      source.style.fontSize = (1.35 * state.fontScale) + "rem";
+      source.style.fontWeight = "700";
+      source.style.textAlign = p.sourceLanguage === "Hebrew" ? "right" : "left";
+      const translit = el("div", "bible-word-transliteration", word.transliteration);
+      translit.style.fontSize = ".82rem";
+      translit.style.opacity = ".78";
+      const gloss = el("div", "bible-word-gloss", word.gloss);
+      gloss.style.fontWeight = "650";
+      gloss.style.marginTop = ".35rem";
+      const kjvWord = el("div", "bible-word-kjv", "KJV: " + word.kjv);
+      kjvWord.style.fontSize = ".88rem";
+      kjvWord.style.marginTop = ".35rem";
+      tile.setAttribute("aria-label", "Word " + (index + 1) + ": " + word.transliteration + ", " + word.gloss + ", KJV " + word.kjv);
+      tile.append(source, translit, gloss, kjvWord);
+      wordGrid.append(tile);
+    });
+    interlinear.append(wordGrid);
+    root.append(interlinear);
 
     const tools = el("section", "bible-study-tools");
     tools.append(el("h3", "", "Study desk"));
