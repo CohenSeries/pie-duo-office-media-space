@@ -960,6 +960,10 @@ ok(html.includes('id="cart-inserted"') && main.includes("function activateCartri
   && main.includes("prefs.cartInserted = prefs.cartInserted.filter")
   && css.includes(".inserted-cart") && css.includes(".bay-mini-cart"),
   "v2.0 four-slot cartridge rack, individual eject controls and bay visuals wired");
+ok(main.includes("syncCartridgeRack3D") && main.includes("magazineSlots")
+  && main.includes("contents.traverse") && main.includes("activeHalo")
+  && main.includes("syncCartridgeRack3D?.(prefs.cartInserted, prefs.cartLoaded)"),
+  "v2.2 four independent 3D magazine sockets track inserted and active cartridges and release replaced GPU assets");
 // v2.1 crystal finish keeps every selectable glass theme and the 4-slot magazine.
 ok(logic.includes('glassBg: "rgba(250,249,245,0.70)"') && main.includes('t.id === "crystal-gold" ? "#202a32" : "#f5f7fb"') && css.includes("PIE DUO v2.1 — CRYSTAL ARCHITECTURE DESIGN SYSTEM"), "v2.1 crystal-gold finish with contrast-safe theme switching");
 ok(html.includes("Pie Duo is the digital platform") && html.includes("four-slot collectible cartridge magazine") && html.includes("styles.css?v=211") && html.includes("dist/app.js?v=211"), "v2.1 product hierarchy and cache bust");
