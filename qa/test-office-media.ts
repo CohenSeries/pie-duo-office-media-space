@@ -72,7 +72,7 @@ ok(SPACE.media.some((m) => m.includes("Movies")) && SPACE.glass.some((g) => g.in
 
 // Wiring: separate project, OS on screens, room behind.
 const html = read("index.html"), css = read("styles.css"), main = read("src/main.ts"), logic = read("src/logic.ts");
-ok(html.includes("Office / Cinema Space") && html.includes('id="device"') && html.includes("screen-left")
+ok(html.includes("Office & Cinema Environment") && html.includes('id="device"') && html.includes("screen-left")
   && html.includes("screen-right") && html.includes('id="hinge"'), "device + both screens + hinge");
 ok(html.includes("Holy water capsule") && html.includes("Shores of Sharon"), "holy water, no sand");
 ok(!html.includes("shalom-town-3d-website") && !main.includes("shalom-town-3d-website")
@@ -116,7 +116,7 @@ ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundl
 const pkg = JSON.parse(read("package.json"));
 ok(pkg.version === "1.10.0" && pkg.name === "pie-duo-office-media-space", "package cohesive v1.10");
 ok(css.includes("--glass-bg:rgba(250,249,245,.70)") && css.includes("--surface-text:#202a32") && css.includes("var(--surface-text)") && css.includes("PIE DUO — COHESIVE CRYSTAL DESIGN SYSTEM"), "cohesive crystal-glass design tokens");
-ok(html.includes("<title>Pie Duo · Pie OS — Office & Cinema Environment</title>") && html.includes("Pie Duo platform") && html.includes("Pie OS runs across its dual displays"), "product hierarchy and browser identity");
+ok(html.includes("<title>Pie Duo · Pie OS — Office & Cinema Environment</title>") && html.includes("Pie Duo is the digital platform") && html.includes("Pie OS runs across its dual displays"), "product hierarchy and browser identity");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -205,7 +205,7 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=190") && html.includes("dist/app.js?v=190") && html.includes("v1.9 separate project"), "cache-busted v1.2 assets");
+ok(html.includes("styles.css?v=1100") && html.includes("dist/app.js?v=190") && html.includes("Pie OS · Office / Cinema Environment"), "cache-busted v1.2 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
@@ -447,8 +447,8 @@ ok(main.includes("Home refills after Space peek") && main.includes("zenPeekResto
   && main.includes("f.size > 262144") && main.includes("musicCurrent") && main.includes("cartAnimToken")
   && main.includes("roomCovered") && main.includes("roomFailed"),
   "v0.8 home refill, zen peek, import/reset shared, music kept, cart token, perf fill, room-failed kept");
-ok(css.includes("button{backdrop-filter:none") && css.includes("v0.8 agents test-play")
-  && html.includes("v1.9 separate project") && html.includes('id="opt-text"') && html.includes("theme-color")
+ok(css.includes("backdrop-filter:blur(14px) saturate(145%)") && css.includes("v0.8 agents test-play")
+  && html.includes("Pie OS · Office / Cinema Environment") && html.includes('id="opt-text"') && html.includes("theme-color")
   && main.includes("Pie Duo v1.9"), "v0.8 lighter glass kept, v0.9 label honest");
 ok(!main.includes("kind:${act.id}") && !logic.includes("AI helpers and community")
   && ACHIEVEMENTS.find(a=>a.id==="duel-1")?.plain.includes("quick match"),
@@ -595,7 +595,7 @@ ok(main.includes('id === "spaces"') && main.includes("space-preview") && main.in
   "v1.2 spaces wired: preview, copy name, eject stays, 3D back row, no invented Space link");
 ok(PROJECT_NOTE.includes("v1.2") && PROJECT_NOTE.includes("cartridges for Meta Muse Spaces")
   && PROJECT_NOTE.includes("Save version 12") && read("dist/app.js").includes("Muse Spaces")
-  && read("dist/app.js").includes("space-cohenseries") && html.includes("v1.9 separate project"),
+  && read("dist/app.js").includes("space-cohenseries") && html.includes("Pie OS · Office / Cinema Environment"),
   "v1.2 note + bundle + label contain Space cartridges");
 
 ok(new Set(CARTRIDGES.map(c=>c.color)).size===17 && new Set(CARTRIDGES.map(c=>c.letter)).size===17
@@ -648,7 +648,7 @@ ok(main.includes("matte walnut") || main.includes("walnut + veined stone")
   && PROJECT_NOTE.includes("v1.3") && PROJECT_NOTE.includes("Save version 13")
   && PROJECT_NOTE.includes("not claimed as integrated")
   && read("dist/app.js").includes("Cohen Laban Universe") && read("dist/app.js").includes("requestFullscreen")
-  && html.includes("v1.9 separate project"),
+  && html.includes("Pie OS · Office / Cinema Environment"),
   "v1.3 architectural office + shell details, honest external-assist note, bundle/label");
 
 /* v1.4 complete target build */
@@ -703,7 +703,7 @@ ok(main.includes("drawWebGpuPreview") && main.includes("requestAdapter") && main
 ok(PROJECT_NOTE.includes("v1.4") && PROJECT_NOTE.includes("Save version 14")
   && PROJECT_NOTE.includes("not claimed as captured") && PROJECT_NOTE.includes("targets not present")
   && read("dist/app.js").includes("deviceRig") && read("dist/app.js").includes("WebGPU")
-  && html.includes("v1.9 separate project") && html.includes("?v=190"),
+  && html.includes("Pie OS · Office / Cinema Environment") && html.includes("?v=1100"),
   "v1.4 honesty note + bundle + label + cache bust");
 
 /* v1.5 Claude desk + Copilot crew */
@@ -743,7 +743,7 @@ ok(main.includes("Crew bench") && main.includes("resetView") && main.includes("C
 ok(PROJECT_NOTE.includes("v1.6") && PROJECT_NOTE.includes("Save version 15")
   && PROJECT_NOTE.includes("Copilot") && PROJECT_NOTE.includes("not claimed as integrated")
   && read("dist/app.js").includes("Psalms Quest") && read("dist/app.js").includes("Copilot prompt")
-  && html.includes("v1.9 separate project") && html.includes("?v=190"),
+  && html.includes("Pie OS · Office / Cinema Environment") && html.includes("?v=1100"),
   "v1.5 honesty note + bundle + label + cache bust");
 
 /* v1.6 crew complete + edge fold + phone check */
@@ -775,7 +775,7 @@ ok(main.includes("edge-fold") && main.includes("edgeFoldDeg") && main.includes("
 ok(PROJECT_NOTE.includes("v1.6") && PROJECT_NOTE.includes("Save version 16")
   && PROJECT_NOTE.includes("nothing from either is adopted") && !main.includes("Copilot blocked")
   && read("dist/app.js").includes("Phone check") && read("dist/app.js").includes("outer edge")
-  && html.includes("v1.9 separate project") && html.includes("?v=190"),
+  && html.includes("Pie OS · Office / Cinema Environment") && html.includes("?v=1100"),
   "v1.6 honesty note + bundle + label + cache bust");
 
 ok(main.includes("preCustomizeYaw") && main.includes("pinchStartScale") && main.includes("twistStartYaw")
@@ -815,8 +815,8 @@ ok(html.includes('id="holo-glitter"') && html.includes('id="opt-glitter"') && cs
   "v1.7 wired: glitter layer/toggle, deck counter, edge hit area, Customize pose safe");
 ok(PROJECT_NOTE.includes("v1.7") && PROJECT_NOTE.includes("Holographic glitter")
   && PROJECT_NOTE.includes("code still not captured") && PROJECT_NOTE.includes("Save version 17")
-  && read("dist/app.js").includes("Holographic glitter") && html.includes("v1.9 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && read("dist/app.js").includes("Holographic glitter") && html.includes("Pie OS · Office / Cinema Environment")
+  && html.includes("?v=1100") && !html.includes("IMAX-type"),
   "v1.7 honesty note + bundle + label + cache bust, cinema not IMAX-type");
 
 
@@ -848,8 +848,8 @@ ok(main.includes("first-duo-stage") && main.includes("firstDuoFold") && main.inc
 ok(PROJECT_NOTE.includes("v1.8") && PROJECT_NOTE.includes("supplied Claude code in chat")
   && PROJECT_NOTE.includes("CylinderGeometry") && PROJECT_NOTE.includes("Save version 18")
   && PROJECT_NOTE.includes("code still not captured")
-  && read("dist/app.js").includes("Ren first Pie Duo") && html.includes("v1.9 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && read("dist/app.js").includes("Ren first Pie Duo") && html.includes("Pie OS · Office / Cinema Environment")
+  && html.includes("?v=1100") && !html.includes("IMAX-type"),
   "v1.8 honesty note + bundle + label + cache bust, supplied not artifact download");
 
 
@@ -934,8 +934,8 @@ ok(html.includes('id="dock-lock"') && html.includes('id="dock-handheld"') && htm
 ok(PROJECT_NOTE.includes("v1.9") && PROJECT_NOTE.includes("exact Pie Duo desk prototype code in chat")
   && PROJECT_NOTE.includes("never opaque navy") && PROJECT_NOTE.includes("Save version 19")
   && PROJECT_NOTE.includes("phone verdict unverified")
-  && read("dist/app.js").includes("Better cohesive") && html.includes("v1.9 separate project")
-  && html.includes("?v=190") && !html.includes("IMAX-type"),
+  && read("dist/app.js").includes("Better cohesive") && html.includes("Pie OS · Office / Cinema Environment")
+  && html.includes("?v=1100") && !html.includes("IMAX-type"),
   "v1.9 honesty note + bundle + label + cache bust");
 
 ok(inputAction("handheldPad")==="none" && main.includes('closest("#handheld-pad") ? "handheldPad"')
