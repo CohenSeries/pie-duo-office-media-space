@@ -970,14 +970,18 @@ ok(logic.includes('Stack both screens vertically') && main.includes('displayOrie
   && css.includes('body[data-display-orientation="landscape"] #duo-body')
   && css.includes('body[data-display-orientation="auto"] #duo-body'),
   "v2.1.1 orientation controls reflow both live displays; Auto follows viewport and status matches layout");
+// Cohen Series Bible cartridge — coverage, honesty labels, and app wiring.
+const bibleReader = read("src/bible-cartridge.ts");
+ok(bibleReader.includes("SAMPLE TEXT · 2 PASSAGES") && bibleReader.includes("not a complete Bible text pack"), "Bible reader labels its limited sample scope");
+ok(bibleReader.includes("Word-by-word study") && bibleReader.includes("preliminary study gloss"), "reader identifies preliminary word-level study");
+ok(bibleReader.includes("KJV phrase (context): ") && bibleReader.includes("not necessarily a one-to-one translation"), "KJV context is not misrepresented as exact token equivalence");
+ok(bibleReader.includes("require scholarly review before publication") && bibleReader.includes("not a certified interlinear edition"), "reader discloses language-review status");
+ok(bibleReader.includes("בְּרֵאשִׁית") && bibleReader.includes("Ἐν") && bibleReader.includes("transliteration") && bibleReader.includes("gloss"), "Hebrew and Greek sample tokens include transliteration and gloss fields");
+ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"') && main.includes("renderBibleCartridge(extra)"), "Bible cartridge reader is wired into Pie OS Bible app");
+
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
 
 
 
-// Cohen Series Bible cartridge reader — honest scope + word-level study alignment.
-const bibleReader = read("src/bible-cartridge.ts");
-ok(bibleReader.includes("renderBibleCartridge") && bibleReader.includes("Word-by-word study"), "Bible cartridge reader module exists and renders");
-ok(bibleReader.includes("בְּרֵאשִׁית") && bibleReader.includes("Ἐν") && bibleReader.includes("transliteration") && bibleReader.includes("gloss"), "Hebrew and Greek source tokens include transliteration and gloss");
-ok(bibleReader.includes("KJV: ") && bibleReader.includes("direct-object marker") && bibleReader.includes("not a claim that source and English grammar match one-to-one"), "interlinear display labels KJV phrase and explains alignment limits");
-ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"') && main.includes("renderBibleCartridge(extra)"), "Bible cartridge reader is wired into Pie OS Bible app");
+
