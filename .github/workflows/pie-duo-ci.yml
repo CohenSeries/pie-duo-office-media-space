@@ -13,6 +13,10 @@ on:
     paths-ignore:
       - "dist/**"
 
+concurrency:
+  group: pie-duo-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
