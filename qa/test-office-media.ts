@@ -22,7 +22,7 @@ ok(BIBLE_BOOKS.length === 66 && OLD_TESTAMENT_BOOKS.length === 39 && NEW_TESTAME
   "Bible catalog contains the complete 66-book Protestant canon: 39 OT + 27 NT");
 ok(BIBLE_BOOKS[0].name === "Genesis" && BIBLE_BOOKS[38].name === "Malachi"
   && BIBLE_BOOKS[39].name === "Matthew" && BIBLE_BOOKS[65].name === "Revelation"
-  && BIBLE_BOOKS.every(book => book.chapters > 0 && /^hsl\\(/.test(book.color)),
+  && BIBLE_BOOKS.every(book => book.chapters > 0 && book.color.startsWith("hsl(")),
   "Bible catalog order, chapter counts, and translucent per-book color identities");
 ok(bibleCatalogSource.includes("66-book Protestant canon")
   && bibleReaderSource.includes("Browse all 66 books of the Bible")
