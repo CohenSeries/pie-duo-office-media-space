@@ -37,7 +37,7 @@ function load(): ReaderState {
     if (!raw) return fresh();
     return {
       index: Number.isInteger(raw.index) ? Math.max(0, Math.min(PASSAGES.length - 1, raw.index as number)) : 0,
-      selectedBookId: typeof raw.selectedBookId === "string" && BIBLE_BOOKS.some(book => book.id === raw.selectedBookId) ? raw.selectedBookId : "genesis",
+      selectedBookId: typeof raw.selectedBookId === "string" && BIBLE_BOOKS.some(book => book.id === raw.selectedBookId) ? raw.selectedBookId : (BIBLE_BOOKS.find(book => book.name === PASSAGES[Math.max(0, Math.min(PASSAGES.length - 1, Number.isInteger(raw.index) ? raw.index as number : 0))].book)?.id ?? "genesis"),
       bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter((x): x is string => typeof x === "string" && PASSAGES.some(p => p.id === x)) : [],
       note: typeof raw.note === "string" ? raw.note.slice(0, 1200) : "",
       fontScale: typeof raw.fontScale === "number" ? Math.max(.85, Math.min(1.35, raw.fontScale)) : 1
