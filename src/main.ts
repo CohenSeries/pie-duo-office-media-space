@@ -3574,6 +3574,13 @@ try {
       const contact = box(0.05, 0.018, 0.012, heroEdge);
       contact.position.set(-0.12 + pin * 0.08, -0.405, 0.062); cartridgeModel.add(contact);
     }
+    // Make the presentation-dock cartridge directly selectable by touch or mouse.
+    // It routes through the same real cartridge loader as the shelf inventory.
+    const dockHit = box(0.56, 0.92, 0.3,
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    dockHit.userData.cartId = cart.id;
+    cartridgeModel.add(dockHit);
+    cartMeshes.push(dockHit);
   });
   const heroHalo = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.025, 8, 96),
     new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.58 }));
