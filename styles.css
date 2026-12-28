@@ -891,8 +891,9 @@ body.on-dock #pedestal{display:block}
 /* PIE DUO — COHESIVE CRYSTAL DESIGN SYSTEM (v2 direction)
    One material language across device, Pie OS, room and cartridges.
    Existing interaction/layout rules remain authoritative above. */
-:root{
+ :root{
   color-scheme:light;
+  --surface-text:#202a32;
   --glass-bg:rgba(250,249,245,.70);
   --glass-border:rgba(174,137,70,.48);
   --accent:#b78b3d;
@@ -923,37 +924,36 @@ body{
     inset 0 -1px 0 rgba(155,125,74,.20);
 }
 .screen{
-  color:#202a32;
-  background:
-    linear-gradient(155deg,rgba(255,255,255,.88),rgba(229,244,244,.78) 48%,rgba(236,232,219,.78));
-  border-color:rgba(255,255,255,.94);
+  color:var(--surface-text);
+  background:linear-gradient(155deg,rgba(255,255,255,.24),var(--glass-bg));
+  border-color:var(--glass-border);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 30px rgba(255,255,255,.25);
 }
 .screen h1,.screen h2,.screen h3,.screen strong,.screen p,.screen small,
 .screen label,.screen .kicker,.screen .motto,.screen .hint{ text-shadow:none; }
 .motto,.kicker,.panel h2{color:#76551f}
 .panel,.earth,.bottombar,.dock,.cart-panel{
-  color:#26343b;
-  background:rgba(255,255,255,.60);
-  border-color:rgba(184,147,82,.36);
+  color:var(--surface-text);
+  background:var(--glass-bg);
+  border-color:var(--glass-border);
   box-shadow:0 8px 24px rgba(46,64,70,.07),inset 0 1px 0 rgba(255,255,255,.85);
 }
 button{
-  color:#26343b;
-  background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(224,239,239,.60));
-  border-color:rgba(176,139,71,.42);
+  color:var(--surface-text);
+  background:linear-gradient(155deg,rgba(255,255,255,.24),var(--glass-bg));
+  border-color:var(--glass-border);
   box-shadow:0 3px 12px rgba(48,65,71,.08),inset 0 1px 0 rgba(255,255,255,.92);
   -webkit-backdrop-filter:blur(14px) saturate(145%);
   backdrop-filter:blur(14px) saturate(145%);
 }
 button:hover{
-  border-color:#b78b3d;
+  border-color:var(--accent);
   box-shadow:0 0 0 1px rgba(183,139,61,.22),0 8px 20px rgba(48,65,71,.12);
 }
 button[aria-pressed="true"]{
-  color:#4d3919;
-  background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(232,215,179,.72));
-  box-shadow:0 0 0 2px rgba(183,139,61,.62) inset,0 5px 16px rgba(48,65,71,.10);
+  color:var(--surface-text);
+  background:linear-gradient(150deg,rgba(255,255,255,.32),var(--glass-bg));
+  box-shadow:0 0 0 2px var(--accent) inset,0 5px 16px rgba(48,65,71,.10);
 }
 .hero{
   color:#f9fbfa;
@@ -980,7 +980,7 @@ button[aria-pressed="true"]{
   color:#26343b;
   background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(223,239,239,.68));
 }
-#status,.status,.hint{color:#40545b}
+#status,.status,.hint{color:var(--surface-text)}
 :focus-visible{outline-color:#a8792f}
 @media(prefers-reduced-transparency:reduce){
   .screen,.panel,.earth,.bottombar,.dock,button,#device{
