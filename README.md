@@ -1,4 +1,10 @@
-# Pie Duo Office / Media Space — separate project
+# Pie Duo — Crystal Architecture / Office & Cinema Environment
+
+Standalone browser-based Pie Duo digital platform prototype.
+
+**v2.1 — Crystal Architecture design system**
+
+The default Crystal Gold glass theme now uses a luminous opal surface with champagne-gold trim and teal light. Electric Cobalt, Magenta Sunset, Emerald Abyss and Amber Neon remain selectable; their contrast adapts with the theme. The four-slot cartridge magazine from v2.0 is preserved: up to four cartridges can be inserted, selected independently and ejected individually. Product hierarchy is explicit: Pie Duo is the digital platform, Pie OS is its operating system, and Cohen Laban Universe, learning, games and cartridges run inside it. Typecheck, browser build and regression QA are automated in GitHub Actions; phone-specific interaction and performance still require real-device verification.
 
 Cohen, 2026-12-23: "Take their codes to make a Pie Duo/ office/ media
 space" — then "New project separate", then "Office space on one side
