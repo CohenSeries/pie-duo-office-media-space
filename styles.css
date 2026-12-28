@@ -899,3 +899,99 @@ body.on-dock #pedestal{display:block}
 .bay-mini-cart{display:grid;place-items:center;flex:0 0 23px;width:23px;height:27px;border-radius:5px 5px 2px 2px;border:1px solid color-mix(in srgb,var(--cart) 80%,white);background:linear-gradient(160deg,rgba(255,255,255,.8),color-mix(in srgb,var(--cart) 70%,transparent));color:#10233f;font-size:.72rem;font-weight:900;box-shadow:0 0 8px color-mix(in srgb,var(--cart) 55%,transparent)}
 .bay-mini-cart.active{outline:2px solid #fff3c4;transform:translateY(-3px)}
 #cart-shelf button.inserted{outline:2px solid var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent)}
+
+
+/* PIE DUO v2.1 — CRYSTAL ARCHITECTURE DESIGN SYSTEM
+   One material language; user-selected glass themes remain live. */
+:root{
+  color-scheme:light;
+  --surface-text:#202a32;
+  --glass-bg:rgba(250,249,245,.70);
+  --glass-border:rgba(174,137,70,.48);
+  --accent:#b78b3d;
+  --gold:#c49a50;
+  --glow:#79cbd0;
+  --shell:#effbfc;
+  --ink:#202a32;
+}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 16% 12%,rgba(255,255,255,.96),transparent 42%),
+    radial-gradient(ellipse at 86% 18%,rgba(143,216,220,.34),transparent 38%),
+    radial-gradient(ellipse at 72% 92%,rgba(219,190,137,.28),transparent 44%),
+    linear-gradient(145deg,#e9edf0 0%,#d8e1e4 46%,#f5f0e7 100%);
+}
+#device{
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.82),rgba(220,239,241,.38) 42%,rgba(255,255,255,.62)),
+    color-mix(in srgb,var(--shell) 30%,transparent);
+  border-color:rgba(196,154,80,.92);
+  box-shadow:
+    0 34px 90px rgba(34,51,59,.22),
+    0 0 54px color-mix(in srgb,var(--glow) 34%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.96),
+    inset 0 -1px 0 rgba(155,125,74,.20);
+}
+.screen{
+  color:var(--surface-text);
+  background:linear-gradient(155deg,rgba(255,255,255,.24),var(--glass-bg));
+  border-color:var(--glass-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 30px rgba(255,255,255,.25);
+}
+.screen h1,.screen h2,.screen h3,.screen strong,.screen p,.screen small,
+.screen label,.screen .kicker,.screen .motto,.screen .hint{text-shadow:none}
+.motto,.kicker,.panel h2{color:var(--surface-text)}
+.panel,.earth,.bottombar,.dock,.cart-panel{
+  color:var(--surface-text);
+  background:var(--glass-bg);
+  border-color:var(--glass-border);
+  box-shadow:0 8px 24px rgba(46,64,70,.07),inset 0 1px 0 rgba(255,255,255,.85);
+}
+button{
+  color:var(--surface-text);
+  background:linear-gradient(155deg,rgba(255,255,255,.24),var(--glass-bg));
+  border-color:var(--glass-border);
+  box-shadow:0 3px 12px rgba(48,65,71,.08),inset 0 1px 0 rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  backdrop-filter:blur(14px) saturate(145%);
+}
+button:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 20px rgba(48,65,71,.12)}
+button[aria-pressed="true"]{
+  color:var(--surface-text);
+  background:linear-gradient(150deg,rgba(255,255,255,.32),var(--glass-bg));
+  box-shadow:0 0 0 2px var(--accent) inset,0 5px 16px rgba(48,65,71,.10);
+}
+.hero{
+  color:#f9fbfa;
+  background:linear-gradient(120deg,#24464d 0%,#39717a 54%,#947447 100%);
+  border-color:rgba(220,187,125,.92);
+  box-shadow:0 12px 30px rgba(38,66,72,.18),inset 0 1px 0 rgba(255,255,255,.30);
+}
+.hero strong,.hero small,.hero em{color:#fff}
+.search input{color:#202a32;background:rgba(255,255,255,.94);border-color:var(--glass-border)}
+#hinge{
+  background:linear-gradient(90deg,#88652d,#d8b56d 34%,#fff5d8 52%,#c49a50 72%,#80602d);
+  box-shadow:0 0 18px rgba(196,154,80,.38),inset 0 0 2px rgba(255,255,255,.9);
+}
+.emblem{background:rgba(255,255,255,.52);color:#a77a31}
+#pedestal{filter:drop-shadow(0 12px 20px rgba(44,57,61,.16))}
+.cart-inserted{background:var(--glass-bg);border-color:var(--glass-border)}
+.inserted-cart{background:color-mix(in srgb,var(--cart) 12%,var(--glass-bg))}
+.rack-note{color:var(--surface-text)}
+.space-preview{background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#b78b3d) 18%,transparent),var(--glass-bg));color:var(--surface-text)}
+#closed,#back{
+  color:var(--surface-text);
+  background:linear-gradient(145deg,rgba(255,255,255,.24),var(--glass-bg));
+  border-color:var(--glass-border);
+}
+#status,.status,.hint{color:var(--surface-text)}
+:focus-visible{outline-color:#a8792f}
+@media(prefers-reduced-transparency:reduce){
+  .screen,.panel,.earth,.bottombar,.dock,button,#device,.cart-inserted{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background-color:#edf1ef;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #device,button,.screen{transition-duration:.01ms!important}
+}
