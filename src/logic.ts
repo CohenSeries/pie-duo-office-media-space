@@ -102,7 +102,7 @@ export interface Prefs {
   zenCalm: boolean;
   gestureMode: GestureModeId; gestures: Record<GestureId, boolean>;
   deviceYaw: number; devicePitch: number;
-  cartLoaded: string | null; cartAdded: string[]; cartStamps: string[];
+  cartLoaded: string | null; cartInserted: string[]; cartAdded: string[]; cartStamps: string[];
   gestureFix032: boolean; gestureFix041: boolean;
   /* v0.5 larger screens + idle + colour options (Cohen 2026-12-24).
    * Flip is session-only on purpose: a persisted flipped Duo reads
@@ -175,8 +175,10 @@ export function sanitizePrefs(raw: unknown): Prefs {
    * and front. After that Cohen's own choices are kept. */
   const rescued = o.gestureFix032 !== true || o.gestureFix041 !== true;
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
+  const insertedCarts = sanitizeCartIds([...(Array.isArray(o.cartInserted) ? o.cartInserted : []), ...(loadedCart ? [loadedCart] : [])]).slice(0, 4);
+  const activeCart = loadedCart && insertedCarts.includes(loadedCart) ? loadedCart : (insertedCarts[0] ?? null);
   return {
-    saveVersion: 19,
+    saveVersion: 20,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -203,11 +205,12 @@ export function sanitizePrefs(raw: unknown): Prefs {
     // the flag explicit choices are kept forever.
     screenSize: o.fillScreen06 === true ? screenSize(o.screenSize).id : "fill",
     screenWide051: true, fillScreen06: true,
-    cartLoaded: loadedCart,
-    // Invariant: a cartridge inside was placed — union into
+    cartLoaded: activeCart,
+    cartInserted: insertedCarts,
+    // Invariant: every inserted cartridge was placed — union into
     // placed + stamps once, never re-stamped after.
-    cartAdded: sanitizeCartIds([...sanitizeCartIds(o.cartAdded), ...(loadedCart ? [loadedCart] : [])]),
-    cartStamps: sanitizeCartIds([...sanitizeCartIds(o.cartStamps), ...(loadedCart ? [loadedCart] : [])]),
+    cartAdded: sanitizeCartIds([...sanitizeCartIds(o.cartAdded), ...insertedCarts]),
+    cartStamps: sanitizeCartIds([...sanitizeCartIds(o.cartStamps), ...insertedCarts]),
     profileName: typeof o.profileName === "string" && o.profileName.trim() ? o.profileName.trim().slice(0, 24) : "Player 1",
     avatar: AVATARS.some((a) => a.id === o.avatar) ? String(o.avatar) : "cross",
     lastApp: APPS.some((a) => a.id === o.lastApp) ? String(o.lastApp) : "home",
