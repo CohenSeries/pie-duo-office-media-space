@@ -566,3 +566,8 @@ The display-orientation control now changes the screen geometry, not only the ou
 - **Landscape:** the two panels remain side by side with the hinge as a vertical divider.
 - **Auto:** follows the browser viewport orientation and reflows when the viewport changes.
 - The orientation status text describes the selected layout accurately. The app remains a browser prototype; real-device touch, rotation, and performance still require device testing.
+
+
+## Cohen Series Bible cartridge — honest MVP scope
+
+The Pie OS Bible app now opens a two-passage reader (Genesis 1:1 in Biblical Hebrew and John 1:1 in Koine Greek) with parallel KJV pages and token-level study cards. The cards show source text, transliteration, a preliminary gloss, and a contextual KJV phrase. A KJV phrase is not assumed to be a one-to-one translation of a source token. The Hebrew/Greek transliterations and glosses are preliminary and require independent language-scholar review before publication. This is not a complete Bible text pack or a certified interlinear edition. Complete book coverage, verified lexicon/Strong's data, and scholarly review remain release gates.
