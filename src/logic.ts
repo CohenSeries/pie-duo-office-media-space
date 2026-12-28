@@ -27,7 +27,7 @@ export interface GlassTheme {
 /** Gemini glass colour themes, live-switching. Tint glass panels
  *  and glow only — 8 translucent shell colours stay canon. */
 export const GLASS_THEMES: GlassTheme[] = [
-  { id: "crystal-gold", name: "Crystal Gold", plain: "Clear glass, gold light — Cohen reference", glassBg: "rgba(20,25,40,0.45)", glassBorder: "rgba(255,233,168,0.55)", accent: "#f2c94c", glow: "#38bdf8" },
+  { id: "crystal-gold", name: "Crystal Gold", plain: "Clear glass, gold light — Cohen reference", glassBg: "rgba(250,249,245,0.70)", glassBorder: "rgba(174,137,70,0.48)", accent: "#b78b3d", glow: "#79cbd0" },
   { id: "electric-cobalt", name: "Electric Cobalt", plain: "Gemini glass — deep blue light", glassBg: "rgba(10,20,60,0.48)", glassBorder: "rgba(125,211,252,0.6)", accent: "#38bdf8", glow: "#2563eb" },
   { id: "magenta-sunset", name: "Magenta Sunset", plain: "Gemini glass — pink and violet dusk", glassBg: "rgba(50,12,45,0.48)", glassBorder: "rgba(249,168,212,0.6)", accent: "#f472b6", glow: "#a855f7" },
   { id: "emerald-abyss", name: "Emerald Abyss", plain: "Gemini glass — deep green water", glassBg: "rgba(4,40,34,0.48)", glassBorder: "rgba(110,231,183,0.6)", accent: "#2dd4bf", glow: "#059669" },
