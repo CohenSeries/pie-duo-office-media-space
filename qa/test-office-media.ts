@@ -114,7 +114,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "2.0.0" && pkg.name === "pie-duo-office-media-space", "package separate v2.0");
+ok(pkg.version === "2.1.0" && pkg.name === "pie-duo-office-media-space", "package separate v2.0");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
@@ -203,7 +203,7 @@ ok(kept.gestureMode==="buttons" && kept.hingeDeg===105 && kept.deviceYaw===12, "
 ok(dragRotate(0,0,100,50).yaw===28 && dragRotate(0,0,100,50).pitch===7 && dragRotate(40,0,500,0).yaw===42 && dragRotate(NaN,NaN,NaN,NaN).yaw===0, "gold handle drag turns + tilts, clamped");
 ok(pinchScale(1,1.5)===1.15 && pinchScale(1,0.4)===0.55 && pinchScale(0.8,1.25)===1 && pinchScale(NaN,NaN)===1, "pinch size wide visible range");
 ok(html.includes('id="grab-handle"') && html.includes("✋ Drag") && html.includes('id="gesture-toast"'), "gold handle + live toast on Duo");
-ok(html.includes("styles.css?v=210") && html.includes("dist/app.js?v=200") && html.includes("Pie OS · v2.1 · Office / Cinema Environment"), "cache-busted v1.2 assets");
+ok(html.includes("styles.css?v=210") && html.includes("dist/app.js?v=210") && html.includes("Pie OS · v2.1 · Office / Cinema Environment"), "cache-busted v1.2 assets");
 ok(main.includes('window.addEventListener("pointerdown"') && main.includes("showGesture") && main.includes("dragRotate(drag.yaw"), "pinch anywhere + handle drag + feedback wired");
 ok(main.includes("never close by accident") && !main.includes("plain tap toggles"), "hinge tap cannot close by accident");
 ok(css.includes("#grab-handle") && css.includes("#gesture-toast.show") && css.includes("touch-action:none;cursor:grab"), "handle/toast CSS, browser cannot steal handle");
@@ -960,9 +960,9 @@ ok(html.includes('id="cart-inserted"') && main.includes("function activateCartri
   && main.includes("prefs.cartInserted = prefs.cartInserted.filter")
   && css.includes(".inserted-cart") && css.includes(".bay-mini-cart"),
   "v2.0 four-slot cartridge rack, individual eject controls and bay visuals wired");
-console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
-if (fail) process.exit(1);
-
 // v2.1 crystal finish keeps every selectable glass theme and the 4-slot magazine.
 ok(logic.includes('glassBg: "rgba(250,249,245,0.70)"') && main.includes('t.id === "crystal-gold" ? "#202a32" : "#f5f7fb"') && css.includes("PIE DUO v2.1 — CRYSTAL ARCHITECTURE DESIGN SYSTEM"), "v2.1 crystal-gold finish with contrast-safe theme switching");
 ok(html.includes("Pie Duo is the digital platform") && html.includes("four-slot collectible cartridge magazine") && html.includes("styles.css?v=210") && html.includes("dist/app.js?v=210"), "v2.1 product hierarchy and cache bust");
+console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
+if (fail) process.exit(1);
+
