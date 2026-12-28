@@ -977,6 +977,7 @@ ok(bibleReader.includes("Word-by-word study") && bibleReader.includes("prelimina
 ok(bibleReader.includes("KJV phrase (context): ") && bibleReader.includes("not necessarily a one-to-one translation"), "KJV context is not misrepresented as exact token equivalence");
 ok(bibleReader.includes("require scholarly review before publication") && bibleReader.includes("not a certified interlinear edition"), "reader discloses language-review status");
 ok(bibleReader.includes("בְּרֵאשִׁית") && bibleReader.includes("Ἐν") && bibleReader.includes("transliteration") && bibleReader.includes("gloss"), "Hebrew and Greek sample tokens include transliteration and gloss fields");
+ok(bibleReader.includes("notes: Record<string, string>") && bibleReader.includes("state.notes[p.id]") && bibleReader.includes("raw.notes") && bibleReader.includes("raw.note"), "study notes are saved independently per passage with legacy-note migration");
 ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"') && main.includes("renderBibleCartridge(extra)"), "Bible cartridge reader is wired into Pie OS Bible app");
 ok(!main.includes("verified sample passages") && main.includes("Scholarly verification pending"), "Pie OS does not overstate scholarly verification of Bible samples");
 
