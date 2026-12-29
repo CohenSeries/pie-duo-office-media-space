@@ -1100,3 +1100,28 @@ body.duo3d #laptop-keys{visibility:hidden;pointer-events:none}
 .office-cal td.shabbat{color:#d4af37;font-weight:700}
 .office-cal td.today{outline:2px solid #d4af37;border-radius:8px;font-weight:800}
 .office-board{width:100%;height:auto;border-radius:14px;touch-action:none;background:#f8fbff;border:2px solid rgba(212,175,55,.7)}
+
+
+/* v2.9 Cohesive Specs (Cohen: "I hate this" + reference images):
+ * first view is the reference composition only — brand, Universe,
+ * reference doors, Shalom, search/status and bottom bars. Duplicate
+ * menu/profile/continue/tiles/shelf/gems/capsule clutter rests on
+ * Home; every door stays reachable through reference doors, bottom
+ * bars, Continue in the info panel, search and the one dock row. */
+#device[data-app="home"] .profile-bar,#device[data-app="home"] .continue-btn,
+#device[data-app="home"] .menu,#device[data-app="home"] .media-panel,
+#device[data-app="home"] .device-btns,#device[data-app="home"] .dock,
+#device[data-app="home"] .tiles,#device[data-app="home"] .cart-panel,
+#device[data-app="home"] .gems,#device[data-app="home"] .capsule,
+#device[data-app="home"] .motto-bar,#device[data-app="home"] .hint{display:none}
+#device[data-app="home"] .earth{margin-top:2px}
+#device[data-app="home"] .ref-apps button{min-height:56px}
+#device[data-app="home"] .shalom-card{padding:12px 10px}
+#device[data-app="home"] #info-panel{margin-top:8px}
+@media (max-width:640px) and (orientation:portrait){
+  #device[data-app="home"] .ref-apps button{min-height:52px}
+  #device[data-app="home"] .hero{min-height:76px}
+}
+@media (prefers-reduced-transparency:reduce){
+  #device[data-app="home"] .ref-apps button,#device[data-app="home"] .shalom-card{background:#0a265c}
+}

@@ -5,7 +5,7 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  ACHIEVEMENTS, APPS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, PIE_DUO_SPECS, pieDuoSpecsSearch, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
@@ -223,7 +223,7 @@ const INFO: Record<string, [string, string]> = {
   gallery: ["🖼️ Gallery", "Journey panels viewer — Earth and stone city, clear cartridges, Zen garden, holy water capsule."],
   walls: ["🧱 Other walls", "Office stays one side, giant cinema stays the other. North and entry walls are yours — pick in Customize."],
   ar: ["🥽 AR Glasses — Pie Duo 3D", "Concept target specs, honest: no glasses made, sold or priced. AR Pie Duo 3D runs here — Anchor, Follow, Cinema, Study. Camera AR only after you tap and allow; nothing recorded or uploaded. WebXR only where browser and headset support it."],
-  design: ["📐 Design Studio — First Pie Duo · CAD · Graphic · Gaming · Room · Crew · Pie OS Tree", "Pie OS Tree bench shows Cohen tree with live manager and Game Runtime status. Ren first Pie Duo bench: supplied Claude code steps and challenges done on the real Duo. Then CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Ren, Claude, Gemini, GPT, Copilot honest state, phone check, prompt packet. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
+  design: ["📐 Design Studio — Specs · First Pie Duo · CAD · Graphic · Gaming · Room · Crew · Pie OS Tree", "Specs bench gives the cohesive digital 3D Pie Duo design system. Pie OS Tree bench shows Cohen tree with live manager and Game Runtime status. Ren first Pie Duo bench: supplied Claude code steps and challenges done on the real Duo. Then CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Ren, Claude, Gemini, GPT, Copilot honest state, phone check, prompt packet. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
   spaces: ["🧩 Muse Spaces — Space Cartridges", "Clear cartridges for your Meta Muse Spaces, placed inside the Pie Duo like every cartridge. Preview and place are kept here on the screens — this page cannot load, embed or sign into a Space, and no Space link is invented. Open the real Space in Muse, then come back to your cartridge."],
   encyclopedia: ["📚 Cohen Series Encyclopedia", "Everything Cohen Series in one place — 22 letters, clear cartridges, digital books, Pie OS tree, Bible study references, shell colours. Search, filter, bookmark, tap through to the real app. Built only from this project only; no verse text generated."],
   office: ["🏢 Pie Office — Office Zones", "Six zones, one compressed registry: Executive Office, Media Studio, Creation Lab, Media Theater, Digital Library, Collaboration Room. Entering a zone turns the 3D room and loads its apps on both Pie Duo screens — Pie Duo parent, 3D at all times, Pie OS functioning. Documents, Calendar, Projects and Whiteboard are real local tools kept on this device; Video Editor, Presentations and Meetings are planned and labelled, doors open what exists today. No AI chat, meeting or upload claimed."],
@@ -647,18 +647,21 @@ function renderApp(id: string) {
     const name = document.createElement("input");
     name.value = prefs.profileName; name.maxLength = 24; name.setAttribute("aria-label", "Your player name on this device");
     name.addEventListener("input", () => { prefs.profileName = name.value.trim().slice(0, 24) || "Player 1"; save(); syncProfile(); setStatus(`Player name saved on this device — ${prefs.profileName}.`); });
-    extra.append(mkP("✝ Welcome Home — your world begins here. One platform, two displays, infinite possibilities — honest labels, real apps.", "teach"));
-    extra.append(appRow(mkBtn("📖 Learn", () => openInfo("learn")), mkBtn("🎮 Play", () => openInfo("game")),
-      mkBtn("💎 Gallery", () => openInfo("gallery")), mkBtn("🛍️ Store", () => openInfo("store"))));
+    extra.append(mkP("✝ Welcome Home — Pie Duo upright, Pie OS live on both screens. Be a light. Be saved.", "teach"));
+    extra.append(appRow(mkBtn(`▶ Continue — ${appInfo(prefs.lastApp).label}`, () => openInfo(prefs.lastApp)),
+      mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")),
+      mkBtn(`🏢 Pie Office · ${officeZone(prefs.officeZone).name}`, () => openInfo("office"))));
+    extra.append(appRow(mkBtn("📏 Specs + Designs", () => { prefs.designTab = "specs"; save(); openInfo("design"); }),
+      mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")),
+      mkBtn("🥽 AR Glasses", () => openInfo("ar"))));
+    if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
+    if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
     extra.append(appRow(...DISPLAY_MODES.map((m) => {
       const b = mkBtn(`${m.icon} ${m.name}`, () => applyDisplayMode(m.id));
       b.setAttribute("aria-pressed", String(prefs.displayMode === m.id)); b.title = m.plain; return b;
     })));
     extra.append(mkP("Your profile lives on this device — no account."), name);
     extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
-    if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
-    if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
-    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")), mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia")), mkBtn(`🏢 Pie Office · ${officeZone(prefs.officeZone).name}`, () => openInfo("office"))));
   }
   if (id === "office") {
     /* v2.8 Office Zones: one compressed OFFICE_ZONES registry
@@ -1285,7 +1288,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 28)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 29)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -1359,11 +1362,34 @@ function renderApp(id: string) {
 
   if (id === "design") {
     const tab = designTab(prefs.designTab);
-    extra.append(mkP("📐 Design Studio — First Pie Duo · CAD · graphic · gaming · flat-pack room · crew gang · Pie OS Tree · asset pipeline. mm concept model, KTX2/GLB hooks, WebGPU preview. Digital concept; nothing made, sold or priced.", "teach"));
+    extra.append(mkP("📐 Design Studio — Specs + designs · First Pie Duo · CAD · graphic · gaming · flat-pack room · crew gang · Pie OS Tree · asset pipeline. mm concept model, KTX2/GLB hooks, WebGPU preview. Digital concept; nothing made, sold or priced.", "teach"));
     extra.append(appRow(...DESIGN_TABS.map((t) => {
       const b = mkBtn(`${t.icon} ${t.name}`, () => { prefs.designTab = t.id; save(); buzz(); renderApp("design"); setStatus(`${t.icon} ${t.name} — ${t.plain}`); });
       b.setAttribute("aria-pressed", String(tab.id === t.id)); b.title = t.plain; return b;
     })));
+    if (tab.id === "specs") {
+      extra.append(mkP("📏 Pie Duo specs + designs — one cohesive digital 3D Pie Duo. Concept-model dimensions only; no hardware made, sold, priced or manufacturing-specified.", "teach"));
+      const specCards = document.createElement("div"); specCards.className = "ar-specs";
+      PIE_DUO_SPECS.forEach((s) => {
+        const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("h3"); h.textContent = `${s.icon} ${s.name}`;
+        card.append(h, mkP(s.value, "ar-spec-value"), mkP(s.plain),
+          appRow(mkBtn(`Open ${appInfo(s.door).label}`, () => openInfo(s.door))));
+        specCards.append(card);
+      });
+      extra.append(specCards);
+      extra.append(mkP("Translucent colour editions — tap to dress the 3D Pie Duo:"));
+      extra.append(appRow(...SHELL_COLORS.map((c) => {
+        const b = mkBtn(`${prefs.shell === c.id ? "✓ " : ""}${c.name}`, () => { prefs.shell = c.id; save(); applyShell(c.id); buzz(); renderApp("design"); setStatus(`🥧 Shell — ${c.name}, translucent. The 3D Pie Duo wears it now.`); });
+        b.setAttribute("aria-pressed", String(prefs.shell === c.id)); return b;
+      })));
+      extra.append(mkP("Postures — tap, Pie Duo moves there:"));
+      extra.append(appRow(mkBtn("Reference 174°", () => { applyRotate(0, 0, false); applyHinge(174); setStatus("🥧 Reference posture — upright front, Pie OS live on both screens."); }),
+        mkBtn("Laptop 105°", () => applyHinge(105)), mkBtn("Book 135°", () => applyHinge(135)), mkBtn("Flat 180°", () => applyHinge(180))));
+      extra.append(appRow(mkBtn("📐 CAD bench", () => { prefs.designTab = "cad"; save(); renderApp("design"); }),
+        mkBtn("🌳 Pie OS Tree", () => { prefs.designTab = "tree"; save(); renderApp("design"); }),
+        mkBtn("💎 Cartridges", () => openInfo("cartridges")), mkBtn("🏢 Pie Office", () => openInfo("office"))));
+    }
     if (tab.id === "first") {
       const prog = firstDuoProgress(prefs.firstDuoDone);
       const shell = shellColor(prefs.shell);
@@ -1906,7 +1932,8 @@ $("search").addEventListener("keydown", (e) => {
   document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
     .forEach((b) => { b.style.display = ""; });
   input.blur();
-  if (/\bencyclopedia\b/i.test(query)) { openInfo("encyclopedia"); setStatus("📚 Cohen Series Encyclopedia — letters, cartridges, books, Pie OS, Bible study, shell colours. Search inside it."); }
+  if (pieDuoSpecsSearch(query)) { prefs.designTab = "specs"; save(); openInfo("design"); setStatus("📏 Pie Duo specs + designs — digital 3D device, two displays, hinge, translucent shell, Pie OS, cartridges, office space and gestures. Concept model only."); }
+  else if (/\bencyclopedia\b/i.test(query)) { openInfo("encyclopedia"); setStatus("📚 Cohen Series Encyclopedia — letters, cartridges, books, Pie OS, Bible study, shell colours. Search inside it."); }
   else if (referenceHomeSearch(query)) { openInfo("home"); applyView("home"); applyRotate(0, 0, false); if (hingeDeg < 90) applyHinge(174, false); setStatus("🥧 Reference home — Pie Duo upright and front, Pie OS live on both screens. Bible Games Academy Store left, Shalom peace right. Be a light. Be saved."); }
   else if (duo3dSearch(query)) { applyView("duo3d"); setStatus("🥧 Real 3D Pie Duo — drag it to turn, tap a screen tile and Pie OS opens full."); }
   else if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
@@ -4780,13 +4807,13 @@ applyGlass(prefs.glass); applyShell(prefs.shell); applyOptions(); applyScreenSiz
 applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false);
 applyZen(prefs.zenCalm, false);
 applyRotate(prefs.deviceYaw, prefs.devicePitch, false);
-syncGestureUi(); syncCartridgeUi(); syncProfile(); checkAchievements(); document.body.dataset.officeStyle=prefs.officeStyle; applyDisplayOrientation(false); applyScreenFocus(false); deviceScale=prefs.deviceScale; applyDeviceScale(); renderApp(prefs.lastApp); syncLayoutPose(); infoTitle.textContent=(INFO[prefs.lastApp]??INFO.home)[0]; infoBody.textContent=(INFO[prefs.lastApp]??INFO.home)[1];
-document.querySelectorAll<HTMLButtonElement>("[data-app]").forEach((b) => { if (b.dataset.app === prefs.lastApp) b.setAttribute("aria-current", "page"); });
+syncGestureUi(); syncCartridgeUi(); syncProfile(); checkAchievements(); document.body.dataset.officeStyle=prefs.officeStyle; applyDisplayOrientation(false); applyScreenFocus(false); deviceScale=prefs.deviceScale; applyDeviceScale(); renderApp("home"); syncLayoutPose(); infoTitle.textContent=INFO.home[0]; infoBody.textContent=INFO.home[1];
+document.querySelectorAll<HTMLButtonElement>("[data-app]").forEach((b) => { if (b.dataset.app === "home") b.setAttribute("aria-current", "page"); });
 syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, never auto-open
-syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.zenCalm && prefs.lookView === "home" ? "zen" : prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
+syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false);
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v2.8 🥧 Office Zones — six zones, one compressed registry: Executive, Media Studio, Creation Lab, Theater, Digital Library, Collaboration Room, Documents Calendar Projects Whiteboard tools here, planned doors honest — cartridge lifecycle, crystal cartridges, reference home, Pie OS live on both screens, 3D Pie Duo at all times. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v2.9 🥧 Cohesive Specs — upright front like your reference, Pie OS live on both screens, office/media space cohesive around the Duo, crystal cartridges and Specs + Designs in Design Studio. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

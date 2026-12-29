@@ -5,6 +5,28 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.9** — Cohesive Specs (Cohen 2026-12-29: "I hate this" +
+clean upright translucent Pie Duo reference images + "Are you
+able to get specs and designs ect for this for the pie Duo 3D
+digital"). First v2.9 open from a pre-v29 save resets once to
+the reference: upright front, hinge 174°, unlocked, Fun
+gestures on, desk props hidden, Fill size, Dual Display,
+reference Home with Pie OS live on both screens; progress,
+cartridges, stamps, observance, cartridge progress and office
+tools kept. Home is compressed to the reference composition;
+duplicate menu/profile/continue/tiles/shelf/gems/capsule
+clutter rests on Home while doors stay reachable. Design
+Studio gains a Specs bench and Encyclopedia gains Design
+Specs entries from one compressed PIE_DUO_SPECS registry:
+digital device, two displays, gold hinge postures, translucent
+shell colours, Pie OS managers/runtime, crystal cartridges,
+office/media space, design language, gesture rules and honest
+limits. Search "specs" or "designs" opens it. Dimensions are
+concept-model targets only — no hardware made, sold, priced
+or manufacturing-specified. Save version 29. Phone verdict
+unverified: upright first view, drag turn, Bible tap, Specs
+bench fit.
+
 **v2.8** — Office Zones (Cohen 2026-12-29: "Compression of
 this is key" + Pie Duo 3D Digital Platform, Pie Duo OS glass,
 and Pie Duo 3D Office specs with PieOffice zones, sent twice).
