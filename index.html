@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=250">
+<link rel="stylesheet" href="./styles.css?v=260">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -49,7 +49,9 @@
     </div>
     <div id="book-left" hidden aria-live="polite"></div>
     <div id="universe-left" hidden aria-live="polite"></div>
-    <div class="earth" aria-hidden="true"><span class="earth-globe">🌍</span><span class="earth-city">🏰✝</span><span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small></span></div>
+    <div class="earth" aria-hidden="true"><span class="earth-globe">🌍</span><span class="earth-city">🏰✝</span><span><strong>Cohen Laban Universe</strong><small>Explore · Learn · Play · Grow</small></span></div>
+    <nav class="ref-apps" id="ref-left" aria-label="Reference home — Bible, Games, Academy, Store"></nav>
+    <nav class="ref-apps ref-foot" id="ref-left-foot" aria-label="Reference home — World, Avatar, Gallery, Settings"></nav>
     <div class="profile-bar" id="profile-bar" aria-live="polite"></div>
     <button type="button" class="continue-btn" id="btn-continue">▶ Continue</button>
     <nav class="menu" id="menu" aria-label="Pie OS menu"></nav>
@@ -110,12 +112,14 @@
         <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
       </div>
     </div>
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v2.5 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v2.6 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
       <span class="motto-chip" aria-hidden="true">Be a light.<br>Be saved.</span>
     </button>
+    <button type="button" class="shalom-card" data-door="learn" aria-label="Shalom — peace. Learn Hebrew with Ren. Be a light. Be saved."><span lang="he">שלום</span><strong>Shalom</strong><small>Peace · Be a light. Be saved.</small></button>
+    <nav class="ref-apps" id="ref-right" aria-label="Reference home — Hebrew, 3D World, Duel, More"></nav>
     <nav class="bottombar" aria-label="Right screen — Learn, Play, Collect, Interact">
       <button type="button" data-door="learn">📖<strong>Learn</strong></button>
       <button type="button" data-door="game">🎮<strong>Play</strong></button>
@@ -174,7 +178,7 @@
     <button type="button" data-desk-prop="psalms-quest" aria-label="Psalms Quest — open Bible study book">📖 Psalms</button>
     <button type="button" data-desk-prop="scholar-academy" aria-label="Scholar Academy — open Hebrew learning">🎓 Scholar</button>
   </div>
-  <div id="control-dock" role="group" aria-label="Pie Duo controls — open close, drag to rotate, rotate step, flip over, lock view, handheld, pick up or dock">
+  <div id="control-dock" role="group" aria-label="Pie Duo controls, one clean row on the Duo deck — open close, drag to rotate, rotate step, hold or use, space, full, flip, lock, handheld, pick up or dock. Swipe the row sideways for more.">
     <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
@@ -278,6 +282,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=250"></script>
+<script type="module" src="./dist/app.js?v=260"></script>
 </body>
 </html>

@@ -5,6 +5,30 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.6** — Reference Upright (Cohen 2026-12-29 screenshots:
+this space tilted and cluttered on his phone with overlapping
+controls and a locked pose; his reference poster of a clean
+upright translucent Pie Duo — left Cohen Laban Universe with
+Bible/Games/Academy/Store and World/Avatar/Gallery/Settings,
+right Shalom שלום Peace with Hebrew/3D World/Duel/More,
+translucent colour editions, motto "Be a light. Be saved.";
+and blank dark screens with an outside open button elsewhere).
+Here Pie Duo opens upright and front like the reference:
+one-time rescue straightens a saved tilt, unlocks the view,
+hides overlapping desk props, restores full size, opens a
+closed hinge, and lands on the reference home with Pie OS live
+on both screens — never blank screens, never a button outside
+the Duo, one fun unity. Gold dock is one clean swipeable row
+on the Duo deck (Lock/Pad/Dock/Full along the row or in
+Customize), reference doors open real apps, Shalom peace card
+opens Hebrew learning, 3D Pie Duo stays visible at all times
+as chassis or hero, crystal cartridges and progress on the
+cartridge kept. Save version 26, v25 saves migrate upright
+with progress, cartridges, stamps and observance kept; after
+the rescue Cohen's own pose choices are kept. Phone verdict
+unverified: upright first open, dock row swipe, reference
+rows fit in portrait.
+
 **v2.5** — Like These (Cohen 2026-12-29: three reference photos —
 translucent sky-blue glitter cartridge with holographic star label,
 its see-through back showing inner board and screw, foldable in

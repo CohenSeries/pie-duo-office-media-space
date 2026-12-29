@@ -9,7 +9,7 @@ import {
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
-  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
+  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -1115,7 +1115,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 25)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 26)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -1615,6 +1615,18 @@ TILES.forEach(([icon, label, plain, id, short]) => {
   b.setAttribute("aria-label", `${label} — ${plain}. ${appBadge(id)}`);
   b.addEventListener("click", () => openInfo(id)); tilesEl.append(b);
 });
+/* v2.6 Reference Upright home rows (Cohen poster): real doors,
+ * wired by the data-door pass below — never blank screens. */
+for (const [elId, rows] of [["ref-left", REFERENCE_HOME.left], ["ref-left-foot", REFERENCE_HOME.leftFoot], ["ref-right", REFERENCE_HOME.right]] as const) {
+  const nav = document.getElementById(elId); if (!nav) continue;
+  rows.forEach((r) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.dataset.door = r.door;
+    b.setAttribute("aria-label", `${r.label} — open in Pie OS`);
+    b.innerHTML = `<span aria-hidden="true">${r.icon}</span><strong>${r.label}</strong>`;
+    nav.append(b);
+  });
+}
 const doorsEl = $("media-doors");
 MEDIA_DOORS.forEach((d) => {
   const b = document.createElement("button"); b.type = "button";
@@ -1691,6 +1703,7 @@ $("search").addEventListener("keydown", (e) => {
     .forEach((b) => { b.style.display = ""; });
   input.blur();
   if (/\bencyclopedia\b/i.test(query)) { openInfo("encyclopedia"); setStatus("📚 Cohen Series Encyclopedia — letters, cartridges, books, Pie OS, Bible study, shell colours. Search inside it."); }
+  else if (referenceHomeSearch(query)) { openInfo("home"); applyView("home"); applyRotate(0, 0, false); if (hingeDeg < 90) applyHinge(174, false); setStatus("🥧 Reference home — Pie Duo upright and front, Pie OS live on both screens. Bible Games Academy Store left, Shalom peace right. Be a light. Be saved."); }
   else if (duo3dSearch(query)) { applyView("duo3d"); setStatus("🥧 Real 3D Pie Duo — drag it to turn, tap a screen tile and Pie OS opens full."); }
   else if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
   else if (/unified|dual display|morning glass/.test(query.toLowerCase())) { openInfo("settings"); setCustomize(true); setStatus("▭ Display Manager — Dual and Unified Display and Morning Glass live in Customize. Controls stay on the Duo."); }
@@ -3165,6 +3178,10 @@ const VIEW_YAW: Record<OfficeViewId, number> = {
   duo3d: 0, screen: 0, desk: 0, office: 0.52, cinema: -0.52, walls: Math.PI, zen: 0, home: 0,
 };
 function applyView(id: OfficeViewId) {
+  /* v2.6 never blank: if the 3D room failed, duo3d would hide
+   * the DOM screens over a dead canvas — fall through to the
+   * reference home with Pie OS live on both screens. */
+  if (id === "duo3d" && roomFailed) { applyView("home"); setStatus("3D room paused on this device — Pie OS live on both screens, never blank. Be a light. Be saved."); return; }
   if (poseBlocked("orbit")) return;
   lookView = id; prefs.lookView = id; if (poseForceDepth === 0) prefs.pickedUp = id === "home" || id === "screen" || id === "duo3d"; save(); syncPickupUi();
   document.body.classList.toggle("duo3d", id === "duo3d");
@@ -3686,7 +3703,7 @@ try {
     } else {
       rr2(24, 22, W - 48, 0.38 * H - 40, "rgba(23,39,90,.92)");
       g.fillStyle = "#f3e3bd"; g.font = "900 40px Georgia,serif";
-      g.fillText("Cohen Laban", W / 2, 92); g.fillText("Universe", W / 2, 142);
+      g.fillText("שלום Shalom", W / 2, 92); g.fillText("Peace", W / 2, 142);
       g.fillStyle = "#bae6fd"; g.font = "800 25px system-ui,sans-serif";
       g.fillText("Learn · Play · Collect · Interact", W / 2, 188);
       rr2(W / 2 - 150, 212, 300, 58, "#b88d35");
@@ -3698,7 +3715,7 @@ try {
         rr2(x + 5, y + 8, 0.23 * W - 10, 0.26 * H - 16, currentApp === id ? "rgba(138,106,37,.92)" : "rgba(26,49,112,.88)");
         g.font = "44px system-ui,sans-serif"; g.fillStyle = "#fff";
         g.fillText(a.icon, x + 0.115 * W, y + 0.11 * H);
-        const tileLabel = a.label === "Achievements" ? "Collection" : a.label;
+        const tileLabel = a.id === "learn" ? "Hebrew" : a.id === "game" ? "3D World" : a.label === "Achievements" ? "Collection" : a.label;
         fitFont(g, tileLabel, 0.21 * W, 800, 20);
         g.fillText(tileLabel, x + 0.115 * W, y + 0.19 * H);
       });
@@ -4568,5 +4585,5 @@ syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, f
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v2.5 🥧 Like These — crystal glitter cartridges with holographic labels, flip to see the Pie circuit back, laptop keyboard deck types into Pie OS, 3D Pie Duo at all times, progress remains on the cartridge. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v2.6 🥧 Reference Upright — clean upright Pie Duo like your reference, Pie OS live on both screens, one clean dock row, crystal cartridges and progress on the cartridge kept. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

@@ -1040,3 +1040,55 @@ body.duo3d #laptop-keys{visibility:hidden;pointer-events:none}
 .laptop-key-head button[aria-pressed="true"]{box-shadow:0 0 0 2px #f2c94c inset}
 .cart-shelf .cart-seal{font-size:.62rem}
 @media (max-width:640px){.laptop-key{min-height:44px}}
+
+/* v2.6 Reference Upright (Cohen screenshots 2026-12-29): clean
+ * upright reference home, one-row dock on the Duo deck, no
+ * overlapping props, screens never blank. */
+.ref-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.ref-apps button{min-height:52px;display:grid;justify-items:center;align-content:center;gap:2px;
+  border-radius:16px;font-weight:900;color:#fff8e6;
+  background:linear-gradient(165deg,rgba(125,211,252,.38),rgba(10,25,55,.72));
+  border:1.5px solid rgba(255,243,196,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.ref-apps button span{font-size:1.25rem;line-height:1}
+.ref-apps button strong{font-size:.72rem}
+.ref-apps button:nth-child(1){background:linear-gradient(165deg,rgba(242,201,76,.75),rgba(146,96,10,.72))}
+.ref-apps button:nth-child(2){background:linear-gradient(165deg,rgba(168,85,247,.62),rgba(10,25,55,.72))}
+.ref-apps button:nth-child(3){background:linear-gradient(165deg,rgba(52,211,153,.58),rgba(10,25,55,.72))}
+.ref-apps button:nth-child(4){background:linear-gradient(165deg,rgba(56,189,248,.62),rgba(10,25,55,.72))}
+.ref-foot button{min-height:46px;background:linear-gradient(165deg,rgba(255,255,255,.20),rgba(10,25,55,.72))}
+.shalom-card{width:100%;display:grid;justify-items:center;gap:1px;margin:6px 0;padding:10px;
+  border-radius:18px;color:#fff8e6;border:1.5px solid rgba(255,243,196,.65);
+  background:linear-gradient(150deg,rgba(56,189,248,.5),rgba(18,58,143,.82) 55%,rgba(76,42,130,.8));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.shalom-card span{font-size:1.7rem;font-weight:900;color:#ffe9a8;line-height:1.1}
+.shalom-card strong{font-size:1rem}.shalom-card small{opacity:.92}
+/* One clean dock row: swipe sideways, never two stacked rows
+ * covering the screens. Buttons stay >=44px tall. */
+#duo-deck{flex-wrap:nowrap;gap:6px;padding:4px 6px}
+#desk-props{flex:0 0 auto}
+#control-dock{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#control-dock::-webkit-scrollbar{display:none}
+#control-dock button{flex:0 0 auto;min-height:44px;white-space:nowrap}
+@media (max-width:640px) and (orientation:portrait){
+  #duo-deck{flex-wrap:nowrap}
+  #desk-props{flex:0 0 auto;justify-content:flex-start}
+  #control-dock{flex:1 1 auto;flex-wrap:nowrap;justify-content:flex-start}
+  #control-dock button{flex:0 0 auto;min-height:44px;padding:.45rem .6rem;font-size:.85rem}
+  #device[data-layout="fill"] #customize{inset:48px 6px 120px}
+  #customize{inset:8px 8px 120px}
+  .ref-apps button{min-height:48px}
+  .ref-apps button strong{font-size:.64rem}
+}
+@media (prefers-reduced-transparency:reduce){.ref-apps button,.shalom-card{background:#0a265c}}
+/* v2.6 audit: deck counter-scale reserves layout room so it
+ * never paints over the screens; home first view decluttered
+ * (shelf lives in Cartridges/Library + bay + loaded side slot);
+ * empty side slots rest on portrait home. */
+#duo-deck{margin-top:calc((var(--deck-counter) - 1) * 54px)}
+#device[data-app="home"] .media-panel,#device[data-app="home"] .device-btns,
+#device[data-app="home"] .dock,#device[data-app="home"] .cart-panel,
+#device[data-app="home"] .hint{display:none}
+@media (max-width:640px) and (orientation:portrait){
+  .side-slot[data-phase="empty"]{display:none}
+}

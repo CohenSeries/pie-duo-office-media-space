@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v2.5 \u2014 Like These: crystal glitter cartridges (holographic star label front, see-through Pie circuit back with gold contacts and screw, flip every cartridge), laptop keyboard deck typing into Pie OS search, 3D Pie Duo at all times, side slots, office shelf, progress remains on the cartridge. Original Pie design, no copied console or phone branding. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v2.6 \u2014 Reference Upright: Cohen screenshots tilted/cluttered vs reference poster; opens upright front, unlocked, clean one-row dock, reference home Bible Games Academy Store + Shalom peace Hebrew 3D World Duel More, Pie OS live on both screens, never blank, no outside button, 3D Pie Duo at all times, crystal cartridges, progress on cartridge. Original Pie design. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "2.5.0"
+  "version": "2.6.0"
 }
