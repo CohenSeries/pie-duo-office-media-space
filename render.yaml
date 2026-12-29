@@ -3,7 +3,7 @@ services:
     name: pie-duo
     runtime: static
     plan: free
-    buildCommand: "bun install && bun run build"
+    buildCommand: "npm install --global bun@1.4.5 && bun install && bun run build"
     staticPublishPath: .
     previews:
       generation: automatic
