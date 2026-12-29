@@ -1092,3 +1092,11 @@ body.duo3d #laptop-keys{visibility:hidden;pointer-events:none}
 @media (max-width:640px) and (orientation:portrait){
   .side-slot[data-phase="empty"]{display:none}
 }
+
+/* v2.8 Office Zones local tools — on the Duo screens, 44px taps */
+.office-doc{width:100%;min-height:132px;border-radius:14px;padding:12px;font:inherit;box-sizing:border-box}
+.office-cal{width:100%;border-collapse:collapse;text-align:center}
+.office-cal th,.office-cal td{padding:8px 2px;min-height:44px;border:1px solid rgba(255,233,168,.35)}
+.office-cal td.shabbat{color:#d4af37;font-weight:700}
+.office-cal td.today{outline:2px solid #d4af37;border-radius:8px;font-weight:800}
+.office-board{width:100%;height:auto;border-radius:14px;touch-action:none;background:#f8fbff;border:2px solid rgba(212,175,55,.7)}

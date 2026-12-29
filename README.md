@@ -5,6 +5,46 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.8** — Office Zones (Cohen 2026-12-29: "Compression of
+this is key" + Pie Duo 3D Digital Platform, Pie Duo OS glass,
+and Pie Duo 3D Office specs with PieOffice zones, sent twice).
+Compression built as one compressed registry: a single
+OFFICE_ZONES table in src/logic.ts drives the zone doors on
+the Pie OS screens, the 3D room view each zone turns to,
+search routing, and Encyclopedia entries — no duplicate zone
+systems, no second save key, one save. Six zones in Cohen's
+order: Executive Office (Documents, Calendar, Projects),
+Media Studio (Video Editor, Audio Studio, Camera), Creation
+Lab (3D Studio, CAD, Design), Media Theater (Movies, Music,
+Presentations), Digital Library (Bible, Books, Research),
+Collaboration Room (Meetings, Whiteboard, AI Assistant).
+Entering a zone loads its apps on both screens, Pie Duo
+parent visible in 3D at all times, Pie OS functioning,
+controls on the Duo; the camera never auto-moves (audit:
+shrinking the Duo makes doors hard taps) — "See the zone"
+turns the 3D room when tapped, Lock view keeps pose.
+Small real local tools built here, kept on this device only:
+Documents note (2000 chars), Calendar month (today marked,
+Shabbat Saturdays gold, no invented feast dates), Projects
+checklist (20 max), Whiteboard drawing (compressed capped
+strokes, undo/clear). Honest labels: Video Editor,
+Presentations and Meetings are planned, not faked — doors
+open the real panel player, poster bench and pass-and-play
+that exist today; AI Assistant is Ren the tutor in Academy,
+no AI chat claimed; Camera is the permission-first AR
+camera, nothing recorded or uploaded. Specs 1-2 already
+live from earlier versions (two displays, hinge/rotate/flip,
+Dual/Unified, Welcome Home + recents, cartridge lifecycle)
+and were not duplicated. Audit agent applied: no PieOffice
+class or second localStorage key, no new cartridges (19
+stamps and Gold Alone adjacency kept), planned badges before
+the tap, bare bible/music/movies/library search un-stolen.
+Save version 28, v27 saves migrate with progress,
+cartridges, stamps, observance and cartridge progress kept;
+zone/document/projects/whiteboard start clean. Phone verdict
+unverified: zone chips and doors fit in portrait, whiteboard
+finger drawing vs screen scroll, See-the-zone room turn.
+
 **v2.7** — Fix All Inconsistencies (Cohen 2026-12-29 supplied
 his Pie Duo Cartridge System spec: exactly two displays,
 Cartridge Bay, My Cartridge Collection, DigitalCartridge with

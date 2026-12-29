@@ -9,6 +9,7 @@ import {
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
+  OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -225,6 +226,7 @@ const INFO: Record<string, [string, string]> = {
   design: ["📐 Design Studio — First Pie Duo · CAD · Graphic · Gaming · Room · Crew · Pie OS Tree", "Pie OS Tree bench shows Cohen tree with live manager and Game Runtime status. Ren first Pie Duo bench: supplied Claude code steps and challenges done on the real Duo. Then CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Ren, Claude, Gemini, GPT, Copilot honest state, phone check, prompt packet. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
   spaces: ["🧩 Muse Spaces — Space Cartridges", "Clear cartridges for your Meta Muse Spaces, placed inside the Pie Duo like every cartridge. Preview and place are kept here on the screens — this page cannot load, embed or sign into a Space, and no Space link is invented. Open the real Space in Muse, then come back to your cartridge."],
   encyclopedia: ["📚 Cohen Series Encyclopedia", "Everything Cohen Series in one place — 22 letters, clear cartridges, digital books, Pie OS tree, Bible study references, shell colours. Search, filter, bookmark, tap through to the real app. Built only from this project only; no verse text generated."],
+  office: ["🏢 Pie Office — Office Zones", "Six zones, one compressed registry: Executive Office, Media Studio, Creation Lab, Media Theater, Digital Library, Collaboration Room. Entering a zone turns the 3D room and loads its apps on both Pie Duo screens — Pie Duo parent, 3D at all times, Pie OS functioning. Documents, Calendar, Projects and Whiteboard are real local tools kept on this device; Video Editor, Presentations and Meetings are planned and labelled, doors open what exists today. No AI chat, meeting or upload claimed."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
 };
 function progress(): ProgressState {
@@ -497,6 +499,7 @@ let currentApp = "home";
 let communityScore: [number, number] = [0, 0];
 let quizIdx = 0, quizStreak = 0, quizSeed = 1;
 let encyQuery = ""; // v2.3 Encyclopedia search, session-only
+let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(); // v2.8 Calendar tool, session month
 let firstDuoYaw = 0; // v1.8 mini Duo drag-spin, session-only
 const quizAwarded = new Set<string>(); // v0.8 practice repeats never farm
 let duelHand: LetterInfo[] = [], duelScore = [0, 0], duelRound = 0, duelBusy = false, duelLast = "";
@@ -655,7 +658,156 @@ function renderApp(id: string) {
     extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
     if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
     if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
-    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")), mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia"))));
+    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")), mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia")), mkBtn(`🏢 Pie Office · ${officeZone(prefs.officeZone).name}`, () => openInfo("office"))));
+  }
+  if (id === "office") {
+    /* v2.8 Office Zones: one compressed OFFICE_ZONES registry
+     * drives doors + room view + search + Encyclopedia. */
+    const zone = officeZone(prefs.officeZone);
+    extra.append(mkP("🏢 Pie Office — six zones, one compressed registry. Tap a zone: the 3D room turns and its apps load on both screens. Pie Duo 3D at all times, Pie OS functioning.", "teach"));
+    extra.append(appRow(...OFFICE_ZONES.map((z) => {
+      const b = mkBtn(`${z.icon} ${z.name}`, () => enterOfficeZone(z.id));
+      b.setAttribute("aria-pressed", String(prefs.officeZone === z.id));
+      b.setAttribute("aria-label", `${z.name} — ${z.plain}`);
+      return b;
+    })));
+    extra.append(mkP(`${zone.icon} ${zone.name} — ${zone.plain}`));
+    extra.append(appRow(mkBtn(`🌍 See the zone — ${zone.name}`, () => {
+      if (prefs.viewLock) { setStatus("🔒 View locked — tap 🔒 Locked to unlock, then See the zone turns the room."); return; }
+      applyView(zone.view);
+      setStatus(`${zone.icon} ${zone.name} — 3D room turned to the zone, Pie OS still live on both screens. Tap 🏢 Pie Office doors any time.`);
+    })));
+    zone.apps.forEach((a) => {
+      const badge = a.status === "planned" ? "Planned — honest door" : a.status === "here" ? "Tool here" : "Live";
+      const b = mkBtn(`${a.icon} ${a.name} · ${badge}`, () => {
+        if (a.tool) { prefs.officeTool = a.tool; save(); renderApp("office"); setStatus(`${a.icon} ${a.name} — ${a.plain}.`); buzz(); return; }
+        if (a.tab) { prefs.designTab = a.tab as typeof prefs.designTab; save(); }
+        openInfo(a.door);
+        if (a.status === "planned") setStatus(`${a.icon} ${a.name} is planned — not built yet, nothing faked. This door opened what exists today: ${appInfo(a.door).label}.`);
+      });
+      b.setAttribute("aria-label", `${a.name} — ${a.plain}. ${badge}`);
+      extra.append(appRow(b), mkP(a.plain));
+    });
+    /* Small real local tools (kept on this device only). */
+    const tool = prefs.officeTool;
+    extra.append(appRow(
+      ...([["documents", "📄 Documents"], ["calendar", "🗓️ Calendar"], ["projects", "✅ Projects"], ["whiteboard", "✏️ Whiteboard"]] as const).map(([t, label]) => {
+        const b = mkBtn(label, () => { prefs.officeTool = t; save(); renderApp("office"); });
+        b.setAttribute("aria-pressed", String(tool === t)); return b;
+      })));
+    if (tool === "documents") {
+      const doc = document.createElement("textarea");
+      doc.className = "office-doc"; doc.rows = 6; doc.maxLength = 2000; doc.value = prefs.officeDoc;
+      doc.placeholder = "Write your document here — kept on this device only, nothing uploaded.";
+      doc.setAttribute("aria-label", "Documents — your document on this device");
+      doc.addEventListener("input", () => { prefs.officeDoc = doc.value.slice(0, 2000); save(); });
+      extra.append(doc, mkP(`${prefs.officeDoc.length}/2000 characters · saved on this device · Save Backup exports it with your save.`));
+    }
+    if (tool === "calendar") {
+      const grid = monthGrid(calYear, calMonth);
+      const now = new Date();
+      extra.append(appRow(
+        mkBtn("◀ Prev month", () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderApp("office"); }),
+        mkBtn("Today", () => { calYear = now.getFullYear(); calMonth = now.getMonth(); renderApp("office"); }),
+        mkBtn("Next month ▶", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderApp("office"); })));
+      const table = document.createElement("table"); table.className = "office-cal";
+      table.setAttribute("aria-label", `Calendar — ${grid.label}. Saturdays are Shabbat.`);
+      const head = document.createElement("tr");
+      ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Shabbat"].forEach((d) => { const th = document.createElement("th"); th.textContent = d; head.append(th); });
+      table.append(head);
+      grid.weeks.forEach((week) => {
+        const tr = document.createElement("tr");
+        week.forEach((day, i) => {
+          const td = document.createElement("td");
+          td.textContent = day ? String(day) : "";
+          if (i === 6 && day) td.className = "shabbat";
+          if (day === now.getDate() && grid.month === now.getMonth() && grid.year === now.getFullYear()) td.className += " today";
+          tr.append(td);
+        });
+        table.append(tr);
+      });
+      extra.append(mkP(`🗓️ ${grid.label} — today marked, Shabbat Saturdays gold. Real calendar, no invented feast dates.`), table);
+    }
+    if (tool === "projects") {
+      const input = document.createElement("input");
+      input.type = "text"; input.maxLength = 80; input.placeholder = "New project — type, then Add";
+      input.setAttribute("aria-label", "New project name");
+      extra.append(appRow(input, mkBtn("➕ Add project", () => {
+        const text = input.value.trim().slice(0, 80);
+        if (!text) { setStatus("Type a project name first — then Add project."); return; }
+        if (prefs.officeProjects.length >= 20) { setStatus("Projects list is full (20) — remove one first. Kept on this device."); return; }
+        prefs.officeProjects = [...prefs.officeProjects, { text, done: false }]; save(); renderApp("office");
+        setStatus(`✅ Project added — ${text}. Kept on this device.`);
+      })));
+      if (!prefs.officeProjects.length) extra.append(mkP("No projects yet — add your first one above. Be a light. Be saved."));
+      prefs.officeProjects.forEach((proj, i) => {
+        extra.append(appRow(
+          mkBtn(`${proj.done ? "☑" : "☐"} ${proj.text}`, () => {
+            prefs.officeProjects = prefs.officeProjects.map((x, j) => j === i ? { ...x, done: !x.done } : x);
+            save(); renderApp("office");
+          }),
+          mkBtn("✕ Remove", () => {
+            prefs.officeProjects = prefs.officeProjects.filter((_, j) => j !== i);
+            save(); renderApp("office"); setStatus(`Project removed — ${proj.text}.`);
+          })));
+      });
+      const doneCount = prefs.officeProjects.filter((x) => x.done).length;
+      extra.append(mkP(`${doneCount}/${prefs.officeProjects.length} projects done · kept on this device only.`));
+    }
+    if (tool === "whiteboard") {
+      const board = document.createElement("canvas");
+      board.className = "office-board"; board.width = 720; board.height = 440;
+      board.setAttribute("role", "img");
+      board.setAttribute("aria-label", "Whiteboard — draw with finger or mouse. Drawing kept on this device.");
+      const ctx = board.getContext("2d");
+      const paintBoard = () => {
+        if (!ctx) return;
+        ctx.fillStyle = "#f8fbff"; ctx.fillRect(0, 0, board.width, board.height);
+        ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        officeBoardStrokes(prefs.officeBoard).forEach((stroke) => {
+          if (stroke.length < 2) return;
+          ctx.beginPath();
+          stroke.forEach((pt, i) => { const x = pt.x / 1000 * board.width, y = pt.y / 1000 * board.height;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+        });
+      };
+      paintBoard();
+      let drawing: string[] | null = null;
+      const boardPoint = (e: PointerEvent) => {
+        const r = board.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1000, Math.round((e.clientX - r.left) / Math.max(1, r.width) * 1000)));
+        const y = Math.max(0, Math.min(1000, Math.round((e.clientY - r.top) / Math.max(1, r.height) * 1000)));
+        return `${x},${y}`;
+      };
+      board.addEventListener("pointerdown", (e) => { drawing = [boardPoint(e)]; board.setPointerCapture(e.pointerId); e.preventDefault(); });
+      board.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        const pt = boardPoint(e);
+        if (drawing[drawing.length - 1] !== pt) { drawing.push(pt);
+          const keep = prefs.officeBoard;
+          prefs.officeBoard = sanitizeOfficeBoard([keep, drawing.join(";")].filter(Boolean).join("|"));
+          paintBoard(); prefs.officeBoard = keep; }
+        e.preventDefault();
+      });
+      const endStroke = () => {
+        if (!drawing) return;
+        if (drawing.length > 1) {
+          prefs.officeBoard = sanitizeOfficeBoard([prefs.officeBoard, drawing.join(";")].filter(Boolean).join("|"));
+          save(); setStatus("✏️ Whiteboard kept on this device — compressed strokes, nothing uploaded.");
+        }
+        drawing = null; paintBoard();
+      };
+      board.addEventListener("pointerup", endStroke);
+      board.addEventListener("pointercancel", endStroke);
+      extra.append(board, appRow(mkBtn("↩ Undo stroke", () => {
+        const strokes = prefs.officeBoard ? prefs.officeBoard.split("|") : [];
+        strokes.pop(); prefs.officeBoard = strokes.join("|"); save(); renderApp("office");
+        setStatus("↩ Last whiteboard stroke removed — board kept on this device.");
+      }), mkBtn("🧽 Clear whiteboard", () => {
+        prefs.officeBoard = ""; save(); renderApp("office"); setStatus("Whiteboard cleared — fresh board, Be a light.");
+      })), mkP("Draw with finger or mouse — strokes compressed and kept on this device only."));
+    }
   }
   if (id === "encyclopedia") {
     const all = encyclopediaEntries();
@@ -1133,7 +1285,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 27)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 28)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -1581,6 +1733,19 @@ function renderApp(id: string) {
       ?? btns.find((b) => /Next/.test(b.textContent ?? "") && !b.disabled))?.focus(); } // focus never drops to body
 }
 let controllerStatus = "No controller connected — connect a gamepad, or use touch and keyboard. D-pad moves, A opens, B back, LB/RB move focus, Start Settings.";
+/* v2.8 enterZone (Cohen PieOffice): one compressed plan —
+ * saved workspace zone + 3D room view + Pie OS screens. Lock
+ * view keeps the pose; zone still loads on the screens. */
+function enterOfficeZone(id: OfficeZoneId) {
+  const plan = enterZonePlan(id);
+  prefs.officeZone = plan.zone.id; save();
+  openInfo("office");
+  /* Audit: camera never auto-moves on zone entry — shrinking
+   * the Duo makes doors hard taps. "See the zone" turns the
+   * room when Cohen taps it; Lock view keeps pose either way. */
+  setStatus(plan.status + " Tap 🌍 See the zone to turn the 3D room there.");
+  buzz(); chime();
+}
 function openInfo(id: string) {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then open Pie OS apps."); return; }
   const app = appInfo(id);
@@ -1751,6 +1916,7 @@ $("search").addEventListener("keydown", (e) => {
   else if (/multiplayer|pass and play/.test(query.toLowerCase())) { openInfo("community"); setStatus("👥 Multiplayer Services — pass and play and Cluster Dual here; no online account or chat claimed."); }
   else if (/holy water/.test(query.toLowerCase())) { openInfo("gallery"); setStatus("💧 Holy water — Shores of Sharon and Jordan, in every capsule. Be a light. Be saved."); }
   else if (/\b(claude|copilot|gemini|gpt|crew)\b/.test(query.toLowerCase())) { prefs.designTab = "crew"; save(); openInfo("design"); setStatus("🫡 Crew bench — gang persistent, honest crew state."); }
+  else if (officeSearch(query)) { enterOfficeZone(officeSearch(query)!); }
   else if (cartridgeSearch(query) && !/\btree\b/.test(query.toLowerCase())) { openInfo("cartridges"); setStatus("💎 Cartridge Manager — Slot 1 + Slot 2 independent ejection, clear cases shelved, Gold Alone beside Alef-Bet Journey."); }
   else if (treeSearch(query)) { prefs.designTab = "tree"; save(); openInfo("design"); setStatus("🌳 Pie OS Tree — Display, Cartridge and Save Managers, Game Runtime to Cohen Series, live status."); }
   else if (cohesiveSearch(query)) { openInfo("settings"); setCustomize(true); setStatus("🔒 Lock view and 📳 Haptics live in Customize → Options; 🎮 Pad and ⚓ Dock are in the gold dock."); }
@@ -4622,5 +4788,5 @@ syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, f
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v2.7 🥧 Fix All Inconsistencies — stored, inserted, running: one cartridge lifecycle, spec fields on all 19, My Cartridge Collection — Reference Upright clean upright Pie Duo like your reference, Pie OS live on both screens, one clean dock row, crystal cartridges and progress on the cartridge kept. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v2.8 🥧 Office Zones — six zones, one compressed registry: Executive, Media Studio, Creation Lab, Theater, Digital Library, Collaboration Room, Documents Calendar Projects Whiteboard tools here, planned doors honest — cartridge lifecycle, crystal cartridges, reference home, Pie OS live on both screens, 3D Pie Duo at all times. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v2.7 \u2014 Fix All Inconsistencies: Cohen cartridge spec built \u2014 exactly two displays left-display right-display, Cartridge Bay inserted cartridges, My Cartridge Collection, every cartridge category colour artwork application, one lifecycle stored inserted running suspended ejected, launch only while inserted, suspend before eject or swap, opens and stamps on launch. Save version 27. Original Pie design. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v2.8 \u2014 Office Zones: Cohen compression + Pie Duo 3D Office spec built \u2014 six PieOffice zones (Executive Office, Media Studio, Creation Lab, Media Theater, Digital Library, Collaboration Room) from one compressed OFFICE_ZONES registry driving zone doors, 3D room view, search and Encyclopedia; Documents Calendar Projects Whiteboard real local tools on this device; Video Editor Presentations Meetings planned honest doors; AI Assistant is Ren tutor, no AI chat claimed. Save version 28. Original Pie design. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "2.7.0"
+  "version": "2.8.0"
 }
