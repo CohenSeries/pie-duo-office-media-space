@@ -999,8 +999,7 @@ ok(bibleReader.includes("notes: Record<string, string>") && bibleReader.includes
 ok(main.includes('import { renderBibleCartridge } from "./bible-cartridge"') && main.includes("renderBibleCartridge(extra)"), "Bible cartridge reader is wired into Pie OS Bible app");
 ok(!main.includes("verified sample passages") && main.includes("Scholarly verification pending"), "Pie OS does not overstate scholarly verification of Bible samples");
 
-console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
-if (fail) process.exit(1);
+
 
 
 
@@ -1015,3 +1014,6 @@ ok(displayPanels.length === 2, "exactly two display panels in the device shell")
 ok(displayPanels.some((x) => x.includes("screen-left")) && displayPanels.some((x) => x.includes("screen-right")), "left and right panels are present");
 ok(!/screen-(?:bottom|third)|third-screen|bottom-screen-panel/i.test(deviceHtml), "no third or bottom display panel");
 ok(ORIENTATIONS.some((o) => o.id === "fill-wide") && ORIENTATIONS.some((o) => o.id === "flat"), "two-panel unified wide-screen postures remain available");
+
+console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
+if (fail) process.exit(1);
