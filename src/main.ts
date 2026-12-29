@@ -7,7 +7,7 @@ import * as THREE from "three";
 import {
   ACHIEVEMENTS, APPS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, snapHinge, toggleId, twistDelta, xpTotal,
+  appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
@@ -42,6 +42,9 @@ let arShellMatRef: THREE.MeshStandardMaterial | null = null; // v1.8 AR Duo shel
 let syncFirstDuoBench: (() => void) | null = null; // v1.8 bench slider/mini follow real hinge+shell
 let hingeLitTimer = 0;
 let markRoomDirty: (() => void) | null = null;
+let syncDuo3D: (() => void) | null = null; // v2.2 real 3D Pie Duo follows pose
+let paintDuo3DScreens: (() => void) | null = null; // live Pie OS on the 3D screens
+let duoShellMatRef: THREE.MeshStandardMaterial | null = null;
 let setStar3D: ((on: boolean) => void) | null = null;
 let setCart3D: ((cart: Cartridge | null) => void) | null = null;
 let paintCinemaCart: ((cart: Cartridge | null) => void) | null = null;
@@ -199,6 +202,7 @@ const INFO: Record<string, [string, string]> = {
   ar: ["🥽 AR Glasses — Pie Duo 3D", "Concept target specs, honest: no glasses made, sold or priced. AR Pie Duo 3D runs here — Anchor, Follow, Cinema, Study. Camera AR only after you tap and allow; nothing recorded or uploaded. WebXR only where browser and headset support it."],
   design: ["📐 Design Studio — First Pie Duo · CAD · Graphic · Gaming · Room · Crew · Pie OS Tree", "Pie OS Tree bench shows Cohen tree with live manager and Game Runtime status. Ren first Pie Duo bench: supplied Claude code steps and challenges done on the real Duo. Then CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Ren, Claude, Gemini, GPT, Copilot honest state, phone check, prompt packet. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
   spaces: ["🧩 Muse Spaces — Space Cartridges", "Clear cartridges for your Meta Muse Spaces, placed inside the Pie Duo like every cartridge. Preview and place are kept here on the screens — this page cannot load, embed or sign into a Space, and no Space link is invented. Open the real Space in Muse, then come back to your cartridge."],
+  encyclopedia: ["📚 Cohen Series Encyclopedia", "Everything Cohen Series in one place — 22 letters, clear cartridges, digital books, Pie OS tree, Bible study references, shell colours. Search, filter, bookmark, tap through to the real app. Built only from this project only; no verse text generated."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
 };
 function progress(): ProgressState {
@@ -404,6 +408,7 @@ function renderUniverse(extra: HTMLElement) {
 let currentApp = "home";
 let communityScore: [number, number] = [0, 0];
 let quizIdx = 0, quizStreak = 0, quizSeed = 1;
+let encyQuery = ""; // v2.3 Encyclopedia search, session-only
 let firstDuoYaw = 0; // v1.8 mini Duo drag-spin, session-only
 const quizAwarded = new Set<string>(); // v0.8 practice repeats never farm
 let duelHand: LetterInfo[] = [], duelScore = [0, 0], duelRound = 0, duelBusy = false, duelLast = "";
@@ -562,7 +567,64 @@ function renderApp(id: string) {
     extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
     if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
     if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
-    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces"))));
+    extra.append(appRow(mkBtn("▶ Continue", () => openInfo(prefs.lastApp)), mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")), mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia"))));
+  }
+  if (id === "encyclopedia") {
+    const all = encyclopediaEntries();
+    const hits = encyclopediaSearch(encyQuery, prefs.encyCat);
+    const entry = encyclopediaEntry(prefs.encyAt) ?? all[0];
+    extra.append(mkP(`📚 Cohen Series Encyclopedia — ${all.length} entries from this project only. Letters, cartridges, books, Pie OS, Bible study references, shell colours. Be a light. Be saved.`, "teach"));
+    const q = document.createElement("input");
+    q.type = "search"; q.value = encyQuery; q.placeholder = "Search the Encyclopedia — try Tav, Gold Alone, hinge…";
+    q.setAttribute("aria-label", "Search the Cohen Series Encyclopedia");
+    q.addEventListener("input", () => { encyQuery = q.value.slice(0, 80); renderApp("encyclopedia");
+      const again = extra.querySelector<HTMLInputElement>(".ency-search");
+      if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } });
+    q.className = "ency-search"; extra.append(q);
+    extra.append(appRow(...ENCYCLOPEDIA_CATS.map((c) => {
+      const b = mkBtn(`${c.icon} ${c.name}`, () => { prefs.encyCat = c.id; save(); renderApp("encyclopedia"); });
+      b.setAttribute("aria-pressed", String(prefs.encyCat === c.id)); return b;
+    })));
+    if (prefs.encyBookmarks.length) extra.append(appRow(...prefs.encyBookmarks.map((id) => {
+      const e = encyclopediaEntry(id);
+      return mkBtn(`🔖 ${e?.title ?? id}`, () => { prefs.encyAt = id; save(); renderApp("encyclopedia"); });
+    })));
+    const detail = document.createElement("article"); detail.className = "ency-detail";
+    detail.setAttribute("aria-label", `Encyclopedia entry — ${entry.title}`);
+    const h = document.createElement("h3"); h.textContent = entry.title;
+    detail.append(h, mkP(entry.body));
+    const marked = prefs.encyBookmarks.includes(entry.id);
+    detail.append(appRow(
+      mkBtn(marked ? "🔖 Bookmarked" : "🔖 Bookmark", () => {
+        prefs.encyBookmarks = encyclopediaToggleBookmark(prefs.encyBookmarks, entry.id);
+        save(); buzz(); renderApp("encyclopedia");
+        setStatus(marked ? "Bookmark removed — Encyclopedia place kept." : `🔖 Bookmarked — ${entry.title}, kept on this device.`);
+      }),
+      mkBtn(`▶ Open ${appInfo(entry.door).label}`, () => {
+        if (entry.cat === "letters") { const i = LETTERS.findIndex((l) => `letter-${l.name.toLowerCase()}` === entry.id); if (i >= 0) quizIdx = i; }
+        if (entry.cat === "books") prefs.bookId = entry.id.slice(5);
+        if (entry.cat === "bible") { const i = VERSES.findIndex((v) => entry.title.includes(v.ref)); if (i >= 0) prefs.bibleAt = i; }
+        if (entry.cat === "pie-os") prefs.designTab = "tree";
+        save(); openInfo(entry.door);
+        if (entry.cat === "shell") setCustomize(true);
+      }),
+      mkBtn("◀ Prev entry", () => { const i = all.findIndex((e) => e.id === entry.id);
+        prefs.encyAt = all[(i - 1 + all.length) % all.length].id; save(); renderApp("encyclopedia"); }),
+      mkBtn("Next entry ▶", () => { const i = all.findIndex((e) => e.id === entry.id);
+        prefs.encyAt = all[(i + 1) % all.length].id; save(); renderApp("encyclopedia"); })));
+    extra.append(detail);
+    extra.append(mkP(hits.length ? `${hits.length} ${hits.length === 1 ? "entry" : "entries"} — tap one to read it:` : "No entry matches — try a letter name, Gold Alone, or clear the search."));
+    const list = document.createElement("div"); list.className = "ency-list";
+    hits.slice(0, 120).forEach((e) => {
+      const b = mkBtn(`${e.title}${prefs.encyBookmarks.includes(e.id) ? " 🔖" : ""}`, () => {
+        prefs.encyAt = e.id; save(); buzz(); renderApp("encyclopedia");
+        setStatus(`📚 ${e.title} — Encyclopedia entry open.`);
+      }, "ency-entry");
+      if (e.id === entry.id) b.setAttribute("aria-current", "true");
+      list.append(b);
+    });
+    extra.append(list);
+    if (hits.length > 120) extra.append(mkP(`Showing first 120 of ${hits.length} — search or pick a category to narrow it.`));
   }
   if (id === "learn") {
     const q = makeQuiz(quizIdx, quizSeed);
@@ -737,7 +799,7 @@ function renderApp(id: string) {
     { const bk = bookById(prefs.bookId);
       extra.append(appRow(mkBtn(`📚 Continue reading — ${bk.title} · ${bookProgress(bk, prefs.bookSpread)}%`, () => openInfo("books")))); }
     extra.append(mkP("Favourite apps — tap ★ to keep near:"));
-    extra.append(appRow(...APPS.filter((a) => ["game", "learn", "bible", "books", "movies", "music", "gallery", "spaces"].includes(a.id))
+    extra.append(appRow(...APPS.filter((a) => ["game", "learn", "bible", "books", "encyclopedia", "movies", "music", "gallery", "spaces"].includes(a.id))
       .map((a) => mkBtn(`${prefs.favourites.includes(a.id) ? "★" : "☆"} ${a.label}`, () => { prefs.favourites = toggleId(prefs.favourites, a.id); save(); renderApp(currentApp); }))));
     if (prefs.favourites.length) extra.append(appRow(...prefs.favourites.map((f) => mkBtn(`▶ ${appInfo(f).label}`, () => openInfo(f)))));
   }
@@ -981,7 +1043,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 21)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 23)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -1437,6 +1499,7 @@ function openInfo(id: string) {
   if (searchEl && searchEl.value) { searchEl.value = "";
     document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
       .forEach((b) => { b.style.display = ""; }); }
+  if (typeof lookView !== "undefined" && lookView === "duo3d") exitDuo3D(); // tap 3D screen -> Pie OS full, functioning
   if ((app.id === "home" || app.id === "books") && !prefs.viewLock) { // v0.8 Home refills after Space peek; locked pose stays
     if (typeof viewScale !== "undefined") { viewScale = 1; applyDeviceScale(); }
     if (zenPeekRestore !== null) { const z = zenPeekRestore; zenPeekRestore = null; if (prefs.zenCalm !== z) applyZen(z, false); }
@@ -1555,7 +1618,9 @@ $("search").addEventListener("keydown", (e) => {
   document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
     .forEach((b) => { b.style.display = ""; });
   input.blur();
-  if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
+  if (/\bencyclopedia\b/i.test(query)) { openInfo("encyclopedia"); setStatus("📚 Cohen Series Encyclopedia — letters, cartridges, books, Pie OS, Bible study, shell colours. Search inside it."); }
+  else if (duo3dSearch(query)) { applyView("duo3d"); setStatus("🥧 Real 3D Pie Duo — drag it to turn, tap a screen tile and Pie OS opens full."); }
+  else if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
   else if (/unified|dual display|morning glass/.test(query.toLowerCase())) { openInfo("settings"); setCustomize(true); setStatus("▭ Display Manager — Dual and Unified Display and Morning Glass live in Customize. Controls stay on the Duo."); }
   else if (cartridgeSearch(query) && !/\btree\b/.test(query.toLowerCase())) { openInfo("cartridges"); setStatus("💎 Cartridge Manager — Slot 1 + Slot 2 independent ejection, clear cases shelved, Gold Alone beside Alef-Bet Journey."); }
   else if (treeSearch(query)) { prefs.designTab = "tree"; save(); openInfo("design"); setStatus("🌳 Pie OS Tree — Display, Cartridge and Save Managers, Game Runtime to Cohen Series, live status."); }
@@ -1676,7 +1741,7 @@ function applyHinge(deg: number, announce = true) {
   hingeDeg = clampHinge(deg); prefs.hingeDeg = hingeDeg; save();
   device.dataset.hinge = String(Math.round(hingeDeg)); device.dataset.state = hingeState(hingeDeg);
   const fold = foldAngle(hingeDeg); // v0.4.1: fold you can SEE
-  document.documentElement.style.setProperty("--fold", `${fold}deg`); syncGlitter();
+  document.documentElement.style.setProperty("--fold", `${fold}deg`); syncGlitter(); syncDuo3D?.();
   if (!isLaptopMode(hingeDeg)) laptopPose = false;
   $("hinge-deg").textContent = `${Math.round(hingeDeg)}°`;
   const lapBtn = document.getElementById("btn-laptop");
@@ -1723,7 +1788,7 @@ function setFlipped(on: boolean, announce = true) {
   if (on && !$("customize").hidden) { $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false"); }
   const focusWasInside = !!(document.activeElement as HTMLElement | null)?.closest?.(".screen, #back");
   flipped = on;
-  device.classList.toggle("flipped", on);
+  device.classList.toggle("flipped", on); syncDuo3D?.();
   device.classList.add("flipping");
   device.dataset.flipped = String(on);
   window.clearTimeout(flipTimer);
@@ -2022,7 +2087,7 @@ function applyRotate(yaw: number, pitch: number, announce = true) {
   device.dataset.yaw = String(Math.round(prefs.deviceYaw)); device.dataset.pitch = String(Math.round(prefs.devicePitch));
   const r = document.documentElement.style;
   r.setProperty("--device-yaw", `${prefs.deviceYaw}deg`);
-  r.setProperty("--device-pitch", `${prefs.devicePitch}deg`); syncGlitter();
+  r.setProperty("--device-pitch", `${prefs.devicePitch}deg`); syncGlitter(); syncDuo3D?.();
   $("rotate-deg").textContent = `${Math.round(prefs.deviceYaw)}°`;
   $("tilt-deg").textContent = `${Math.round(prefs.devicePitch)}°`;
   ($("rotate-slider") as HTMLInputElement).value = String(prefs.deviceYaw);
@@ -2289,6 +2354,7 @@ function chooseSlot(slot: CartSlotId, announce = true) {
     setStatus(`Slot ${slot} chosen — next clear case slides into Slot ${slot}. The other slot stays as it is.`); }
 }
 function syncCartridgeUi() {
+  paintDuo3DScreens?.(); syncDuo3D?.();
   const bay = bayState();
   const chosen = cartridge(cartInSlot(bay, bay.target));
   const slot = $("cart-slot");
@@ -2785,12 +2851,17 @@ document.querySelectorAll<HTMLButtonElement>(".bay-slot").forEach((btn) => {
 });
 
 /* Deck Space peek: Fill -> desk -> office -> cinema -> Zen -> Fill. */
-const SPACE_CYCLE: OfficeViewId[] = ["home", "desk", "office", "cinema", "zen"];
+const SPACE_CYCLE: OfficeViewId[] = ["duo3d", "home", "desk", "office", "cinema", "zen"];
 document.getElementById("dock-space")?.addEventListener("click", () => {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld is in your hands — Exit handheld, then peek at the space."); return; }
   const next = SPACE_CYCLE[(SPACE_CYCLE.indexOf(lookView) + 1) % SPACE_CYCLE.length];
   applyView(next);
-  showGesture(next === "home" ? "🥧 Fill your screen" : `🌍 Space peek — ${next}`);
+  showGesture(next === "home" ? "🥧 Fill your screen" : next === "duo3d" ? "🥧 Real 3D Pie Duo — drag to turn, tap a screen" : `🌍 Space peek — ${next}`);
+});
+document.getElementById("dock-duo3d")?.addEventListener("click", () => {
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld is in your hands — Exit handheld, then hold the 3D Pie Duo."); return; }
+  if (lookView === "duo3d") { applyView("home"); showGesture("🥧 Pie OS full — both screens yours"); }
+  else { applyView("duo3d"); showGesture("🥧 Real 3D Pie Duo — drag to turn, tap a screen tile"); }
 });
 $("btn-cart-open").addEventListener("click", () => openCartridge());
 $("btn-cart-unload").addEventListener("click", () => unloadCartridge());
@@ -2878,14 +2949,17 @@ $("btn-ar-customize").addEventListener("click", () => { setCustomize(false); ope
 document.getElementById("ar-stop")?.addEventListener("click", () => stopAr());
 $("btn-customize-close").addEventListener("click", () => setCustomize(false));
 
-let lookView: OfficeViewId = "home";
+let lookView: OfficeViewId = "duo3d";
 let baseYaw = 0, targetBaseYaw = 0;
 const VIEW_YAW: Record<OfficeViewId, number> = {
-  screen: 0, desk: 0, office: 0.52, cinema: -0.52, walls: Math.PI, zen: 0, home: 0,
+  duo3d: 0, screen: 0, desk: 0, office: 0.52, cinema: -0.52, walls: Math.PI, zen: 0, home: 0,
 };
 function applyView(id: OfficeViewId) {
   if (poseBlocked("orbit")) return;
-  lookView = id; prefs.lookView = id; if (poseForceDepth === 0) prefs.pickedUp = id === "home" || id === "screen"; save(); syncPickupUi(); // boot/import/handheld preserve pickedUp
+  lookView = id; prefs.lookView = id; if (poseForceDepth === 0) prefs.pickedUp = id === "home" || id === "screen" || id === "duo3d"; save(); syncPickupUi();
+  document.body.classList.toggle("duo3d", id === "duo3d");
+  const d3 = document.getElementById("dock-duo3d"); if (d3) { d3.setAttribute("aria-pressed", String(id === "duo3d")); d3.textContent = id === "duo3d" ? "🥧 Pie OS" : "🥧 3D Duo"; }
+  syncDuo3D?.(); paintDuo3DScreens?.(); // boot/import/handheld preserve pickedUp
   if (id === "zen") { if (zenPeekRestore === null) zenPeekRestore = prefs.zenCalm; applyZen(true, false); }
   else if (zenPeekRestore !== null && id === "home") { const z = zenPeekRestore; zenPeekRestore = null; if (prefs.zenCalm !== z) applyZen(z, false); }
   // Shortest turn: walls (pi) back to home (0) must not sweep long way.
@@ -2895,7 +2969,7 @@ function applyView(id: OfficeViewId) {
   targetBaseYaw = baseYaw + turn;
   const widePose = device.dataset.layout === "wide";
   const fillPose = device.dataset.layout === "fill";
-  viewScale = id === "screen" || id === "home" ? 1
+  viewScale = id === "duo3d" ? 0.62 : id === "screen" || id === "home" ? 1
     : fillPose ? (id === "office" || id === "cinema" ? 0.72 : 0.62)
     : widePose ? (id === "office" || id === "cinema" ? 0.92 : 0.88)
     : id === "desk" || id === "walls" || id === "zen" ? 0.68
@@ -2903,7 +2977,8 @@ function applyView(id: OfficeViewId) {
   applyDeviceScale(); // user pinch zoom survives view changes
   document.querySelectorAll<HTMLButtonElement>("#views button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === id)));
-  setStatus(id === "screen" ? "Look at screen — both Pie OS screens, gold hinge crease."
+  setStatus(id === "duo3d" ? "🥧 Real 3D Pie Duo in your hands — drag it to turn and tilt, gold dock folds and flips it, tap a screen tile and Pie OS opens full. Be a light. Be saved."
+    : id === "screen" ? "Look at screen — both Pie OS screens, gold hinge crease."
     : id === "desk" ? "Look at desk — office one side, giant cinema the other, Pie Duo centre."
     : id === "office" ? "Office side — desk, monitor, lamp, books, plant, skyline window."
     : id === "cinema" ? "Cinema side — Giant Pie Cinema Wall (original, not IMAX), curtains, seats, projector beam."
@@ -2911,6 +2986,18 @@ function applyView(id: OfficeViewId) {
     : id === "zen" ? "🌿 Zen Calm — quiet garden around Pie Duo. Bamboo, lanterns, still pond. Be a light. Be saved."
     : "Home view — screens to you, Pie OS live, office left and cinema right.");
   if (id !== "zen") { buzz(); chime(); } // Zen entry stays quiet
+}
+/* v2.2: leaving the 3D device for full Pie OS. Direct (not
+ * applyView) so a tap on the 3D screens always lands in a
+ * functioning OS, even under Lock view. */
+function exitDuo3D() {
+  lookView = "home"; prefs.lookView = "home"; targetBaseYaw = 0; viewScale = 1;
+  document.body.classList.remove("duo3d");
+  const d3 = document.getElementById("dock-duo3d");
+  if (d3) { d3.setAttribute("aria-pressed", "false"); d3.textContent = "🥧 3D Duo"; }
+  document.querySelectorAll<HTMLButtonElement>("#views button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === "home")));
+  applyDeviceScale(); save(); syncDuo3D?.();
 }
 function openDeskProp(id: string) {
   const d = DESK_PROPS.find((x) => x.id === id); if (!d) return;
@@ -3006,6 +3093,7 @@ function applyShell(id: string) {
   if (flipped) $("back-color").textContent = `${c.name} translucent shell · Pie OS rests on the other side`;
   if (shellMatRef) { shellMatRef.color.set(c.hex); shellMatRef.opacity = c.opacity; }
   if (arShellMatRef) { arShellMatRef.color.set(c.hex); arShellMatRef.opacity = c.opacity; }
+  if (duoShellMatRef) { duoShellMatRef.color.set(c.hex); duoShellMatRef.opacity = c.opacity; }
   syncFirstDuoBench?.();
   document.querySelectorAll<HTMLButtonElement>("#shell-colors button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shell === c.id)));
@@ -3343,6 +3431,174 @@ try {
     });
     await renderer.xr.setSession(session as never);
   };
+
+
+  /* v2.2 REAL 3D Pie Duo (Cohen: 3D like Shalom Town is 3D, OS
+   * functioning properly). The device itself is Three.js
+   * geometry centre stage — two translucent halves with real
+   * thickness pivoting on a gold hinge cylinder, gold trim,
+   * holy-water bubbles inside the shell, clear bay cartridges
+   * in the top spine, deck below. Its screens are live Pie OS
+   * canvas textures; tapping a tile raycasts to that real app
+   * and Pie OS opens full on both DOM screens. Pose is driven
+   * only by duo3dPose (hinge/yaw/pitch/flip), zero idle spin. */
+  const duo3d = new THREE.Group(); duo3d.position.set(0, 0.42, 2.35); scene.add(duo3d);
+  const duoShellC = shellColor(prefs.shell);
+  const duoShellMat = std(duoShellC.hex, 0.12, 0.22, duoShellC.opacity); duoShellMat.depthWrite = false;
+  duoShellMatRef = duoShellMat;
+  const duoScreenMeshes: THREE.Object3D[] = [];
+  const duoHalves: THREE.Group[] = [];
+  const duoCartMeshes: { grp: THREE.Group; face: THREE.Mesh; canvas: HTMLCanvasElement; tex: THREE.CanvasTexture }[] = [];
+  const paintDuoScreen = (side: "left" | "right", c: HTMLCanvasElement) => {
+    const g = c.getContext("2d")!, W = c.width, H = c.height;
+    const grad = g.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#071033"); grad.addColorStop(0.55, "#123a8a"); grad.addColorStop(1, "#1d1040");
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(255,255,255,.75)";
+    for (let i = 0; i < 70; i++) g.fillRect((i * 139) % W, (i * 211) % H, 2, 2);
+    g.textAlign = "center";
+    const rr2 = (x: number, y: number, w: number, h: number, fill: string) => {
+      g.beginPath(); g.roundRect(x, y, w, h, 18); g.fillStyle = fill; g.fill();
+      g.strokeStyle = "#c9a35a"; g.lineWidth = 3; g.stroke();
+    };
+    if (side === "left") {
+      g.fillStyle = "#f2c94c"; g.font = "900 64px system-ui,sans-serif"; g.fillText("✝", 70, 84);
+      g.fillStyle = "#fff"; g.font = "900 46px Georgia,serif"; g.textAlign = "left"; g.fillText("Pie Duo", 122, 72);
+      g.fillStyle = "#e8c675"; g.font = "800 25px system-ui,sans-serif"; g.fillText("Cohen Laban Series", 124, 108);
+      g.textAlign = "center";
+      DUO3D_LEFT.forEach((id, i) => {
+        const a = appInfo(id), y = (0.18 + i * 0.13) * H;
+        rr2(24, y + 6, W - 48, 0.13 * H - 12, currentApp === id ? "rgba(138,106,37,.92)" : "rgba(16,32,74,.82)");
+        g.fillStyle = "#fff"; g.font = "800 34px system-ui,sans-serif"; g.textAlign = "left";
+        g.fillText(`${a.icon} ${a.label === "Cohen Laban Universe" ? "Universe" : a.label}`, 48, y + 0.13 * H / 2 + 12);
+        g.textAlign = "center";
+      });
+    } else {
+      rr2(24, 22, W - 48, 0.38 * H - 40, "rgba(23,39,90,.92)");
+      g.fillStyle = "#f3e3bd"; g.font = "900 40px Georgia,serif";
+      g.fillText("Cohen Laban", W / 2, 92); g.fillText("Universe", W / 2, 142);
+      g.fillStyle = "#bae6fd"; g.font = "800 25px system-ui,sans-serif";
+      g.fillText("Learn · Play · Collect · Interact", W / 2, 188);
+      rr2(W / 2 - 150, 212, 300, 58, "#b88d35");
+      g.fillStyle = "#111a33"; g.font = "900 27px system-ui,sans-serif";
+      g.fillText("Enter the Universe ▶", W / 2, 250);
+      DUO3D_RIGHT.forEach((id, i) => {
+        const a = appInfo(id), col = i % 4, row = Math.floor(i / 4);
+        const x = (0.04 + col * 0.23) * W, y = (row === 0 ? 0.38 : 0.64) * H;
+        rr2(x + 5, y + 8, 0.23 * W - 10, 0.26 * H - 16, currentApp === id ? "rgba(138,106,37,.92)" : "rgba(26,49,112,.88)");
+        g.font = "44px system-ui,sans-serif"; g.fillStyle = "#fff";
+        g.fillText(a.icon, x + 0.115 * W, y + 0.11 * H);
+        const tileLabel = a.label === "Achievements" ? "Collection" : a.label;
+        fitFont(g, tileLabel, 0.21 * W, 800, 20);
+        g.fillText(tileLabel, x + 0.115 * W, y + 0.19 * H);
+      });
+      g.fillStyle = "#f3e3bd"; g.font = "italic 900 30px Georgia,serif";
+      g.fillText("Be a light. Be saved.", W / 2, 0.955 * H);
+    }
+  };
+  (["left", "right"] as const).forEach((side, hi) => {
+    const sgn = side === "left" ? -1 : 1;
+    const pivot = new THREE.Group(); duo3d.add(pivot); duoHalves.push(pivot);
+    const inner = new THREE.Group(); inner.position.z = -sgn * 0.09; pivot.add(inner); // closed stack separates, no z-fight
+    const cx = sgn * 1.08;
+    const panel = box(2.05, 2.9, 0.16, duoShellMat); panel.position.set(cx, 0, 0); inner.add(panel);
+    const c = document.createElement("canvas"); c.width = 512; c.height = 720;
+    paintDuoScreen(side, c);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 2.66),
+      new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    face.position.set(cx, 0, 0.095); face.userData.duoSide = side; inner.add(face);
+    duoScreenMeshes.push(face);
+    (pivot.userData as Record<string, unknown>).screenCanvas = c;
+    (pivot.userData as Record<string, unknown>).screenTex = tex;
+    (pivot.userData as Record<string, unknown>).side = side;
+    // Translucent back with gold cross emblem (flip shows this).
+    const backTex = canvasTexture(256, 360, (g) => {
+      g.clearRect(0, 0, 256, 360); g.textAlign = "center";
+      g.fillStyle = "#f2c94c"; g.font = "900 120px system-ui,sans-serif"; g.fillText("✝", 128, 165);
+      g.font = "900 34px Georgia,serif"; g.fillText("Pie Duo", 128, 235);
+      g.fillStyle = "#fff"; g.font = "800 19px system-ui,sans-serif";
+      g.fillText("Be a light. Be saved.", 128, 285);
+    });
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.4),
+      new THREE.MeshBasicMaterial({ map: backTex, transparent: true, toneMapped: false }));
+    back.position.set(cx, 0, -0.095); back.rotation.y = Math.PI; inner.add(back);
+    // Gold trim: top, bottom, outer edge — real thickness you see turn.
+    [[2.09, 0.07, cx, 1.47], [2.09, 0.07, cx, -1.47], [0.07, 2.94, cx + sgn * 1.05, 0]].forEach(([w, h, x, y]) => {
+      const t = box(w, h, 0.2, gold); t.position.set(x, y, 0); inner.add(t);
+    });
+    // Holy-water bubbles inside the translucent shell.
+    for (let i = 0; i < 16; i++) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.028 + (i % 4) * 0.012, 10, 8),
+        new THREE.MeshBasicMaterial({ color: 0x9fc4ff, transparent: true, opacity: 0.75 }));
+      b.position.set(cx + ((i * 37) % 170 - 85) / 100, ((i * 53) % 260 - 130) / 100, -0.03);
+      inner.add(b);
+    }
+    // Clear bay cartridge standing in the top spine (Slot 1 left, Slot 2 right).
+    const grp = new THREE.Group(); grp.position.set(sgn * 0.55, 1.72, 0); inner.add(grp);
+    const cartBody = box(0.52, 0.62, 0.09, duoShellMat); grp.add(cartBody);
+    const cc = document.createElement("canvas"); cc.width = 128; cc.height = 160;
+    const ctex = new THREE.CanvasTexture(cc); ctex.colorSpace = THREE.SRGBColorSpace;
+    const cface = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.58),
+      new THREE.MeshBasicMaterial({ map: ctex, transparent: true, toneMapped: false }));
+    cface.position.z = 0.055; grp.add(cface);
+    const spine = box(0.54, 0.06, 0.11, gold); spine.position.y = 0.33; grp.add(spine);
+    duoCartMeshes.push({ grp, face: cface, canvas: cc, tex: ctex });
+    void hi;
+  });
+  const duoHinge = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.94, 24), gold);
+  duo3d.add(duoHinge);
+  const duoSeam = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 2.96, 12),
+    new THREE.MeshBasicMaterial({ color: 0x7dd3fc, toneMapped: false }));
+  duoSeam.position.z = 0.1; duo3d.add(duoSeam);
+  const duoDeck = box(4.5, 0.16, 0.85, std("#141c38", 0.3, 0.65, 0.94));
+  duoDeck.position.set(0, -1.66, 0.18); duo3d.add(duoDeck);
+  const duoDeckTrim = box(4.54, 0.05, 0.88, gold); duoDeckTrim.position.set(0, -1.57, 0.18); duo3d.add(duoDeckTrim);
+  const duoShadow = new THREE.Mesh(new THREE.CircleGeometry(2.5, 40),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.34, depthWrite: false }));
+  duoShadow.rotation.x = -Math.PI / 2; duoShadow.position.set(0, -1.2, 2.6);
+  scene.add(duoShadow); // grounded on the desk, never rotates with the Duo
+  paintDuo3DScreens = () => {
+    duoHalves.forEach((pivot) => {
+      const u = pivot.userData as { screenCanvas: HTMLCanvasElement; screenTex: THREE.CanvasTexture; side: "left" | "right" };
+      paintDuoScreen(u.side, u.screenCanvas); u.screenTex.needsUpdate = true;
+    });
+    const bay = bayState();
+    duoCartMeshes.forEach((m, i) => {
+      const cart = cartridge(i === 0 ? bay.slot1 : bay.slot2);
+      m.grp.visible = Boolean(cart);
+      if (!cart) return;
+      const g = m.canvas.getContext("2d")!;
+      g.clearRect(0, 0, 128, 160); g.globalAlpha = 0.3; g.fillStyle = cart.color; g.fillRect(0, 0, 128, 160);
+      g.globalAlpha = 1; g.strokeStyle = "#f2c94c"; g.lineWidth = 6; g.strokeRect(4, 4, 120, 152);
+      g.textAlign = "center"; g.fillStyle = "#f2c94c"; g.font = "900 62px system-ui,sans-serif";
+      g.fillText(cart.letter, 64, 84); g.fillStyle = "#fff"; g.font = "800 17px system-ui,sans-serif";
+      fitFont(g, cart.name.replace(" Pie", ""), 112, 800, 17);
+      g.fillText(cart.name.replace(" Pie", ""), 64, 128);
+      m.tex.needsUpdate = true;
+    });
+    dirty = true;
+  };
+  syncDuo3D = () => {
+    const pose = duo3dPose({ hingeDeg, yaw: prefs.deviceYaw, pitch: prefs.devicePitch, flipped, handheld: handheldOn });
+    duoHalves[0].rotation.y = pose.leftRad;
+    duoHalves[1].rotation.y = pose.rightRad;
+    duo3d.rotation.order = "YXZ";
+    duo3d.rotation.y = pose.yawRad + pose.flipRad;
+    duo3d.rotation.x = pose.pitchRad;
+    duo3d.rotation.z = pose.rollRad;
+    const portrait = window.innerWidth < window.innerHeight;
+    const base = portrait ? 0.66 : 0.82;
+    const sc = base * 1.22;
+    duo3d.scale.setScalar(sc);
+    duo3d.position.y = 0.55;
+    duo3d.visible = lookView === "duo3d" && !renderer.xr.isPresenting; // one Duo, never a second peeking behind DOM
+    duoShadow.visible = duo3d.visible;
+    duoShadow.position.set(-Math.sin(pose.yawRad) * 0.35, 0.55 - 2.02 * sc, 2.6);
+    duoShadow.scale.set(sc * (0.72 + 0.28 * Math.abs(Math.cos(pose.yawRad))), sc * 0.42, 1);
+    dirty = true;
+  };
+  syncDuo3D(); paintDuo3DScreens();
 
   // Other walls: north + entry are Cohen's choice (Customize).
   // West side = office, east side = IMAX-type giant cinema.
@@ -3912,7 +4168,7 @@ try {
   // Orbit: drag the space (stage margins, or horizontal flick on
   // the screens — device covers the stage on a phone). Clamped,
   // damped, no idle spin; glide only when Room flick is on.
-  let yaw = 0, pitch = 0, velYaw = 0, dragging = false, dragId = -1;
+  let yaw = 0, pitch = 0, velYaw = 0, dragging = false, dragId = -1, duoDragStartYaw = 0;
   let lastX = 0, lastY = 0, downX = 0, downY = 0, lastT = 0, velX = 0;
   orbitRoomBy = (dx, dy, releaseVel) => {
     if (releaseVel !== 0) { velYaw = releaseVel; dirty = true; return; }
@@ -3923,14 +4179,19 @@ try {
   stage.addEventListener("pointerdown", (e) => {
     if (dragging) return;
     dragging = true; dragId = e.pointerId;
-    lastX = downX = e.clientX; lastY = downY = e.clientY; lastT = performance.now(); velX = 0;
+    lastX = downX = e.clientX; lastY = downY = e.clientY; lastT = performance.now(); velX = 0; duoDragStartYaw = prefs.deviceYaw;
     try { stage.setPointerCapture(e.pointerId); } catch { /* mouse */ }
   });
   stage.addEventListener("pointermove", (e) => {
     if (!dragging || e.pointerId !== dragId || twoFinger) return;
     const now = performance.now(), dt = Math.max(1, now - lastT);
     velX = (e.clientX - lastX) / dt; lastT = now;
-    if (prefs.viewLock) { if (Math.abs(e.clientX - downX) > 18) poseBlocked("orbit"); }
+    if (lookView === "duo3d" && !prefs.viewLock && prefs.gestures.hingeSwipe) {
+      // Drag the real 3D Pie Duo itself: turn + tilt, OS stays on screens.
+      applyRotate(prefs.deviceYaw + (e.clientX - lastX) * 0.35, prefs.devicePitch + (e.clientY - lastY) * 0.18, false);
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 18) showGesture(`🥧 Turning 3D Pie Duo ${Math.round(prefs.deviceYaw)}°`);
+    }
+    else if (prefs.viewLock) { if (Math.abs(e.clientX - downX) > 18) poseBlocked("orbit"); }
     else if (prefs.gestures.roomFlick) { orbitRoomBy?.(e.clientX - lastX, e.clientY - lastY, 0); if (Math.abs(e.clientX - downX) > 18) showGesture("🧭 Looking around the space"); }
     lastX = e.clientX; lastY = e.clientY;
   });
@@ -3939,6 +4200,18 @@ try {
     dragging = false; dragId = -1;
     const tapDist = Math.hypot(e.clientX - downX, e.clientY - downY);
     if (tapDist <= 14) {
+      if (lookView === "duo3d") {
+        if (hingeState(hingeDeg) === "closed") { applyHinge(174); showGesture("🥧 Pie Duo open — Pie OS live on the 3D screens"); return; }
+        if (flipped) { setFlipped(false); return; }
+        // Tap a live Pie OS tile on the 3D screens -> that app opens full.
+        const ndc = new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+        const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
+        const hit = ray.intersectObjects(duoScreenMeshes, false)[0];
+        const door = hit?.uv ? duo3dTap(hit.object.userData.duoSide, hit.uv.x, hit.uv.y) : null;
+        if (door) { buzz(); openInfo(door); return; }
+        if (hit) { showGesture("🥧 Tap a tile on the 3D screens — Pie OS opens"); return; }
+        return;
+      }
       // Tap (not drag) a clear 3D cartridge in the space to load it.
       if (!prefs.gestures.tapCart3d || prefs.zenCalm || !shelfGroup.visible) return;
       const ndc = new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
@@ -3948,7 +4221,8 @@ try {
       if (id) loadCartridge(id);
       return;
     }
-    const vel = performance.now() - lastT > 80 || prefs.viewLock ? 0
+    if (lookView === "duo3d" && prefs.gestures.hingeSwipe && proofNetChange(duoDragStartYaw, prefs.deviceYaw, 6)) proofGesture("drag");
+    const vel = lookView === "duo3d" || performance.now() - lastT > 80 || prefs.viewLock ? 0
       : flickVelocity(velX * 16, 16, prefs.gestures.roomFlick);
     if (vel !== 0) { velYaw = vel; dirty = true; }
   });
@@ -3966,13 +4240,13 @@ try {
     renderer.setSize(window.innerWidth, window.innerHeight);
     const frame = deskFrame(window.innerWidth, window.innerHeight);
     camera.aspect = frame.aspect; camera.fov = frame.fov; aspectDist = frame.distanceScale;
-    camera.updateProjectionMatrix(); dirty = true;
+    camera.updateProjectionMatrix(); dirty = true; syncDuo3D?.();
   };
   resize(); window.addEventListener("resize", resize);
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = motionQuery.matches;
   motionQuery.addEventListener?.("change", (e) => { reduced = e.matches; dirty = true; });
-  let last = performance.now(), lastZenRender = 0, camDist = 11.5;
+  let last = performance.now(), lastZenRender = 0, camDist = 11.5, lastDuoPoseKey = "";
   const tick = (now: number) => {
     if (!renderer.xr.isPresenting) requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -3987,7 +4261,7 @@ try {
       baseYaw += (targetBaseYaw - baseYaw) * Math.min(1, dt * (reduced ? 12 : 2.6));
       dirty = true;
     } else if (baseYaw !== targetBaseYaw) { baseYaw = targetBaseYaw; dirty = true; }
-    const targetDist = (lookView === "desk" || lookView === "walls" || lookView === "zen" ? 13.5
+    const targetDist = (lookView === "duo3d" ? 8.4 : lookView === "desk" || lookView === "walls" || lookView === "zen" ? 13.5
       : lookView === "screen" ? 9.5 : lookView === "office" || lookView === "cinema" ? 12.2 : 11.5) * aspectDist;
     if (Math.abs(targetDist - camDist) > 0.01) {
       camDist += (targetDist - camDist) * Math.min(1, dt * (reduced ? 12 : 2.6)); dirty = true;
@@ -4018,6 +4292,8 @@ try {
       arDuo.rotation.y = 0; // zero idle auto-spin
       renderer.render(scene, camera); return;
     }
+    const poseKey = `${Math.round(hingeDeg)}|${Math.round(prefs.deviceYaw)}|${Math.round(prefs.devicePitch)}|${flipped}|${handheldOn}|${lookView}|${currentApp}`;
+    if (poseKey !== lastDuoPoseKey) { lastDuoPoseKey = poseKey; syncDuo3D?.(); paintDuo3DScreens?.(); }
     const totalYaw = yaw + baseYaw;
     camera.position.set(Math.sin(totalYaw) * camDist, 0.6 + pitch * 8, Math.cos(totalYaw) * camDist);
     camera.lookAt(0, 0.4, 0);
@@ -4053,5 +4329,5 @@ syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, f
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v2.1 🥧 Cartridge Bay — Slot 1 + Slot 2 independent ejection, Gold Alone beside Alef-Bet Journey in clear cases you can shelve, Cartridge Store and Multiplayer Services honest. One Pie OS, both wide screens. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v2.3 🥧 Real 3D Pie Duo in your hands — drag it to turn, tap a screen tile and Pie OS opens full. New: 📚 Cohen Series Encyclopedia — letters, cartridges, books, Pie OS, Bible study. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

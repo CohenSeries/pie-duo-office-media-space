@@ -5,6 +5,8 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.3** — Real 3D Pie Duo first (Cohen 2026-12-29: 3D like Shalom Town is 3D, OS functioning properly, or we are doing nothing). Pie Duo itself is Three.js geometry centre stage: two translucent halves with thickness on a gold hinge cylinder, gold trim, holy-water bubbles, clear Slot 1/Slot 2 bay cartridges in the top spine, deck + shadow. Drag it to turn/tilt, dock folds/flips it, shell colour dresses the 3D body. Its screens show live Pie OS; tap a tile and that app opens full on both screens. Save v22, v21 saves open on the 3D Duo, progress kept. Phone verdict unverified.
+
 **v2.1** — Cartridge Bay Slot 1 + Slot 2
 (Cohen 2026-12-29 tree: Pie Duo > Pie OS — Cartridge Manager,
 Cartridge Store, Digital Cartridge Shelf, Save Manager,
@@ -601,3 +603,5 @@ bun run serve # http://localhost:8091
 
 Static files: `index.html`, `styles.css`, `dist/app.js`.
 Cohen phone proof pending — not claimed verified.
+
+- v2.3 (2026-12-29) Encyclopedia: Cohen Series Encyclopedia inside Pie OS — entries built only from project data (22 letters Cohen 5, 19 cartridges, 7 books, Pie OS tree, Bible study references/themes only, 8 shell colours), search + categories + bookmarks + door taps, Home/search/3D-tile reachable, save v23. Phone verdict unverified.

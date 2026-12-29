@@ -952,3 +952,25 @@ body.on-dock #pedestal{display:block}
 }
 @media (prefers-reduced-motion:reduce){.bay-slot[data-phase="inserting"] .bay-cart{animation:none}}
 @media (prefers-reduced-transparency:reduce){.bay-slot,.cart-shelf button{background:#0a265c}}
+
+/* v2.2 real 3D Pie Duo first: in duo3d view the DOM screens rest
+ * (visibility, layout kept) so the Three.js device is centre
+ * stage and stage drag/tap reaches it; gold deck stays live on
+ * the Duo, Customize stays usable. Tap a 3D screen tile and
+ * Pie OS returns full. */
+body.duo3d #device{pointer-events:none;background:transparent;border-color:transparent;box-shadow:none}
+body.duo3d .screen,body.duo3d #cart-bay,body.duo3d #hinge,body.duo3d .edge-fold,body.duo3d #pedestal,body.duo3d #closed,body.duo3d #back{visibility:hidden}
+body.duo3d #duo-deck,body.duo3d #customize{pointer-events:auto;visibility:visible}
+body.duo3d #stage{cursor:grab}
+#dock-duo3d{font-weight:900}
+
+/* v2.3 Encyclopedia: search, category chips, entry detail, list */
+.ency-search{width:100%;min-height:44px;border-radius:14px;border:1px solid rgba(212,175,55,.55);
+ background:rgba(8,18,38,.72);color:#fff8e6;padding:10px 14px;font-size:15px}
+.ency-detail{border:1px solid rgba(212,175,55,.5);border-radius:16px;padding:12px 14px;margin:8px 0;
+ background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(20,40,80,.35))}
+.ency-detail h3{margin:0 0 6px;color:#ffe9a8;font-size:17px}
+.ency-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ency-entry{min-height:44px;text-align:left;border-radius:12px}
+.ency-entry[aria-current="true"]{outline:2px solid #d4af37}
+@media (max-width:480px){.ency-list{grid-template-columns:1fr}}

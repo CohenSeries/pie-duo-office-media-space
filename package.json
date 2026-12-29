@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v2.1 \u2014 Cartridge Bay Slot 1 + Slot 2 independent ejection, Gold Alone beside Alef-Bet Journey in clear cases you can shelve, Cartridge Store enquiries only, Multiplayer Services honest pass-and-play. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v2.3 \u2014 real 3D Pie Duo first (Three.js translucent halves, gold hinge, live Pie OS screens, tap a tile and Pie OS opens full), Cohen Series Encyclopedia (letters, cartridges, books, Pie OS, Bible study references, shell colours; search, bookmarks), Cartridge Bay Slot 1 + Slot 2. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "2.1.0"
+  "version": "2.3.0"
 }
