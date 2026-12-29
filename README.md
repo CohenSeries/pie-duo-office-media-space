@@ -5,6 +5,39 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.1** — Cartridge Bay Slot 1 + Slot 2
+(Cohen 2026-12-29 tree: Pie Duo > Pie OS — Cartridge Manager,
+Cartridge Store, Digital Cartridge Shelf, Save Manager,
+Multiplayer Services; Cartridge Bay — Slot 1, Slot 2,
+Independent Ejection; Cartridge Experiences — Gaming, Learning,
+Gallery, Bible, Cohen Laban Universe; "futuristic digital game
+boy with game cartridges ... gold alone being one of those
+games next to alef bet journey cartridges and have cases and
+that you can shelve" — original Pie design, no copied console
+branding). Two independent slots in the Duo body: choose Slot 1
+or Slot 2, tap or drag a clear case into that slot, swap or
+eject one slot and the other stays inside (per-slot busy/token,
+nearest-slot drag, drag-out ejects source only, music stops
+only when it leaves its slot, boot/import never auto-open).
+Gold Alone 👑 ט sits beside Alef-Bet Journey 🧭 כ on the shelf
+(19 cartridges, stamps 19, earned 17/17 Full Shelf
+grandfathered). Every cartridge has a translucent clear case
+with gold spine you can shelve or unshelve; unshelving never
+ejects or loses progress, loaded cases always stay visible,
+unshelved cases recover in Cartridges. Cartridge Store:
+enquiries only, no price, no checkout, physical cartridges and
+cases concept only. Multiplayer Services honest: pass and play
++ Cluster Dual here, no online account/chat/matchmaking.
+Experiences row opens Gaming/Learning/Gallery/Bible/Universe.
+Pie OS Tree bench shows the new branches with live slot status.
+Audit agent applied: Slot 1 = legacy cartLoaded save, no
+duplicate invariant, both slots unioned into placed/stamps,
+bay is one inert container with two real slot buttons.
+Save version 21, v20 saves migrate with Slot 1 and progress
+kept, cases shelved by default. Cohen phone proof pending:
+two-slot bay fit in portrait Fill, drag to nearest slot,
+independent eject feel, case shelve taps.
+
 **v2.0** — Gang persistent build
 (Cohen 2026-12-29: supplied GPT Pie Duo HTML in chat and his
 Pie OS tree — Pie Duo > Pie OS > Display Manager, Cartridge

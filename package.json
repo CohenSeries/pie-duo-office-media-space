@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v2.0 \u2014 gang persistent build of Cohen-supplied GPT HTML (Dual/Unified Display, Digital Shelf, Welcome Home, Morning Glass) and Cohen Pie OS tree (Display/Cartridge/Save Managers, Game Runtime to Cohen Series) in original code. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v2.1 \u2014 Cartridge Bay Slot 1 + Slot 2 independent ejection, Gold Alone beside Alef-Bet Journey in clear cases you can shelve, Cartridge Store enquiries only, Multiplayer Services honest pass-and-play. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

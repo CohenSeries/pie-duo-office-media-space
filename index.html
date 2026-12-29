@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=200">
+<link rel="stylesheet" href="./styles.css?v=210">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -16,11 +16,19 @@
 <div id="stage" role="img" aria-label="Pie Duo office and cinema space — office one side, giant cinema other side, drag the room to look around"></div>
 
 <main id="device" aria-label="Pie Duo — Pie OS live on both screens">
-  <button type="button" id="cart-bay" aria-label="Cartridge bay inside Pie Duo — empty. Tap a clear cartridge on the shelf to place it inside.">
-    <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart" hidden></span></span>
-    <span class="bay-label" id="bay-label">💎 Cartridge bay — place a cartridge inside Pie Duo</span>
-    <span class="bay-eject" id="bay-eject" aria-hidden="true">⏏</span>
-  </button>
+  <div id="cart-bay" role="group" aria-label="Cartridge Bay inside Pie Duo — Slot 1 and Slot 2, independent ejection. Tap a slot to open it, drag a slot out to eject only that slot.">
+    <button type="button" class="bay-slot" data-slot="1" aria-label="Slot 1 empty — choose Slot 1, then tap a clear case on the shelf">
+      <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart-1" hidden></span></span>
+      <span class="bay-slot-label" id="bay-label-1">Slot 1 — empty</span>
+      <span class="bay-eject" aria-hidden="true">⏏</span>
+    </button>
+    <button type="button" class="bay-slot" data-slot="2" aria-label="Slot 2 empty — choose Slot 2, then tap a clear case on the shelf">
+      <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart-2" hidden></span></span>
+      <span class="bay-slot-label" id="bay-label-2">Slot 2 — empty</span>
+      <span class="bay-eject" aria-hidden="true">⏏</span>
+    </button>
+    <span class="bay-label" id="bay-label">💎 Cartridge Bay — Slot 1 + Slot 2, independent ejection</span>
+  </div>
   <div id="duo-body">
   <button type="button" class="edge-fold edge-left" data-edge="left" aria-label="Gold left outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
   <section class="screen screen-left" aria-label="Left screen — menu, clock, office and media">
@@ -46,7 +54,7 @@
       <div class="media-doors" id="media-doors" role="group" aria-label="Game, Movies, Music and Cartridges doors"></div>
     </div>
     <label class="search"><span>Type to search — try “universe”, “claude”, “copilot”</span>
-      <input id="search" type="search" placeholder="Type here — try unified, tree, shelf, handheld…" autocomplete="off" aria-label="Type to search Pie OS places">
+      <input id="search" type="search" placeholder="Type here — try gold alone, slot 2, cases, tree…" autocomplete="off" aria-label="Type to search Pie OS places">
     </label>
     <p class="status" id="status" aria-live="polite">Office left, giant cinema right ✝️ Pie OS on both screens — tap a tile or type to search.</p>
     <div class="device-btns" role="group" aria-label="Pie Duo in your hands">
@@ -98,7 +106,7 @@
         <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
       </div>
     </div>
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v2.0 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v2.1 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -117,13 +125,15 @@
       <div id="info-extra"></div>
     </div>
     <div class="panel cart-panel">
-      <h2>💎 Digital Shelf — insert and explore your worlds</h2>
+      <h2>💎 Digital Cartridge Shelf — clear cases, Gold Alone beside Alef-Bet Journey</h2>
+      <div class="slot-target" id="slot-target" role="group" aria-label="Cartridge Bay target slot — next cartridge goes to Slot 1 or Slot 2"></div>
       <div class="shelf-filters" id="shelf-filters" role="group" aria-label="Digital Shelf filters — All, Worlds, Study, Media, Spaces"></div>
       <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
-      <div class="cart-shelf" id="cart-shelf" role="group" aria-label="Digital Shelf — tap a clear cartridge, or drag it into the glowing bay, to place it inside the Pie Duo"></div>
+      <div class="cart-shelf" id="cart-shelf" role="group" aria-label="Digital Cartridge Shelf — tap a clear case, or drag it into the glowing Cartridge Bay, to place it in the chosen slot inside Pie Duo"></div>
+      <div class="cart-actions" id="slot-actions" role="group" aria-label="Open or eject Slot 1 and Slot 2 independently"></div>
       <div class="cart-actions">
-        <button type="button" id="btn-cart-open">▶ Open cartridge</button>
-        <button type="button" id="btn-cart-unload">⏏ Eject</button>
+        <button type="button" id="btn-cart-open">▶ Open chosen slot</button>
+        <button type="button" id="btn-cart-unload">⏏ Eject chosen slot</button>
       </div>
       <p class="cart-drawer" id="cart-drawer"></p>
       <p class="cart-stamps" id="cart-stamps"></p>
@@ -261,6 +271,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=200"></script>
+<script type="module" src="./dist/app.js?v=210"></script>
 </body>
 </html>
