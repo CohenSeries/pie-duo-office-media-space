@@ -5,6 +5,29 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.4** — 3D at all times (Cohen 2026-12-29: Pie Duo is 3D at
+all times and the OS functions; cartridges added from a shelf in
+the office/media space; once inserted progress remains on the
+cartridge; a slot off to the side showcasing a portion of the
+cartridge; translucent colour-coded cartridges, some holographic,
+some glitter, themed to their content — clear-cartridge
+inspiration only, original Pie design, no copied branding). The
+real Three.js Pie Duo stays visible in every view: hold it centre
+stage, or use Pie OS full with the translucent 3D chassis, gold
+hinge and side cartridges around the live screens — the device
+never disappears behind flat panels. Slot 1 showcases a portion
+of its cartridge out the left side, Slot 2 out the right side;
+tap to open, independent ejection kept. The office shelf holds
+all 19 themed cartridges in clear cases (holographic, glitter or
+translucent finish by content); tap or drag from the shelf into a
+side slot, and an inserted cartridge leaves its empty case on the
+3D shelf. Progress remains on the cartridge: opens, stamp and
+content progress (quiz, duel, Universe, book, Bible marks) stay
+through eject and show again on reinsert. Save version 24, v23
+saves migrate with progress, cartridges, stamps and observance
+kept. Phone verdict unverified: chassis gutter fit in portrait,
+side-slot tap targets, shelf visibility around the screens.
+
 **v2.3** — Real 3D Pie Duo first (Cohen 2026-12-29: 3D like Shalom Town is 3D, OS functioning properly, or we are doing nothing). Pie Duo itself is Three.js geometry centre stage: two translucent halves with thickness on a gold hinge cylinder, gold trim, holy-water bubbles, clear Slot 1/Slot 2 bay cartridges in the top spine, deck + shadow. Drag it to turn/tilt, dock folds/flips it, shell colour dresses the 3D body. Its screens show live Pie OS; tap a tile and that app opens full on both screens. Save v22, v21 saves open on the 3D Duo, progress kept. Phone verdict unverified.
 
 **v2.1** — Cartridge Bay Slot 1 + Slot 2

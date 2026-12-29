@@ -974,3 +974,34 @@ body.duo3d #stage{cursor:grab}
 .ency-entry{min-height:44px;text-align:left;border-radius:12px}
 .ency-entry[aria-current="true"]{outline:2px solid #d4af37}
 @media (max-width:480px){.ency-list{grid-template-columns:1fr}}
+
+/* v2.4 3D at all times: DOM Pie OS screens inset inside the
+ * translucent 3D Pie Duo chassis (shell gutter shows the real
+ * Three.js device around the screens in every view), side slots
+ * showcase a portion of each themed cartridge out the sides. */
+#device{width:min(92vw,860px);height:min(90dvh,740px)}
+@media (max-width:640px){#device{width:93vw;height:91dvh}}
+.screen{background:linear-gradient(175deg,rgba(7,18,54,.90),rgba(18,58,143,.82) 42%,rgba(29,120,210,.70) 72%,rgba(76,42,130,.82))}
+#side-slots{position:absolute;inset:0;z-index:6;pointer-events:none}
+.side-slot{pointer-events:auto;position:absolute;top:34%;width:46px;min-height:118px;padding:6px 2px;
+  display:grid;justify-items:center;align-content:center;gap:4px;border-radius:14px;touch-action:none;
+  border:2px solid rgba(255,243,196,.75);color:#fff8e6;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 42%,transparent),rgba(10,25,55,.72));
+  box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 20px color-mix(in srgb,var(--cart,#7dd3fc) 60%,transparent)}
+.side-left{left:-16px;transform:rotate(-3deg)}
+.side-right{right:-16px;transform:rotate(3deg)}
+.side-slot[data-phase="empty"]{opacity:.78;border-style:dashed}
+.side-slot.chosen{box-shadow:0 0 0 2px #fff3c4 inset,0 0 24px rgba(242,201,76,.75)}
+.side-cart{display:grid;justify-items:center;font-size:1.55rem;font-weight:900;line-height:1;color:#ffe9a8;
+  text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.side-cart small{font-size:.95rem}
+.side-label{font-size:.58rem;font-weight:900;text-align:center;line-height:1.15;color:#fff8e6}
+.side-slot[data-finish="holographic"]{background:linear-gradient(150deg,rgba(125,211,252,.55),rgba(244,114,182,.45) 35%,color-mix(in srgb,var(--cart,#f2c94c) 55%,transparent) 62%,rgba(52,211,153,.45))}
+.side-slot[data-finish="glitter"]{background-image:radial-gradient(circle at 22% 28%,rgba(255,255,255,.95) 0 1.4px,transparent 2.4px),radial-gradient(circle at 72% 62%,rgba(255,255,255,.9) 0 1.4px,transparent 2.4px),radial-gradient(circle at 48% 86%,rgba(255,233,168,.95) 0 1.4px,transparent 2.4px),linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 48%,transparent),rgba(10,25,55,.72));background-size:26px 26px,32px 32px,28px 28px,100% 100%}
+.cart-shelf button[data-finish="holographic"]{background:linear-gradient(150deg,rgba(125,211,252,.42),rgba(244,114,182,.34) 35%,color-mix(in srgb,var(--cart) 42%,transparent) 62%,rgba(52,211,153,.34))}
+.cart-shelf button[data-finish="glitter"]{background-image:radial-gradient(circle at 20% 24%,rgba(255,255,255,.95) 0 1.3px,transparent 2.3px),radial-gradient(circle at 76% 58%,rgba(255,255,255,.9) 0 1.3px,transparent 2.3px),radial-gradient(circle at 44% 84%,rgba(255,233,168,.95) 0 1.3px,transparent 2.3px),linear-gradient(165deg,color-mix(in srgb,var(--cart) 34%,transparent),rgba(10,25,55,.55));background-size:24px 24px,30px 30px,26px 26px,100% 100%}
+@media (max-width:640px) and (orientation:portrait){
+  .side-slot{width:42px;min-height:104px;top:32%}
+  .side-left{left:-10px}.side-right{right:-10px}
+}
+@media (prefers-reduced-transparency:reduce){.side-slot,.cart-shelf button[data-finish]{background:#0a265c}}

@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=230">
+<link rel="stylesheet" href="./styles.css?v=240">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -28,6 +28,10 @@
       <span class="bay-eject" aria-hidden="true">⏏</span>
     </button>
     <span class="bay-label" id="bay-label">💎 Cartridge Bay — Slot 1 + Slot 2, independent ejection</span>
+  </div>
+  <div id="side-slots" role="group" aria-label="Side cartridge slots — Slot 1 left, Slot 2 right, a portion of each cartridge showcased out the side">
+    <button type="button" class="side-slot side-left" data-side-slot="1" aria-label="Slot 1 side slot empty"><span class="side-cart" id="side-cart-1"></span><span class="side-label" id="side-label-1">S1</span></button>
+    <button type="button" class="side-slot side-right" data-side-slot="2" aria-label="Slot 2 side slot empty"><span class="side-cart" id="side-cart-2"></span><span class="side-label" id="side-label-2">S2</span></button>
   </div>
   <div id="duo-body">
   <button type="button" class="edge-fold edge-left" data-edge="left" aria-label="Gold left outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
@@ -54,7 +58,7 @@
       <div class="media-doors" id="media-doors" role="group" aria-label="Game, Movies, Music and Cartridges doors"></div>
     </div>
     <label class="search"><span>Type to search — try “universe”, “claude”, “copilot”</span>
-      <input id="search" type="search" placeholder="Type here — try gold alone, slot 2, cases, tree…" autocomplete="off" aria-label="Type to search Pie OS places">
+      <input id="search" type="search" placeholder="Type here — try gold alone, side slot, shelf, holographic…" autocomplete="off" aria-label="Type to search Pie OS places">
     </label>
     <p class="status" id="status" aria-live="polite">Office left, giant cinema right ✝️ Pie OS on both screens — tap a tile or type to search.</p>
     <div class="device-btns" role="group" aria-label="Pie Duo in your hands">
@@ -106,7 +110,7 @@
         <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
       </div>
     </div>
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v2.3 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v2.4 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -125,7 +129,7 @@
       <div id="info-extra"></div>
     </div>
     <div class="panel cart-panel">
-      <h2>💎 Digital Cartridge Shelf — clear cases, Gold Alone beside Alef-Bet Journey</h2>
+      <h2>💎 Office Shelf — themed clear cartridges, Gold Alone beside Alef-Bet Journey</h2><p class="cart-drawer">Tap or drag a cartridge from the shelf into a side slot — a portion stays showcased out the side. Progress remains on the cartridge.</p>
       <div class="slot-target" id="slot-target" role="group" aria-label="Cartridge Bay target slot — next cartridge goes to Slot 1 or Slot 2"></div>
       <div class="shelf-filters" id="shelf-filters" role="group" aria-label="Digital Shelf filters — All, Worlds, Study, Media, Spaces"></div>
       <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
@@ -172,7 +176,7 @@
     <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
-    <button type="button" id="dock-duo3d" aria-pressed="true" aria-label="Real 3D Pie Duo — hold and turn the device, tap its screens, or tap here for full Pie OS">🥧 Pie OS</button>
+    <button type="button" id="dock-duo3d" aria-pressed="true" aria-label="3D Pie Duo at all times — hold it centre stage, or tap for full Pie OS with the 3D chassis around the screens">🥧 Pie OS</button>
     <button type="button" id="dock-space" aria-label="Space — peek at office, cinema and Zen around Pie Duo, tap again to fill screen">🌍 Space</button>
     <button type="button" id="dock-fullscreen" aria-pressed="false" aria-label="Full screen Pie Duo">⛶ Full</button>
     <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
@@ -272,6 +276,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=230"></script>
+<script type="module" src="./dist/app.js?v=240"></script>
 </body>
 </html>
