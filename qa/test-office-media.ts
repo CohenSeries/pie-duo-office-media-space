@@ -985,6 +985,13 @@ ok(logic.includes('Stack both screens vertically') && main.includes('displayOrie
 const bibleReader = read("src/bible-cartridge.ts");
 ok(bibleReader.includes("SAMPLE TEXT · 2 PASSAGES") && bibleReader.includes("not a complete Bible text pack"), "Bible reader labels its limited sample scope");
 ok(bibleReader.includes("Word-by-word study") && bibleReader.includes("preliminary study gloss"), "reader identifies preliminary word-level study");
+ok(bibleReader.includes("bible-scroll-frame") && bibleReader.includes("bible-scroll-sheet")
+  && bibleReader.includes("bible-scroll-roller") && bibleReader.includes("Translucent Bible scroll reader")
+  && bibleReader.includes("KING JAMES VERSION · ENGLISH")
+  && bibleReader.includes("prefers-reduced-motion:no-preference"),
+  "Bible cartridge uses a readable translucent scroll with source/KJV layers and reduced-motion support");
+ok(!bibleReader.includes("bible-spread") && !bibleReader.includes("bible-page-spine"),
+  "Bible cartridge no longer presents the primary reading surface as a two-page spread");
 ok(bibleReader.includes("KJV phrase (context): ") && bibleReader.includes("not necessarily a one-to-one translation"), "KJV context is not misrepresented as exact token equivalence");
 ok(bibleReader.includes("require scholarly review before publication") && bibleReader.includes("not a certified interlinear edition"), "reader discloses language-review status");
 ok(bibleReader.includes("בְּרֵאשִׁית") && bibleReader.includes("Ἐν") && bibleReader.includes("transliteration") && bibleReader.includes("gloss"), "Hebrew and Greek sample tokens include transliteration and gloss fields");
