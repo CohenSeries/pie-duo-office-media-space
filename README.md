@@ -1,5 +1,12 @@
 # Pie Duo — Crystal Architecture / Office & Cinema Environment
 
+
+## v2.2 work-in-progress — translucent Bible scroll reader
+
+The latest source adds a scroll-style Bible reading surface in place of the former two-page spread. It presents the available Hebrew and Greek sample passages with a parallel KJV reading layer, adjustable reading text, transliteration, preliminary study glosses, contextual KJV phrases, passage-specific notes, and bookmarks. The current sample set is limited to Genesis 1:1 and John 1:1; this is **not** a complete Bible corpus or a certified word-for-word interlinear edition. Hebrew/Greek source alignment, transliteration, and glosses require independent scholarly review. Verified lexicon/Strong's data and complete book coverage remain release gates.
+
+Regression assertions for the scroll reader have been added to `qa/test-office-media.ts`. These source-level checks are not evidence that the current branch has passed a fresh build, browser run, or phone test. Run `bun run typecheck`, `bun run build`, and `bun run qa` and record the exact commit and results before calling this release verified. Real-device readability, scroll behavior, orientation, and performance remain manual acceptance items.
+
 Supporting Pie Duo Office/Cinema workbench — a visual and interaction prototype. The canonical interactive 3D Device Lab and Shalom Town experiences are maintained in `CohenSeries/shalom-town-3d`.
 
 **v2.1 — Crystal Architecture design system**
