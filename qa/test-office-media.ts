@@ -1005,3 +1005,13 @@ if (fail) process.exit(1);
 
 
 
+
+
+// Locked display contract: exactly two physical display panels.
+// Game canvases and controls may live inside them; no third/bottom panel.
+const deviceHtml = readFileSync("index.html", "utf8");
+const displayPanels = deviceHtml.match(/<section\s+class="screen\s+screen-(?:left|right)"/g) ?? [];
+ok(displayPanels.length === 2, "exactly two display panels in the device shell");
+ok(displayPanels.some((x) => x.includes("screen-left")) && displayPanels.some((x) => x.includes("screen-right")), "left and right panels are present");
+ok(!/screen-(?:bottom|third)|third-screen|bottom-screen-panel/i.test(deviceHtml), "no third or bottom display panel");
+ok(ORIENTATIONS.some((o) => o.id === "fill-wide") && ORIENTATIONS.some((o) => o.id === "flat"), "two-panel unified wide-screen postures remain available");
