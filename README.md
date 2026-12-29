@@ -1,4 +1,28 @@
-# Pie Duo Office / Media Space — separate project
+# Pie Duo — Office / Media Space v3.5 (Showcase Slots + 3D Free-Roam RPG Cartridges)
+
+**v3.5** — Cohen 2026-12-29: likes the slots but utilize the negative space to
+showcase the cartridges; OS messy, upgrade it; bottom buttons hideable; dual
+screen to single screen; inserting a cartridge activates its game on Pie Duo
+OS; Shalom Town, the journey cartridges and Gold Alone play 3D free-roaming
+cinematic RPG games like Shalom Town 3D; complete cartridge behaviour, shelved
+in the office media space; gestures intuitive and ergonomic.
+
+- Slots are a spacious crystal showcase in negative space; empty slot is a
+  dashed ghost outline. Play / Eject / dedicated Remove kept.
+- Bottom dock hides to a slim gold **⌃ Controls** handle (tap/swipe up to
+  restore, swipe deck down to hide); choice kept.
+- **▦ Dual / ▭ Single** one clear toggle; Single joins both displays as one
+  continuous screen and the 3D game spans it. Books/Bible/handheld stay dual.
+- Inserting any cartridge seats it with haptics, then **activates it** on
+  Pie OS. Boot/import never auto-open; stored doors still route to Library.
+- Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey and Gold Alone are
+  real Three.js 3D free-roam RPG worlds: thumb joystick, drag to look,
+  verse-light action, letter allies, places, green bots home righteous,
+  cinematic letterbox, progress on cartridge + Duo OS. Duel, Gold night
+  traps and Ren quiz remain as modes. Every other cartridge activates its
+  own app on insert and stays shelved in the Library.
+- Save version 35; v34 saves keep pose/progress/cartridges/stamps/observance.
+  Honest limit: polished browser 3D, not AAA/Unreal/a film. Phone unverified.
 
 Cohen, 2026-12-23: "Take their codes to make a Pie Duo/ office/ media
 space" — then "New project separate", then "Office space on one side

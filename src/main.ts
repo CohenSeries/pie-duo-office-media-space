@@ -11,6 +11,7 @@ import {
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
+  RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, mirrorCartSave, removeCartridgeData, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -81,6 +82,7 @@ function suspendRunning(): string | null {
   runningCartId = null; prefs.cartRunning = null;
   if (was === "music") stopMusic();
   if (was === "gold-alone") stopGoldAnim();
+  stopRpg();
   panelPlaying = ""; window.clearInterval(movieTimer);
   return was;
 }
@@ -883,6 +885,393 @@ async function startWebXrAr() {
     showGesture("🥽 WebXR could not start");
   }
 }
+/* v3.5 3D free-roam RPG cartridges (Cohen: Shalom Town, the
+ * journey cartridges and Gold Alone play 3D free-roaming
+ * cinematic RPG games like Shalom Town 3D, everything 3D,
+ * inserting activates). One Three.js engine, four worlds from
+ * the RPG_WORLDS registry. Left thumb joystick, drag to look,
+ * one verse-light action. Progress on the cartridge + Duo OS.
+ * Polished browser 3D — honest, not AAA/Unreal/a film. */
+let rpgCleanup: (() => void) | null = null;
+let rpgActiveWorld: string | null = null;
+let rpgAltMode = ""; // "duel" | "traps" | "quiz" session modes
+function stopRpg() {
+  if (rpgCleanup) { const fn = rpgCleanup; rpgCleanup = null; fn(); }
+  rpgActiveWorld = null;
+}
+function rpgTextSprite(text: string, color = "#fff3c4", size = 92): THREE.Sprite {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+  const g = c.getContext("2d")!;
+  g.font = `900 ${size}px Georgia, serif`; g.textAlign = "center"; g.textBaseline = "middle";
+  g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = 14;
+  g.fillStyle = color; g.fillText(text, 128, 134);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.scale.set(2.4, 2.4, 1);
+  return sp;
+}
+function renderRpg(world: RpgWorld, extra: HTMLElement) {
+  stopRpg();
+  rpgActiveWorld = world.id;
+  const single = spanScreen(prefs.displayMode, world.door).span && !handheldOn;
+  const stage = document.createElement("div");
+  stage.className = "rpg-stage"; stage.tabIndex = 0;
+  stage.setAttribute("role", "application");
+  stage.setAttribute("aria-label", `${world.name} 3D free-roam RPG — left thumb joystick to roam, drag to look, verse-light button sends green bots home righteous. Keyboard WASD or arrows, Space for verse light.`);
+  const hud = document.createElement("div"); hud.className = "rpg-hud";
+  const objective = document.createElement("span"); objective.className = "rpg-objective";
+  const score = document.createElement("span"); score.className = "rpg-score";
+  const modeBtn = document.createElement("button"); modeBtn.type = "button";
+  modeBtn.className = "rpg-mode"; modeBtn.textContent = single ? "▦ Dual" : "▭ Single";
+  modeBtn.setAttribute("aria-label", single ? "Dual — two screens" : "Single — one continuous screen");
+  modeBtn.addEventListener("click", (e) => { e.stopPropagation(); applyDisplayMode(single ? "dual" : "unified"); });
+  hud.append(objective, score, modeBtn);
+  const joy = document.createElement("div"); joy.className = "rpg-joy";
+  joy.setAttribute("aria-label", "Joystick — drag to roam");
+  const knob = document.createElement("span"); knob.className = "rpg-knob"; knob.textContent = "✝";
+  joy.append(knob);
+  const actionBtn = document.createElement("button"); actionBtn.type = "button";
+  actionBtn.className = "rpg-action"; actionBtn.textContent = "✨";
+  actionBtn.setAttribute("aria-label", "Verse light — send the nearest green bot home righteous");
+  const boostBtn = document.createElement("button"); boostBtn.type = "button";
+  boostBtn.className = "rpg-boost"; boostBtn.textContent = "🛹";
+  boostBtn.setAttribute("aria-label", "Hoverboard boost — faster roam");
+  boostBtn.setAttribute("aria-pressed", "false");
+  stage.append(hud, joy, actionBtn, boostBtn);
+  if (single) {
+    const host = document.getElementById("span-game");
+    if (host) { host.innerHTML = ""; host.append(stage); }
+    else extra.append(stage);
+  } else extra.append(stage);
+  syncSpanScreen();
+
+  const left = document.getElementById("universe-left");
+  const teach = mkP(world.objective, "teach");
+  const paintLeft = () => {
+    if (!left || single) return;
+    const st = prefs.rpg[world.id];
+    left.hidden = false; left.innerHTML = "";
+    const box = document.createElement("div"); box.className = "universe-hud rpg-left";
+    box.innerHTML = `<h2>${world.icon} ${world.name} ${world.letter}</h2>
+      <p><strong>Allies</strong> ${st.found.length}/${world.glyphs.length} · <strong>Score</strong> ${st.score} · <strong>Bots home</strong> ${st.home} · <strong>Clears</strong> ${st.clears}</p>
+      <p class="rpg-map" aria-label="${world.name} map">${world.places.map((pl) =>
+        `<span style="left:${(pl.x + 18) / 36 * 100}%;top:${(pl.z + 18) / 36 * 100}%" title="${pl.name}">${pl.icon}</span>`).join("")}<b style="left:${(st.x + 18) / 36 * 100}%;top:${(st.z + 18) / 36 * 100}%">✝</b></p>`;
+    box.append(teach, appRow(
+      mkBtn("✨ Verse light", () => doAction()),
+      mkBtn(single ? "▦ Dual" : "▭ Single", () => applyDisplayMode(single ? "dual" : "unified")),
+      mkBtn("↻ New loop", () => {
+        prefs.rpg[world.id] = { ...prefs.rpg[world.id], found: [], x: 0, z: 15, yaw: Math.PI };
+        sentHome.clear(); save(); renderApp(currentApp);
+        setStatus(`${world.icon} ${world.name} — new loop, allies waiting.`);
+      })));
+    left.append(box);
+  };
+
+  let renderer: THREE.WebGLRenderer | null = null;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
+  } catch { renderer = null; }
+  if (!renderer) {
+    stage.append(mkP("3D paused on this device — Pie OS still works. Roam with the buttons:", "teach"));
+    const moveBtn = (label: string, jx: number, jz: number) => mkBtn(label, () => {
+      const r = rpgMove(world, prefs.rpg[world.id], jx, jz, 0.05);
+      prefs.rpg[world.id] = r.state; save();
+      teach.textContent = r.found ? `✨ ${r.found.teach}` : `Near ${r.place}.`;
+      paintLeft(); paintHud();
+    });
+    stage.append(appRow(moveBtn("⬆", 0, -1), moveBtn("⬅", -1, 0), moveBtn("➡", 1, 0), moveBtn("⬇", 0, 1)));
+    paintLeft();
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.domElement.className = "rpg-canvas";
+  stage.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(world.sky);
+  scene.fog = new THREE.Fog(new THREE.Color(world.sky), 26, 58);
+  const camera = new THREE.PerspectiveCamera(58, 16 / 10, 0.1, 120);
+  scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(world.ground), world.night ? 0.75 : 1.15));
+  const sun = new THREE.DirectionalLight(world.night ? 0xbfd4ff : 0xfff2cc, world.night ? 1.1 : 2.0);
+  sun.position.set(14, 22, 8); scene.add(sun);
+  const std = (color: string, rough = 0.75) =>
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: rough, metalness: 0.05 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xf2c94c, roughness: 0.3, metalness: 0.65, emissive: 0x6b4e00, emissiveIntensity: 0.35 });
+  const box = (w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); return m;
+  };
+  /* Ground, paths, water — the town you roam. */
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(24, 40), std(world.ground, 0.95));
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  const pathMat = std("#e8dcc0", 0.9);
+  [[0, 0, 2.4, 36, 0], [0, 0, 36, 2.4, 0]].forEach(([x, z, w, d]) => {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), pathMat);
+    p.rotation.x = -Math.PI / 2; p.position.set(x, 0.02, z); scene.add(p);
+  });
+  const river = new THREE.Mesh(new THREE.PlaneGeometry(48, 4.4),
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(world.water), roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.88 }));
+  river.rotation.x = -Math.PI / 2; river.position.set(0, 0.03, 19.5); scene.add(river);
+  /* Places: stone buildings, roofs, gold cross finials, signs. */
+  world.places.forEach((pl) => {
+    const grp = new THREE.Group(); grp.position.set(pl.x, 0, pl.z);
+    grp.add(box(3.4, pl.h, 3.4, std(pl.color), 0, pl.h / 2, 0));
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.9, 1.5, 4), std(world.night ? "#1d3468" : "#8a5a2b"));
+    roof.position.y = pl.h + 0.75; roof.rotation.y = Math.PI / 4; grp.add(roof);
+    grp.add(box(0.14, 0.9, 0.14, goldMat, 0, pl.h + 1.8, 0), box(0.55, 0.14, 0.14, goldMat, 0, pl.h + 1.95, 0));
+    grp.add(box(0.9, 1.5, 0.1, std("#3a2a18"), 0, 0.75, 1.73));
+    const winMat = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: world.night ? 1.4 : 0.55 });
+    [-1, 1].forEach((sx) => grp.add(box(0.55, 0.7, 0.08, winMat, sx, pl.h * 0.58, 1.73)));
+    const sign = rpgTextSprite(pl.icon, "#ffffff", 110);
+    sign.position.set(0, pl.h + 2.9, 0); sign.scale.set(1.7, 1.7, 1); grp.add(sign);
+    scene.add(grp);
+  });
+  /* Trees, lamps, mountains, stars/clouds. */
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.399963, r = 8 + (i % 5) * 2.6;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (world.places.some((pl) => Math.hypot(pl.x - x, pl.z - z) < 3)) continue;
+    const tree = new THREE.Group(); tree.position.set(x, 0, z);
+    tree.add(box(0.22, 0.9, 0.22, std("#6b4a2a"), 0, 0.45, 0));
+    const top = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.2, 7), std(world.night ? "#14532d" : "#1e7a4a"));
+    top.position.y = 1.9; tree.add(top); scene.add(tree);
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2;
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: 1.6 }));
+    lamp.position.set(Math.cos(a) * 6.5, 1.7, Math.sin(a) * 6.5);
+    scene.add(lamp, box(0.09, 1.7, 0.09, std("#334155"), lamp.position.x, 0.85, lamp.position.z));
+  }
+  for (let i = 0; i < 7; i++) {
+    const a = i / 7 * Math.PI * 2 + 0.4;
+    const mtn = new THREE.Mesh(new THREE.ConeGeometry(7, 9 + (i % 3) * 2.5, 5),
+      std(world.night ? "#24365e" : "#7d94b8", 0.95));
+    mtn.position.set(Math.cos(a) * 34, 3.4, Math.sin(a) * 34); scene.add(mtn);
+  }
+  if (world.night) {
+    const starGeo = new THREE.BufferGeometry();
+    const pts: number[] = [];
+    for (let i = 0; i < 260; i++) pts.push((Math.sin(i * 12.9898) * 40), 10 + (i % 17), (Math.cos(i * 7.233) * 40));
+    starGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff3c4, size: 0.16 })));
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(1.7, 18, 18),
+      new THREE.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xfff3c4, emissiveIntensity: 0.9 }));
+    moon.position.set(18, 17, -26); scene.add(moon);
+  } else {
+    const sunBall = new THREE.Mesh(new THREE.SphereGeometry(2, 18, 18),
+      new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xf2c94c, emissiveIntensity: 1.2 }));
+    sunBall.position.set(20, 18, -28); scene.add(sunBall);
+  }
+  /* Letter allies — living, glowing, never attacked. */
+  const glyphMeshes = world.glyphs.map((g) => {
+    const grp = new THREE.Group(); grp.position.set(g.x, 0, g.z);
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.55, 18, 18),
+      new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: new THREE.Color(world.accent), emissiveIntensity: 0.85, transparent: true, opacity: 0.92 }));
+    orb.position.y = 1.35; grp.add(orb);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.07, 8, 28), goldMat);
+    ring.rotation.x = Math.PI / 2; ring.position.y = 0.12; grp.add(ring);
+    const label = rpgTextSprite(g.glyph, "#7c2d12", g.glyph.length > 1 ? 62 : 104);
+    label.position.y = 1.4; label.scale.set(1.9, 1.9, 1); grp.add(label);
+    scene.add(grp);
+    return { g, grp, orb };
+  });
+  /* Green bad bots. */
+  const botMeshes = Array.from({ length: world.bots }, () => {
+    const grp = new THREE.Group();
+    grp.add(box(0.72, 0.72, 0.55, std("#22c55e", 0.5), 0, 0.62, 0));
+    grp.add(box(0.58, 0.52, 0.5, std("#15803d", 0.5), 0, 1.28, 0));
+    const eye = std("#052e16", 0.3);
+    grp.add(box(0.1, 0.1, 0.05, eye, -0.14, 1.34, 0.27), box(0.1, 0.1, 0.05, eye, 0.14, 1.34, 0.27));
+    grp.add(box(0.06, 0.4, 0.06, std("#bbf7d0"), 0, 1.72, 0));
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), goldMat);
+    tip.position.y = 1.98; grp.add(tip);
+    scene.add(grp);
+    return grp;
+  });
+  /* Player scholar on a hoverboard, cross held high. */
+  const player = new THREE.Group();
+  const board = box(0.62, 0.1, 1.25, goldMat, 0, 0.22, 0); player.add(board);
+  const glow = new THREE.Mesh(new THREE.CircleGeometry(0.75, 20),
+    new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.4 }));
+  glow.rotation.x = -Math.PI / 2; glow.position.y = 0.06; player.add(glow);
+  player.add(box(0.52, 0.85, 0.36, std("#2563eb", 0.6), 0, 0.95, 0));
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), std("#c68863", 0.65));
+  head.position.y = 1.72; player.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12), std("#2a1a12", 0.9));
+  hair.position.set(0, 1.84, -0.05); hair.scale.y = 0.72; player.add(hair);
+  player.add(box(0.1, 0.62, 0.1, goldMat, 0.48, 1.55, 0.18), box(0.4, 0.1, 0.1, goldMat, 0.48, 1.66, 0.18));
+  const pLabel = rpgTextSprite(world.letter, "#ffe9a8", 100);
+  pLabel.position.y = 2.55; pLabel.scale.set(1.15, 1.15, 1); player.add(pLabel);
+  scene.add(player);
+
+  const sentHome = new Set<number>();
+  let boost = false;
+  const paintHud = () => {
+    const st = prefs.rpg[world.id];
+    objective.textContent = `${world.icon} ${world.name} · Allies ${st.found.length}/${world.glyphs.length}`;
+    score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}`;
+  };
+  function doAction() {
+    const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sentHome]);
+    teach.textContent = r.message;
+    if (r.sent !== null) {
+      sentHome.add(r.sent);
+      const st = prefs.rpg[world.id];
+      st.home += 1; st.score += 15; prefs.shekels += 2;
+      if (world.id === "gold-alone") prefs.goldHome += 1;
+      chime(); buzzKind("collect"); sparkles();
+      if (sentHome.size >= world.bots) {
+        teach.textContent = world.night
+          ? "🌅 Dawn wave clear — every bot home righteous. A new wave drifts in; lamp still shining."
+          : "✨ Every green bot home righteous — a new wave wanders in.";
+        prefs.shekels += 8; sentHome.clear();
+      }
+      save(); syncProfile();
+    } else buzz();
+    setStatus(`${world.icon} ${teach.textContent}`);
+    paintHud(); paintLeft();
+  }
+  actionBtn.addEventListener("click", (e) => { e.stopPropagation(); doAction(); });
+  boostBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); boost = !boost;
+    boostBtn.setAttribute("aria-pressed", String(boost));
+    boostBtn.classList.toggle("on", boost); buzz();
+    setStatus(boost ? "🛹 Hoverboard boost on — glide faster." : "🚶 Walk pace.");
+  });
+
+  /* Ergonomic input: one finger, one owner. Joystick roams,
+   * canvas drag looks, buttons act. Nothing scrolls the OS. */
+  const joyVec = { x: 0, z: 0 };
+  let joyId: number | null = null;
+  const joyMove = (e: PointerEvent) => {
+    const r = joy.getBoundingClientRect();
+    let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const len = Math.hypot(dx, dy);
+    if (len > 1) { dx /= len; dy /= len; }
+    joyVec.x = dx; joyVec.z = dy;
+    knob.style.transform = `translate(calc(-50% + ${dx * 30}px), calc(-50% + ${dy * 30}px))`;
+  };
+  joy.addEventListener("pointerdown", (e) => {
+    joyId = e.pointerId; joy.setPointerCapture(e.pointerId);
+    joyMove(e); e.preventDefault(); e.stopPropagation();
+  });
+  joy.addEventListener("pointermove", (e) => { if (e.pointerId === joyId) { joyMove(e); e.preventDefault(); } });
+  const joyEnd = (e: PointerEvent) => {
+    if (e.pointerId !== joyId) return;
+    joyId = null; joyVec.x = 0; joyVec.z = 0;
+    knob.style.transform = "translate(-50%,-50%)";
+  };
+  joy.addEventListener("pointerup", joyEnd);
+  joy.addEventListener("pointercancel", joyEnd);
+  let lookId: number | null = null, lookX = 0;
+  renderer.domElement.addEventListener("pointerdown", (e) => {
+    lookId = e.pointerId; lookX = e.clientX;
+    renderer!.domElement.setPointerCapture(e.pointerId);
+    e.preventDefault(); e.stopPropagation();
+  });
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== lookId) return;
+    const st = prefs.rpg[world.id];
+    st.yaw -= (e.clientX - lookX) * 0.008; lookX = e.clientX;
+    e.preventDefault();
+  });
+  const lookEnd = (e: PointerEvent) => { if (e.pointerId === lookId) lookId = null; save(); };
+  renderer.domElement.addEventListener("pointerup", lookEnd);
+  renderer.domElement.addEventListener("pointercancel", lookEnd);
+  const keys = new Set<string>();
+  stage.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", " "].includes(k)) {
+      e.preventDefault(); e.stopPropagation();
+      if (k === " ") { if (!e.repeat) doAction(); return; }
+      keys.add(k);
+    }
+  });
+  stage.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let raf = 0, last = performance.now(), saveAt = 0, alive = true;
+  const resize = () => {
+    const w = Math.max(280, stage.clientWidth || 720);
+    const h = Math.max(240, stage.clientHeight || 440);
+    renderer!.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  };
+  const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+  ro?.observe(stage); resize();
+  const tick = (t: number) => {
+    if (!alive) return;
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(0.05, Math.max(0.001, (t - last) / 1000)); last = t;
+    let jx = joyVec.x, jz = joyVec.z;
+    if (keys.has("a") || keys.has("arrowleft")) jx -= 1;
+    if (keys.has("d") || keys.has("arrowright")) jx += 1;
+    if (keys.has("w") || keys.has("arrowup")) jz -= 1;
+    if (keys.has("s") || keys.has("arrowdown")) jz += 1;
+    const st = prefs.rpg[world.id];
+    if (Math.hypot(jx, jz) > 0.12) {
+      const r = rpgMove(world, st, jx, jz, dt * (boost ? 1.7 : 1));
+      prefs.rpg[world.id] = r.state;
+      if (r.found) {
+        teach.textContent = `✨ ${r.found.glyph} ${r.found.name} ally — ${r.found.teach}. +5 Pure Shekels.`;
+        prefs.shekels += 5; chime(); buzzKind("collect"); sparkles();
+        if (r.cleared) {
+          teach.textContent = `🏆 ${world.clearLine} +20 Pure Shekels. New loop when ready.`;
+          prefs.shekels += 20; notice(`🏆 ${world.name} clear — Be a light. Be saved.`);
+        }
+        setStatus(`${world.icon} ${teach.textContent}`);
+        save(); syncProfile(); paintHud(); paintLeft();
+      }
+      if (t - saveAt > 1200) { saveAt = t; save(); }
+    }
+    const cur = prefs.rpg[world.id];
+    const bob = reduced ? 0 : Math.sin(t / 300) * 0.07;
+    player.position.set(cur.x, bob, cur.z);
+    player.rotation.y = Math.atan2(Math.sin(cur.yaw), Math.cos(cur.yaw));
+    glyphMeshes.forEach(({ g, grp, orb }, i) => {
+      const got = cur.found.includes(g.id);
+      grp.position.y = reduced ? 0 : Math.sin(t / 420 + i * 1.7) * 0.16;
+      orb.scale.setScalar(got ? 0.55 : 1);
+      (orb.material as THREE.MeshStandardMaterial).emissiveIntensity = got ? 0.15 : 0.85;
+    });
+    botMeshes.forEach((grp, i) => {
+      const b = rpgBotPos(world, i, t, [...sentHome]);
+      grp.visible = !b.home;
+      grp.position.set(b.x, reduced ? 0 : Math.abs(Math.sin(t / 260 + i * 2)) * 0.12, b.z);
+      grp.rotation.y = Math.atan2(cur.x - b.x, cur.z - b.z);
+    });
+    const fx = Math.sin(cur.yaw), fz = Math.cos(cur.yaw);
+    const camTarget = new THREE.Vector3(cur.x - fx * 11, 7.2, cur.z - fz * 11);
+    if (reduced || camera.position.lengthSq() === 0) camera.position.copy(camTarget);
+    else camera.position.lerp(camTarget, 0.08);
+    camera.lookAt(cur.x + fx * 4, 1.4, cur.z + fz * 4);
+    renderer!.render(scene, camera);
+  };
+  paintHud(); paintLeft();
+  raf = requestAnimationFrame(tick);
+  rpgCleanup = () => {
+    alive = false; cancelAnimationFrame(raf); ro?.disconnect();
+    save();
+    scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      mesh.geometry?.dispose?.();
+      const mat = (mesh as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((m) => {
+        (m as THREE.MeshStandardMaterial).map?.dispose?.(); m.dispose();
+      });
+    });
+    renderer!.dispose();
+    renderer!.forceContextLoss();
+    stage.remove();
+    const host = document.getElementById("span-game");
+    if (host) host.innerHTML = "";
+  };
+}
 /* v3.3 one continuous screen (Cohen: the two screens can
  * function as one continuous screen). Unified home is a
  * single Pie OS surface spanning both displays across the
@@ -890,24 +1279,37 @@ async function startWebXrAr() {
 function syncSpanScreen() {
   const el = document.getElementById("span-screen");
   if (!el) return;
-  const on = spanScreen(prefs.displayMode).span && currentApp === "home" && !handheldOn;
+  const rpgOn = Boolean(rpgActiveWorld) && ["game", "gold", "learn"].includes(currentApp);
+  const on = spanScreen(prefs.displayMode).span && (currentApp === "home" || rpgOn) && !handheldOn;
+  el.classList.toggle("span-game-on", on && rpgOn);
   el.hidden = !on;
   device.classList.toggle("span-one", on);
+  document.querySelectorAll<HTMLButtonElement>("[data-screen-mode]").forEach((x) =>
+    x.setAttribute("aria-pressed", String(x.dataset.screenMode === prefs.displayMode)));
   const b = document.getElementById("dock-span");
   if (b) { b.setAttribute("aria-pressed", String(spanScreen(prefs.displayMode).span));
-    b.textContent = spanScreen(prefs.displayMode).span ? "▦ Dual" : "▭ Span"; }
+    b.textContent = spanScreen(prefs.displayMode).span ? "▦ Dual" : "▭ Single"; }
 }
-function renderApp(id: string) {
+function renderApp(id: string, cartId?: string) {
   currentApp = id;
   syncSpanScreen();
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
   if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
-  if (id !== "game" && id !== "gold") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } stopUniverseAnim(); }
+  if (id !== "game" && id !== "gold" && id !== "learn") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } stopUniverseAnim(); }
   if (id !== "gold") stopGoldAnim();
+  stopRpg(); syncSpanScreen();
   const extra = infoExtra;
   const focusLabel = extra.contains(document.activeElement) ? (document.activeElement as HTMLElement).textContent : null;
   extra.innerHTML = "";
   if (panelPlaying !== id) { window.clearInterval(movieTimer); panelPlaying = ""; }
+  /* v3.5 exact cartridge: shared doors never collapse into
+   * identical content — the inserted cartridge names itself. */
+  const exactCart = cartridge(cartId) ?? cartridge(runningCartId);
+  if (exactCart && exactCart.door === id && !isSystemApp(id)) {
+    const banner = mkP(`${exactCart.icon} ${exactCart.name} ${exactCart.letter} · ${cartridgeFinish(exactCart.id).theme} · ${cartridgeProgressLine(exactCart.id, prefs)}`, "cart-banner");
+    banner.style.setProperty("--cart", exactCart.color);
+    extra.append(banner);
+  }
   if (id === "home") {
     /* v3.4 Clean OS: system only. Cartridge content lives on
      * cartridges — activate inserted ones, or open Library. */
@@ -1131,6 +1533,12 @@ function renderApp(id: string) {
     if (hits.length > 120) extra.append(mkP(`Showing first 120 of ${hits.length} — search or pick a category to narrow it.`));
   }
   if (id === "learn") {
+    const journey = exactCart?.id === "alef-bet-journey" || exactCart?.id === "hebrew-grammar"
+      ? rpgWorld(exactCart.id) : null;
+    if (journey) {
+      renderRpg(journey, extra);
+      extra.append(mkP("🎓 Ren quiz gate — answer, then roam to the next ally:", "teach"));
+    }
     const q = makeQuiz(quizIdx, quizSeed);
     extra.append(mkP(`Ren asks: ${q.letter.glyph} ${q.letter.name} — what sound and meaning? Say it out loud first. Streak ${quizStreak} · best ${prefs.quizBest}`));
     const teach = mkP("", "teach");
@@ -1154,9 +1562,16 @@ function renderApp(id: string) {
       mkBtn("↻ Alef again", () => { quizIdx = 0; renderApp("learn"); })));
   }
   if (id === "game") {
-    renderUniverse(extra);
-    extra.append(appRow(mkBtn("👑 Gold Alone — futuristic home game", () => openInfo("gold"))));
-    extra.append(mkP("⚔️ Alef-Bet Dual Cluster War — quick match below. Letters are allies; verse light sends bad bots home righteous.", "teach"));
+    const duelMode = exactCart?.id === "duel" || rpgAltMode === "duel";
+    if (!duelMode) {
+      renderRpg(rpgWorld("shalom-town")!, extra);
+      extra.append(appRow(
+        mkBtn("⚔️ Cluster Dual", () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); }),
+        mkBtn("👑 Insert Gold Alone", () => loadCartridge("gold-alone"))));
+      extra.append(mkP("🕹️ Left thumb roams · drag looks · ✨ verse light. Single spans both screens.", "teach"));
+    } else {
+    extra.append(appRow(mkBtn("🏰 3D Shalom Town", () => { rpgAltMode = ""; renderApp("game", exactCart?.id === "duel" ? "shalom-town" : exactCart?.id); })));
+    extra.append(mkP("⚔️ Alef-Bet Dual Cluster War — quick match. Letters are allies; verse light sends bad bots home righteous.", "teach"));
     if (!duelHand.length) { duelHand = drawHand(); duelScore = [0, 0]; duelRound = 0; }
     extra.append(mkP(`Cluster Dual quick match — battle ${Math.min(duelRound + 1, 4)} of 4 · You ${duelScore[0]} — ${duelScore[1]} Computer · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
     const result = mkP(duelLast || "Pick a letter card — your ally delivers verse light. Higher value wins; Alef vs Tav draws and replays.", "teach");
@@ -1184,8 +1599,20 @@ function renderApp(id: string) {
       window.setTimeout(() => { duelBusy = false; if (duelRound < 4 && currentApp === "game") renderApp("game"); }, 1600); // locked till re-render, never hijack
     }, "card-btn")));
     extra.append(handRow, result);
+    }
   }
-  if (id === "gold") renderGoldAlone(extra);
+  if (id === "gold") {
+    if (rpgAltMode === "traps") {
+      extra.append(appRow(mkBtn("👑 3D Gold Alone roam", () => { rpgAltMode = ""; renderApp("gold", "gold-alone"); })));
+      renderGoldAlone(extra);
+    } else {
+      renderRpg(rpgWorld("gold-alone")!, extra);
+      extra.append(appRow(
+        mkBtn("🪤 Night traps mode", () => { rpgAltMode = "traps"; renderApp("gold", "gold-alone"); }),
+        mkBtn("🏰 Insert Shalom Town", () => loadCartridge("shalom-town"))));
+      extra.append(mkP("🕹️ Roam the glass home · guard the lamp · ✨ sends bots home righteous.", "teach"));
+    }
+  }
   if (id === "bible") {
     const v = VERSES[clampIndex(prefs.bibleAt, VERSES.length)];
     const marked = prefs.bibleMarks.includes(prefs.bibleAt);
@@ -1408,6 +1835,7 @@ function renderApp(id: string) {
     }
   }
   if (id === "store") {
+    if (exactCart?.id === "marketplace") extra.append(mkP("🏪 Marketplace stalls — Cohen Series designs and clear cases. Enquiries only, no price, no fake checkout.", "teach"));
     // v0.7: Book Cartridge placed in Storehouse FIRST — featured
     // glass card, enquiry honest, then place it inside Pie Duo.
     const featured = document.createElement("div"); featured.className = "store-featured";
@@ -1512,7 +1940,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 34)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 35)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -1999,6 +2427,7 @@ function enterOfficeZone(id: OfficeZoneId) {
 function openInfo(id: string, carrierId?: string) {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then open Pie OS apps."); return; }
   const app = appInfo(id);
+  let exactCarrierId: string | undefined;
   /* v2.7 lifecycle gate: a cartridge application launches only
    * while inserted. A door tap inserts its cartridge first,
    * then launches — labelled, never launches stored. Pie OS
@@ -2018,6 +2447,7 @@ function openInfo(id: string, carrierId?: string) {
       return;
     }
     if (carrier && cartInside(carrier.id)) {
+      exactCarrierId = carrier.id;
       if (runningCartId !== carrier.id) {
         markRunning(carrier.id);
         prefs.cartProgress = recordCartOpen(prefs.cartProgress, carrier.id, Date.now());
@@ -2040,13 +2470,15 @@ function openInfo(id: string, carrierId?: string) {
     if (typeof lookView !== "undefined" && lookView !== "home") { lookView = "home"; prefs.lookView = "home"; targetBaseYaw = 0; } // camera agrees Home
   }
   const [title, body] = INFO[app.id] ?? INFO.home;
-  infoTitle.textContent = title; infoBody.textContent = body;
+  const exactTitle = exactCarrierId ? cartridge(exactCarrierId) : null;
+  infoTitle.textContent = exactTitle ? `${exactTitle.icon} ${exactTitle.name.replace(" Pie", "")}` : title;
+  infoBody.textContent = body;
   if (app.id !== "home") prefs.lastApp = app.id;
   prefs.recents = recordRecent(prefs.recents, app.id);
   save(); syncProfile();
   if (app.id !== "home" && !(app.id === "bible" && laptopTarget === "journal")) laptopPose = false; // journal keeps keyboard deck up
   searchExpanded = false;
-  renderApp(app.id);
+  renderApp(app.id, exactCarrierId);
   syncLayoutPose(); // wide home band, taller use pose for apps
   setStatus(title);
   document.querySelectorAll<HTMLButtonElement>("[data-app]").forEach((b) => {
@@ -2180,7 +2612,11 @@ $("search").addEventListener("keydown", (e) => {
   else if (referenceHomeSearch(query)) { openInfo("home"); applyView("home"); applyRotate(0, 0, false); if (hingeDeg < 90) applyHinge(174, false); setStatus("🥧 Reference home — Pie Duo upright and front, Pie OS live on both screens. Bible Games Academy Store left, Shalom peace right. Be a light. Be saved."); }
   else if (duo3dSearch(query)) { applyView("duo3d"); setStatus("🥧 Real 3D Pie Duo — drag it to turn, tap a screen tile and Pie OS opens full."); }
   else if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
-  else if (/one continuous|continuous screen|span screen|one screen|thick.*pc|digital pc/.test(query.toLowerCase())) { openInfo("home"); applyDisplayMode("unified"); setStatus("▭ One continuous screen — Pie OS spans both Pie Duo displays as a single surface. Tap ▦ Dual in the gold dock for two screens."); }
+  else if (/hide.*(dock|buttons)|buttons.*hide/.test(query.toLowerCase())) { setDockHidden(true); }
+  else if (/show.*(dock|buttons)|buttons.*show/.test(query.toLowerCase())) { setDockHidden(false); }
+  else if (/single screen|one continuous|continuous screen|span screen|one screen|thick.*pc|digital pc/.test(query.toLowerCase())) { applyDisplayMode("unified"); }
+  else if (/dual screen|two screens/.test(query.toLowerCase())) { applyDisplayMode("dual"); }
+  else if (rpgSearch(query)) { openInfo("library"); setStatus("🏰 3D free-roam RPG cartridges — Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone. Insert one and it activates."); }
   else if (/environment shelf|office shelf|theater shelf|theatre shelf|grab.*cartridge/.test(query.toLowerCase())) { applyView("office"); setStatus("💎 Office shelf — grab a crystal cartridge off the shelf in the office space and drag it onto Pie Duo, or tap it to insert. Theater side has its shelf too."); }
   else if (/unified|dual display|morning glass/.test(query.toLowerCase())) { openInfo("settings"); setCustomize(true); setStatus("▭ Display Manager — Dual and Unified Display and Morning Glass live in Customize. Controls stay on the Duo."); }
   else if (/\b(keyboard|laptop)\b/i.test(query)) { applyLaptopMode(); }
@@ -2982,6 +3418,7 @@ function applyAllPrefsInner() {
   applyGlass(prefs.glass); applyShell(prefs.shell);
   applyWall("north", prefs.wallNorth, false); applyWall("entry", prefs.wallEntry, false);
   applyZen(prefs.zenCalm, false); applyOptions(); applyScreenSize(prefs.screenSize, false);
+  syncDockHidden();
   applyIdleStyle(prefs.idleStyle, false); applyDisplayOrientation(false); applyScreenFocus(false); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); syncDeskProps(); syncPhoneCheck(); applyView(prefs.lookView); setFlipped(false, false);
 }
 /* Sparkles: fun, never punishment, off under Reduced Motion. */
@@ -3081,9 +3518,11 @@ function syncCartridgeUi() {
         slotEl.classList.toggle("chosen", bay.target === n);
         if (c) slotEl.style.setProperty("--cart", c.color); else slotEl.style.removeProperty("--cart"); }
       if (main) main.setAttribute("aria-label", c ? `Slot ${n} ${c.name} ${status} — tap to play` : `Slot ${n} empty — insert from Library`);
-      if (cartEl) { cartEl.hidden = !c;
+      if (cartEl) { cartEl.hidden = false;
+        cartEl.classList.toggle("bay-cart-empty", !c);
         if (c) { cartEl.style.setProperty("--cart", c.color);
-          cartEl.innerHTML = `<span lang="he">${c.letter}</span> ${c.icon}`; } }
+          cartEl.innerHTML = `<span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="bay-cart-scene" aria-hidden="true">${c.icon}</span><span class="bay-cart-letter" lang="he">${c.letter}</span><small>${c.name.replace(" Pie", "")}</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦</span>`; }
+        else cartEl.innerHTML = `<span class="bay-cart-ghost" aria-hidden="true">◇</span><small>Insert</small>`; }
       if (lbl) lbl.textContent = c ? `Slot ${n} · ${c.icon} ${c.name.replace(" Pie", "")}` : `Slot ${n} — empty`;
       const play = bayEl.querySelector<HTMLButtonElement>(`[data-bay-play="${n}"]`);
       const eject = bayEl.querySelector<HTMLButtonElement>(`[data-bay-eject="${n}"]`);
@@ -3153,10 +3592,15 @@ function loadCartridge(id: string, announce = true, target?: CartSlotId) {
     window.setTimeout(() => { buzzKind("insert"); chime(); sparkles(); }, plan.action === "swap" ? 300 : 260);
     const mirrored = mirrorCartSave(prefs.cartProgress, prefs.cartOsSave, cart.id);
     prefs.cartProgress = mirrored.cartProgress; prefs.cartOsSave = mirrored.cartOsSave; save();
-    setStatus(`💎 ${cart.name} in Slot ${plan.slot}. Tap Play.`);
-    showGesture(`💎 Slot ${plan.slot} seated`);
-    if (["home", "cartridges", "library", "books", "store", "spaces", "community"].includes(currentApp)) renderApp(currentApp);
-    /* v2.7 insert and launch are separate labelled steps for every cartridge — tap the slot to launch. */
+    setStatus(`💎 ${cart.name} seated in Slot ${plan.slot} — activating on Pie OS…`);
+    showGesture(`💎 Slot ${plan.slot} seated — activating`);
+    /* v3.5 Cohen: inserting a cartridge activates its game on
+     * Pie Duo OS. Seat haptics first, then it opens itself.
+     * Silent/internal loads and boot/import never auto-open. */
+    const activateSlot = plan.slot, activateId = cart.id;
+    window.setTimeout(() => {
+      if (cartInSlot(bayState(), activateSlot) === activateId) openCartridge(activateSlot);
+    }, plan.action === "swap" ? 680 : 440);
   }
 }
 function unloadCartridge(slot?: CartSlotId) {
@@ -3642,6 +4086,43 @@ document.getElementById("dock-span")?.addEventListener("click", () => {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); return; }
   applyDisplayMode(prefs.displayMode === "unified" ? "dual" : "unified");
 });
+/* v3.5 hideable bottom buttons (Cohen): deck hides to a slim
+ * gold handle; tap or swipe the handle to bring it back.
+ * Choice kept; the handle never leaves thumb reach. */
+function syncDockHidden() {
+  document.body.classList.toggle("dock-hidden", prefs.dockHidden);
+  const show = document.getElementById("dock-show");
+  if (show) { show.hidden = !prefs.dockHidden;
+    show.setAttribute("aria-expanded", String(!prefs.dockHidden)); }
+  const hide = document.getElementById("dock-hide");
+  if (hide) hide.setAttribute("aria-expanded", String(!prefs.dockHidden));
+}
+function setDockHidden(hidden: boolean) {
+  prefs.dockHidden = hidden; save(); syncDockHidden(); buzz();
+  showGesture(hidden ? "⌄ Buttons hidden — tap the gold handle" : "⌃ Buttons back");
+  setStatus(hidden ? "Bottom buttons hidden — tap or swipe up the slim gold handle to bring them back."
+    : "Bottom buttons back on the Pie Duo deck.");
+}
+document.getElementById("dock-hide")?.addEventListener("click", () => setDockHidden(true));
+document.getElementById("home-hide-dock")?.addEventListener("click", () => setDockHidden(true));
+document.querySelectorAll<HTMLButtonElement>("[data-screen-mode]").forEach((b) =>
+  b.addEventListener("click", () => applyDisplayMode(b.dataset.screenMode ?? "dual")));
+{
+  const handle = document.getElementById("dock-show");
+  let startY: number | null = null;
+  handle?.addEventListener("pointerdown", (e) => { startY = e.clientY; });
+  handle?.addEventListener("pointerup", (e) => {
+    const dy = startY === null ? 0 : e.clientY - startY; startY = null;
+    if (dy < 24) setDockHidden(false); // tap or swipe up shows; swipe down keeps hidden
+  });
+  const deck = document.getElementById("duo-deck");
+  let deckY: number | null = null;
+  deck?.addEventListener("pointerdown", (e) => { deckY = e.clientY; });
+  deck?.addEventListener("pointerup", (e) => {
+    if (deckY !== null && e.clientY - deckY > 56) setDockHidden(true); // swipe deck down hides
+    deckY = null;
+  });
+}
 document.getElementById("dock-duo3d")?.addEventListener("click", () => {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld is in your hands — Exit handheld, then hold the 3D Pie Duo."); return; }
   if (lookView === "duo3d") { applyView("home"); showGesture("🥧 Pie OS full — one Pie Duo only"); }
@@ -3983,10 +4464,10 @@ function applyDisplayMode(id: string, announce = true) {
   document.querySelectorAll<HTMLButtonElement>("#display-modes button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.display === m.id)));
   syncLayoutPose(); syncOverlayInert(); syncSpanScreen(); paintDuo3DScreens?.();
-  if (announce) { buzz(); showGesture(m.id === "unified" ? "▭ One continuous screen" : `${m.icon} ${m.name}`); setStatus(`${displayModeStatus(m.id)} ${m.plain}. Both screens stay Pie OS, one unity.`); if (currentApp === "home" || currentApp === "design") renderApp(currentApp); }
+  if (announce) { buzz(); showGesture(m.id === "unified" ? "▭ Single — one continuous screen" : "▦ Dual — two screens"); setStatus(m.id === "unified" ? "▭ Single — both displays join as one continuous screen. Tap ▦ Dual for two screens." : "▦ Dual — two screens, menu one side, world the other. Tap ▭ Single to join them."); renderApp(currentApp); }
 }
 DISPLAY_MODES.forEach((m) => {
-  const b = document.createElement("button"); b.type = "button"; b.textContent = `${m.icon} ${m.name}`;
+  const b = document.createElement("button"); b.type = "button"; b.textContent = m.id === "unified" ? "▭ Single — one screen" : "▦ Dual — two screens";
   b.dataset.display = m.id; b.title = m.plain;
   b.setAttribute("aria-label", `${m.name} — ${m.plain}`);
   b.addEventListener("click", () => applyDisplayMode(m.id));
@@ -4834,13 +5315,13 @@ try {
     shelfGroup.visible = pose.visible;
     shelfGroup.position.set(pose.x, pose.y, pose.z); shelfGroup.rotation.y = pose.rotY;
     dirty = true; };
-  const shelfRail = box(6.5, 0.12, 0.55, gold); shelfRail.position.set(0, -3.9, 4.6); shelfGroup.add(shelfRail);
+  const shelfRail = box(7.7, 0.12, 0.55, gold); // v3.5 negative space — cartridges never overlap shelfRail.position.set(0, -3.9, 4.6); shelfGroup.add(shelfRail);
   const spaceRail = box(3.9, 0.12, 0.55, gold); spaceRail.position.set(0, -3.14, 4.12); shelfGroup.add(spaceRail);
   CARTRIDGES.forEach((cart, i) => {
     const spaceRow = Boolean(cart.spaceSlug);
     const rowI = spaceRow ? SPACE_CARTRIDGES.indexOf(cart) : i;
     const frontN = CARTRIDGES.filter((c) => !c.spaceSlug).length;
-    const x = spaceRow ? -1.4 + rowI * 0.56 : -3 + i * (6 / Math.max(1, frontN - 1)); // v3.0 count-aware: whole front row spaced within the rail
+    const x = spaceRow ? -1.4 + rowI * 0.56 : -3.6 + i * (7.2 / Math.max(1, frontN - 1)); // v3.0 count-aware: whole front row spaced within the rail
     const grp = new THREE.Group(); grp.position.set(x, spaceRow ? -2.68 : -3.52, spaceRow ? 4.12 : 4.6); grp.rotation.y = 0.04; shelfGroup.add(grp);
     const finMat = std(cart.color, 0.1, 0.16, cartridgeFinish(cart.id).finish === "translucent" ? 0.4 : 0.55);
     finMat.depthWrite = false;
@@ -5283,4 +5764,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false);
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v3.4 🥧 Insert a cartridge. Play." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v3.5 🥧 Insert a cartridge — it activates. Play." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v3.4 \u2014 Clean OS: Pie OS system only, cartridge content on cartridges, one crystal slot showcase with Play/Eject/dedicated Remove, Library in the dock and office/media space, insert/remove haptics feel, progress mirrored to cartridge and Duo OS. Save version 34. Original Pie design. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v3.5 \u2014 Showcase Slots + 3D Free-Roam RPG Cartridges: slots showcase crystal cartridges in negative space, clean OS, hideable bottom dock, Dual/Single one continuous screen, inserting activates the cartridge, Shalom Town/Alef-Bet Journey/Hebrew Grammar Journey/Gold Alone are Three.js 3D free-roam RPG worlds, every cartridge shelved in the Library. Save version 35. Original Pie design. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "3.4.0"
+  "version": "3.5.0"
 }

@@ -1343,3 +1343,94 @@ body.duo3d #duo-deck{position:relative;z-index:8;pointer-events:auto;
 }
 @media (prefers-reduced-motion:reduce){.bay-slot.drag-near{transform:none}}
 @media (prefers-reduced-transparency:reduce){.bay-slot,.clean-os button{background:#0a265c}}
+
+/* v3.5 Showcase slots + clean OS + hideable dock + 3D RPG
+ * (Cohen: utilize negative space to showcase cartridges, OS
+ * messy, bottom buttons hideable, dual to single, inserting
+ * activates, 3D free-roam RPG cartridges, ergonomic). */
+#inserted-cartridges{min-height:150px;padding:14px 18px;gap:22px;background:transparent;border:none;box-shadow:none}
+.bay-slot{padding:14px 16px 12px;border-radius:26px;background:
+  radial-gradient(180px 110px at 50% 0%,color-mix(in srgb,var(--cart,#f2c94c) 42%,transparent),transparent 72%),
+  linear-gradient(170deg,rgba(255,255,255,.10),rgba(10,25,55,.55))}
+.bay-main{flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;text-align:center}
+.bay-main .bay-mouth{flex:0 0 auto;width:92px;height:104px;border-radius:18px;background:
+  radial-gradient(70px 44px at 50% 16%,color-mix(in srgb,var(--cart,#7dd3fc) 70%,white),transparent 72%),
+  linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 58%,transparent),rgba(10,25,55,.78));
+  box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--cart,#7dd3fc) 55%,transparent),inset 0 0 0 2px rgba(255,255,255,.25)}
+.bay-cart{display:grid;justify-items:center;gap:1px;line-height:1.05}
+.bay-cart-scene{font-size:1.7rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.bay-cart-letter{font-size:1.5rem;font-weight:900;color:#fff3c4}
+.bay-cart small{font-size:.62rem;font-weight:800;color:#e0f2fe;max-width:84px;white-space:normal}
+.bay-cart-empty{opacity:.55}
+.bay-cart-ghost{font-size:2rem;color:rgba(255,243,196,.7)}
+.bay-slot[data-phase="empty"] .bay-mouth{border-style:dashed;background:rgba(10,25,55,.35);box-shadow:none}
+.bay-slot-label{font-size:.9rem;font-weight:800}
+.bay-actions{max-width:340px;margin:0 auto;width:100%}
+@media (max-width:640px){
+  #inserted-cartridges{min-height:138px;padding:10px;gap:12px}
+  .bay-main .bay-mouth{width:76px;height:92px}
+  .bay-slot-label{font-size:.78rem}
+}
+/* Clean OS: one display choice, no duplicate bottom bars */
+.screen-mode{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;margin:0 0 10px}
+.screen-mode button{min-height:48px;border-radius:14px;font-weight:900}
+.screen-mode button[aria-pressed="true"]{border-color:#ffe9a8;box-shadow:0 0 0 2px rgba(242,201,76,.55),0 10px 24px rgba(0,0,0,.4)}
+#device[data-app="home"] .screen-left .bottombar,#device[data-app="home"] .screen-left .dock{display:none}
+.cart-banner{border:2px solid color-mix(in srgb,var(--cart,#f2c94c) 75%,white);border-radius:14px;
+  padding:8px 10px;font-weight:800;background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 34%,transparent),rgba(10,25,55,.7))}
+/* Hideable bottom buttons: slim gold handle stays in reach */
+#dock-show{position:absolute;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:12;min-height:40px;padding:6px 22px;border-radius:999px;font-weight:900;color:#3a2403;
+  background:linear-gradient(180deg,#ffe9a8,#f2c94c 60%,#b8860b);border:2px solid #fff3c4;
+  box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(242,201,76,.5);touch-action:pan-y}
+#dock-show[hidden]{display:none}
+body.dock-hidden #duo-deck,body.dock-hidden .bottombar,body.dock-hidden .screen-left .dock{display:none!important}
+body.dock-hidden #device{padding-bottom:52px}
+/* Single: game spans the one continuous screen */
+#span-game{display:none;width:100%;height:100%}
+#span-screen.span-game-on{padding:0;pointer-events:auto}
+#span-screen.span-game-on #span-home{display:none}
+#span-screen.span-game-on #span-game{display:block}
+#span-screen.span-game-on .rpg-stage{height:100%;min-height:0;border-radius:24px}
+/* 3D free-roam RPG stage + ergonomic thumbs */
+.rpg-stage{position:relative;width:100%;height:min(56dvh,520px);min-height:320px;border-radius:20px;overflow:hidden;
+  background:#123a8f;border:2px solid rgba(255,233,168,.7);box-shadow:0 22px 50px rgba(0,0,0,.55);
+  touch-action:none;outline-offset:3px}
+.rpg-stage::before,.rpg-stage::after{content:"";position:absolute;left:0;right:0;height:26px;background:#000;z-index:3;pointer-events:none}
+.rpg-stage::before{top:0}.rpg-stage::after{bottom:0}
+.rpg-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.rpg-hud{position:absolute;top:32px;left:10px;right:10px;z-index:4;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.rpg-hud span{padding:6px 10px;border-radius:999px;font-weight:900;font-size:.82rem;color:#ffe9a8;
+  background:rgba(4,20,50,.72);border:1px solid rgba(242,201,76,.6);backdrop-filter:blur(8px)}
+.rpg-joy{position:absolute;left:18px;bottom:44px;z-index:5;width:118px;height:118px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.28),rgba(10,25,55,.55) 68%);
+  border:2px solid rgba(255,233,168,.75);box-shadow:0 16px 36px rgba(0,0,0,.5);touch-action:none}
+.rpg-knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.25rem;color:#3a2403;font-weight:900;pointer-events:none;
+  background:linear-gradient(180deg,#ffe9a8,#f2c94c 60%,#b8860b);border:2px solid #fff3c4;
+  box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.rpg-action{position:absolute;right:20px;bottom:52px;z-index:5;width:78px;height:78px;border-radius:50%;
+  font-size:1.9rem;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 50% 35%,rgba(255,243,196,.95),rgba(242,201,76,.85) 55%,rgba(146,64,14,.9));
+  border:3px solid #fff3c4;box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 30px rgba(242,201,76,.65);touch-action:none}
+.rpg-action:active{transform:scale(.94)}
+.rpg-boost{position:absolute;right:108px;bottom:44px;z-index:5;width:56px;height:56px;border-radius:50%;
+  font-size:1.35rem;display:grid;place-items:center;background:rgba(10,25,55,.72);
+  border:2px solid rgba(125,211,252,.8);box-shadow:0 12px 28px rgba(0,0,0,.5);touch-action:none}
+.rpg-boost.on{border-color:#ffe9a8;box-shadow:0 0 26px rgba(242,201,76,.8)}
+.rpg-map{position:relative;height:110px;border-radius:14px;background:linear-gradient(160deg,rgba(56,189,248,.35),rgba(47,158,110,.4));border:1px solid rgba(255,233,168,.5)}
+.rpg-map span,.rpg-map b{position:absolute;transform:translate(-50%,-50%);font-size:1rem}
+.rpg-map b{color:#ffe9a8;text-shadow:0 2px 8px #000}
+@media (max-width:640px){
+  .rpg-stage{height:min(52dvh,460px);min-height:300px}
+  .rpg-joy{width:108px;height:108px;left:14px;bottom:40px}
+  .rpg-action{width:72px;height:72px;right:16px;bottom:48px}
+  .rpg-boost{right:98px;bottom:40px}
+  .rpg-hud span{font-size:.74rem;padding:5px 8px}
+}
+@media (prefers-reduced-motion:reduce){.rpg-action:active{transform:none}}
+@media (prefers-reduced-transparency:reduce){.rpg-hud span{background:#041432}.rpg-joy{background:#0a265c}}
+
+.rpg-mode{pointer-events:auto;min-height:40px;padding:6px 12px;border-radius:999px;font-weight:900;color:#3a2403;
+  background:linear-gradient(180deg,#ffe9a8,#f2c94c);border:2px solid #fff3c4}
+#device:not([data-app="home"]) .screen-mode{display:none}

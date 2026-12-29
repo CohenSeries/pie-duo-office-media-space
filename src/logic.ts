@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v3.5 — separate project. Showcase Slots + 3D Free-Roam RPG Cartridges build 2026-12-29: Cohen likes the slots but said utilize the negative space to showcase the cartridges, OS needs upgrading and is messy, buttons at the bottom of the Pie Duo should be hideable, go from dual screen to single screen, inserting a cartridge activates its game on Pie Duo OS, the 3D free-roam RPG cartridges must bring those games once inserted, build complete games and cartridge behaviour for all cartridges, shelved in the office media space, gestures better, intuitive and ergonomic. Now the two slots are a spacious crystal showcase in negative space, the bottom dock hides to a slim gold handle (swipe or tap, choice kept), Dual and Single (one continuous screen) are one clear toggle and Single carries the game across both displays, and inserting any cartridge seats it with haptics then activates it on Pie OS — no second Play tap needed. Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey and Gold Alone are real Three.js 3D free-roam RPG worlds on the Duo screens: thumb joystick, drag to look, verse-light action, letter allies to meet, places to visit, green bad bots sent home righteous, cinematic letterbox, progress kept on the cartridge and in Duo OS. Every other cartridge activates its own complete app on insert; all stay shelved in the Library in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 35, v34 saves keep pose, progress, cartridges, stamps, observance and Gold Alone. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.4 — separate project. Clean OS build 2026-12-29: Cohen said heap of words, thing should just be or be expressed as needed, get rid of redundancies, fix Duo OS, if it is on a cartridge it is not housed or explained on Pie Duo OS, fix screens, OS clean and a way to activate and play cartridges, inserting and removing with haptics feel, library accessible from office media space, progress saved to Duo OS and cartridge for continual play, dedicated button to remove cartridges and data from Duo OS, slot system messy and must showcase cartridges better, everything with intention. Now Pie OS home is clean system only — Library, Office, Settings, Save — cartridge content lives on cartridges, not housed or explained on OS home. One intentional crystal slot showcase on the Duo: Slot 1 and Slot 2 big, Play, Eject, and dedicated Remove cartridge + OS data (tap twice; cartridge progress stays on the cartridge). Side tabs and duplicate slot rows rest. Library is in the gold dock in the office/media space and the shelf stands in the room. Insert seats with a tick, click and settle buzz; eject releases; progress mirrors to cartridge and Duo OS. Save version 34, v33 saves keep pose and progress, cartridges, stamps, observance and Gold Alone kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.3 — separate project. Thick 3D PC, one continuous screen, environment shelf build 2026-12-29: Cohen said think more Meta like, it has to feel like a 3D thick 3D digital PC, not only two screens — the two screens can function as one continuous screen, the Pie Duo environment should be interactive, he should grab cartridges off the shelf and place them in the Pie Duo himself from the office space and theater space there, consider the Game Boy and those who utilized it, cartridges are very important and should represent their content in translucent colour-coded form, just as intriguing as a crystal cartridge (inspiration only, original Pie design, no copied branding, logos or label art). Now the held Pie Duo is a thick translucent digital PC: deep chassis halves, gold hinge barrel, side walls, top spine, vents, speaker and keyboard deck you see turn in 3D. Unified Display is one continuous screen: Pie OS spans both displays as a single surface, hinge seam a hairline, home and the 3D screens paint one scene across the seam; Dual Display stays two screens, one tap in the gold dock Span button. The environment is interactive: one crystal cartridge shelf stands in the office space and the theater space — grab a translucent colour-coded cartridge off that shelf yourself, drag it onto the Pie Duo and let go into Slot 1 or Slot 2, or tap it; the hold shelf under the Duo stays in thumb reach, never two Duos and never two shelves at once. Every cartridge face shows its content — icon scene, Hebrew letter, title, finish — glitter through the clear shell, grip ridges, gold contacts, flip to the Pie circuit back, progress remains on the cartridge. Save version 33, v32 saves migrate once to the held thick Pie Duo upright with gestures on, progress, cartridges, stamps, observance and Gold Alone progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.2 — separate project. One Duo, shelf in reach build 2026-12-29: Cohen said we still can't reach the shelf, you still have two pie duos, the gestures are all incorrect, study to make this better, look at it, make it attractive. Root causes fixed: hold mode scaled the whole DOM device to 62 percent including the shelf and dock, and the hidden screens still ate the height, so the shelf sat tiny and squeezed below the fold; now hold mode is full size, the hidden screens take no room, and the cartridge shelf and one dock row sit big at the bottom in thumb reach with safe-area padding. The 3D room shelf, pedestal and slot station rest in every view so there is exactly one Pie Duo and one shelf — the held 3D Duo with Pie OS on its screens, or the same Duo full-screen. Gestures made plain and visible: gold edge handles on both sides drag inward to close and outward to open, drag the Duo itself to turn, swipe the shelf sideways to scroll it, drag a cartridge up onto the Duo to insert or tap it, tap a screen tile for Pie OS full. Save version 32, v31 saves migrate once to hold mode upright with gestures on, progress, cartridges, stamps, observance and Gold Alone progress kept. Cohen phone verdict unverified. " +
@@ -193,6 +194,9 @@ export interface Prefs {
   /* v3.1 Gold Alone cartridge game: progress on the cartridge. */
   goldNight: number; goldBest: number; goldHome: number;
   goldScore: number; goldRide: GoldRideId;
+  /* v3.5 showcase slots + hideable dock + 3D RPG cartridges. */
+  dockHidden: boolean; rpg35: boolean;
+  rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
 }
@@ -254,11 +258,13 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const thickPose = thickPc && prevVersion >= 32;
   /* v3.4 Clean OS: flag only — Cohen pose/display choices kept. */
   const cleanOs = o.cleanOs34 !== true && prevVersion > 0 && prevVersion < 34;
+  /* v3.5 flag only — pose/display choices kept, dock shown once
+   * so Cohen sees the new hide handle, then his choice rules. */
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
   const slot2Cart = CARTRIDGES.some((c) => c.id === o.cartSlot2) && o.cartSlot2 !== loadedCart ? String(o.cartSlot2) : null;
   const loadedCarts = [loadedCart, slot2Cart].filter((x): x is string => Boolean(x));
   return {
-    saveVersion: 34,
+    saveVersion: 35,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -400,6 +406,9 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldHome: clampCount(o.goldHome, 999999),
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
+    dockHidden: prevVersion >= 35 && o.dockHidden === true,
+    rpg35: true,
+    rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
     officeBoard: sanitizeOfficeBoard(o.officeBoard),
@@ -2050,7 +2059,7 @@ export const BUILD_MODULES = [
   { id: "cartridgeManager", name: "cartridgeManager", plain: "Cartridge Manager — office shelf, side slots showcasing a portion, insert eject swap, progress on the cartridge", owns: ["cartLoaded", "cartSlot2", "cartProgress"] },
   { id: "pieOS", name: "pieOS", plain: "Left rail menu and right viewport tiles, apps on both screens", owns: ["lastApp", "recents", "favourites"] },
   { id: "universeEngine", name: "universeEngine", plain: "Shalom Town RPG hoverboard slice, glyph allies, objectives", owns: ["universeX", "universeY", "universeGlyphs", "universeScore"] },
-  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 34, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
+  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 35, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
   { id: "assetPipeline", name: "assetPipeline", plain: "KTX2 GLB HDRI image manifest hooks, procedural fallback always", owns: ["renderMode", "assetQuality"] },
   { id: "pieOffice", name: "pieOffice", plain: "Office Zones — one compressed OFFICE_ZONES registry: Executive Media Creation Theater Library Collaboration, documents calendar projects whiteboard local tools", owns: ["officeZone", "officeTool", "officeDoc", "officeProjects", "officeBoard"] },
 ] as const;
@@ -2676,7 +2685,7 @@ export function treeStatus(state: TreeState): { id: string; name: string; depth:
     cartridge: `Slot 1 ${cart ? cart.name : "empty"} · Slot 2 ${cart2 ? cart2.name : "empty"} · stamps ${stamps}/${CARTRIDGES.length}`,
     "cart-store": `Enquiries ${enquiryCount} awaiting confirmation · no price, no checkout`,
     "digital-shelf": `${shelvedCount}/${CARTRIDGES.length} clear cases shelved · Gold Alone beside Alef-Bet Journey`,
-    save: `Save version ${clampCount(st.saveVersion, 999) || 34} on this device`,
+    save: `Save version ${clampCount(st.saveVersion, 999) || 35} on this device`,
     multiplayer: "Pass and play + Cluster Dual live here · online not yet, honest",
     bay: cartBaySummary(bay),
     slot1: cartSlotLabel(bay, 1),
@@ -3238,4 +3247,190 @@ export function goldAction(state: GoldState, action: GoldAction): { state: GoldS
 export function goldSearch(query: unknown): boolean {
   const q = typeof query === "string" ? query.trim().toLowerCase() : "";
   return /\b(gold alone|hoverboard game|turbo glide|golden lamp|home alone game|futuristic home)\b/.test(q);
+}
+
+/* v3.5 3D free-roam RPG cartridges (Cohen 2026-12-29: Shalom
+ * Town and the journey cartridges and Gold Alone have to play
+ * 3D graphics free-roaming cinematic RPG games like Shalom
+ * Town 3D, everything 3D, on the perfected Pie Duo; inserting
+ * activates the game). One compressed registry drives four
+ * worlds in main.ts Three.js: places are 3D buildings, glyphs
+ * are living letter allies to meet (never attacked), green bad
+ * bots are sent home righteous with verse light. Pure logic
+ * here: movement, collision, collect, action, bots, progress.
+ * Original Pie design, inspiration only, no copied branding. */
+export interface RpgPlace { id: string; name: string; icon: string; x: number; z: number; color: string; h: number; plain: string }
+export interface RpgGlyph { id: string; glyph: string; name: string; x: number; z: number; teach: string }
+export interface RpgWorld {
+  id: string; cartId: string; door: string; name: string; icon: string; letter: string;
+  sky: string; ground: string; accent: string; water: string;
+  objective: string; clearLine: string; night: boolean; bots: number;
+  places: RpgPlace[]; glyphs: RpgGlyph[];
+}
+export const RPG_WORLDS: RpgWorld[] = [
+  { id: "shalom-town", cartId: "shalom-town", door: "game", name: "Shalom Town", icon: "🏰", letter: "נ",
+    sky: "#38bdf8", ground: "#2f9e6e", accent: "#f2c94c", water: "#0e7490", night: false, bots: 3,
+    objective: "Free-roam Shalom Town — meet the letter allies, visit the places, send green bots home righteous.",
+    clearLine: "Shalom Town loop clear — every ally met. Be a light. Be saved.",
+    places: [
+      { id: "plaza", name: "Shalom Plaza", icon: "✝️", x: 0, z: 6, color: "#e7d8b7", h: 2.2, plain: "Healing fountain plaza" },
+      { id: "chapel", name: "Bethel Chapel", icon: "⛪", x: -11, z: -7, color: "#f5e6c4", h: 5, plain: "Worship and study" },
+      { id: "school", name: "Lamed Letter School", icon: "🎓", x: 9, z: -9, color: "#b8c7dd", h: 4.2, plain: "Learn the letters" },
+      { id: "storehouse", name: "Storehouse", icon: "🛒", x: 13, z: 3, color: "#dcc79d", h: 3.4, plain: "Enquiries only, honest labels" },
+      { id: "hangar", name: "Dalet Hangar", icon: "🚪", x: -13, z: 7, color: "#9db8d2", h: 3.8, plain: "Hoverboards and sky door" },
+      { id: "cafe", name: "Manna Café", icon: "☕", x: 4, z: 13, color: "#e2cf9f", h: 2.8, plain: "Neighbours and words" },
+    ],
+    glyphs: [
+      { id: "alef", glyph: "א", name: "Alef", x: -6, z: 1, teach: "Alef — silent leader, number 1, ox" },
+      { id: "bet", glyph: "ב", name: "Bet", x: -9, z: -3, teach: "Bet — B, number 2, house" },
+      { id: "lamed", glyph: "ל", name: "Lamed", x: 7, z: -5, teach: "Lamed — L, number 30, staff" },
+      { id: "mem", glyph: "מ", name: "Mem", x: 11, z: 9, teach: "Mem — M, number 40, water" },
+      { id: "tav", glyph: "ת", name: "Tav", x: 0, z: -13, teach: "Tav — T, number 400, mark" },
+    ] },
+  { id: "alef-bet-journey", cartId: "alef-bet-journey", door: "learn", name: "Alef-Bet Journey", icon: "🧭", letter: "כ",
+    sky: "#818cf8", ground: "#3b7d5a", accent: "#f2c94c", water: "#2563eb", night: false, bots: 2,
+    objective: "Journey the letter road — meet each ally in order, hear sound, meaning, number, one word.",
+    clearLine: "Journey clear — the road of letters is yours. Be a light. Be saved.",
+    places: [
+      { id: "gate", name: "Alef Gate", icon: "א", x: 0, z: 13, color: "#e7d8b7", h: 4.6, plain: "Beginnings" },
+      { id: "doors", name: "Dalet Doors", icon: "🚪", x: -11, z: 2, color: "#b8c7dd", h: 3.6, plain: "Doors open" },
+      { id: "edges", name: "Zayin Edges", icon: "⚔️", x: 11, z: -2, color: "#dcc79d", h: 4, plain: "Verse light, never harm" },
+      { id: "lifeflow", name: "Mem LifeFlow", icon: "💧", x: -8, z: -11, color: "#9db8d2", h: 3, plain: "Water of life" },
+      { id: "gate-tav", name: "Tav Final Gate", icon: "ת", x: 8, z: -13, color: "#f5e6c4", h: 5.2, plain: "Completion" },
+    ],
+    glyphs: [
+      { id: "alef", glyph: "א", name: "Alef", x: 0, z: 9, teach: "Alef — silent, 1, ox — אָב av, father" },
+      { id: "gimel", glyph: "ג", name: "Gimel", x: -7, z: 5, teach: "Gimel — G, 3, camel" },
+      { id: "he", glyph: "ה", name: "He", x: 7, z: 2, teach: "He — H, 5, window, breath" },
+      { id: "kaf", glyph: "כ", name: "Kaf", x: -4, z: -6, teach: "Kaf — K, 20, open hand" },
+      { id: "shin", glyph: "ש", name: "Shin", x: 5, z: -9, teach: "Shin — Sh, 300, fire, tooth" },
+      { id: "tav", glyph: "ת", name: "Tav", x: 8, z: -10, teach: "Tav — T, 400, mark" },
+    ] },
+  { id: "hebrew-grammar", cartId: "hebrew-grammar", door: "learn", name: "Hebrew Grammar Journey", icon: "🧩", letter: "ע",
+    sky: "#34d399", ground: "#2c6e57", accent: "#f5b841", water: "#0e7490", night: false, bots: 2,
+    objective: "Grammar road — gather roots and patterns, build words step by step with Ren.",
+    clearLine: "Grammar loop clear — roots and patterns held. Be a light. Be saved.",
+    places: [
+      { id: "root", name: "Root Garden", icon: "🌱", x: -10, z: 8, color: "#d9e8c9", h: 3, plain: "Three-letter roots" },
+      { id: "pattern", name: "Pattern Hall", icon: "🧩", x: 10, z: 6, color: "#b8c7dd", h: 4.4, plain: "Patterns shape meaning" },
+      { id: "prefix", name: "Prefix Bridge", icon: "🌉", x: 0, z: -2, color: "#e7d8b7", h: 2.4, plain: "Small letters in front" },
+      { id: "suffix", name: "Suffix Tower", icon: "🗼", x: -11, z: -10, color: "#dcc79d", h: 5.4, plain: "Endings tell who" },
+      { id: "verb", name: "Verb Forge", icon: "🔥", x: 11, z: -11, color: "#e8c9a8", h: 4, plain: "Action words" },
+    ],
+    glyphs: [
+      { id: "lamad", glyph: "למד", name: "Lamad root", x: -7, z: 5, teach: "ל-מ-ד lamad — learn, teach" },
+      { id: "katav", glyph: "כתב", name: "Katav root", x: 7, z: 3, teach: "כ-ת-ב katav — write" },
+      { id: "shamar", glyph: "שמר", name: "Shamar root", x: 0, z: -6, teach: "ש-מ-ר shamar — guard, keep" },
+      { id: "prefix-vav", glyph: "ו", name: "Vav prefix", x: -6, z: -9, teach: "ו vav in front — and" },
+      { id: "suffix-im", glyph: "ים", name: "Im suffix", x: 8, z: -8, teach: "ים -im ending — many (masculine plural)" },
+    ] },
+  { id: "gold-alone", cartId: "gold-alone", door: "gold", name: "Gold Alone", icon: "👑", letter: "ט",
+    sky: "#123a8f", ground: "#1d3a5f", accent: "#d4af37", water: "#164e7a", night: true, bots: 5,
+    objective: "Futuristic glass home at night — free-roam, guard the golden lamp, send every green bot home righteous.",
+    clearLine: "Dawn — every bot home righteous, lamp still shining. Be a light. Be saved.",
+    places: [
+      { id: "living", name: "Living Room · Lamp", icon: "🪔", x: 0, z: -4, color: "#f2c94c", h: 3.2, plain: "Golden lamp to guard" },
+      { id: "study", name: "Study", icon: "📚", x: -11, z: -9, color: "#9db8d2", h: 4.4, plain: "Books and quiet" },
+      { id: "kitchen", name: "Kitchen", icon: "🍞", x: 11, z: -9, color: "#e7d8b7", h: 3.6, plain: "Warm light" },
+      { id: "balcony", name: "Balcony", icon: "🌙", x: -12, z: 6, color: "#b8c7dd", h: 2.6, plain: "Future city view" },
+      { id: "garden", name: "Garden", icon: "🌿", x: 12, z: 7, color: "#a8c8a8", h: 2.4, plain: "Holy-water bubbles" },
+      { id: "entry", name: "Entry", icon: "🚪", x: 0, z: 13, color: "#dcc79d", h: 4.8, plain: "Front door" },
+    ],
+    glyphs: [
+      { id: "tet", glyph: "ט", name: "Tet", x: 0, z: 0, teach: "Tet — T, 9, good, טוֹב tov" },
+      { id: "ner", glyph: "נר", name: "Ner lamp", x: -6, z: -6, teach: "נֵר ner — lamp, Psalm 119:105" },
+      { id: "shalom", glyph: "שלום", name: "Shalom", x: 7, z: 4, teach: "שָׁלוֹם shalom — peace" },
+      { id: "or", glyph: "אור", name: "Or light", x: -8, z: 10, teach: "אוֹר or — light" },
+    ] },
+];
+export type RpgWorldId = (typeof RPG_WORLDS)[number]["id"];
+export function rpgWorld(id: unknown): RpgWorld | null {
+  return RPG_WORLDS.find((w) => w.id === id || w.cartId === id) ?? null;
+}
+export interface RpgProgress { x: number; z: number; yaw: number; found: string[]; score: number; clears: number; home: number }
+export function rpgStart(world: RpgWorld): RpgProgress {
+  return { x: 0, z: 15, yaw: Math.PI, found: [], score: 0, clears: 0, home: 0 };
+}
+const rpgNum = (v: unknown, fallback: number, lo: number, hi: number) =>
+  typeof v === "number" && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
+export function sanitizeRpg(raw: unknown): Record<string, RpgProgress> {
+  const o = (raw && typeof raw === "object") ? raw as Record<string, unknown> : {};
+  const out: Record<string, RpgProgress> = {};
+  RPG_WORLDS.forEach((w) => {
+    const r = (o[w.id] && typeof o[w.id] === "object") ? o[w.id] as Record<string, unknown> : {};
+    const start = rpgStart(w);
+    out[w.id] = {
+      x: rpgNum(r.x, start.x, -17, 17), z: rpgNum(r.z, start.z, -17, 17),
+      yaw: rpgNum(r.yaw, start.yaw, -Math.PI * 4, Math.PI * 4),
+      found: sanitizeIds(r.found, w.glyphs.map((g) => g.id)),
+      score: clampCount(r.score, 999999), clears: clampCount(r.clears, 9999),
+      home: clampCount(r.home, 999999),
+    };
+  });
+  return out;
+}
+/** Free-roam step: joystick vector in camera space, world
+ * bounds + building collision push-out. Pure, junk-safe. */
+export function rpgMove(world: RpgWorld, st: RpgProgress, jx: unknown, jz: unknown, dt: unknown):
+  { state: RpgProgress; found: RpgGlyph | null; place: string; cleared: boolean } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const ax = rpgNum(jx, 0, -1, 1), az = rpgNum(jz, 0, -1, 1);
+  const step = rpgNum(dt, 0, 0, 0.05) * 7;
+  const sin = Math.sin(clean.yaw), cos = Math.cos(clean.yaw);
+  /* Camera looks along yaw; forward on the stick walks away
+   * from the camera, sideways strafes. */
+  let x = clean.x + (ax * cos - az * sin) * step;
+  let z = clean.z + (-ax * sin - az * cos) * step;
+  x = Math.max(-17, Math.min(17, x)); z = Math.max(-17, Math.min(17, z));
+  world.places.forEach((pl) => {
+    const dx = x - pl.x, dz = z - pl.z, d = Math.hypot(dx, dz), min = 2.1;
+    if (d > 0.001 && d < min) { x = pl.x + dx / d * min; z = pl.z + dz / d * min; }
+  });
+  const foundGlyph = world.glyphs.find((g) => !clean.found.includes(g.id)
+    && Math.hypot(g.x - x, g.z - z) <= 1.9) ?? null;
+  const found = foundGlyph ? [...clean.found, foundGlyph.id] : clean.found;
+  const cleared = Boolean(foundGlyph) && found.length >= world.glyphs.length;
+  const place = [...world.places].sort((a, b) =>
+    Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0]?.name ?? world.name;
+  return {
+    state: { ...clean, x: Math.round(x * 100) / 100, z: Math.round(z * 100) / 100, found,
+      score: clean.score + (foundGlyph ? 25 : 0) + (cleared ? 50 : 0),
+      clears: clean.clears + (cleared ? 1 : 0) },
+    found: foundGlyph, place, cleared,
+  };
+}
+/** Green bad bots: deterministic roam; Gold bots drift to the
+ * lamp, others wander their corner. Verse light sends the
+ * nearest bot in reach home righteous — never harmed. */
+export function rpgBotPos(world: RpgWorld, i: number, tMs: unknown, sentHome: readonly number[]):
+  { x: number; z: number; home: boolean } {
+  const idx = clampCount(i, 99);
+  if (sentHome.includes(idx)) return { x: 0, z: -20, home: true };
+  const t = (typeof tMs === "number" && Number.isFinite(tMs) ? tMs : 0) / 1000;
+  const seed = idx * 2.399963;
+  const cx = Math.cos(seed) * 11, cz = Math.sin(seed) * 11;
+  if (world.night) {
+    const cycle = ((t * 0.045 + idx * 0.19) % 1 + 1) % 1;
+    const lamp = world.places[0];
+    return { x: cx + (lamp.x - cx) * cycle, z: cz + (lamp.z - cz) * cycle, home: false };
+  }
+  return { x: cx + Math.sin(t * 0.5 + seed) * 2.4, z: cz + Math.cos(t * 0.42 + seed) * 2.4, home: false };
+}
+export function rpgAction(world: RpgWorld, st: RpgProgress, tMs: unknown, sentHome: readonly number[]):
+  { sent: number | null; message: string } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  let best: number | null = null, bestD = 4.6;
+  for (let i = 0; i < world.bots; i++) {
+    const b = rpgBotPos(world, i, tMs, sentHome);
+    if (b.home) continue;
+    const d = Math.hypot(b.x - clean.x, b.z - clean.z);
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  return best === null
+    ? { sent: null, message: "✨ Verse light shines — move closer to a green bot." }
+    : { sent: best, message: "✨ Verse light — green bot sent home righteous, never harmed." };
+}
+export function rpgSearch(query: unknown): boolean {
+  const q = typeof query === "string" ? query.trim().toLowerCase() : "";
+  return /\b(3d free roam|free roaming|free-roam|rpg|shalom town game|journey game|grammar game)\b/.test(q);
 }
