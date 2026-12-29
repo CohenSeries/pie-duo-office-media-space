@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v3.4 — separate project. Clean OS build 2026-12-29: Cohen said heap of words, thing should just be or be expressed as needed, get rid of redundancies, fix Duo OS, if it is on a cartridge it is not housed or explained on Pie Duo OS, fix screens, OS clean and a way to activate and play cartridges, inserting and removing with haptics feel, library accessible from office media space, progress saved to Duo OS and cartridge for continual play, dedicated button to remove cartridges and data from Duo OS, slot system messy and must showcase cartridges better, everything with intention. Now Pie OS home is clean system only — Library, Office, Settings, Save — cartridge content lives on cartridges, not housed or explained on OS home. One intentional crystal slot showcase on the Duo: Slot 1 and Slot 2 big, Play, Eject, and dedicated Remove cartridge + OS data (tap twice; cartridge progress stays on the cartridge). Side tabs and duplicate slot rows rest. Library is in the gold dock in the office/media space and the shelf stands in the room. Insert seats with a tick, click and settle buzz; eject releases; progress mirrors to cartridge and Duo OS. Save version 34, v33 saves keep pose and progress, cartridges, stamps, observance and Gold Alone kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.3 — separate project. Thick 3D PC, one continuous screen, environment shelf build 2026-12-29: Cohen said think more Meta like, it has to feel like a 3D thick 3D digital PC, not only two screens — the two screens can function as one continuous screen, the Pie Duo environment should be interactive, he should grab cartridges off the shelf and place them in the Pie Duo himself from the office space and theater space there, consider the Game Boy and those who utilized it, cartridges are very important and should represent their content in translucent colour-coded form, just as intriguing as a crystal cartridge (inspiration only, original Pie design, no copied branding, logos or label art). Now the held Pie Duo is a thick translucent digital PC: deep chassis halves, gold hinge barrel, side walls, top spine, vents, speaker and keyboard deck you see turn in 3D. Unified Display is one continuous screen: Pie OS spans both displays as a single surface, hinge seam a hairline, home and the 3D screens paint one scene across the seam; Dual Display stays two screens, one tap in the gold dock Span button. The environment is interactive: one crystal cartridge shelf stands in the office space and the theater space — grab a translucent colour-coded cartridge off that shelf yourself, drag it onto the Pie Duo and let go into Slot 1 or Slot 2, or tap it; the hold shelf under the Duo stays in thumb reach, never two Duos and never two shelves at once. Every cartridge face shows its content — icon scene, Hebrew letter, title, finish — glitter through the clear shell, grip ridges, gold contacts, flip to the Pie circuit back, progress remains on the cartridge. Save version 33, v32 saves migrate once to the held thick Pie Duo upright with gestures on, progress, cartridges, stamps, observance and Gold Alone progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.2 — separate project. One Duo, shelf in reach build 2026-12-29: Cohen said we still can't reach the shelf, you still have two pie duos, the gestures are all incorrect, study to make this better, look at it, make it attractive. Root causes fixed: hold mode scaled the whole DOM device to 62 percent including the shelf and dock, and the hidden screens still ate the height, so the shelf sat tiny and squeezed below the fold; now hold mode is full size, the hidden screens take no room, and the cartridge shelf and one dock row sit big at the bottom in thumb reach with safe-area padding. The 3D room shelf, pedestal and slot station rest in every view so there is exactly one Pie Duo and one shelf — the held 3D Duo with Pie OS on its screens, or the same Duo full-screen. Gestures made plain and visible: gold edge handles on both sides drag inward to close and outward to open, drag the Duo itself to turn, swipe the shelf sideways to scroll it, drag a cartridge up onto the Duo to insert or tap it, tap a screen tile for Pie OS full. Save version 32, v31 saves migrate once to hold mode upright with gestures on, progress, cartridges, stamps, observance and Gold Alone progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.1 — separate project. Gold Alone game build 2026-12-29: Cohen said build Gold Alone game and cartridge, use agents to assist, high quality graphics game, plays like a cinematic futuristic home-alone type experience, options for hoverboard etc. Gold Alone is now its own playable cartridge game on the Pie Duo screens — one kid, one futuristic glass home at night, green bad bots slipping in for the golden lamp, kind traps and verse light send every bot home righteous, letters are allies and never attacked. Prep by day: walk or ride the hoverboard room to room, place Verse Light, Holy-Water Bubble, Glow Rug and Shalom Chime traps. Night falls cinematic: bots path through the house, hoverboard dash, Turbo Glide from Night 2, lamp hearts, score and Pure Shekels. Progress remains on the Gold Alone cartridge: night, best night cleared, bots sent home, best score, ride choice. Original Pie design — home-alone premise inspiration only, no copied characters, names, scenes or branding. Save version 31, v30 saves migrate with progress, cartridges, stamps, observance and cartridge progress kept. Cohen phone verdict unverified. " +
@@ -185,6 +186,10 @@ export interface Prefs {
   /* v3.3 Thick 3D PC + one continuous screen + environment
    * shelf: one-time move to the held thick Duo done. */
   thickPc33: boolean;
+  /* v3.4 Clean OS: one-time clean landing + Duo OS mirror of
+   * cartridge progress (cartridge keeps its own too). */
+  cleanOs34: boolean;
+  cartOsSave: Record<string, CartProgress>;
   /* v3.1 Gold Alone cartridge game: progress on the cartridge. */
   goldNight: number; goldBest: number; goldHome: number;
   goldScore: number; goldRide: GoldRideId;
@@ -247,11 +252,13 @@ export function sanitizePrefs(raw: unknown): Prefs {
    * so the thick chassis + one continuous screen are seen
    * immediately; older rescues keep their upright landing. */
   const thickPose = thickPc && prevVersion >= 32;
+  /* v3.4 Clean OS: flag only — Cohen pose/display choices kept. */
+  const cleanOs = o.cleanOs34 !== true && prevVersion > 0 && prevVersion < 34;
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
   const slot2Cart = CARTRIDGES.some((c) => c.id === o.cartSlot2) && o.cartSlot2 !== loadedCart ? String(o.cartSlot2) : null;
   const loadedCarts = [loadedCart, slot2Cart].filter((x): x is string => Boolean(x));
   return {
-    saveVersion: 33,
+    saveVersion: 34,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -381,8 +388,10 @@ export function sanitizePrefs(raw: unknown): Prefs {
     encyAt: encyclopediaEntry(o.encyAt)?.id ?? "letter-alef",
     encyCat: ENCYCLOPEDIA_CATS.some((c) => c.id === o.encyCat) ? String(o.encyCat) : "all",
     cartProgress: sanitizeCartProgress(o.cartProgress),
+    // Duo OS mirror: seed from cartridge progress on migration.
+    cartOsSave: sanitizeCartProgress(o.cartOsSave ?? o.cartProgress),
     cartFace: cartFaceSide(o.cartFace),
-    upright26: true, cohesive29: true, oneDuo30: true, holdFix32: true, thickPc33: true,
+    upright26: true, cohesive29: true, oneDuo30: true, holdFix32: true, thickPc33: true, cleanOs34: true,
     cartRunning: loadedCarts.includes(String(o.cartRunning)) ? String(o.cartRunning) : null,
     officeZone: officeZone(o.officeZone).id,
     officeTool: officeTool(o.officeTool),
@@ -807,14 +816,15 @@ export const DOOR_CARTRIDGE: Record<string, string> = {
 export function doorCartridge(appId: unknown): Cartridge | null {
   return typeof appId === "string" ? cartridge(DOOR_CARTRIDGE[appId]) : null;
 }
-/** Launch gate: a stored cartridge never launches. A door tap
- * inserts first, then launches — labelled, never refused dead. */
+/** Launch gate v3.4: a stored cartridge never launches and
+ * Pie OS never auto-inserts it. Cohen inserts it himself from
+ * the Library; OS routes there. Inserted launches. */
 export function cartLaunchGate(state: CartBayState, id: unknown):
-  { action: "launch" | "insert-launch" | "refuse"; slot: CartSlotId | null } {
+  { action: "launch" | "library" | "refuse"; slot: CartSlotId | null } {
   const c = cartridge(id);
   if (!c) return { action: "refuse", slot: null };
   const slot = cartSlotOf(state, c.id);
-  return slot ? { action: "launch", slot } : { action: "insert-launch", slot: null };
+  return slot ? { action: "launch", slot } : { action: "library", slot: null };
 }
 /** Cohen's DigitalCartridge + PieOS registry, spec-exact guarded
  * transitions. The live bay derives the same status words. */
@@ -1043,7 +1053,7 @@ export function envShelfPose(view: unknown): { visible: boolean; x: number; y: n
   if (view === "office") return { visible: true, x: -1.7, y: 0.62, z: -0.5, rotY: 0.34, label: "Office shelf" };
   if (view === "cinema") return { visible: true, x: 1.7, y: 0.62, z: -0.5, rotY: -0.34, label: "Theater shelf" };
   if (view === "desk" || view === "walls" || view === "zen") return { visible: true, x: 0, y: 0.62, z: -0.5, rotY: 0, label: "Environment shelf" };
-  if (view === "duo3d") return { visible: true, x: 0, y: 1.5, z: -1.3, rotY: 0, label: "Environment shelf" };
+  if (view === "duo3d") return { visible: false, x: 0, y: 1.5, z: -1.3, rotY: 0, label: "Library" };
   return { visible: false, x: 0, y: 0.62, z: -0.5, rotY: 0, label: "Hold shelf" };
 }
 /** v3.3 drop a grabbed environment cartridge onto the Pie Duo
@@ -1094,6 +1104,65 @@ export function referenceHomeSearch(query: unknown): boolean {
   const q = typeof query === "string" ? query.trim().toLowerCase() : "";
   return /\b(reference home|upright|straighten|shalom peace|colour editions|color editions)\b/.test(q);
 }
+/** v3.4 Clean OS (Cohen: heap of words, cartridge content is
+ * not housed or explained on Pie Duo OS). OS home is system
+ * only: activate cartridges, Library, space, settings, save.
+ * Cartridge doors live on cartridges in the Library shelf. */
+export const CLEAN_OS_DOORS = [
+  { icon: "💎", label: "Library", door: "library" },
+  { icon: "🏢", label: "Office", door: "office" },
+  { icon: "⚙️", label: "Settings", door: "settings" },
+  { icon: "☁️", label: "Save", door: "sync" },
+] as const;
+export function cleanOsDoor(id: unknown): boolean {
+  return typeof id === "string" && CLEAN_OS_DOORS.some((d) => d.door === id);
+}
+/** v3.4 one intentional slot showcase on the Duo. */
+export function slotShowcase(state: CartBayState, runningId: unknown):
+  { slot: CartSlotId; cart: Cartridge | null; status: CartStatus; portion: number }[] {
+  const clean = cartBayState(state?.slot1, state?.slot2, state?.target);
+  return ([1, 2] as CartSlotId[]).map((slot) => {
+    const cart = cartridge(cartInSlot(clean, slot));
+    return { slot, cart, status: cart ? cartStatus(clean, runningId, cart.id) : "stored", portion: cart ? 0.62 : 0 };
+  });
+}
+/** v3.4 progress saved to cartridge AND Duo OS: mirror the
+ * cartridge entry into the OS save (max opens, latest time). */
+export function mirrorCartSave(cartProgress: unknown, cartOsSave: unknown, id: unknown):
+  { cartProgress: Record<string, CartProgress>; cartOsSave: Record<string, CartProgress> } {
+  const prog = sanitizeCartProgress(cartProgress);
+  const os = sanitizeCartProgress(cartOsSave);
+  const c = cartridge(id);
+  if (!c) return { cartProgress: prog, cartOsSave: os };
+  const a = prog[c.id], b = os[c.id];
+  const merged = { opens: Math.max(a?.opens ?? 0, b?.opens ?? 0),
+    lastAt: Math.max(a?.lastAt ?? 0, b?.lastAt ?? 0) };
+  if (merged.opens > 0 || merged.lastAt > 0) { prog[c.id] = merged; os[c.id] = { ...merged }; }
+  return { cartProgress: prog, cartOsSave: os };
+}
+/** v3.4 dedicated Remove: cartridge + its Duo OS data go.
+ * Cartridge progress itself stays on the cartridge, so
+ * reinserting restores continual play. Junk-safe. */
+export function removeCartridgeData(st: {
+  cartOsSave?: unknown; cartAdded?: unknown; recents?: unknown; favourites?: unknown;
+}, id: unknown): { cartOsSave: Record<string, CartProgress>; cartAdded: string[]; recents: string[]; favourites: string[]; removed: string | null } {
+  const c = cartridge(id);
+  const os = sanitizeCartProgress(st?.cartOsSave);
+  const added = sanitizeCartIds(st?.cartAdded);
+  const recents = sanitizeIds(st?.recents, APPS.map((a) => a.id));
+  const favourites = sanitizeIds(st?.favourites, APPS.map((a) => a.id));
+  if (!c) return { cartOsSave: os, cartAdded: added, recents, favourites, removed: null };
+  delete os[c.id];
+  return { cartOsSave: os,
+    cartAdded: added.filter((x) => x !== c.id),
+    recents: recents.filter((x) => x !== c.door),
+    favourites: favourites.filter((x) => x !== c.door),
+    removed: c.id };
+}
+export function librarySearch(query: unknown): boolean {
+  const q = typeof query === "string" ? query.trim().toLowerCase() : "";
+  return /\b(library|remove cartridge|remove data|clear os data|slot showcase)\b/.test(q);
+}
 /** Side slot showcase: Slot 1 portion out the left side,
  * Slot 2 portion out the right side (Cohen v2.4). */
 export function sideSlotShowcase(state: CartBayState): { slot: CartSlotId; side: "left" | "right"; cart: Cartridge | null; portion: number }[] {
@@ -1123,7 +1192,7 @@ export const MULTIPLAYER_SERVICES = [
 ] as const;
 export function cartridgeSearch(query: unknown): boolean {
   const q = typeof query === "string" ? query.trim().toLowerCase() : "";
-  return /\b(slot 1|slot 2|slot|side slot|cartridge bay|gold alone|alef-bet journey|alef bet journey|hebrew grammar|grammar journey|marketplace|shalom town cartridge|individual cartridges|case|cases|shelve|shelved|shelf|independent ejection|eject|holographic cartridge|glitter cartridge|progress on cartridge|crystal cartridge|cartridge label|cartridge back|flip cartridge|laptop keyboard deck)\b/.test(q)
+  return /\b(slot 1|slot 2|slot|side slot|cartridge bay|gold alone|alef-bet journey|alef bet journey|hebrew grammar|grammar journey|marketplace|shalom town cartridge|individual cartridges|case|cases|shelve|shelved|shelf|independent ejection|eject|holographic cartridge|glitter cartridge|progress on cartridge|remove cartridge|crystal cartridge|cartridge label|cartridge back|flip cartridge|laptop keyboard deck)\b/.test(q)
     && !/\b(games|bible|music|movies)\b/.test(q);
 }
 export const FUN = {
@@ -1981,7 +2050,7 @@ export const BUILD_MODULES = [
   { id: "cartridgeManager", name: "cartridgeManager", plain: "Cartridge Manager — office shelf, side slots showcasing a portion, insert eject swap, progress on the cartridge", owns: ["cartLoaded", "cartSlot2", "cartProgress"] },
   { id: "pieOS", name: "pieOS", plain: "Left rail menu and right viewport tiles, apps on both screens", owns: ["lastApp", "recents", "favourites"] },
   { id: "universeEngine", name: "universeEngine", plain: "Shalom Town RPG hoverboard slice, glyph allies, objectives", owns: ["universeX", "universeY", "universeGlyphs", "universeScore"] },
-  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 32, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
+  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 34, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
   { id: "assetPipeline", name: "assetPipeline", plain: "KTX2 GLB HDRI image manifest hooks, procedural fallback always", owns: ["renderMode", "assetQuality"] },
   { id: "pieOffice", name: "pieOffice", plain: "Office Zones — one compressed OFFICE_ZONES registry: Executive Media Creation Theater Library Collaboration, documents calendar projects whiteboard local tools", owns: ["officeZone", "officeTool", "officeDoc", "officeProjects", "officeBoard"] },
 ] as const;
@@ -2393,12 +2462,16 @@ export function lockLabel(locked: unknown): string {
 }
 /** Haptics: one pattern table, off means silent, Reduced
  * Motion means silent — the visual toast always remains. */
-export type HapticKind = "tap" | "insert" | "eject" | "collect" | "jump" | "foldSnap" | "lock";
+export type HapticKind = "tap" | "grab" | "seat" | "insert" | "eject" | "remove" | "collect" | "jump" | "foldSnap" | "lock";
 export function hapticPattern(kind: HapticKind, enabled: unknown, reducedMotion: unknown): number[] {
-  if (enabled === false || reducedMotion === true) return [];
+  if (enabled === false) return []; // haptics own toggle; Reduced Motion is visual
+  void reducedMotion;
   switch (kind) {
-    case "insert": return [14, 35, 14, 35, 22];
-    case "eject": return [18, 30, 10];
+    case "grab": return [8];
+    case "seat": return [10];
+    case "insert": return [8, 45, 18, 35, 28];
+    case "eject": return [26, 45, 10];
+    case "remove": return [32, 55, 14];
     case "collect": return [10, 40, 10];
     case "jump": return [16];
     case "foldSnap": return [12, 28, 12];
@@ -2603,7 +2676,7 @@ export function treeStatus(state: TreeState): { id: string; name: string; depth:
     cartridge: `Slot 1 ${cart ? cart.name : "empty"} · Slot 2 ${cart2 ? cart2.name : "empty"} · stamps ${stamps}/${CARTRIDGES.length}`,
     "cart-store": `Enquiries ${enquiryCount} awaiting confirmation · no price, no checkout`,
     "digital-shelf": `${shelvedCount}/${CARTRIDGES.length} clear cases shelved · Gold Alone beside Alef-Bet Journey`,
-    save: `Save version ${clampCount(st.saveVersion, 999) || 33} on this device`,
+    save: `Save version ${clampCount(st.saveVersion, 999) || 34} on this device`,
     multiplayer: "Pass and play + Cluster Dual live here · online not yet, honest",
     bay: cartBaySummary(bay),
     slot1: cartSlotLabel(bay, 1),
@@ -2667,8 +2740,8 @@ export function duo3dPose(input: { hingeDeg?: unknown; yaw?: unknown; pitch?: un
 /* 3D screen tiles: left menu rows, right Universe hero + tiles.
  * UV (0..1, origin bottom-left as Three.js gives) -> real app
  * id, or null for dead space (never a fake door). */
-export const DUO3D_LEFT = ["home", "game", "learn", "gallery", "store", "settings"] as const;
-export const DUO3D_RIGHT = ["bible", "learn", "game", "movies", "achievements", "community", "encyclopedia", "charity"] as const;
+export const DUO3D_LEFT = ["home", "library", "office", "settings", "sync", "achievements"] as const;
+export const DUO3D_RIGHT = ["library", "office", "settings", "sync", "achievements", "encyclopedia", "design", "charity"] as const;
 export function duo3dTap(side: unknown, u: unknown, v: unknown): string | null {
   if (typeof u !== "number" || typeof v !== "number" || !Number.isFinite(u) || !Number.isFinite(v)) return null;
   if (u < 0.04 || u > 0.96 || v < 0.04 || v > 0.96) return null;
@@ -2678,7 +2751,7 @@ export function duo3dTap(side: unknown, u: unknown, v: unknown): string | null {
     return row >= 0 && row < DUO3D_LEFT.length ? DUO3D_LEFT[row] : null;
   }
   if (side === "right") {
-    if (v > 0.62) return "game"; // Enter the Universe hero
+    if (v > 0.62) return "library"; // Library hero — insert a cartridge
     if (v < 0.10) return null; // motto bar, not a door
     const col = Math.min(3, Math.floor((u - 0.04) / 0.23));
     const row = v > 0.36 ? 0 : 1;

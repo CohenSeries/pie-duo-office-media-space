@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=330">
+<link rel="stylesheet" href="./styles.css?v=340">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -16,18 +16,30 @@
 <div id="stage" role="img" aria-label="Pie Duo office and cinema space — office one side, giant cinema other side, drag the room to look around"></div>
 
 <main id="device" aria-label="Pie Duo — Pie OS live on both screens">
-  <div id="inserted-cartridges" role="group" aria-label="Cartridge Bay inside Pie Duo — Slot 1 and Slot 2, independent ejection. Tap a slot to open it, drag a slot out to eject only that slot.">
-    <button type="button" class="bay-slot" data-slot="1" aria-label="Slot 1 empty — choose Slot 1, then tap a clear case on the shelf">
-      <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart-1" hidden></span></span>
-      <span class="bay-slot-label" id="bay-label-1">Slot 1 — empty</span>
-      <span class="bay-eject" aria-hidden="true">⏏</span>
-    </button>
-    <button type="button" class="bay-slot" data-slot="2" aria-label="Slot 2 empty — choose Slot 2, then tap a clear case on the shelf">
-      <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart-2" hidden></span></span>
-      <span class="bay-slot-label" id="bay-label-2">Slot 2 — empty</span>
-      <span class="bay-eject" aria-hidden="true">⏏</span>
-    </button>
-    <span class="bay-label" id="bay-label">💎 Cartridge Bay — Slot 1 + Slot 2, independent ejection</span>
+  <div id="inserted-cartridges" role="group" aria-label="Cartridge slots on Pie Duo — Slot 1 and Slot 2. Play, eject, or remove cartridge and OS data.">
+    <div class="bay-slot" data-slot="1">
+      <button type="button" class="bay-main" data-bay-main="1" aria-label="Slot 1 empty — insert a cartridge from the Library">
+        <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart-1" hidden></span></span>
+        <span class="bay-slot-label" id="bay-label-1">Slot 1 — empty</span>
+      </button>
+      <div class="bay-actions">
+        <button type="button" data-bay-play="1">▶ Play</button>
+        <button type="button" data-bay-eject="1" aria-label="Eject Slot 1 — progress kept">⏏ Eject</button>
+        <button type="button" class="bay-remove" data-bay-remove="1" aria-label="Remove Slot 1 cartridge and its Duo OS data">Remove</button>
+      </div>
+    </div>
+    <div class="bay-slot" data-slot="2">
+      <button type="button" class="bay-main" data-bay-main="2" aria-label="Slot 2 empty — insert a cartridge from the Library">
+        <span class="bay-mouth" aria-hidden="true"><span class="bay-cart" id="bay-cart-2" hidden></span></span>
+        <span class="bay-slot-label" id="bay-label-2">Slot 2 — empty</span>
+      </button>
+      <div class="bay-actions">
+        <button type="button" data-bay-play="2">▶ Play</button>
+        <button type="button" data-bay-eject="2" aria-label="Eject Slot 2 — progress kept">⏏ Eject</button>
+        <button type="button" class="bay-remove" data-bay-remove="2" aria-label="Remove Slot 2 cartridge and its Duo OS data">Remove</button>
+      </div>
+    </div>
+    <span class="bay-label" id="bay-label">💎 Slots</span>
   </div>
   <div id="side-slots" role="group" aria-label="Side cartridge slots — Slot 1 left, Slot 2 right, a portion of each cartridge showcased out the side">
     <button type="button" class="side-slot side-left" data-side-slot="1" aria-label="Slot 1 side slot empty"><span class="side-cart" id="side-cart-1"></span><span class="side-label" id="side-label-1">S1</span></button>
@@ -50,6 +62,7 @@
     <div id="book-left" hidden aria-live="polite"></div>
     <div id="universe-left" hidden aria-live="polite"></div>
     <div class="earth" aria-hidden="true"><span class="earth-globe">🌍</span><span class="earth-city">🏰✝</span><span><strong>Cohen Laban Universe</strong><small>Explore · Learn · Play · Grow</small></span></div>
+    <nav class="clean-os" id="clean-os" aria-label="Pie OS — Library, Office, Settings, Save"></nav>
     <nav class="ref-apps" id="ref-left" aria-label="Reference home — Bible, Games, Academy, Store"></nav>
     <nav class="ref-apps ref-foot" id="ref-left-foot" aria-label="Reference home — World, Avatar, Gallery, Settings"></nav>
     <div class="profile-bar" id="profile-bar" aria-live="polite"></div>
@@ -59,27 +72,27 @@
       <h2>Office one side · Cinema other side</h2>
       <div class="media-doors" id="media-doors" role="group" aria-label="Game, Movies, Music and Cartridges doors"></div>
     </div>
-    <label class="search"><span>Type to search — try “universe”, “claude”, “copilot”</span>
-      <input id="search" type="search" placeholder="Type here — try gold alone, crystal cartridge, keyboard…" autocomplete="off" aria-label="Type to search Pie OS places">
+    <label class="search"><span>Search</span>
+      <input id="search" type="search" placeholder="Search…" autocomplete="off" aria-label="Type to search Pie OS places">
     </label>
-    <p class="status" id="status" aria-live="polite">Pie Duo upright ✝️ Pie OS live on both screens — tap Bible, Games, Academy or Store.</p>
+    <p class="status" id="status" aria-live="polite">Pie OS ✝ Insert a cartridge, or open Library.</p>
     <div class="device-btns" role="group" aria-label="Pie Duo in your hands">
       <button type="button" id="btn-flip">↻ Flip</button>
       <button type="button" id="btn-fold" aria-expanded="true">Close</button>
       <button type="button" id="btn-rotate" aria-label="Rotate Pie Duo — tap to turn, options in Customize">⟳ Rotate</button>
       <button type="button" id="btn-customize" aria-expanded="false" aria-controls="customize">🎨 Customize</button>
     </div>
-    <nav class="bottombar" aria-label="Left screen — Home, Explore, Play, Store">
+    <nav class="bottombar" aria-label="Pie OS — Home, Library, Office, Settings">
       <button type="button" data-door="home">⌂<strong>Home</strong></button>
-      <button type="button" data-door="game">🌍<strong>Explore</strong></button>
-      <button type="button" data-door="game">🎮<strong>Play</strong></button>
-      <button type="button" data-door="store">🛒<strong>Store</strong></button>
+      <button type="button" data-door="library">💎<strong>Library</strong></button>
+      <button type="button" data-door="office">🏢<strong>Office</strong></button>
+      <button type="button" data-door="settings">⚙️<strong>Settings</strong></button>
     </nav>
     <nav class="dock" aria-label="Pie OS dock — Library, Explore, Enquiry, Movies, Blueprint">
       <button type="button" data-door="library" aria-label="Library — cartridges and quick resume">▦</button>
-      <button type="button" data-door="game" aria-label="Explore — Cohen Laban Universe">🌐</button>
+      <button type="button" data-door="office" aria-label="Office">🏢</button>
       <a class="dock-link" href="mailto:cohenseries@gmail.com?subject=Pie%20Duo%20enquiry" aria-label="Email enquiry to Cohen Series">✉️</a>
-      <button type="button" data-door="movies" aria-label="Movies — giant Pie Cinema Wall">▶️</button>
+      <button type="button" data-door="settings" aria-label="Settings">⚙️</button>
       <button type="button" id="btn-blueprint-dock" aria-label="Blueprint views in Customize">📐</button>
     </nav>
   </section>
@@ -112,37 +125,37 @@
         <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
       </div>
     </div>
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v3.3 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v3.4 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
       <span class="motto-chip" aria-hidden="true">Be a light.<br>Be saved.</span>
     </button>
-    <button type="button" class="shalom-card" data-door="learn" aria-label="Shalom — peace. Learn Hebrew with Ren. Be a light. Be saved."><span lang="he">שלום</span><strong>Shalom</strong><small>Peace · Be a light. Be saved.</small></button>
+    <button type="button" class="shalom-card" data-door="home" aria-label="Shalom — peace. Be a light. Be saved."><span lang="he">שלום</span><strong>Shalom</strong><small>Peace · Be a light. Be saved.</small></button>
     <nav class="ref-apps" id="ref-right" aria-label="Reference home — Hebrew, 3D World, Duel, More"></nav>
-    <nav class="bottombar" aria-label="Right screen — Learn, Play, Collect, Interact">
-      <button type="button" data-door="learn">📖<strong>Learn</strong></button>
-      <button type="button" data-door="game">🎮<strong>Play</strong></button>
-      <button type="button" data-door="cartridges">🏆<strong>Collect</strong></button>
-      <button type="button" data-door="community">👥<strong>Interact</strong></button>
+    <nav class="bottombar" aria-label="Pie OS — Home, Library, Office, Settings">
+      <button type="button" data-door="home">⌂<strong>Home</strong></button>
+      <button type="button" data-door="library">💎<strong>Library</strong></button>
+      <button type="button" data-door="office">🏢<strong>Office</strong></button>
+      <button type="button" data-door="settings">⚙️<strong>Settings</strong></button>
     </nav>
     <div class="tiles" id="tiles" role="group" aria-label="Pie OS tiles"></div>
     <div class="panel" id="info-panel" aria-live="polite">
-      <h2 id="info-title">Pie OS Home</h2>
-      <p id="info-body">Pie Duo home — every tile opens a working app or honest panel on the screens (quick duel and panel players labelled). Office one side, giant cinema other, your walls, Zen Calm. Be a light. Be saved.</p>
+      <h2 id="info-title">Pie OS</h2>
+      <p id="info-body">Insert a cartridge. Play.</p>
       <div id="info-extra"></div>
     </div>
     <div class="panel cart-panel">
-      <h2>💎 My Cartridge Collection — crystal cartridges, Gold Alone beside Alef-Bet Journey</h2><p class="cart-drawer">Tap or drag a cartridge from the shelf into a side slot — a portion stays showcased out the side. Glitter through the clear shell, holographic label front, flip to see the Pie circuit back. Progress remains on the cartridge.</p>
+      <h2>💎 Library</h2><p class="cart-drawer">Grab a cartridge. Insert it above.</p>
       <div class="slot-target" id="slot-target" role="group" aria-label="Cartridge Bay target slot — next cartridge goes to Slot 1 or Slot 2"></div>
       <div class="shelf-filters" id="shelf-filters" role="group" aria-label="Digital Shelf filters — All, Worlds, Study, Media, Spaces"></div>
       <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
-      <div class="cart-shelf" id="cartridge-shelf" role="group" aria-label="My Cartridge Collection — tap a clear case, or drag it into the glowing Cartridge Bay, to place it in the chosen slot inside Pie Duo"></div>
+      <div class="cart-shelf" id="cartridge-shelf" role="group" aria-label="Library — tap or drag a cartridge into Slot 1 or Slot 2"></div>
       <div class="cart-actions" id="slot-actions" role="group" aria-label="Open or eject Slot 1 and Slot 2 independently"></div>
       <div class="cart-actions">
         <button type="button" id="btn-cart-open">▶ Open chosen slot</button>
         <button type="button" id="btn-cart-unload">⏏ Eject chosen slot</button>
-        <button type="button" id="btn-cart-face" aria-pressed="false" aria-label="Flip every crystal cartridge — holographic label front, or see-through back with Pie circuit board, gold contacts and screw">↻ Flip cartridges — see the backs</button>
+        <button type="button" id="btn-cart-face" aria-pressed="false" aria-label="Flip every crystal cartridge — holographic label front, or see-through back with Pie circuit board, gold contacts and screw">↻ Flip</button>
       </div>
       <p class="cart-drawer" id="cart-drawer"></p>
       <p class="cart-stamps" id="cart-stamps"></p>
@@ -150,22 +163,21 @@
     <div class="gems" aria-label="Eight letter gems, Alef to Tav — living allies, tap to learn" id="gems"></div>
     <p class="capsule">💧 Holy water capsule — Shores of Sharon &amp; Jordan</p>
     <div class="motto-bar"><span><em>Be a light. Be saved.</em><small>— Cohen Laban</small></span><span class="emblem emblem-book" aria-hidden="true"><span class="emblem-cross">✝</span><span class="emblem-book-icon">📖</span></span></div>
-    <p class="hint" id="gesture-hint">✋ Drag the gold hinge or a gold outer edge to fold · drag the device to turn · pinch to zoom · screen taps stay Pie OS.</p>
+    <p class="hint" id="gesture-hint">Drag to turn · gold edge to fold</p>
   </section>
 
   <button type="button" class="edge-fold edge-right" data-edge="right" aria-label="Gold right outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
   <section id="span-screen" hidden aria-label="One continuous screen — Pie OS spanning both Pie Duo displays">
     <p class="span-brand">✝ Pie Duo <small>Cohen Laban Series · thick 3D digital PC</small></p>
-    <p class="span-shalom"><span lang="he">שלום</span> Shalom <small>Peace · one continuous screen across both displays</small></p>
+    <p class="span-shalom"><span lang="he">שלום</span> Shalom</p>
     <p class="span-scene" aria-hidden="true">🌍 🏰✝</p>
     <nav class="span-doors" aria-label="Pie OS doors on the one continuous screen">
-      <button type="button" data-door="bible">📖 Bible</button>
-      <button type="button" data-door="game">🎮 Games</button>
-      <button type="button" data-door="gold">👑 Gold Alone</button>
-      <button type="button" data-door="learn">🎓 Academy</button>
-      <button type="button" data-door="store">🛒 Store</button>
+      <button type="button" data-door="library">💎 Library</button>
+      <button type="button" data-door="office">🏢 Office</button>
+      <button type="button" data-door="settings">⚙️ Settings</button>
+      <button type="button" data-door="sync">☁️ Save</button>
     </nav>
-    <p class="span-motto">Be a light. Be saved. <small>— Cohen Laban · tap ▦ Dual in the dock for two screens</small></p>
+    <p class="span-motto">Be a light. Be saved.</p>
   </section>
   <div id="holy-water" aria-hidden="true"></div>
   <div id="holo-glitter" aria-hidden="true"></div>
@@ -185,11 +197,11 @@
   <div id="gesture-toast" aria-live="polite"></div>
   <button type="button" id="rotate-hint" hidden>↻ Turn phone sideways — widest screens ✕</button>
   <div id="laptop-keys" hidden role="group" aria-label="Laptop keyboard deck — real keys typing into Pie OS search"></div>
-  <p id="hold-hint" aria-hidden="true">🥧 Thick Pie Duo PC — drag to turn · gold edges close / open · grab a crystal cartridge · ▭ Span = one continuous screen</p>
+  <p id="hold-hint" aria-hidden="true">🥧 Drag to turn · grab a cartridge</p>
   <button type="button" class="hold-edge hold-edge-left" data-hold-edge="left" aria-label="Gold left edge — drag inward to close Pie Duo yourself, outward to open">◀<span>close</span></button>
   <button type="button" class="hold-edge hold-edge-right" data-hold-edge="right" aria-label="Gold right edge — drag inward to close Pie Duo yourself, outward to open"><span>close</span>▶</button>
   <section id="hold-shelf" aria-label="Cartridge shelf — grab a clear cartridge and drag it up onto Pie Duo to insert, or tap to insert. Swipe sideways to see more cartridges.">
-    <p class="hold-shelf-head">💎 Cartridge shelf — grab one, drag it up onto Pie Duo · swipe sideways for more</p>
+    <p class="hold-shelf-head">💎 Library — grab a cartridge</p>
     <div id="hold-shelf-row"></div>
   </section>
   <div id="duo-deck">
@@ -203,6 +215,7 @@
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
     <button type="button" id="dock-duo3d" aria-pressed="true" aria-label="One Pie Duo — hold it centre stage with the cartridge shelf under it, or tap for full Pie OS on its screens. Never two Duos.">🥧 Pie OS</button>
+    <button type="button" id="dock-library" aria-label="Library — cartridge shelf in the office media space">💎 Library</button>
     <button type="button" id="dock-span" aria-pressed="false" aria-label="Span — join both Pie Duo screens into one continuous screen, or back to Dual two screens">▭ Span</button>
     <button type="button" id="dock-space" aria-label="Space — peek at office, cinema and Zen around Pie Duo, tap again to fill screen">🌍 Space</button>
     <button type="button" id="dock-fullscreen" aria-pressed="false" aria-label="Full screen Pie Duo">⛶ Full</button>
@@ -231,9 +244,9 @@
         <button type="button" id="btn-office-style">🏛 Office style</button>
         <button type="button" id="btn-reset-view">⌂ Reset view — Book 135°</button>
       </div>
-      <p class="wall-note">Persistent mode: last app, cartridge, hinge, orientation, camera view, layout and Universe progress stay on this device. Fullscreen preference is kept; browsers need one tap to enter.</p>
+      <p class="wall-note">Saved on this device.</p>
       <div id="idle-styles" role="group" aria-label="Pie Duo idle style"></div>
-      <p class="wall-note">Idle is gentle when untouched and stops the moment you touch. Still under Reduced Motion. Your shell colour lights the idle glow.</p>
+      <p class="wall-note">Idle stops on touch.</p>
     </div>
     <div class="cust-group" role="group" aria-label="Gesture options">
       <span>Gesture options — your hands, your way</span>
@@ -244,18 +257,18 @@
       <p class="wall-note" id="phone-check" aria-live="polite">📱 Phone check — gestures that happen on this device will tick here.</p>
       <div id="gesture-modes"></div>
       <div id="gesture-toggles"></div>
-      <p class="wall-note">Taps and typing belong to Pie OS. Buttons only: gesture switches off, every move has a button or slider. Keyboard: O open/close, R rotate, F flip, arrows turn, Escape closes Customize.</p>
+      <p class="wall-note">Keyboard: O · R · F · arrows · Esc</p>
     </div>
     <div class="cust-group" role="group" aria-label="Other walls — north wall options">
       <span>North wall — other wall behind Pie Duo</span><div id="wall-north"></div>
     </div>
     <div class="cust-group" role="group" aria-label="Other walls — entry wall options">
       <span>Entry wall — other wall behind you</span><div id="wall-entry"></div>
-      <p class="wall-note">Office stays one side, giant cinema stays the other. Use Views → Other walls to turn around and see the entry wall.</p>
+      <p class="wall-note">Views → Other walls</p>
     </div>
     <div class="cust-group" role="group" aria-label="Zen Calm quiet garden">
       <span>🌿 Zen Calm — quiet 3D garden</span>
-      <p class="wall-note">Bamboo, stone lanterns, still pond and raked gravel rings around Pie Duo, with slow breathing gold light. Views → Zen Calm turns you to it. Be a light. Be saved.</p>
+      <p class="wall-note">Views → Zen Calm</p>
     </div>
     <div class="cust-group" role="group" aria-label="Open close and rotate Pie Duo">
       <span>Open · Close · Rotate Pie Duo</span>
@@ -303,6 +316,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=330"></script>
+<script type="module" src="./dist/app.js?v=340"></script>
 </body>
 </html>

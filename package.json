@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v3.3 \u2014 Thick 3D digital PC, one continuous screen, environment shelf: deep translucent chassis with keyboard deck, Unified Display spans both screens as one Pie OS surface (dock Span/Dual), one crystal cartridge shelf stands in the office and theater space to grab and drag onto the Duo, content-art translucent colour-coded cartridges. Save version 33. Original Pie design. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v3.4 \u2014 Clean OS: Pie OS system only, cartridge content on cartridges, one crystal slot showcase with Play/Eject/dedicated Remove, Library in the dock and office/media space, insert/remove haptics feel, progress mirrored to cartridge and Duo OS. Save version 34. Original Pie design. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "3.3.0"
+  "version": "3.4.0"
 }

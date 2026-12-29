@@ -11,7 +11,7 @@ import {
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
+  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, mirrorCartSave, removeCartridgeData, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -76,6 +76,8 @@ let runningCartId: string | null = null;
 function suspendRunning(): string | null {
   const was = runningCartId;
   if (!was) return null;
+  const mirrored = mirrorCartSave(prefs.cartProgress, prefs.cartOsSave, was);
+  prefs.cartProgress = mirrored.cartProgress; prefs.cartOsSave = mirrored.cartOsSave;
   runningCartId = null; prefs.cartRunning = null;
   if (was === "music") stopMusic();
   if (was === "gold-alone") stopGoldAnim();
@@ -117,13 +119,11 @@ function chime() {
   } catch { /* sound is polish, never break play */ }
 }
 function buzz(pattern: number | number[] = 12) {
-  if (!prefs.haptics) return; // v1.9 haptics toggle owns every buzz
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!prefs.haptics) return; // haptics own toggle
   try { navigator.vibrate?.(pattern); } catch { /* visual only */ }
 }
 function buzzKind(kind: HapticKind) {
-  const pattern = hapticPattern(kind, prefs.haptics,
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const pattern = hapticPattern(kind, prefs.haptics, false);
   if (pattern.length) buzz(pattern);
 }
 /* v1.9 Lock view: fold/rotate/orbit/flip/zoom freeze, Pie OS
@@ -208,30 +208,30 @@ function syncLayoutPose() {
     && window.matchMedia("(max-width: 640px) and (orientation: portrait)").matches);
 }
 const INFO: Record<string, [string, string]> = {
-  home: ["✝ Welcome Home — Pie OS", "Your world begins here. Office on one side, giant cinema on the other, your choice on the other walls. Both screens are yours — Dual or Unified Display, continue where you left off."],
-  game: ["🌍 Cohen Laban Universe — native inside Pie Duo", "Shalom Town hoverboard slice runs on Pie Duo screens: left map HUD controls, right world, or span both. Collect letter glyph allies, complete the loop, then Alef-Bet Dual Cluster War below. Progress saves on this device."],
-  movies: ["🎬 Movies — Giant Pie Cinema Wall", "Giant screen (original Pie design, not IMAX). Panel player here — COHEN LABAN journey panels, honestly not a finished feature film."],
-  music: ["🎵 Music — Shalom Sound Pie", "Pick your own music files and listen here on this device, with pause and stop. Nothing is uploaded, no streaming claimed."],
-  cartridges: ["💎 Cartridge Manager — Bay Slot 1 + Slot 2", "Futuristic digital handheld cartridges in original Pie design. Choose Slot 1 or Slot 2, tap a clear case on the Digital Cartridge Shelf — Gold Alone beside Alef-Bet Journey — and it slides inside that slot. Eject either slot independently; the other stays inside. Cases can be shelved or unshelved. Physical cartridges and cases are concept only, not made or sold, no price."],
-  learn: ["🎓 Academy — Hebrew Learning", "Ren quizzes you: say the answer out loud, then Ren teaches it. 22 letters, living allies — sound, meaning, number, one word."],
-  bible: ["📖 Bible — Study Reader", "Opened and studied, never a weapon. References with short KJV theme phrases here and your journal on this device; the full interlinear KJV reader lives in Pie Duo. No verse text is generated here — the one exact KJV quote is on your Christmas Eve observance card in Collection."],
-  store: ["🛒 Cartridge Store — Storehouse", "Book Cartridge placed here first, then Gold Alone and Alef-Bet Journey clear cases. Real designs, honest labels, enquiries only — no fake checkout, no invented prices, no payment taken here. Physical cartridges and cases concept only."],
-  books: ["📚 3D Books — Book Cartridge", "A digital 3D book on the Pie Duo: two glass pages side by side, smooth page turn. Games, learning, community, gallery, Bible study and Storehouse books. Placed in Storehouse first; digital here, physical concept only."],
-  community: ["👥 Multiplayer Services — Pass and Play", "Same-device pass and play and Cluster Dual here. No online account, chat or matchmaking yet — honest, nothing faked."],
-  achievements: ["🏆 Achievements — Collection", "Your observance cards, stamps and trophies, kept on this device. Pure Shekels are in-game only, never real money."],
-  library: ["💎 Library", "Your digital cartridges, observance card shelf, favourite apps, recents and quick resume — on this device."],
-  sync: ["☁️ Save Backup — export and import", "Honest: no account cloud yet. Export your save file here and import it on another device — your progress travels with you."],
-  charity: ["❤️ Charity — Be a Light", "Kind acts and prayer journal on this device. No donation is taken here — enquiries only."],
-  settings: ["⚙️ Settings", "Customize opens inside the screens: screen size, idle, gestures, views, walls, colour options, labels, sound, Zen Calm, blueprint."],
-  gallery: ["🖼️ Gallery", "Journey panels viewer — Earth and stone city, clear cartridges, Zen garden, holy water capsule."],
-  walls: ["🧱 Other walls", "Office stays one side, giant cinema stays the other. North and entry walls are yours — pick in Customize."],
-  ar: ["🥽 AR Glasses — Pie Duo 3D", "Concept target specs, honest: no glasses made, sold or priced. AR Pie Duo 3D runs here — Anchor, Follow, Cinema, Study. Camera AR only after you tap and allow; nothing recorded or uploaded. WebXR only where browser and headset support it."],
-  design: ["📐 Design Studio — Specs · First Pie Duo · CAD · Graphic · Gaming · Room · Crew · Pie OS Tree", "Specs bench gives the cohesive digital 3D Pie Duo design system. Pie OS Tree bench shows Cohen tree with live manager and Game Runtime status. Ren first Pie Duo bench: supplied Claude code steps and challenges done on the real Duo. Then CAD blueprint with translucent colour options, graphic poster bench, gaming setups, flat-pack room planner, and Crew bench — Ren, Claude, Gemini, GPT, Copilot honest state, phone check, prompt packet. Digital concept design — nothing made, sold or priced; dimensions are model targets, not manufacturing specs. Original Cohen Series design."],
-  spaces: ["🧩 Muse Spaces — Space Cartridges", "Clear cartridges for your Meta Muse Spaces, placed inside the Pie Duo like every cartridge. Preview and place are kept here on the screens — this page cannot load, embed or sign into a Space, and no Space link is invented. Open the real Space in Muse, then come back to your cartridge."],
-  encyclopedia: ["📚 Cohen Series Encyclopedia", "Everything Cohen Series in one place — 22 letters, clear cartridges, digital books, Pie OS tree, Bible study references, shell colours. Search, filter, bookmark, tap through to the real app. Built only from this project only; no verse text generated."],
-  office: ["🏢 Pie Office — Office Zones", "Six zones, one compressed registry: Executive Office, Media Studio, Creation Lab, Media Theater, Digital Library, Collaboration Room. Entering a zone turns the 3D room and loads its apps on both Pie Duo screens — Pie Duo parent, 3D at all times, Pie OS functioning. Documents, Calendar, Projects and Whiteboard are real local tools kept on this device; Video Editor, Presentations and Meetings are planned and labelled, doors open what exists today. No AI chat, meeting or upload claimed."],
-  gold: ["👑 Gold Alone ט — Night Watch", "Cinematic futuristic home-alone game on its own gold cartridge: one kid, one glass home at night, green bad bots after the golden lamp. Prep by day — walk or hoverboard room to room, set kind traps — then the night plays: verse light and hoverboard dash send every bot home righteous. Letters are allies, never attacked. Progress remains on the cartridge."],
-  zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
+  home: ["✝ Pie OS", "Insert a cartridge. Play."],
+  game: ["🌍 Shalom Town", "On its cartridge."],
+  movies: ["🎬 Cinema Wall", "Not IMAX. Panels here."],
+  music: ["🎵 Music", "Your files. Nothing uploaded."],
+  cartridges: ["💎 Library", "Grab a cartridge. Insert it."],
+  learn: ["🎓 Academy", "Ren quizzes. Ren teaches."],
+  bible: ["📖 Bible", "Opened and studied. Never a weapon."],
+  store: ["🛒 Storehouse", "Enquiries only. No checkout."],
+  books: ["📚 Book", "Two pages, side by side."],
+  community: ["👥 Together", "Pass and play. No online yet."],
+  achievements: ["🏆 Collection", "Kept on this device."],
+  library: ["💎 Library", "Grab a cartridge. Insert it."],
+  sync: ["☁️ Save", "Export or import. No account cloud yet."],
+  charity: ["❤️ Charity", "Enquiries only."],
+  settings: ["⚙️ Settings", "Make it yours."],
+  gallery: ["🖼️ Gallery", "Journey panels."],
+  walls: ["🧱 Walls", "Pick in Customize."],
+  ar: ["🥽 AR", "Concept specs. Camera only with permission."],
+  design: ["📐 Design Studio", "Specs and benches. Concept only."],
+  spaces: ["🧩 Spaces", "Preview here. Open the Space in Muse."],
+  encyclopedia: ["📚 Encyclopedia", "Search. Bookmark."],
+  office: ["🏢 Office", "Pick a zone."],
+  gold: ["👑 Gold Alone ט", "Prep. Night. Bots go home righteous."],
+  zen: ["🌿 Zen Calm", "Be a light. Be saved."],
 };
 function progress(): ProgressState {
   return { cartStamps: prefs.cartStamps, quizRight: prefs.quizRight, quizBest: prefs.quizBest,
@@ -909,37 +909,31 @@ function renderApp(id: string) {
   extra.innerHTML = "";
   if (panelPlaying !== id) { window.clearInterval(movieTimer); panelPlaying = ""; }
   if (id === "home") {
-    const name = document.createElement("input");
-    name.value = prefs.profileName; name.maxLength = 24; name.setAttribute("aria-label", "Your player name on this device");
-    name.addEventListener("input", () => { prefs.profileName = name.value.trim().slice(0, 24) || "Player 1"; save(); syncProfile(); setStatus(`Player name saved on this device — ${prefs.profileName}.`); });
-    extra.append(mkP("✝ Welcome Home — Pie Duo upright, Pie OS live on both screens. Be a light. Be saved.", "teach"));
-    extra.append(appRow(mkBtn(`▶ Continue — ${appInfo(prefs.lastApp).label}`, () => openInfo(prefs.lastApp)),
-      mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")),
-      mkBtn(`🏢 Pie Office · ${officeZone(prefs.officeZone).name}`, () => openInfo("office"))));
-    extra.append(appRow(mkBtn("📏 Specs + Designs", () => { prefs.designTab = "specs"; save(); openInfo("design"); }),
-      mkBtn("👑 Gold Alone", () => openInfo("gold")), mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")),
-      mkBtn("🥽 AR Glasses", () => openInfo("ar"))));
-    if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
-    if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
-    extra.append(appRow(...DISPLAY_MODES.map((m) => {
-      const b = mkBtn(`${m.icon} ${m.name}`, () => applyDisplayMode(m.id));
-      b.setAttribute("aria-pressed", String(prefs.displayMode === m.id)); b.title = m.plain; return b;
-    })));
-    extra.append(mkP("Your profile lives on this device — no account."), name);
-    extra.append(appRow(...AVATARS.map((a) => mkBtn(`${a.icon} ${a.name}`, () => { prefs.avatar = a.id; save(); syncProfile(); renderApp("home"); }))));
+    /* v3.4 Clean OS: system only. Cartridge content lives on
+     * cartridges — activate inserted ones, or open Library. */
+    const bay = bayState();
+    const inserted = slotShowcase(bay, runningCartId).filter((x) => x.cart);
+    if (inserted.length) {
+      extra.append(appRow(...inserted.map(({ slot, cart }) =>
+        mkBtn(`▶ Play ${cart!.icon} ${cart!.name.replace(" Pie", "")}`, () => openCartridge(slot)))));
+    } else {
+      extra.append(mkP("Welcome Home ✝ No cartridge inserted.", "teach"));
+    }
+    extra.append(appRow(mkBtn("💎 Library", () => openInfo("library")),
+      mkBtn("🏢 Office", () => openInfo("office"))));
   }
   if (id === "office") {
     /* v2.8 Office Zones: one compressed OFFICE_ZONES registry
      * drives doors + room view + search + Encyclopedia. */
     const zone = officeZone(prefs.officeZone);
-    extra.append(mkP("🏢 Pie Office — six zones, one compressed registry. Tap a zone: the 3D room turns and its apps load on both screens. Pie Duo 3D at all times, Pie OS functioning.", "teach"));
+    extra.append(mkP("🏢 Pick a zone.", "teach"));
     extra.append(appRow(...OFFICE_ZONES.map((z) => {
       const b = mkBtn(`${z.icon} ${z.name}`, () => enterOfficeZone(z.id));
       b.setAttribute("aria-pressed", String(prefs.officeZone === z.id));
       b.setAttribute("aria-label", `${z.name} — ${z.plain}`);
       return b;
     })));
-    extra.append(mkP(`${zone.icon} ${zone.name} — ${zone.plain}`));
+    extra.append(mkP(`${zone.icon} ${zone.name}`));
     extra.append(appRow(mkBtn(`🌍 See the zone — ${zone.name}`, () => {
       if (prefs.viewLock) { setStatus("🔒 View locked — tap 🔒 Locked to unlock, then See the zone turns the room."); return; }
       applyView(zone.view);
@@ -954,7 +948,7 @@ function renderApp(id: string) {
         if (a.status === "planned") setStatus(`${a.icon} ${a.name} is planned — not built yet, nothing faked. This door opened what exists today: ${appInfo(a.door).label}.`);
       });
       b.setAttribute("aria-label", `${a.name} — ${a.plain}. ${badge}`);
-      extra.append(appRow(b), mkP(a.plain));
+      extra.append(appRow(b));
     });
     /* Small real local tools (kept on this device only). */
     const tool = prefs.officeTool;
@@ -1267,53 +1261,16 @@ function renderApp(id: string) {
     extra.append(mkP(`Cartridge stamps ${prefs.cartStamps.length}/${FUN.stampsTotal} · Quiz right ${prefs.quizRight} · Duel wins ${prefs.duelWins}/${prefs.duelPlayed} · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
   }
   if (id === "library" || id === "cartridges") {
+    /* v3.4 Library is the shelf below — no duplicate lists. */
     if (id === "library") extra.append(appRow(mkBtn(
       prefs.observanceCards.includes(OBSERVANCE_CARDS[0].id)
-        ? "✝️ Christmas Eve Nun card — in your collection"
-        : "✝️ Christmas Eve Nun card — add to collection",
+        ? "✝️ Nun card — in Collection"
+        : "✝️ Nun card — add to Collection",
       () => openInfo("achievements"))));
-    { const bay = bayState();
-      extra.append(mkP(`💎 Cartridge Bay — Slot 1: ${cartridge(bay.slot1)?.name ?? "empty"} · Slot 2: ${cartridge(bay.slot2)?.name ?? "empty"} · next goes to Slot ${bay.target} · placed ${prefs.cartAdded.length} · Stamps ${prefs.cartStamps.length}/${FUN.stampsTotal}. Independent ejection: eject one slot, the other stays inside.`, "teach"));
-      extra.append(appRow(
-        mkBtn(`${bay.target === 1 ? "✓ " : ""}Choose Slot 1`, () => { prefs.cartTargetSlot = 1; save(); syncCartridgeUi(); renderApp(currentApp); }),
-        mkBtn(`${bay.target === 2 ? "✓ " : ""}Choose Slot 2`, () => { prefs.cartTargetSlot = 2; save(); syncCartridgeUi(); renderApp(currentApp); }),
-        mkBtn("🛒 Cartridge Store", () => openInfo("store")),
-        mkBtn("👥 Multiplayer Services", () => openInfo("community"))));
-      ([1, 2] as CartSlotId[]).forEach((slot) => {
-        const c = cartridge(cartInSlot(bay, slot));
-        extra.append(appRow(
-          mkBtn(c ? `▶ Open Slot ${slot} — ${c.name}` : `Slot ${slot} empty`, () => openCartridge(slot)),
-          mkBtn(`⏏ Eject Slot ${slot} only`, () => { unloadCartridge(slot); renderApp(currentApp); })));
-      });
-      extra.append(mkP("Cartridge Experiences — Gaming · Learning · Gallery · Bible · Cohen Laban Universe:"));
-      extra.append(appRow(...CARTRIDGE_EXPERIENCES.map((x) =>
-        mkBtn(`${x.icon} ${x.name}`, () => { openInfo(x.door); setStatus(`${x.icon} ${x.name} — ${x.plain}.`); }))));
-      extra.append(mkP("Clear cases on the Digital Cartridge Shelf — tap a case to place it in the chosen slot. Gold Alone 👑 sits beside Alef-Bet Journey 🧭:"));
-      extra.append(appRow(...CARTRIDGES.map((c) => {
-        const slot = cartInside(c.id);
-        const shelved = prefs.cartShelved.includes(c.id);
-        return mkBtn(`${c.icon} ${c.name} ${c.letter}${slot ? ` ✓ Slot ${slot}` : shelved ? " · shelved" : " · unshelved"}`,
-          () => loadCartridge(c.id));
-      })));
-      extra.append(mkP("Shelve or unshelve each clear case — unshelving never ejects it and never loses progress:"));
-      extra.append(appRow(...CARTRIDGES.map((c) => {
-        const shelved = prefs.cartShelved.includes(c.id);
-        const b = mkBtn(`${shelved ? "✓ Shelved" : "Unshelved"} — ${c.icon} ${c.name.replace(" Pie", "")} case`, () => {
-          prefs.cartShelved = toggleId(prefs.cartShelved, c.id); save(); buzz(); syncCartridgeUi(); renderApp(currentApp);
-          setStatus(shelved ? `${c.name} case unshelved — still yours, stamp and progress kept${cartInside(c.id) ? ", still inside its slot" : ""}.`
-            : `${c.name} case shelved on the Digital Cartridge Shelf, clear case with gold spine.`);
-        });
-        b.setAttribute("aria-pressed", String(shelved));
-        b.setAttribute("aria-label", `${shelved ? "Unshelve" : "Shelve"} ${cartridgeCase(c.id)?.name} — ${cartridgeCase(c.id)?.plain}`);
-        return b;
-      })));
-    }
-    { const bk = bookById(prefs.bookId);
-      extra.append(appRow(mkBtn(`📚 Continue reading — ${bk.title} · ${bookProgress(bk, prefs.bookSpread)}%`, () => openInfo("books")))); }
-    extra.append(mkP("Favourite apps — tap ★ to keep near:"));
-    extra.append(appRow(...APPS.filter((a) => ["game", "learn", "bible", "books", "encyclopedia", "movies", "music", "gallery", "spaces"].includes(a.id))
-      .map((a) => mkBtn(`${prefs.favourites.includes(a.id) ? "★" : "☆"} ${a.label}`, () => { prefs.favourites = toggleId(prefs.favourites, a.id); save(); renderApp(currentApp); }))));
-    if (prefs.favourites.length) extra.append(appRow(...prefs.favourites.map((f) => mkBtn(`▶ ${appInfo(f).label}`, () => openInfo(f)))));
+    const bay = bayState();
+    extra.append(appRow(
+      mkBtn(`${bay.target === 1 ? "✓ " : ""}Slot 1`, () => { prefs.cartTargetSlot = 1; save(); syncCartridgeUi(); renderApp(currentApp); }),
+      mkBtn(`${bay.target === 2 ? "✓ " : ""}Slot 2`, () => { prefs.cartTargetSlot = 2; save(); syncCartridgeUi(); renderApp(currentApp); })));
   }
 
   if (id === "spaces") {
@@ -1555,7 +1512,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 33)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 34)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -2053,14 +2010,19 @@ function openInfo(id: string, carrierId?: string) {
      * Slot 2 never marks Universe in Slot 1 as running. */
     const exact = carrierId ? cartridge(carrierId) : null;
     const carrier = (exact && exact.door === app.id ? exact : null) ?? inside ?? doorCartridge(app.id);
-    if (carrier && cartLaunchGate(bay, carrier.id).action === "insert-launch") {
-      loadCartridge(carrier.id, false);
-      setStatus(`💎 Inserted ${carrier.icon} ${carrier.name} — launching ${carrier.application}.`);
+    if (carrier && cartLaunchGate(bay, carrier.id).action === "library") {
+      /* v3.4: OS never auto-inserts. Cohen inserts it himself. */
+      openInfo("library");
+      setStatus(`💎 ${carrier.name} is in the Library — grab it and insert it into Slot 1 or Slot 2.`);
+      showGesture(`💎 Insert ${carrier.name}`);
+      return;
     }
     if (carrier && cartInside(carrier.id)) {
       if (runningCartId !== carrier.id) {
         markRunning(carrier.id);
         prefs.cartProgress = recordCartOpen(prefs.cartProgress, carrier.id, Date.now());
+        const mirrored = mirrorCartSave(prefs.cartProgress, prefs.cartOsSave, carrier.id);
+        prefs.cartProgress = mirrored.cartProgress; prefs.cartOsSave = mirrored.cartOsSave;
         if (!prefs.cartStamps.includes(carrier.id)) prefs.cartStamps.push(carrier.id);
         if (!prefs.cartAdded.includes(carrier.id)) prefs.cartAdded.push(carrier.id);
       }
@@ -2086,7 +2048,7 @@ function openInfo(id: string, carrierId?: string) {
   searchExpanded = false;
   renderApp(app.id);
   syncLayoutPose(); // wide home band, taller use pose for apps
-  setStatus(`${title} — ${appBadge(app.id)}. On the Pie Duo screens.`);
+  setStatus(title);
   document.querySelectorAll<HTMLButtonElement>("[data-app]").forEach((b) => {
     if (b.dataset.app === app.id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
@@ -2115,6 +2077,17 @@ TILES.forEach(([icon, label, plain, id, short]) => {
   b.setAttribute("aria-label", `${label} — ${plain}. ${appBadge(id)}`);
   b.addEventListener("click", () => openInfo(id)); tilesEl.append(b);
 });
+/* v3.4 Clean OS doors: system only. */
+{
+  const nav = document.getElementById("clean-os");
+  if (nav) CLEAN_OS_DOORS.forEach((r) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.dataset.door = r.door;
+    b.setAttribute("aria-label", r.label);
+    b.innerHTML = `<span aria-hidden="true">${r.icon}</span><strong>${r.label}</strong>`;
+    nav.append(b);
+  });
+}
 /* v2.6 Reference Upright home rows (Cohen poster): real doors,
  * wired by the data-door pass below — never blank screens. */
 for (const [elId, rows] of [["ref-left", REFERENCE_HOME.left], ["ref-left-foot", REFERENCE_HOME.leftFoot], ["ref-right", REFERENCE_HOME.right]] as const) {
@@ -2217,6 +2190,7 @@ $("search").addEventListener("keydown", (e) => {
   else if (/\b(claude|copilot|gemini|gpt|crew)\b/.test(query.toLowerCase())) { prefs.designTab = "crew"; save(); openInfo("design"); setStatus("🫡 Crew bench — gang persistent, honest crew state."); }
   else if (officeSearch(query)) { enterOfficeZone(officeSearch(query)!); }
   else if (goldSearch(query)) { openInfo("gold"); setStatus("👑 Gold Alone ט — cinematic futuristic home game. Prep traps, ride the hoverboard, send green bad bots home righteous."); }
+  else if (librarySearch(query)) { openInfo("library"); setStatus("💎 Library — grab a cartridge."); }
   else if (cartridgeSearch(query) && !/\btree\b/.test(query.toLowerCase())) { openInfo("cartridges"); setStatus("💎 Cartridge Manager — Slot 1 + Slot 2 independent ejection, clear cases shelved, Gold Alone beside Alef-Bet Journey."); }
   else if (treeSearch(query)) { prefs.designTab = "tree"; save(); openInfo("design"); setStatus("🌳 Pie OS Tree — Display, Cartridge and Save Managers, Game Runtime to Cohen Series, live status."); }
   else if (cohesiveSearch(query)) { openInfo("settings"); setCustomize(true); setStatus("🔒 Lock view and 📳 Haptics live in Customize → Options; 🎮 Pad and ⚓ Dock are in the gold dock."); }
@@ -3026,6 +3000,7 @@ function sparkles() {
 /* Digital 3D cartridges: clear case -> Slot 1 / Slot 2 ->
  * screens/cinema/monitor/light. Independent ejection per slot. */
 const cartBusyUntil: Record<CartSlotId, number> = { 1: 0, 2: 0 };
+let removeArmed: CartSlotId | null = null; // v3.4 dedicated Remove, tap twice
 const cartAnimToken: Record<CartSlotId, number> = { 1: 0, 2: 0 };
 function cartBusy(slot: CartSlotId): boolean { return performance.now() < cartBusyUntil[slot]; }
 function chooseSlot(slot: CartSlotId, announce = true) {
@@ -3087,10 +3062,8 @@ function syncCartridgeUi() {
       actions.append(open, eject);
     });
   }
-  $("cart-drawer").textContent = loadedCartIds().length
-    ? `✝ Inserted now: ${loadedCartIds().map((id) => `${cartridge(id)?.name} (${cartStatusLabel(bay, runningCartId, id)})`).join(" · ")} · Cases shelved ${prefs.cartShelved.length}/${CARTRIDGES.length} in My Cartridge Collection`
-    : "✝ Nothing inserted — stored cartridges wait in My Cartridge Collection. Insert one, then launch.";
-  $("cart-stamps").textContent = `🏆 Stamps ${prefs.cartStamps.length}/${FUN.stampsTotal} — ${FUN.plain}`;
+  $("cart-drawer").textContent = loadedCartIds().length ? "✝ Inserted above. Play." : "✝ Insert one above.";
+  $("cart-stamps").textContent = `🏆 ${prefs.cartStamps.length}/${FUN.stampsTotal}`;
   ($("btn-cart-open") as HTMLButtonElement).disabled = !chosen;
   ($("btn-cart-unload") as HTMLButtonElement).disabled = !chosen;
   ($("btn-cart-open") as HTMLButtonElement).textContent = `▶ Open Slot ${bay.target}`;
@@ -3099,22 +3072,29 @@ function syncCartridgeUi() {
   if (bayEl) {
     bayEl.dataset.phase = loadedCartIds().length ? "inside" : "empty";
     bayEl.setAttribute("aria-label", cartBaySummary(bay));
-    ([1, 2] as CartSlotId[]).forEach((n) => {
-      const c = cartridge(cartInSlot(bay, n));
-      const btn = bayEl.querySelector<HTMLButtonElement>(`.bay-slot[data-slot="${n}"]`);
+    slotShowcase(bay, runningCartId).forEach(({ slot: n, cart: c, status }) => {
+      const slotEl = bayEl.querySelector<HTMLElement>(`.bay-slot[data-slot="${n}"]`);
+      const main = bayEl.querySelector<HTMLButtonElement>(`[data-bay-main="${n}"]`);
       const cartEl = document.getElementById(`bay-cart-${n}`);
       const lbl = document.getElementById(`bay-label-${n}`);
-      if (btn) { btn.dataset.phase = c ? "inside" : "empty";
-        btn.classList.toggle("chosen", bay.target === n);
-        btn.setAttribute("aria-pressed", String(bay.target === n));
-        btn.setAttribute("aria-label", cartSlotLabel(bay, n)); }
+      if (slotEl) { slotEl.dataset.phase = c ? "inside" : "empty";
+        slotEl.classList.toggle("chosen", bay.target === n);
+        if (c) slotEl.style.setProperty("--cart", c.color); else slotEl.style.removeProperty("--cart"); }
+      if (main) main.setAttribute("aria-label", c ? `Slot ${n} ${c.name} ${status} — tap to play` : `Slot ${n} empty — insert from Library`);
       if (cartEl) { cartEl.hidden = !c;
         if (c) { cartEl.style.setProperty("--cart", c.color);
           cartEl.innerHTML = `<span lang="he">${c.letter}</span> ${c.icon}`; } }
-      if (lbl) lbl.textContent = c ? `S${n} ${c.icon} ${c.name.replace(" Pie", "")}` : `S${n} empty${bay.target === n ? " ✓" : ""}`;
+      if (lbl) lbl.textContent = c ? `Slot ${n} · ${c.icon} ${c.name.replace(" Pie", "")}` : `Slot ${n} — empty`;
+      const play = bayEl.querySelector<HTMLButtonElement>(`[data-bay-play="${n}"]`);
+      const eject = bayEl.querySelector<HTMLButtonElement>(`[data-bay-eject="${n}"]`);
+      const remove = bayEl.querySelector<HTMLButtonElement>(`[data-bay-remove="${n}"]`);
+      if (play) { play.disabled = !c; play.textContent = status === "running" ? "▶ Playing" : "▶ Play"; }
+      if (eject) eject.disabled = !c;
+      if (remove) { remove.disabled = !c;
+        if (removeArmed !== n) remove.textContent = "Remove"; }
     });
     const lbl = document.getElementById("bay-label");
-    if (lbl) lbl.textContent = `💎 Bay S1+S2 · next → Slot ${bay.target}`;
+    if (lbl) lbl.textContent = "💎 Slots";
   }
   // v2.4 side slot showcase: a portion of each cartridge
   // sticks out the side of the 3D Duo, themed finish showing.
@@ -3161,7 +3141,7 @@ function loadCartridge(id: string, announce = true, target?: CartSlotId) {
   syncProfile(); checkAchievements();
   if (announce) {
     cartBusyUntil[plan.slot] = performance.now() + (plan.action === "swap" ? 640 : 400);
-    const btn = document.querySelector<HTMLButtonElement>(`.bay-slot[data-slot="${plan.slot}"]`);
+    const btn = document.querySelector<HTMLElement>(`.bay-slot[data-slot="${plan.slot}"]`);
     const steps = cartBaySteps(plan.action === "swap" ? "swap" : null, cart.id);
     if (btn && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const token = ++cartAnimToken[plan.slot];
@@ -3169,10 +3149,12 @@ function loadCartridge(id: string, announce = true, target?: CartSlotId) {
       window.setTimeout(() => { if (token === cartAnimToken[plan.slot]) btn.dataset.phase = "inserting"; }, plan.action === "swap" ? 260 : 0);
       window.setTimeout(() => { if (token === cartAnimToken[plan.slot]) syncCartridgeUi(); }, plan.action === "swap" ? 620 : 380);
     }
-    buzzKind("insert"); chime(); sparkles();
-    const other = cartridge(cartInSlot(bayState(), plan.slot === 1 ? 2 : 1));
-    setStatus(`Inserted — ${plan.action === "swap" ? "swapped in" : "stored to inserted"}: ${cart.icon} ${cart.name} ${cart.letter} into Slot ${plan.slot} — ${cart.integration}. Inserted, not running yet — tap Slot ${plan.slot} to launch.${other ? ` Slot ${plan.slot === 1 ? 2 : 1} still holds ${other.name}.` : ""} Eject it independently any time.`);
-    showGesture(`💎 ${cart.name} → ${plan.slot === 1 ? "left" : "right"} side slot · ${cartridgeFinish(cart.id).label}`);
+    if (plan.action === "swap") buzzKind("eject");
+    window.setTimeout(() => { buzzKind("insert"); chime(); sparkles(); }, plan.action === "swap" ? 300 : 260);
+    const mirrored = mirrorCartSave(prefs.cartProgress, prefs.cartOsSave, cart.id);
+    prefs.cartProgress = mirrored.cartProgress; prefs.cartOsSave = mirrored.cartOsSave; save();
+    setStatus(`💎 ${cart.name} in Slot ${plan.slot}. Tap Play.`);
+    showGesture(`💎 Slot ${plan.slot} seated`);
     if (["home", "cartridges", "library", "books", "store", "spaces", "community"].includes(currentApp)) renderApp(currentApp);
     /* v2.7 insert and launch are separate labelled steps for every cartridge — tap the slot to launch. */
   }
@@ -3186,18 +3168,42 @@ function unloadCartridge(slot?: CartSlotId) {
   if (!loaded) { setStatus(`Slot ${s} is empty — nothing to eject, the other slot stays as it is.`); return; }
   if (runningCartId === loaded.id) suspendRunning(); // eject suspends first (Cohen spec)
   if (loaded.id === "music") stopMusic();
-  const btn = document.querySelector<HTMLButtonElement>(`.bay-slot[data-slot="${s}"]`);
+  const btn = document.querySelector<HTMLElement>(`.bay-slot[data-slot="${s}"]`);
   if (btn && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) btn.dataset.phase = "ejecting";
   setBayState(plan.next); save();
   window.setTimeout(syncCartridgeUi, btn && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 0);
   paintLoadedCarts(); // other slot still paints the room
   buzzKind("eject"); syncProfile();
   const kept = cartridge(plan.kept);
-  setStatus(`Ejected Slot ${s} — ${loaded.name} back on the office shelf in its clear case. ${cartridgeProgressLine(loaded.id, prefs)} — progress remains on the cartridge.${kept ? ` Slot ${s === 1 ? 2 : 1} still holds ${kept.name} inside.` : ""} Nothing lost.`);
-  showGesture(`⏏ Slot ${s} ejected${kept ? " · other stays" : ""}`);
+  setStatus(`⏏ ${loaded.name} out. Progress kept.`);
+  showGesture(`⏏ Slot ${s} out`); void kept;
   if (currentApp === loaded.door) openInfo("home"); // ejected cartridge app leaves the screen, even if other slot kept
   else if (currentApp === "spaces" && loaded.door === "spaces") renderApp("spaces"); // eject never kicks you out of the Space shelf
   else if (["cartridges", "library", "store", "community"].includes(currentApp)) renderApp(currentApp);
+}
+/* v3.4 dedicated Remove: eject + clear Duo OS data.
+ * Cartridge progress stays on the cartridge. Tap twice. */
+function removeCartridge(slot: CartSlotId) {
+  const c = cartridge(cartInSlot(bayState(), slot));
+  if (!c) return;
+  if (removeArmed !== slot) {
+    removeArmed = slot; buzzKind("seat"); syncCartridgeUi();
+    const btn = document.querySelector<HTMLButtonElement>(`[data-bay-remove="${slot}"]`);
+    if (btn) btn.textContent = "Remove + OS data?";
+    setStatus(`Remove ${c.name} and its Duo OS data? Cartridge progress stays. Tap Remove again.`);
+    window.setTimeout(() => { if (removeArmed === slot) { removeArmed = null; syncCartridgeUi(); } }, 4000);
+    return;
+  }
+  removeArmed = null;
+  unloadCartridge(slot);
+  const cleared = removeCartridgeData(prefs, c.id);
+  prefs.cartOsSave = cleared.cartOsSave; prefs.cartAdded = cleared.cartAdded;
+  prefs.recents = cleared.recents; prefs.favourites = cleared.favourites;
+  if (prefs.lastApp === c.door) prefs.lastApp = "home";
+  save(); buzzKind("remove"); syncCartridgeUi();
+  setStatus(`Removed ${c.name} + OS data. Cartridge progress kept.`);
+  showGesture("Remove done");
+  if (["home", "library", "cartridges"].includes(currentApp)) renderApp(currentApp);
 }
 function openCartridge(slot?: CartSlotId) {
   const bay = bayState();
@@ -3215,7 +3221,7 @@ function openCartridge(slot?: CartSlotId) {
   else if (cart.place === "walls") applyView("walls");
   else if (cart.place === "desk") applyView("desk");
   openInfo(cart.door, cart.id);
-  setStatus(`▶ Running · Slot ${s} — ${cart.name} (${cart.application}).  ${cart.integration}.`);
+  setStatus(`▶ ${cart.name}`);
 }
 ([1, 2] as CartSlotId[]).forEach((n) => {
   const b = document.createElement("button"); b.type = "button";
@@ -3262,30 +3268,34 @@ CARTRIDGES.forEach((c) => {
     });
   }
 }
-document.querySelectorAll<HTMLButtonElement>(".bay-slot").forEach((btn) => {
+document.querySelectorAll<HTMLButtonElement>("[data-bay-main]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const s = cartSlotId(Number(btn.dataset.slot));
-    if (cartBusy(s)) { setStatus(`Slot ${s} cartridge sliding inside — one moment.`); return; }
+    const s = cartSlotId(Number(btn.dataset.bayMain));
+    if (cartBusy(s)) return;
     if (cartInSlot(bayState(), s)) openCartridge(s);
-    else { chooseSlot(s, false); openInfo("cartridges");
-      setStatus(`Slot ${s} chosen and empty — tap a clear case on the shelf and it slides into Slot ${s}. The other slot stays inside.`); }
+    else { chooseSlot(s, false); openInfo("library"); setStatus(`Slot ${s} — grab a cartridge.`); }
   });
 });
+document.querySelectorAll<HTMLButtonElement>("[data-bay-play]").forEach((btn) =>
+  btn.addEventListener("click", () => openCartridge(cartSlotId(Number(btn.dataset.bayPlay)))));
+document.querySelectorAll<HTMLButtonElement>("[data-bay-eject]").forEach((btn) =>
+  btn.addEventListener("click", () => unloadCartridge(cartSlotId(Number(btn.dataset.bayEject)))));
+document.querySelectorAll<HTMLButtonElement>("[data-bay-remove]").forEach((btn) =>
+  btn.addEventListener("click", () => removeCartridge(cartSlotId(Number(btn.dataset.bayRemove)))));
 
 document.querySelectorAll<HTMLButtonElement>(".side-slot").forEach((btn) => {
   btn.addEventListener("click", () => {
     const n = cartSlotId(Number(btn.dataset.sideSlot));
     if (cartBusy(n)) { setStatus(`Slot ${n} cartridge sliding into the side slot — one moment.`); return; }
     if (cartInSlot(bayState(), n)) openCartridge(n);
-    else { chooseSlot(n, false); openInfo("cartridges");
-      setStatus(`Slot ${n} ${n === 1 ? "left" : "right"} side slot chosen — tap a themed cartridge on the office shelf and a portion will showcase out the side.`); }
+    else { chooseSlot(n, false); openInfo("library"); setStatus(`Slot ${n} — grab a cartridge.`); }
   });
 });
 
 /* v2.5 flip every crystal cartridge front label <-> back. */
 function syncCartFaceBtn() {
   const b = document.getElementById("btn-cart-face");
-  if (b) { b.textContent = prefs.cartFace === "back" ? "↻ Show cartridge fronts" : "↻ Flip cartridges — see the backs";
+  if (b) { b.textContent = "↻ Flip";
     b.setAttribute("aria-pressed", String(prefs.cartFace === "back")); }
   device.dataset.cartFace = prefs.cartFace;
 }
@@ -3293,9 +3303,7 @@ document.getElementById("btn-cart-face")?.addEventListener("click", () => {
   prefs.cartFace = cartFaceSide(prefs.cartFace) === "back" ? "front" : "back";
   save(); syncCartFaceBtn(); syncCartridgeUi(); repaintCartFaces3D?.();
   buzzKind("foldSnap");
-  setStatus(prefs.cartFace === "back"
-    ? "💎 Cartridge backs — see through the glitter shell to the Pie circuit board, gold contacts and screw. Progress remains on the cartridge."
-    : "💎 Cartridge fronts — holographic star labels, letter, title and cross seal on every crystal cartridge.");
+  setStatus(prefs.cartFace === "back" ? "💎 Backs" : "💎 Fronts");
   showGesture(prefs.cartFace === "back" ? "↻ Cartridge backs" : "↻ Cartridge fronts");
 });
 syncCartFaceBtn();
@@ -3518,7 +3526,7 @@ function nearestBaySlot(x: number, y: number): CartSlotId | null {
   if (typeof lookView !== "undefined" && lookView === "duo3d")
     return holdShelfDrop(x, y, window.innerWidth, window.innerHeight);
   let best: CartSlotId | null = null, bestDist = Infinity;
-  document.querySelectorAll<HTMLButtonElement>(".bay-slot").forEach((btn) => {
+  document.querySelectorAll<HTMLElement>(".bay-slot").forEach((btn) => {
     const r = btn.getBoundingClientRect();
     if (!cartNearBay(x, y, r)) return;
     const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
@@ -3526,8 +3534,10 @@ function nearestBaySlot(x: number, y: number): CartSlotId | null {
   });
   return best;
 }
+let bayDragNear: CartSlotId | null = null;
 function markBayDrag(slot: CartSlotId | null) {
-  document.querySelectorAll<HTMLButtonElement>(".bay-slot")
+  if (slot !== bayDragNear) { bayDragNear = slot; if (slot) buzzKind("seat"); }
+  document.querySelectorAll<HTMLElement>(".bay-slot")
     .forEach((b) => b.classList.toggle("drag-near", Number(b.dataset.slot) === slot));
   document.getElementById("inserted-cartridges")?.classList.toggle("drag-near", slot !== null);
 }
@@ -3552,11 +3562,12 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
     drag.lastY = e.clientY;
     if (drag.moved <= 10) return;
     suppressClickUntil = performance.now() + 400;
+    if (!drag.ghost) buzzKind("grab");
     drag.ghost ??= cartGhost(cart, e.clientX, e.clientY);
     drag.ghost.style.left = `${e.clientX}px`; drag.ghost.style.top = `${e.clientY}px`;
     const slot = nearestBaySlot(e.clientX, e.clientY);
     markBayDrag(slot);
-    showGesture(slot ? `💎 Let go — ${cart.name} into Slot ${slot}` : `💎 Drag ${cart.name} case to Slot 1 or Slot 2`);
+    showGesture(slot ? `💎 Let go — Slot ${slot}` : "💎 Drag onto Pie Duo");
   });
   const end = (e: PointerEvent, cancelled: boolean) => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -3572,15 +3583,14 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
       setStatus(`${cart.name} is already inside Slot ${inside} — opened there, never duplicated into Slot ${slot}.`);
     }
     else if (slot) loadCartridge(cart.id, true, slot);
-    else { buzzKind("tap"); showGesture("💎 Back on the shelf — drag to Slot 1 or Slot 2");
-      setStatus(`${cart.name} case back on the shelf — drag it up into Slot 1 or Slot 2 and let go, or tap to place it in the chosen slot.`); }
+    else { buzzKind("tap"); showGesture("💎 Back in Library"); setStatus("Drag onto Pie Duo, or tap."); }
   };
   btn.addEventListener("pointerup", (e) => end(e, false));
   btn.addEventListener("pointercancel", (e) => end(e, true));
   btn.addEventListener("lostpointercapture", (e) => end(e, true));
 }
-document.querySelectorAll<HTMLButtonElement>(".bay-slot").forEach((btn) => {
-  const slot = cartSlotId(Number(btn.dataset.slot));
+document.querySelectorAll<HTMLButtonElement>("[data-bay-main]").forEach((btn) => {
+  const slot = cartSlotId(Number(btn.dataset.bayMain));
   let drag: { id: number; x: number; y: number; moved: number; ghost: HTMLElement | null } | null = null;
   btn.addEventListener("pointerdown", (e) => {
     if (drag || !cartInSlot(bayState(), slot)) return;
@@ -3593,10 +3603,13 @@ document.querySelectorAll<HTMLButtonElement>(".bay-slot").forEach((btn) => {
     if (drag.moved <= 10) return;
     const loaded = cartridge(cartInSlot(bayState(), slot)); if (!loaded) return;
     suppressClickUntil = performance.now() + 400;
+    if (!drag.ghost) buzzKind("grab");
     drag.ghost ??= cartGhost(loaded, e.clientX, e.clientY);
     drag.ghost.style.left = `${e.clientX}px`; drag.ghost.style.top = `${e.clientY}px`;
-    btn.classList.toggle("drag-out", !cartNearBay(e.clientX, e.clientY, btn.getBoundingClientRect()));
-    showGesture(`⏏ Let go away from Slot ${slot} to eject only Slot ${slot}`);
+    const out = !cartNearBay(e.clientX, e.clientY, btn.getBoundingClientRect());
+    if (out && !btn.classList.contains("drag-out")) buzzKind("seat");
+    btn.classList.toggle("drag-out", out);
+    showGesture(`⏏ Let go to eject Slot ${slot}`);
   });
   const endBay = (e: PointerEvent, cancelled: boolean) => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -3615,6 +3628,10 @@ document.querySelectorAll<HTMLButtonElement>(".bay-slot").forEach((btn) => {
 
 /* Deck Space peek: Fill -> desk -> office -> cinema -> Zen -> Fill. */
 const SPACE_CYCLE: OfficeViewId[] = ["duo3d", "home", "desk", "office", "cinema", "zen"];
+document.getElementById("dock-library")?.addEventListener("click", () => {
+  if (handheldOn) { showGesture("🎮 Exit handheld first"); return; }
+  openInfo("library"); showGesture("💎 Library");
+});
 document.getElementById("dock-space")?.addEventListener("click", () => {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld is in your hands — Exit handheld, then peek at the space."); return; }
   const next = SPACE_CYCLE[(SPACE_CYCLE.indexOf(lookView) + 1) % SPACE_CYCLE.length];
@@ -4305,10 +4322,10 @@ try {
       g.fillStyle = "#f3e3bd"; g.font = "900 40px Georgia,serif";
       g.fillText("שלום Shalom", W / 2, 92); g.fillText("Peace", W / 2, 142);
       g.fillStyle = "#bae6fd"; g.font = "800 25px system-ui,sans-serif";
-      g.fillText("Learn · Play · Collect · Interact", W / 2, 188);
+      g.fillText("Insert a cartridge", W / 2, 188);
       rr2(W / 2 - 150, 212, 300, 58, "#b88d35");
       g.fillStyle = "#111a33"; g.font = "900 27px system-ui,sans-serif";
-      g.fillText("Enter the Universe ▶", W / 2, 250);
+      g.fillText("💎 Library ▶", W / 2, 250);
       DUO3D_RIGHT.forEach((id, i) => {
         const a = appInfo(id), col = i % 4, row = Math.floor(i / 4);
         const x = (0.04 + col * 0.23) * W, y = (row === 0 ? 0.38 : 0.64) * H;
@@ -4498,7 +4515,7 @@ try {
       });
       g.fillStyle = "#a7f3d0"; g.font = "900 44px system-ui,sans-serif";
       g.fillText("Cohen Academy — letters are allies", 512, 96);
-      g.font = "800 30px system-ui,sans-serif"; g.fillText("Learn · Play · Collect · Interact", 512, 440);
+      g.font = "800 30px system-ui,sans-serif"; g.fillText("Insert a cartridge · Play", 512, 440);
     } else if (w.pattern === "shelf-cards") {
       const cols = ["#38bdf8", "#f472b6", "#2dd4bf", "#fbbf24", "#a855f7", "#ef4444"];
       for (let shelf = 0; shelf < 2; shelf++) {
@@ -5265,8 +5282,5 @@ document.querySelectorAll<HTMLButtonElement>("[data-app]").forEach((b) => { if (
 syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, never auto-open
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false);
-setStatus(hingeState(prefs.hingeDeg) === "closed"
-  ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
-  : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v3.3 🥧 Thick 3D digital PC — drag the Duo to turn, gold edges close and open it yourself, grab a crystal cartridge from the shelf below, ▭ Span joins both screens into one continuous screen. Pie OS live. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
-    + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));
+setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
+  : "Pie Duo v3.4 🥧 Insert a cartridge. Play." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

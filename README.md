@@ -5,6 +5,38 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v3.4** — Clean OS (Cohen 2026-12-29: "You have a heap of
+words. thing should just be or be expressed as needed. Get
+rid of redundancies. Fix duo os. If it's on a cartridge it
+is not Housed no explained on the pie Duo OS. Fix screens.
+Os should be clean and a way to activate and play the
+cartridges. Make inserting and removing cartridges a
+haptics type stuff and feel. have the library be accessible
+from the office media space. Once cartridges are inserted
+progress can be saved to duo os and cartridge for
+continually play. To remove cartridges and data from duo
+OS press have a dedicated button. The cartridge slot
+system needs to be better... displayed better. Everything
+needs to be done with intention."). Audit agent applied.
+Pie OS home is system only — Library, Office, Settings,
+Save — cartridge content is not housed or explained on OS,
+and OS never auto-inserts: a stored cartridge routes to
+the Library, Cohen inserts it himself, then Play. Screens
+just be: home chrome rests when an app runs, Library shelf
+only in Library, one-line info. One crystal slot showcase
+on the Duo (Slot 1 / Slot 2 big crystal faces) with Play,
+Eject and a dedicated Remove button (tap twice: ejects and
+clears Duo OS data; cartridge progress stays on the
+cartridge); side tabs and duplicate slot rows rest. Library
+is in the gold dock, the hold shelf and the office/theater
+environment shelf — never two shelves. Insert/remove feel:
+grab tick, seat tick at the slot, staged insert buzz at
+seat, eject release, remove pattern; haptics own toggle.
+Progress mirrors to cartridge and Duo OS for continual
+play. Save version 34; v33 saves keep pose and progress.
+Phone verdict unverified: clean feel, slot showcase,
+haptics, Remove.
+
 **v3.3** — Thick 3D PC, one continuous screen, environment
 shelf (Cohen 2026-12-29: "Think more Meta like... it has to
 feel like a 3D thick 3D digital PC. It not only has two

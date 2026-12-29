@@ -1286,3 +1286,60 @@ body.duo3d #duo-deck{position:relative;z-index:8;pointer-events:auto;
   linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 52%,transparent),rgba(10,25,55,.82));
   border-width:3px;box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 26px color-mix(in srgb,var(--cart,#7dd3fc) 55%,transparent),inset 0 0 0 2px rgba(255,255,255,.22)}
 @media (prefers-reduced-transparency:reduce){#span-screen{background:#0a265c}}
+
+/* v3.4 Clean OS (Cohen: heap of words, cartridge content not
+ * housed on OS, one showcase, everything with intention).
+ * Screens just be: left = Pie OS system, right = active thing.
+ * Cartridge doors, duplicate slot rows and side tabs rest. */
+.clean-os{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.clean-os button{min-height:64px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:1rem;border-radius:18px}
+.clean-os button span{font-size:1.5rem}
+/* Home: system only */
+#device[data-app="home"] .earth,#device[data-app="home"] .ref-apps,
+#device[data-app="home"] .hero,#device[data-app="home"] .screen-right .bottombar,
+#device[data-app="home"] .shalom-card{display:none}
+/* Any app: home chrome rests, app is the screen */
+#device:not([data-app="home"]) .earth,#device:not([data-app="home"]) .ref-apps,
+#device:not([data-app="home"]) .clean-os,#device:not([data-app="home"]) .menu,
+#device:not([data-app="home"]) .media-panel,#device:not([data-app="home"]) .profile-bar,
+#device:not([data-app="home"]) .continue-btn,#device:not([data-app="home"]) .device-btns,
+#device:not([data-app="home"]) .dock,#device:not([data-app="home"]) .hero,
+#device:not([data-app="home"]) .shalom-card,#device:not([data-app="home"]) .tiles,
+#device:not([data-app="home"]) .gems,#device:not([data-app="home"]) .capsule,
+#device:not([data-app="home"]) .motto-bar,#device:not([data-app="home"]) .hint,
+#device:not([data-app="home"]) .screen-right .bottombar{display:none}
+/* Library shelf only in Library */
+.cart-panel{display:none}
+#device[data-app="library"] .cart-panel,#device[data-app="cartridges"] .cart-panel{display:block}
+#slot-target,#slot-actions,.cart-panel .cart-actions{display:none}
+.cart-panel .cart-actions:last-of-type{display:flex}
+/* One showcase on the Duo; side tabs rest */
+#side-slots{display:none!important}
+#desk-props{display:none!important}
+#inserted-cartridges{min-height:92px;align-items:stretch;gap:10px;padding:8px}
+.bay-slot{flex:1 1 0;display:grid;grid-template-rows:1fr auto;gap:6px;padding:8px;border-radius:20px;
+  border:2px solid color-mix(in srgb,var(--cart,#f2c94c) 70%,white);
+  background:radial-gradient(120px 70px at 50% 0%,color-mix(in srgb,var(--cart,#7dd3fc) 55%,transparent),transparent 70%),
+  linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 34%,transparent),rgba(10,25,55,.72));
+  box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 24px color-mix(in srgb,var(--cart,#7dd3fc) 40%,transparent),inset 0 0 0 2px rgba(255,255,255,.18)}
+.bay-slot[data-phase="empty"]{border-style:dashed;opacity:.85}
+.bay-main{display:flex;align-items:center;gap:10px;min-height:52px;text-align:left;background:transparent;border:none;box-shadow:none;padding:2px}
+.bay-main .bay-mouth{flex:0 0 62px;height:46px;display:grid;place-items:center;border-radius:14px;
+  border:2px solid color-mix(in srgb,var(--cart,#f2c94c) 75%,white);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 60%,transparent),rgba(10,25,55,.65))}
+.bay-cart{font-size:1.35rem;font-weight:900}
+.bay-slot-label{font-size:.95rem;white-space:normal}
+.bay-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.bay-actions button{min-height:44px;font-weight:900;border-radius:12px}
+.bay-remove{color:#fecaca;border-color:rgba(254,202,202,.7)}
+.bay-slot.drag-near{box-shadow:0 0 0 3px #fff3c4,0 0 34px rgba(125,211,252,.95);transform:scale(1.02)}
+.bay-main.drag-out{filter:brightness(1.3)}
+#bay-label{display:none}
+@media (max-width:640px){
+  #inserted-cartridges{min-height:104px;padding:6px;gap:6px}
+  .bay-slot{padding:6px}.bay-main .bay-mouth{flex-basis:48px;height:42px}
+  .bay-slot-label{font-size:.82rem}.bay-actions button{font-size:.78rem;padding:4px 2px}
+  .clean-os button{min-height:58px}
+}
+@media (prefers-reduced-motion:reduce){.bay-slot.drag-near{transform:none}}
+@media (prefers-reduced-transparency:reduce){.bay-slot,.clean-os button{background:#0a265c}}
