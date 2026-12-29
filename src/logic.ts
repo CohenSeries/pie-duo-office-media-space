@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v3.3 — separate project. Thick 3D PC, one continuous screen, environment shelf build 2026-12-29: Cohen said think more Meta like, it has to feel like a 3D thick 3D digital PC, not only two screens — the two screens can function as one continuous screen, the Pie Duo environment should be interactive, he should grab cartridges off the shelf and place them in the Pie Duo himself from the office space and theater space there, consider the Game Boy and those who utilized it, cartridges are very important and should represent their content in translucent colour-coded form, just as intriguing as a crystal cartridge (inspiration only, original Pie design, no copied branding, logos or label art). Now the held Pie Duo is a thick translucent digital PC: deep chassis halves, gold hinge barrel, side walls, top spine, vents, speaker and keyboard deck you see turn in 3D. Unified Display is one continuous screen: Pie OS spans both displays as a single surface, hinge seam a hairline, home and the 3D screens paint one scene across the seam; Dual Display stays two screens, one tap in the gold dock Span button. The environment is interactive: one crystal cartridge shelf stands in the office space and the theater space — grab a translucent colour-coded cartridge off that shelf yourself, drag it onto the Pie Duo and let go into Slot 1 or Slot 2, or tap it; the hold shelf under the Duo stays in thumb reach, never two Duos and never two shelves at once. Every cartridge face shows its content — icon scene, Hebrew letter, title, finish — glitter through the clear shell, grip ridges, gold contacts, flip to the Pie circuit back, progress remains on the cartridge. Save version 33, v32 saves migrate once to the held thick Pie Duo upright with gestures on, progress, cartridges, stamps, observance and Gold Alone progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.2 — separate project. One Duo, shelf in reach build 2026-12-29: Cohen said we still can't reach the shelf, you still have two pie duos, the gestures are all incorrect, study to make this better, look at it, make it attractive. Root causes fixed: hold mode scaled the whole DOM device to 62 percent including the shelf and dock, and the hidden screens still ate the height, so the shelf sat tiny and squeezed below the fold; now hold mode is full size, the hidden screens take no room, and the cartridge shelf and one dock row sit big at the bottom in thumb reach with safe-area padding. The 3D room shelf, pedestal and slot station rest in every view so there is exactly one Pie Duo and one shelf — the held 3D Duo with Pie OS on its screens, or the same Duo full-screen. Gestures made plain and visible: gold edge handles on both sides drag inward to close and outward to open, drag the Duo itself to turn, swipe the shelf sideways to scroll it, drag a cartridge up onto the Duo to insert or tap it, tap a screen tile for Pie OS full. Save version 32, v31 saves migrate once to hold mode upright with gestures on, progress, cartridges, stamps, observance and Gold Alone progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.1 — separate project. Gold Alone game build 2026-12-29: Cohen said build Gold Alone game and cartridge, use agents to assist, high quality graphics game, plays like a cinematic futuristic home-alone type experience, options for hoverboard etc. Gold Alone is now its own playable cartridge game on the Pie Duo screens — one kid, one futuristic glass home at night, green bad bots slipping in for the golden lamp, kind traps and verse light send every bot home righteous, letters are allies and never attacked. Prep by day: walk or ride the hoverboard room to room, place Verse Light, Holy-Water Bubble, Glow Rug and Shalom Chime traps. Night falls cinematic: bots path through the house, hoverboard dash, Turbo Glide from Night 2, lamp hearts, score and Pure Shekels. Progress remains on the Gold Alone cartridge: night, best night cleared, bots sent home, best score, ride choice. Original Pie design — home-alone premise inspiration only, no copied characters, names, scenes or branding. Save version 31, v30 saves migrate with progress, cartridges, stamps, observance and cartridge progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.0 — separate project. One Pie Duo build 2026-12-29: Cohen said there should not be two Pie Duos, there should be one similar to the stationed and hold mode, everything compact needs to be spaced out, the shelf should be accessible and he should be able to grab a cartridge off the shelf and insert it, and hold the Duo and open and close it himself. Now exactly one Pie Duo shows at a time: hold mode is the real 3D Pie Duo big and spaced in the office media space with the cartridge shelf right under it — grab a clear cartridge, drag it up onto the Duo and let go to insert into Slot 1 or Slot 2, tap to insert, tap again to play; drag an outer edge of the held Duo inward to close it himself, outward to open, drag the middle to turn. Using Pie OS full shows the one Duo screens with no second 3D Duo behind them. Individual cartridges Cohen named each stand alone on the shelf: Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone Game, Bible, Gallery and Marketplace, beside the rest of the collection, 22 clear cartridges, progress remains on each cartridge, Full Shelf earned before stays earned. Play Shalom Town and Gold Alone from their own cartridges on the Duo screens. Spaced out: bigger gaps, shelf cards and dock breathing room. Save version 30, v29 saves migrate to hold mode once with progress, cartridges, stamps, observance and cartridge progress kept. Cohen phone verdict unverified. " +
@@ -181,6 +182,9 @@ export interface Prefs {
   oneDuo30: boolean;
   /* v3.2 One Duo shelf in reach: one-time hold rescue done. */
   holdFix32: boolean;
+  /* v3.3 Thick 3D PC + one continuous screen + environment
+   * shelf: one-time move to the held thick Duo done. */
+  thickPc33: boolean;
   /* v3.1 Gold Alone cartridge game: progress on the cartridge. */
   goldNight: number; goldBest: number; goldHome: number;
   goldScore: number; goldRide: GoldRideId;
@@ -234,27 +238,36 @@ export function sanitizePrefs(raw: unknown): Prefs {
    * first v3.2 open lands in hold mode once, upright, unlocked,
    * gestures on, full size — progress and cartridges kept. */
   const holdFix = o.holdFix32 !== true && prevVersion > 0 && prevVersion < 32;
+  /* v3.3 (Cohen 2026-12-29: thick 3D digital PC, two screens
+   * as one continuous screen, grab cartridges from the office
+   * and theater environment shelf): first v3.3 open lands on
+   * the held thick Pie Duo once, upright, gestures on. */
+  const thickPc = o.thickPc33 !== true && prevVersion > 0 && prevVersion < 33;
+  /* Audit: a v32 save lands at a slight 3/4 pose in Unified
+   * so the thick chassis + one continuous screen are seen
+   * immediately; older rescues keep their upright landing. */
+  const thickPose = thickPc && prevVersion >= 32;
   const loadedCart = CARTRIDGES.some((c) => c.id === o.cartLoaded) ? String(o.cartLoaded) : null;
   const slot2Cart = CARTRIDGES.some((c) => c.id === o.cartSlot2) && o.cartSlot2 !== loadedCart ? String(o.cartSlot2) : null;
   const loadedCarts = [loadedCart, slot2Cart].filter((x): x is string => Boolean(x));
   return {
-    saveVersion: 32,
+    saveVersion: 33,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
     sound: o.sound === true,
     starfield: o.starfield !== false,
-    hingeDeg: rescued || cohesive || oneDuo || holdFix || (upright && clampHinge(o.hingeDeg) < 90) ? 174 : clampHinge(o.hingeDeg),
+    hingeDeg: rescued || cohesive || oneDuo || holdFix || thickPc || (upright && clampHinge(o.hingeDeg) < 90) ? 174 : clampHinge(o.hingeDeg),
     wallNorth: WALL_OPTIONS.some((w) => w.id === o.wallNorth) ? String(o.wallNorth) : "library",
     wallEntry: WALL_OPTIONS.some((w) => w.id === o.wallEntry) ? String(o.wallEntry) : "gallery",
     zenCalm: cohesive ? false : o.zenCalm === true,
-    gestureMode: rescued || cohesive || oneDuo || holdFix ? "fun" : o.gestureMode === "custom" ? "custom" : gestureMode(o.gestureMode).id,
+    gestureMode: rescued || cohesive || oneDuo || holdFix || thickPc ? "fun" : o.gestureMode === "custom" ? "custom" : gestureMode(o.gestureMode).id,
     // Non-custom modes always match their preset — guide never lies.
-    gestures: rescued || cohesive || oneDuo || holdFix ? sanitizeGestures(null, "fun")
+    gestures: rescued || cohesive || oneDuo || holdFix || thickPc ? sanitizeGestures(null, "fun")
       : o.gestureMode === "custom" ? sanitizeGestures(o.gestures, "custom")
       : sanitizeGestures(null, gestureMode(o.gestureMode).id),
-    deviceYaw: rescued || upright || cohesive || oneDuo || holdFix ? 0 : clampRotate(o.deviceYaw),
-    devicePitch: rescued || upright || cohesive || oneDuo || holdFix ? 0 : clampPitch(o.devicePitch),
+    deviceYaw: thickPose ? -14 : rescued || upright || cohesive || oneDuo || holdFix || thickPc ? 0 : clampRotate(o.deviceYaw),
+    devicePitch: thickPose ? 4 : rescued || upright || cohesive || oneDuo || holdFix || thickPc ? 0 : clampPitch(o.devicePitch),
     gestureFix032: true, gestureFix041: true,
     idleStyle: cohesive ? "still" : idleStyle(o.idleStyle).id,
     // v0.5.1: v0.5 auto-saved "large" on boot, indistinguishable
@@ -332,8 +345,8 @@ export function sanitizePrefs(raw: unknown): Prefs {
       /* v2.6: reference home first — Pie OS live on both screens,
        * 3D chassis around them; a chosen office/cinema/zen/walls
        * view is kept. Hold in the dock reaches the 3D hero. */
-      return oneDuo || holdFix || (prevVersion === 0 && o.lookView === undefined) ? "duo3d" : cohesive || (upright && (v === "duo3d" || v === "home" || v === "screen")) ? "home" : v; })(),
-    deviceScale: upright || cohesive || oneDuo || holdFix ? 1 : clampDeviceScale(o.deviceScale),
+      return oneDuo || holdFix || thickPc || (prevVersion === 0 && o.lookView === undefined) ? "duo3d" : cohesive || (upright && (v === "duo3d" || v === "home" || v === "screen")) ? "home" : v; })(),
+    deviceScale: upright || cohesive || oneDuo || holdFix || thickPc ? 1 : clampDeviceScale(o.deviceScale),
     displayOrientation: cohesive ? "auto" : displayOrientation(o.displayOrientation).id,
     fullscreenPref: o.fullscreenPref === true,
     screenFocus: cohesive ? false : o.screenFocus === true,
@@ -349,15 +362,15 @@ export function sanitizePrefs(raw: unknown): Prefs {
     assetQuality: assetQuality(o.assetQuality).id,
     scholarView: scholarView(o.scholarView).id,
     crewAt: crewAssist(o.crewAt).id,
-    deskProps: upright || cohesive || oneDuo || holdFix ? false : o.deskProps !== false,
+    deskProps: upright || cohesive || oneDuo || holdFix || thickPc ? false : o.deskProps !== false,
     gestureProof: sanitizeGestureProof(o.gestureProof),
     holoGlitter: o.holoGlitter !== false,
     firstDuoDone: sanitizeIds(o.firstDuoDone, FIRST_DUO_CHALLENGES.map((c) => c.id)),
-    viewLock: upright || cohesive || oneDuo || holdFix ? false : o.viewLock === true,
+    viewLock: upright || cohesive || oneDuo || holdFix || thickPc ? false : o.viewLock === true,
     haptics: o.haptics !== false,
     pickedUp: cohesive ? true : o.pickedUp !== false,
     handheldCoins: clampCount(o.handheldCoins, 999999),
-    displayMode: cohesive ? "dual" : displayMode(o.displayMode).id,
+    displayMode: thickPose ? "unified" : cohesive ? "dual" : displayMode(o.displayMode).id,
     shelfFilter: shelfFilter(o.shelfFilter).id,
     cartSlot2: slot2Cart,
     cartTargetSlot: cartSlotId(o.cartTargetSlot),
@@ -369,7 +382,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     encyCat: ENCYCLOPEDIA_CATS.some((c) => c.id === o.encyCat) ? String(o.encyCat) : "all",
     cartProgress: sanitizeCartProgress(o.cartProgress),
     cartFace: cartFaceSide(o.cartFace),
-    upright26: true, cohesive29: true, oneDuo30: true, holdFix32: true,
+    upright26: true, cohesive29: true, oneDuo30: true, holdFix32: true, thickPc33: true,
     cartRunning: loadedCarts.includes(String(o.cartRunning)) ? String(o.cartRunning) : null,
     officeZone: officeZone(o.officeZone).id,
     officeTool: officeTool(o.officeTool),
@@ -1019,6 +1032,36 @@ export function holdFoldDeg(hingeDeg: unknown, dx: unknown, side: unknown): numb
   const d = typeof dx === "number" && Number.isFinite(dx) ? dx : 0;
   const inward = side === "left" ? d : -d;
   return clampHinge(clampHinge(hingeDeg) - inward * 0.45);
+}
+/** v3.3 interactive environment (Cohen: grab cartridges off
+ * the shelf in the office space and theater space and place
+ * them in the Pie Duo myself). ONE crystal shelf stands in
+ * the environment: office side, theater side, or desk front.
+ * In hold mode it rests — the thumb-reach hold shelf is the
+ * same shelf, never two shelves and never two Duos. Pure. */
+export function envShelfPose(view: unknown): { visible: boolean; x: number; y: number; z: number; rotY: number; label: string } {
+  if (view === "office") return { visible: true, x: -1.7, y: 0.62, z: -0.5, rotY: 0.34, label: "Office shelf" };
+  if (view === "cinema") return { visible: true, x: 1.7, y: 0.62, z: -0.5, rotY: -0.34, label: "Theater shelf" };
+  if (view === "desk" || view === "walls" || view === "zen") return { visible: true, x: 0, y: 0.62, z: -0.5, rotY: 0, label: "Environment shelf" };
+  if (view === "duo3d") return { visible: true, x: 0, y: 1.5, z: -1.3, rotY: 0, label: "Environment shelf" };
+  return { visible: false, x: 0, y: 0.62, z: -0.5, rotY: 0, label: "Hold shelf" };
+}
+/** v3.3 drop a grabbed environment cartridge onto the Pie Duo
+ * body: left half Slot 1, right half Slot 2, outside = back
+ * on the shelf. Pure, junk-safe. */
+export function envDropSlot(x: unknown, y: unknown, rect: unknown): CartSlotId | null {
+  const r = (rect && typeof rect === "object") ? rect as Record<string, unknown> : {};
+  const nums = [x, y, r.left, r.top, r.width, r.height].map((v) => typeof v === "number" && Number.isFinite(v) ? v : NaN);
+  if (nums.some(Number.isNaN) || nums[4] <= 0 || nums[5] <= 0) return null;
+  if (nums[0] < nums[2] || nums[0] > nums[2] + nums[4] || nums[1] < nums[3] || nums[1] > nums[3] + nums[5]) return null;
+  return nums[0] < nums[2] + nums[4] / 2 ? 1 : 2;
+}
+/** v3.3 one continuous screen: Unified spans, Dual is two. */
+export function spanScreen(mode: unknown, appId?: unknown): { span: boolean; plain: string } {
+  /* Bible pages stay side by side, handheld stays dual. */
+  return displayMode(mode).id === "unified" && appId !== "books" && appId !== "handheld"
+    ? { span: true, plain: "One continuous screen — Pie OS spans both displays, hinge seam a hairline" }
+    : { span: false, plain: "Dual Display — two screens, gold hinge seam" };
 }
 /** v2.6 Reference Upright home (Cohen poster 2026-12-29):
  * left Bible Games Academy Store + World Avatar Gallery
@@ -2457,7 +2500,7 @@ export function cohesiveSearch(query: unknown): boolean {
  * Pie Duo still runs if it is removed. */
 export const DISPLAY_MODES = [
   { id: "dual", name: "Dual Display", icon: "▦", plain: "Two screens, gold hinge seam — menu one side, world the other" },
-  { id: "unified", name: "Unified Display", icon: "▭", plain: "Unified widescreen — one wash across both screens, hinge seam rests" },
+  { id: "unified", name: "Unified Display", icon: "▭", plain: "One continuous screen — both displays join as a single Pie OS surface across the hinge, seam a hairline" },
 ] as const;
 export type DisplayModeId = (typeof DISPLAY_MODES)[number]["id"];
 export function displayMode(id: unknown): (typeof DISPLAY_MODES)[number] {
@@ -2465,7 +2508,7 @@ export function displayMode(id: unknown): (typeof DISPLAY_MODES)[number] {
 }
 export function displayModeStatus(id: unknown): string {
   return displayMode(id).id === "unified"
-    ? "PIE OS READY · UNIFIED WIDESCREEN MODE — one wash across both Pie Duo screens."
+    ? "PIE OS READY · UNIFIED WIDESCREEN MODE — one continuous screen across both Pie Duo displays."
     : "PIE OS READY · DUAL DISPLAY MODE — two wide screens, gold hinge seam.";
 }
 /** Digital Shelf filters over the clear cartridges (GPT shelf,
@@ -2560,7 +2603,7 @@ export function treeStatus(state: TreeState): { id: string; name: string; depth:
     cartridge: `Slot 1 ${cart ? cart.name : "empty"} · Slot 2 ${cart2 ? cart2.name : "empty"} · stamps ${stamps}/${CARTRIDGES.length}`,
     "cart-store": `Enquiries ${enquiryCount} awaiting confirmation · no price, no checkout`,
     "digital-shelf": `${shelvedCount}/${CARTRIDGES.length} clear cases shelved · Gold Alone beside Alef-Bet Journey`,
-    save: `Save version ${clampCount(st.saveVersion, 999) || 32} on this device`,
+    save: `Save version ${clampCount(st.saveVersion, 999) || 33} on this device`,
     multiplayer: "Pass and play + Cluster Dual live here · online not yet, honest",
     bay: cartBaySummary(bay),
     slot1: cartSlotLabel(bay, 1),
@@ -2601,8 +2644,8 @@ export function treeSearch(query: unknown): boolean {
  * halves around the gold hinge, yaw/pitch/roll turn the whole
  * device, flip shows the translucent back, zero idle spin. */
 export const DUO3D = {
-  panelW: 2.05, panelH: 2.9, panelD: 0.16, hingeR: 0.09,
-  plain: "Real 3D Pie Duo — two translucent halves, gold hinge, live Pie OS screens. Drag to turn, tap a screen tile and Pie OS opens full.",
+  panelW: 2.05, panelH: 2.9, panelD: 0.36, hingeR: 0.15, // v3.3 thick digital PC chassis
+  plain: "Thick 3D Pie Duo digital PC — deep translucent chassis halves, gold hinge barrel, keyboard deck, live Pie OS screens. Drag to turn, tap a screen tile and Pie OS opens full.",
 } as const;
 export function duo3dPose(input: { hingeDeg?: unknown; yaw?: unknown; pitch?: unknown; roll?: unknown; flipped?: unknown; handheld?: unknown }) {
   const hinge = clampHinge(input?.hingeDeg);

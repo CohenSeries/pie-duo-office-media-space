@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=320">
+<link rel="stylesheet" href="./styles.css?v=330">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -112,7 +112,7 @@
         <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
       </div>
     </div>
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v3.2 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v3.3 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -154,6 +154,19 @@
   </section>
 
   <button type="button" class="edge-fold edge-right" data-edge="right" aria-label="Gold right outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
+  <section id="span-screen" hidden aria-label="One continuous screen — Pie OS spanning both Pie Duo displays">
+    <p class="span-brand">✝ Pie Duo <small>Cohen Laban Series · thick 3D digital PC</small></p>
+    <p class="span-shalom"><span lang="he">שלום</span> Shalom <small>Peace · one continuous screen across both displays</small></p>
+    <p class="span-scene" aria-hidden="true">🌍 🏰✝</p>
+    <nav class="span-doors" aria-label="Pie OS doors on the one continuous screen">
+      <button type="button" data-door="bible">📖 Bible</button>
+      <button type="button" data-door="game">🎮 Games</button>
+      <button type="button" data-door="gold">👑 Gold Alone</button>
+      <button type="button" data-door="learn">🎓 Academy</button>
+      <button type="button" data-door="store">🛒 Store</button>
+    </nav>
+    <p class="span-motto">Be a light. Be saved. <small>— Cohen Laban · tap ▦ Dual in the dock for two screens</small></p>
+  </section>
   <div id="holy-water" aria-hidden="true"></div>
   <div id="holo-glitter" aria-hidden="true"></div>
   <div id="closed" hidden>
@@ -172,7 +185,7 @@
   <div id="gesture-toast" aria-live="polite"></div>
   <button type="button" id="rotate-hint" hidden>↻ Turn phone sideways — widest screens ✕</button>
   <div id="laptop-keys" hidden role="group" aria-label="Laptop keyboard deck — real keys typing into Pie OS search"></div>
-  <p id="hold-hint" aria-hidden="true">🥧 One Pie Duo — drag it to turn · gold edges close / open · tap a screen for Pie OS</p>
+  <p id="hold-hint" aria-hidden="true">🥧 Thick Pie Duo PC — drag to turn · gold edges close / open · grab a crystal cartridge · ▭ Span = one continuous screen</p>
   <button type="button" class="hold-edge hold-edge-left" data-hold-edge="left" aria-label="Gold left edge — drag inward to close Pie Duo yourself, outward to open">◀<span>close</span></button>
   <button type="button" class="hold-edge hold-edge-right" data-hold-edge="right" aria-label="Gold right edge — drag inward to close Pie Duo yourself, outward to open"><span>close</span>▶</button>
   <section id="hold-shelf" aria-label="Cartridge shelf — grab a clear cartridge and drag it up onto Pie Duo to insert, or tap to insert. Swipe sideways to see more cartridges.">
@@ -190,6 +203,7 @@
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
     <button type="button" id="dock-duo3d" aria-pressed="true" aria-label="One Pie Duo — hold it centre stage with the cartridge shelf under it, or tap for full Pie OS on its screens. Never two Duos.">🥧 Pie OS</button>
+    <button type="button" id="dock-span" aria-pressed="false" aria-label="Span — join both Pie Duo screens into one continuous screen, or back to Dual two screens">▭ Span</button>
     <button type="button" id="dock-space" aria-label="Space — peek at office, cinema and Zen around Pie Duo, tap again to fill screen">🌍 Space</button>
     <button type="button" id="dock-fullscreen" aria-pressed="false" aria-label="Full screen Pie Duo">⛶ Full</button>
     <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
@@ -289,6 +303,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=320"></script>
+<script type="module" src="./dist/app.js?v=330"></script>
 </body>
 </html>
