@@ -9,7 +9,7 @@ import {
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
   appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
-  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
+  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -166,6 +166,7 @@ const TILES = [
  * same Duo to a taller use pose so taps stay real. Pose is
  * session-only, derived — never a pref that can drift. */
 let searchExpanded = false, laptopPose = false, rotateHintDismissed = false;
+let laptopTarget: "search" | "journal" = "search"; // v2.5 keyboard deck target
 let zenPeekRestore: boolean | null = null, roomFailed = false; // Space-cycle Zen is a peek, not a pref change
 function syncLayoutPose() {
   const dev = document.getElementById("device"); if (!dev) return;
@@ -176,6 +177,10 @@ function syncLayoutPose() {
   // app; space Views ease the Duo smaller so the room shows.
   dev.dataset.layout = prefs.screenSize === "fill" && !laptopPose ? "fill" : wide ? "wide" : "use";
   dev.dataset.pose = laptopPose ? "laptop" : "";
+  const keys = document.getElementById("laptop-keys");
+  if (keys) keys.hidden = !laptopPose; // v2.5 keyboard deck only in Laptop posture
+  const searchInput = document.getElementById("search") as HTMLInputElement | null;
+  if (searchInput) { if (laptopPose) searchInput.setAttribute("inputmode", "none"); else searchInput.removeAttribute("inputmode"); }
   const lay = screenLayout(prefs.screenSize, window.innerWidth, window.innerHeight);
   dev.dataset.eachAspect = String(lay.eachAspect);
   const hint = document.getElementById("rotate-hint") as HTMLButtonElement | null;
@@ -257,6 +262,72 @@ const fitFont = (g: CanvasRenderingContext2D, text: string, maxWidth: number, we
   while (px > 9 && g.measureText(text).width > maxWidth) { px -= 2; g.font = `${weight} ${px}px system-ui,sans-serif`; }
   return px;
 };
+/* v2.5 Like These: crystal cartridge face painter — glitter
+ * through the translucent shell, holographic star front label,
+ * see-through back with Pie circuit board, gold contacts and
+ * screw. Original Pie design, no copied console branding. */
+function paintCartFace(g: CanvasRenderingContext2D, w: number, h: number, cart: Cartridge, side: "front" | "back") {
+  const fin = cartridgeFinish(cart.id).finish;
+  const label = cartridgeLabel(cart.id, side)!;
+  g.clearRect(0, 0, w, h);
+  g.globalAlpha = 0.42; g.fillStyle = cart.color; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
+  // Glitter flecks through the shell — every cartridge, like the photo.
+  let seed = 0; for (const ch of cart.id) seed = (seed * 31 + ch.charCodeAt(0)) % 997; // each cart its own flecks
+  for (let k = 0; k < 90; k++) {
+    g.fillStyle = k % 5 ? "rgba(255,255,255,.9)" : "rgba(255,233,168,.95)";
+    const r = 1 + (k % 3) * 0.7;
+    g.beginPath(); g.arc((k * 37 + 11 + seed) % w, (k * 53 + 7 + seed * 3) % h, r, 0, Math.PI * 2); g.fill();
+  }
+  if (side === "back") {
+    // Inner board seen through the clear shell.
+    g.fillStyle = "rgba(8,32,44,.82)"; g.fillRect(w * 0.1, h * 0.12, w * 0.8, h * 0.62);
+    g.strokeStyle = "rgba(125,211,252,.8)"; g.lineWidth = 2; g.strokeRect(w * 0.1, h * 0.12, w * 0.8, h * 0.62);
+    g.strokeStyle = "rgba(242,201,76,.75)"; g.lineWidth = 1.6;
+    for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(w * 0.16, h * (0.22 + k * 0.11)); g.lineTo(w * (0.55 + (k % 3) * 0.12), h * (0.22 + k * 0.11)); g.stroke(); }
+    g.fillStyle = "#0b1220"; g.fillRect(w * 0.6, h * 0.3, w * 0.22, h * 0.2);
+    g.strokeStyle = "#f2c94c"; g.strokeRect(w * 0.6, h * 0.3, w * 0.22, h * 0.2);
+    // Gold contacts along the bottom edge + one gold screw.
+    g.fillStyle = "#f2c94c";
+    for (let k = 0; k < 8; k++) g.fillRect(w * (0.14 + k * 0.09), h * 0.8, w * 0.05, h * 0.12);
+    g.beginPath(); g.arc(w / 2, h * 0.08, Math.max(5, w * 0.05), 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#7a5b12"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(w / 2 - w * 0.035, h * 0.08); g.lineTo(w / 2 + w * 0.035, h * 0.08); g.stroke();
+    g.textAlign = "center"; g.fillStyle = "#fff";
+    fitFont(g, label.title, w * 0.88, 800, Math.round(h * 0.09));
+    g.fillText(label.title, w / 2, h * 0.68);
+    g.fillStyle = "#ffe9a8"; fitFont(g, "✝ Pie circuit", w * 0.88, 800, Math.round(h * 0.08));
+    g.fillText("✝ Pie circuit", w / 2, h * 0.77);
+  } else {
+    if (fin === "holographic") { const hg = g.createLinearGradient(0, 0, w, h);
+      hg.addColorStop(0, "rgba(125,211,252,.55)"); hg.addColorStop(0.35, "rgba(244,114,182,.45)");
+      hg.addColorStop(0.65, "rgba(242,201,76,.5)"); hg.addColorStop(1, "rgba(52,211,153,.45)");
+      g.fillStyle = hg; g.fillRect(0, 0, w, h); }
+    // Holographic star label art, original Pie stars.
+    const starCols = ["#7dd3fc", "#f472b6", "#f2c94c", "#34d399", "#ffffff"];
+    for (let k = 0; k < 26; k++) {
+      g.fillStyle = starCols[k % starCols.length]; g.globalAlpha = 0.85;
+      const x = (k * 41 + 13) % w, y = (k * 59 + 9) % h, r = 2.5 + (k % 4);
+      g.beginPath();
+      g.moveTo(x, y - r); g.lineTo(x + r * 0.32, y - r * 0.32); g.lineTo(x + r, y); g.lineTo(x + r * 0.32, y + r * 0.32);
+      g.lineTo(x, y + r); g.lineTo(x - r * 0.32, y + r * 0.32); g.lineTo(x - r, y); g.lineTo(x - r * 0.32, y - r * 0.32);
+      g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+    g.fillStyle = "rgba(6,18,44,.55)"; g.fillRect(w * 0.07, h * 0.3, w * 0.86, h * 0.44);
+    g.strokeStyle = "#f2c94c"; g.lineWidth = 3; g.strokeRect(w * 0.07, h * 0.3, w * 0.86, h * 0.44);
+    g.textAlign = "center"; g.fillStyle = "#f2c94c";
+    g.font = `900 ${Math.round(h * 0.3)}px system-ui,sans-serif`;
+    g.fillText(cart.letter, w / 2, h * 0.58);
+    g.fillStyle = "#fff"; fitFont(g, label.title, w * 0.82, 900, Math.round(h * 0.11));
+    g.fillText(label.title, w / 2, h * 0.7);
+    g.fillStyle = "#ffe9a8"; fitFont(g, label.seal, w * 0.9, 800, Math.round(h * 0.075));
+    g.fillText(label.seal, w / 2, h * 0.84);
+    g.fillStyle = "#fff"; fitFont(g, "Be a light. Be saved.", w * 0.9, 700, Math.round(h * 0.07));
+    g.fillText("Be a light. Be saved.", w / 2, h * 0.93);
+  }
+  g.strokeStyle = "#f2c94c"; g.lineWidth = Math.max(3, w * 0.03); g.strokeRect(3, 3, w - 6, h - 6);
+}
+let repaintCartFaces3D: (() => void) | null = null; // v2.5 flip front/back repaints 3D shelf + slot
 const mkBtn = (label: string, fn: () => void, cls = "") => {
   const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = label;
   b.addEventListener("click", fn); return b;
@@ -1044,7 +1115,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 24)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 25)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -1511,7 +1582,7 @@ function openInfo(id: string) {
   if (app.id !== "home") prefs.lastApp = app.id;
   prefs.recents = recordRecent(prefs.recents, app.id);
   save(); syncProfile();
-  if (app.id !== "home") laptopPose = false;
+  if (app.id !== "home" && !(app.id === "bible" && laptopTarget === "journal")) laptopPose = false; // journal keeps keyboard deck up
   searchExpanded = false;
   renderApp(app.id);
   syncLayoutPose(); // wide home band, taller use pose for apps
@@ -1599,7 +1670,7 @@ tickClock(); window.setInterval(tickClock, 20000);
 
 /* Search: filters home and finds every app — Enter opens the
  * first match (console search). Typing owns its touch. */
-$("search").addEventListener("input", (e) => {
+$("search").addEventListener("input", (e) => { syncLaptopMirror();
   const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
   const hitIds = q ? new Set(searchApps(q).map((a) => a.id)) : null;
   document.querySelectorAll<HTMLButtonElement>("#menu button, #tiles button, #media-doors button")
@@ -1623,6 +1694,7 @@ $("search").addEventListener("keydown", (e) => {
   else if (duo3dSearch(query)) { applyView("duo3d"); setStatus("🥧 Real 3D Pie Duo — drag it to turn, tap a screen tile and Pie OS opens full."); }
   else if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
   else if (/unified|dual display|morning glass/.test(query.toLowerCase())) { openInfo("settings"); setCustomize(true); setStatus("▭ Display Manager — Dual and Unified Display and Morning Glass live in Customize. Controls stay on the Duo."); }
+  else if (/\b(keyboard|laptop)\b/i.test(query)) { applyLaptopMode(); }
   else if (cartridgeSearch(query) && !/\btree\b/.test(query.toLowerCase())) { openInfo("cartridges"); setStatus("💎 Cartridge Manager — Slot 1 + Slot 2 independent ejection, clear cases shelved, Gold Alone beside Alef-Bet Journey."); }
   else if (treeSearch(query)) { prefs.designTab = "tree"; save(); openInfo("design"); setStatus("🌳 Pie OS Tree — Display, Cartridge and Save Managers, Game Runtime to Cohen Series, live status."); }
   else if (cohesiveSearch(query)) { openInfo("settings"); setCustomize(true); setStatus("🔒 Lock view and 📳 Haptics live in Customize → Options; 🎮 Pad and ⚓ Dock are in the gold dock."); }
@@ -1649,7 +1721,7 @@ try {
  * Start Settings. Never steals typing. */
 function focusables(): HTMLElement[] {
   return [...document.querySelectorAll<HTMLElement>("#device button, #device a[href], #device input, #device summary")]
-    .filter((b) => !(b as HTMLButtonElement).disabled && b.getClientRects().length > 0 && !b.closest("[hidden]") && !b.closest("[inert]"));
+    .filter((b) => !(b as HTMLButtonElement).disabled && b.getClientRects().length > 0 && !b.closest("[hidden]") && !b.closest("[inert]") && !b.closest("#laptop-keys"));
 }
 function moveFocus(dir: number) {
   const list = focusables(); if (!list.length) return;
@@ -1720,6 +1792,7 @@ function syncOverlayInert() {
   const sideSlots = document.getElementById("side-slots"); if (sideSlots) sideSlots.inert = overlay || handheldOn; // v0.8/v1.9 bay never acts behind overlays or Handheld
   const deck = document.getElementById("duo-deck"); if (deck) deck.inert = custOpen;
   const props = document.getElementById("desk-props"); if (props) props.inert = overlay || handheldOn;
+  const keys = document.getElementById("laptop-keys"); if (keys) keys.inert = overlay || handheldOn;
   closedEl.inert = flipped || closedEl.hidden;
   backEl.inert = !flipped;
   backEl.setAttribute("aria-hidden", String(!flipped));
@@ -2167,8 +2240,10 @@ $("btn-close").addEventListener("click", () => { buzz([10, 30, 10]); applyHinge(
 $("btn-spin").addEventListener("click", funSpin);
 /* v0.5.1 laptop mode: wide screens tilted up on the deck,
  * hinge 105 laptop angle, both Pie OS screens live — honest
- * pose, no fake keyboard. Derived from hinge, no extra pref. */
+ * pose with a real keyboard deck typing into Pie OS search
+ * or the Bible journal. Derived from hinge, no extra pref. */
 function applyLaptopMode() {
+  if (typeof lookView !== "undefined" && lookView === "duo3d") exitDuo3D(); // keys never float over hero 3D
   if (handheldOn) { showGesture("🎮 Exit handheld first"); return; }
   if (poseBlocked("fold")) return;
   if (flipped) setFlipped(false, false);
@@ -2181,10 +2256,80 @@ function applyLaptopMode() {
   viewScale = 1; applyDeviceScale();
   syncLayoutPose(); syncOverlayInert();
   buzz([10, 30, 10]); chime();
-  showGesture("💻 Laptop mode — wide screens on the deck");
-  setStatus("Laptop mode — hinge 105°, wide Pie OS screens tilted up on the Pie Duo deck. Both screens live. Home or Flat returns.");
+  showGesture("💻 Laptop mode — keyboard deck types into search");
+  setStatus("Laptop mode — hinge 105°, wide Pie OS screens tilted up, keyboard deck below types into Pie OS search. Both screens live. Home or Flat returns.");
 }
 $("btn-laptop").addEventListener("click", applyLaptopMode);
+/* v2.5 laptop keyboard deck (Cohen Like These): real keys on
+ * the Pie Duo deck in Laptop posture, typing into Pie OS
+ * search. Enter opens the first match like the search box. */
+function syncLaptopKeys() {
+  const el = document.getElementById("laptop-keys");
+  if (el) el.hidden = !laptopPose || handheldOn;
+  syncLaptopMirror();
+}
+function syncLaptopMirror() {
+  const m = document.getElementById("laptop-mirror");
+  if (!m) return;
+  if (laptopTarget === "journal") {
+    const tail = prefs.bibleNote.slice(-42);
+    m.textContent = `📖 Journal: ${tail || "type your study note"}▌`;
+  } else {
+    const input = document.getElementById("search") as HTMLInputElement | null;
+    const q = input?.value ?? "";
+    const hits = q.trim() ? searchApps(q.trim()) : [];
+    m.textContent = `⌕ ${q || "type to search Pie OS"}▌${q.trim() ? hits.length ? ` · Enter opens ${hits[0].label}` : " · no match yet" : ""}`;
+  }
+  document.querySelectorAll<HTMLButtonElement>("#laptop-keys [data-laptop-target]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.laptopTarget === laptopTarget)));
+}
+{
+  const head = document.createElement("div"); head.className = "laptop-key-head";
+  const mirror = document.createElement("span"); mirror.id = "laptop-mirror"; mirror.setAttribute("aria-live", "polite");
+  head.append(mirror);
+  (["search", "journal"] as const).forEach((t) => {
+    const b = document.createElement("button"); b.type = "button"; b.tabIndex = -1;
+    b.dataset.laptopTarget = t; b.textContent = t === "search" ? "⌕ Search" : "📖 Journal";
+    b.setAttribute("aria-label", t === "search" ? "Keyboard types into Pie OS search" : "Keyboard types into your Bible study journal, saved on this device");
+    b.addEventListener("click", () => {
+      laptopTarget = t; buzzKind("tap");
+      if (t === "journal" && currentApp !== "bible") { openInfo("bible"); laptopPose = true; syncLayoutPose(); }
+      syncLaptopMirror();
+      setStatus(t === "journal" ? "📖 Keyboard deck types into your Bible study journal — saved on this device, Enter is a new line." : "⌕ Keyboard deck types into Pie OS search — Enter opens the first match.");
+    });
+    head.append(b);
+  });
+  document.getElementById("laptop-keys")?.append(head);
+}
+LAPTOP_KEYS.forEach((row) => {
+  const r = document.createElement("div"); r.className = "laptop-key-row";
+  row.forEach((k) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = k; b.tabIndex = -1;
+    b.className = k.length > 1 ? "laptop-key wide" : "laptop-key";
+    b.setAttribute("aria-label", k === "⌫" ? "Backspace — delete last letter" : k === "Space" ? "Space" : k === "Clear" ? "Clear" : k.startsWith("Enter") ? "Enter" : `Type ${k}`);
+    b.addEventListener("click", () => {
+      buzzKind("tap");
+      if (laptopTarget === "journal") {
+        const step = laptopKey(prefs.bibleNote, k, 500);
+        prefs.bibleNote = step.enter ? (prefs.bibleNote + "\n").slice(0, 500) : step.value;
+        save();
+        const note = document.querySelector<HTMLTextAreaElement>("#info-extra textarea");
+        if (note) note.value = prefs.bibleNote;
+        syncLaptopMirror();
+        return;
+      }
+      const input = $("search") as unknown as HTMLInputElement;
+      const step = laptopKey(input.value, k);
+      input.value = step.value;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      syncLaptopMirror();
+      if (step.enter) input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    });
+    r.append(b);
+  });
+  document.getElementById("laptop-keys")?.append(r);
+});
+syncLaptopKeys();
 $("rotate-hint").addEventListener("click", () => { rotateHintDismissed = true; syncLayoutPose(); });
 const zoomBy = (f: number) => {
   if (poseBlocked("zoom")) return;
@@ -2355,6 +2500,14 @@ function chooseSlot(slot: CartSlotId, announce = true) {
   if (announce) { buzz(); showGesture(`💎 Slot ${slot} chosen`);
     setStatus(`Slot ${slot} chosen — next clear case slides into Slot ${slot}. The other slot stays as it is.`); }
 }
+/* v2.5 crystal cartridge shelf face: holographic star label
+ * front, see-through Pie circuit back (Cohen Like These). */
+function cartShelfHtml(c: Cartridge): string {
+  const label = cartridgeLabel(c.id, prefs.cartFace)!;
+  return prefs.cartFace === "back"
+    ? `<span class="cart-screw" aria-hidden="true">⊕</span><span class="cart-board" aria-hidden="true"><i></i><i></i><i></i></span><small>${c.icon} ${label.title}</small><small class="cart-seal">✝ Pie circuit</small><small class="cart-contacts" aria-hidden="true">▦▦▦▦</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small>`
+    : `<span class="cart-stars" aria-hidden="true">✦ ✧ ✦</span><span class="cart-letter" lang="he">${c.letter}</span><small>${c.icon} ${label.title}</small><small class="cart-seal">✝ Pie Duo</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small>`;
+}
 function syncCartridgeUi() {
   paintDuo3DScreens?.(); syncDuo3D?.();
   const bay = bayState();
@@ -2370,6 +2523,8 @@ function syncCartridgeUi() {
   const visible = new Set(shelfCartridges(prefs.shelfFilter, loadedCartIds(), prefs.cartShelved).map((c) => c.id));
   document.querySelectorAll<HTMLButtonElement>("#cart-shelf button")
     .forEach((b) => { const inside = cartInside(b.dataset.cart ?? "");
+      const fc = cartridge(b.dataset.cart ?? "");
+      if (fc && b.dataset.face !== prefs.cartFace) { b.innerHTML = cartShelfHtml(fc); b.dataset.face = prefs.cartFace; }
       b.setAttribute("aria-pressed", String(inside !== null));
       b.dataset.slot = inside ? String(inside) : "";
       b.classList.toggle("unshelved", !prefs.cartShelved.includes(b.dataset.cart ?? ""));
@@ -2443,7 +2598,9 @@ function syncCartridgeUi() {
       btn.style.setProperty("--portion", String(portion));
       if (c) btn.style.setProperty("--cart", c.color); else btn.style.removeProperty("--cart");
       btn.dataset.finish = c ? cartridgeFinish(c.id).finish : ""; }
-    if (cartEl) cartEl.innerHTML = c ? `<span lang="he">${c.letter}</span><small>${c.icon}</small>` : `<span>◇</span>`;
+    if (cartEl) cartEl.innerHTML = c ? (prefs.cartFace === "back"
+      ? `<span class="cart-screw" aria-hidden="true">⊕</span><small lang="he">${c.letter}</small><small>✝</small>`
+      : `<span lang="he">${c.letter}</span><small>${c.icon}</small>`) : `<span>◇</span>`;
     if (lbl) lbl.textContent = c ? `S${n} ${cartridgeFinish(c.id).label}` : `S${n} empty`;
   });
   device.dataset.cart = bay.slot1 ?? "";
@@ -2550,7 +2707,8 @@ CARTRIDGES.forEach((c) => {
   b.dataset.finish = cartridgeFinish(c.id).finish;
   b.setAttribute("aria-label", `Place ${cartridgeCase(c.id)?.name} from the office shelf into the chosen side slot — ${cartridgeFinish(c.id).theme}. ${c.plain}`);
   b.title = `${cartridgeCase(c.id)?.name} — ${cartridgeFinish(c.id).theme} — ${c.plain}`;
-  b.innerHTML = `<span class="cart-letter" lang="he">${c.letter}</span><small>${c.icon} ${c.name.replace(" Pie", "")}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small>`;
+  b.dataset.face = prefs.cartFace;
+  b.innerHTML = cartShelfHtml(c);
   b.addEventListener("click", () => loadCartridge(c.id));
   attachCartDrag(b, c); // drag into the glowing bay slot; tap still loads
   $("cart-shelf").append(b);
@@ -2574,6 +2732,24 @@ document.querySelectorAll<HTMLButtonElement>(".side-slot").forEach((btn) => {
       setStatus(`Slot ${n} ${n === 1 ? "left" : "right"} side slot chosen — tap a themed cartridge on the office shelf and a portion will showcase out the side.`); }
   });
 });
+
+/* v2.5 flip every crystal cartridge front label <-> back. */
+function syncCartFaceBtn() {
+  const b = document.getElementById("btn-cart-face");
+  if (b) { b.textContent = prefs.cartFace === "back" ? "↻ Show cartridge fronts" : "↻ Flip cartridges — see the backs";
+    b.setAttribute("aria-pressed", String(prefs.cartFace === "back")); }
+  device.dataset.cartFace = prefs.cartFace;
+}
+document.getElementById("btn-cart-face")?.addEventListener("click", () => {
+  prefs.cartFace = cartFaceSide(prefs.cartFace) === "back" ? "front" : "back";
+  save(); syncCartFaceBtn(); syncCartridgeUi(); repaintCartFaces3D?.();
+  buzzKind("foldSnap");
+  setStatus(prefs.cartFace === "back"
+    ? "💎 Cartridge backs — see through the glitter shell to the Pie circuit board, gold contacts and screw. Progress remains on the cartridge."
+    : "💎 Cartridge fronts — holographic star labels, letter, title and cross seal on every crystal cartridge.");
+  showGesture(prefs.cartFace === "back" ? "↻ Cartridge backs" : "↻ Cartridge fronts");
+});
+syncCartFaceBtn();
 
 /* ---------- v1.9 better cohesive merge ----------
  * Claude desk mechanics as one Pie OS: Handheld sideways,
@@ -3482,7 +3658,7 @@ try {
   duoShellMatRef = duoShellMat;
   const duoScreenMeshes: THREE.Object3D[] = [];
   const duoHalves: THREE.Group[] = [];
-  const duoCartMeshes: { grp: THREE.Group; face: THREE.Mesh; canvas: HTMLCanvasElement; tex: THREE.CanvasTexture }[] = [];
+  const duoCartMeshes: { grp: THREE.Group; face: THREE.Mesh; canvas: HTMLCanvasElement; tex: THREE.CanvasTexture; body: THREE.Mesh; backCanvas: HTMLCanvasElement; backTex: THREE.CanvasTexture }[] = [];
   const paintDuoScreen = (side: "left" | "right", c: HTMLCanvasElement) => {
     const g = c.getContext("2d")!, W = c.width, H = c.height;
     const grad = g.createLinearGradient(0, 0, 0, H);
@@ -3572,14 +3748,19 @@ try {
     // a portion showcased sticking out (Slot 1 left, Slot 2 right).
     const mouth = box(0.16, 0.78, 0.24, gold); mouth.position.set(cx + sgn * 1.06, 0.62, 0); inner.add(mouth);
     const grp = new THREE.Group(); grp.position.set(cx + sgn * 1.22, 0.62, 0); grp.rotation.z = sgn * -0.06; inner.add(grp);
-    const cartBody = box(0.52, 0.72, 0.09, duoShellMat); grp.add(cartBody);
+    const cartBody = box(0.52, 0.72, 0.09, std("#7dd3fc", 0.1, 0.16, 0.5)); grp.add(cartBody); // per-cartridge colour, repainted on load
     const cc = document.createElement("canvas"); cc.width = 128; cc.height = 160;
     const ctex = new THREE.CanvasTexture(cc); ctex.colorSpace = THREE.SRGBColorSpace;
     const cface = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.68),
       new THREE.MeshBasicMaterial({ map: ctex, transparent: true, toneMapped: false }));
     cface.position.z = 0.055; grp.add(cface);
+    const bc = document.createElement("canvas"); bc.width = 128; bc.height = 160;
+    const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace;
+    const bface = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.68),
+      new THREE.MeshBasicMaterial({ map: btex, transparent: true, toneMapped: false }));
+    bface.position.z = -0.055; bface.rotation.y = Math.PI; grp.add(bface); // real back: circuit through clear shell
     const spine = box(0.54, 0.06, 0.11, gold); spine.position.y = 0.38; grp.add(spine);
-    duoCartMeshes.push({ grp, face: cface, canvas: cc, tex: ctex });
+    duoCartMeshes.push({ grp, face: cface, canvas: cc, tex: ctex, body: cartBody, backCanvas: bc, backTex: btex });
     void hi;
   });
   const duoHinge = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.94, 24), gold);
@@ -3604,22 +3785,10 @@ try {
       const cart = cartridge(i === 0 ? bay.slot1 : bay.slot2);
       m.grp.visible = Boolean(cart);
       if (!cart) return;
-      const g = m.canvas.getContext("2d")!;
-      const fin = cartridgeFinish(cart.id).finish;
-      g.clearRect(0, 0, 128, 160); g.globalAlpha = 0.34; g.fillStyle = cart.color; g.fillRect(0, 0, 128, 160);
-      g.globalAlpha = 1;
-      if (fin === "holographic") { const hg = g.createLinearGradient(0, 0, 128, 160);
-        hg.addColorStop(0, "rgba(125,211,252,.55)"); hg.addColorStop(0.35, "rgba(244,114,182,.45)");
-        hg.addColorStop(0.65, "rgba(242,201,76,.5)"); hg.addColorStop(1, "rgba(52,211,153,.45)");
-        g.fillStyle = hg; g.fillRect(0, 0, 128, 160); }
-      if (fin === "glitter") { g.fillStyle = "rgba(255,255,255,.95)";
-        for (let k = 0; k < 46; k++) g.fillRect((k * 37) % 124, (k * 53) % 156, 2.4, 2.4); }
-      g.strokeStyle = "#f2c94c"; g.lineWidth = 6; g.strokeRect(4, 4, 120, 152);
-      g.textAlign = "center"; g.fillStyle = "#f2c94c"; g.font = "900 62px system-ui,sans-serif";
-      g.fillText(cart.letter, 64, 84); g.fillStyle = "#fff"; g.font = "800 17px system-ui,sans-serif";
-      fitFont(g, cart.name.replace(" Pie", ""), 112, 800, 17);
-      g.fillText(cart.name.replace(" Pie", ""), 64, 128);
-      m.tex.needsUpdate = true;
+      paintCartFace(m.canvas.getContext("2d")!, 128, 160, cart, prefs.cartFace);
+      paintCartFace(m.backCanvas.getContext("2d")!, 128, 160, cart, "back");
+      (m.body.material as THREE.MeshStandardMaterial).color.set(cart.color);
+      m.tex.needsUpdate = true; m.backTex.needsUpdate = true;
     });
     dirty = true;
   };
@@ -3992,23 +4161,9 @@ try {
   const shellC = shellColor(prefs.shell);
   shellMatRef = std(shellC.hex, 0.08, 0.18, shellC.opacity);
   const cartMeshes: THREE.Object3D[] = [];
-  const shelfCartGrps: { id: string; grp: THREE.Group; face: THREE.Mesh }[] = [];
+  const shelfCartGrps: { id: string; grp: THREE.Group; face: THREE.Mesh; canvas: HTMLCanvasElement; tex: THREE.CanvasTexture; backCanvas: HTMLCanvasElement; backTex: THREE.CanvasTexture }[] = [];
   const cartFace = (cart: Cartridge) => canvasTexture(128, 176, (g) => {
-    const fin = cartridgeFinish(cart.id).finish;
-    g.clearRect(0, 0, 128, 176); g.strokeStyle = cart.color; g.lineWidth = 7; g.strokeRect(6, 6, 116, 164);
-    g.fillStyle = cart.color; g.globalAlpha = 0.3; g.fillRect(6, 6, 116, 164); g.globalAlpha = 1;
-    if (fin === "holographic") { const hg = g.createLinearGradient(0, 0, 128, 176);
-      hg.addColorStop(0, "rgba(125,211,252,.5)"); hg.addColorStop(0.4, "rgba(244,114,182,.42)");
-      hg.addColorStop(0.7, "rgba(242,201,76,.48)"); hg.addColorStop(1, "rgba(52,211,153,.42)");
-      g.fillStyle = hg; g.fillRect(6, 6, 116, 164); }
-    if (fin === "glitter") { g.fillStyle = "rgba(255,255,255,.95)";
-      for (let k = 0; k < 52; k++) g.fillRect(8 + (k * 37) % 112, 8 + (k * 53) % 160, 2.4, 2.4); }
-    g.fillStyle = "#f2c94c"; g.font = "900 68px system-ui,sans-serif"; g.textAlign = "center";
-    g.fillText(cart.letter, 64, 100); g.font = "800 20px system-ui,sans-serif";
-    g.fillText("✝ Pie", 64, 140);
-    const faceName = cart.name.replace(" Pie", "");
-    fitFont(g, faceName, 112, 700, 15);
-    g.fillText(faceName, 64, 163);
+    paintCartFace(g, 128, 176, cart, prefs.cartFace); // v2.5 crystal label front / circuit back
   });
   const shelfGroup = new THREE.Group(); room.add(shelfGroup);
   const shelfRail = box(6.5, 0.12, 0.55, gold); shelfRail.position.set(0, -3.9, 4.6); shelfGroup.add(shelfRail);
@@ -4022,16 +4177,25 @@ try {
     finMat.depthWrite = false;
     const body = box(0.42, 0.78, 0.09, finMat); body.userData.cartId = cart.id; grp.add(body);
     const caseSpine = box(0.05, 0.8, 0.11, gold); caseSpine.position.x = -0.22; grp.add(caseSpine);
+    const faceCanvas = document.createElement("canvas"); faceCanvas.width = 128; faceCanvas.height = 176;
+    paintCartFace(faceCanvas.getContext("2d")!, 128, 176, cart, prefs.cartFace);
+    const faceTex = new THREE.CanvasTexture(faceCanvas); faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 8;
     const faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.72),
-      new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false }));
+      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, toneMapped: false }));
     faceMesh.position.z = 0.055; faceMesh.userData.cartId = cart.id; grp.add(faceMesh);
+    const backCanvas = document.createElement("canvas"); backCanvas.width = 128; backCanvas.height = 176;
+    paintCartFace(backCanvas.getContext("2d")!, 128, 176, cart, "back");
+    const backTex = new THREE.CanvasTexture(backCanvas); backTex.colorSpace = THREE.SRGBColorSpace; backTex.anisotropy = 8;
+    const backMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.72),
+      new THREE.MeshBasicMaterial({ map: backTex, transparent: true, toneMapped: false }));
+    backMesh.position.z = -0.055; backMesh.rotation.y = Math.PI; backMesh.userData.cartId = cart.id; grp.add(backMesh);
     // Phone-size invisible hit proxy: a clear cartridge is a small
     // target; fingers need the whole shelf slot to count as a tap.
     const hitProxy = box(0.48, 0.9, 0.34,
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     hitProxy.userData.cartId = cart.id; grp.add(hitProxy);
     cartMeshes.push(hitProxy, body, faceMesh);
-    shelfCartGrps.push({ id: cart.id, grp, face: faceMesh });
+    shelfCartGrps.push({ id: cart.id, grp, face: faceMesh, canvas: faceCanvas, tex: faceTex, backCanvas, backTex });
   });
   // v0.4 reference: lit circular pedestal under Pie Duo, chrome-gold ring.
   const pedestal = new THREE.Group(); pedestal.position.set(0, -4.35, 1.2); room.add(pedestal);
@@ -4065,6 +4229,9 @@ try {
       slotFaceMat = new THREE.MeshBasicMaterial({ map: cartFace(cart), transparent: true, toneMapped: false });
       const face = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.1), slotFaceMat);
       face.position.z = 0.075; slotCart.add(face);
+      const backFace = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.1),
+        new THREE.MeshBasicMaterial({ map: canvasTexture(128, 176, (g) => paintCartFace(g, 128, 176, cart, "back")), transparent: true, toneMapped: false }));
+      backFace.position.z = -0.075; backFace.rotation.y = Math.PI; slotCart.add(backFace);
       const halo = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.03, 8, 48),
         new THREE.MeshBasicMaterial({ color: new THREE.Color(cart.color), transparent: true, opacity: 0.85 }));
       halo.position.z = 0.02; slotCart.add(halo);
@@ -4079,6 +4246,14 @@ try {
       (face.material as THREE.MeshBasicMaterial).opacity = gone ? 0.28 : 1;
     }); dirty = true; };
   syncShelf3D();
+  repaintCartFaces3D = () => { // v2.5 flip: shelf + slot pedestal + side carts repaint
+    shelfCartGrps.forEach(({ id, canvas, tex }) => {
+      const c = cartridge(id); if (!c) return;
+      paintCartFace(canvas.getContext("2d")!, 128, 176, c, prefs.cartFace); tex.needsUpdate = true;
+    });
+    setSlotCart(cartridge(cartInSlot(bayState(), bayState().target)) ?? cartridge(bayState().slot1) ?? cartridge(bayState().slot2));
+    paintDuo3DScreens?.(); dirty = true;
+  };
   slotCart.position.y = slotY;
   setSlotCart(cartridge(cartInSlot(bayState(), bayState().target)) ?? cartridge(bayState().slot1) ?? cartridge(bayState().slot2));
   slotY = slotTargetY; slotCart.position.y = slotY;
@@ -4393,5 +4568,5 @@ syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, f
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v2.4 🥧 3D at all times — real 3D Pie Duo chassis around live Pie OS, side slots showcase a portion of each themed cartridge, shelf in the office space, progress remains on the cartridge. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v2.5 🥧 Like These — crystal glitter cartridges with holographic labels, flip to see the Pie circuit back, laptop keyboard deck types into Pie OS, 3D Pie Duo at all times, progress remains on the cartridge. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

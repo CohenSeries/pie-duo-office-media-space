@@ -1005,3 +1005,38 @@ body.duo3d #stage{cursor:grab}
   .side-left{left:-10px}.side-right{right:-10px}
 }
 @media (prefers-reduced-transparency:reduce){.side-slot,.cart-shelf button[data-finish]{background:#0a265c}}
+
+/* v2.5 Like These — crystal glitter cartridges + laptop keys.
+   Glitter flecks through every translucent shell (front + back),
+   holographic star label, see-through Pie circuit back. */
+.cart-shelf button,.side-slot{background-image:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.3px,transparent 2.4px),radial-gradient(circle at 78% 40%,rgba(255,255,255,.9) 0 1.2px,transparent 2.3px),radial-gradient(circle at 42% 74%,rgba(255,233,168,.95) 0 1.3px,transparent 2.4px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 1.1px,transparent 2.2px),linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 40%,transparent),rgba(10,25,55,.58));background-size:22px 22px,28px 28px,24px 24px,30px 30px,100% 100%}
+.cart-shelf .cart-stars{font-size:.62rem;color:#ffe9a8;letter-spacing:.35em;text-shadow:0 0 6px rgba(125,211,252,.9)}
+.cart-shelf .cart-seal{font-size:.56rem;font-weight:900;color:#ffe9a8}
+.cart-shelf .cart-screw,.side-slot .cart-screw{font-size:1rem;color:#f2c94c;text-shadow:0 0 5px rgba(242,201,76,.8)}
+.cart-shelf .cart-board{display:grid;gap:2px;width:72%;padding:4px;background:rgba(8,32,44,.82);border:1px solid rgba(125,211,252,.7);border-radius:4px}
+.cart-shelf .cart-board i{display:block;height:2px;background:linear-gradient(90deg,#f2c94c,rgba(125,211,252,.8))}
+.cart-shelf .cart-board i:nth-child(2){width:78%}.cart-shelf .cart-board i:nth-child(3){width:88%}
+.cart-shelf .cart-contacts{font-size:.6rem;color:#f2c94c;letter-spacing:.2em}
+#btn-cart-face{min-height:44px;font-weight:800}
+/* Laptop keyboard deck: on the Pie Duo, below the screens. */
+#laptop-keys{position:relative;z-index:7;display:grid;gap:5px;margin:6px auto 2px;width:min(680px,94%);padding:8px;border-radius:16px;background:linear-gradient(165deg,rgba(255,255,255,.2),rgba(10,25,55,.72));border:1px solid rgba(255,233,168,.55);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+#laptop-keys[hidden]{display:none}
+.laptop-key-row{display:flex;gap:5px;justify-content:center}
+.laptop-key{flex:1 1 0;min-width:0;min-height:44px;padding:6px 2px;border-radius:10px;font-weight:900;font-size:.92rem;color:#10233f;background:linear-gradient(180deg,#fdfbf4,#e8e2cf);border:1px solid rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(90,70,20,.45)}
+.laptop-key:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(90,70,20,.45)}
+.laptop-key.wide{flex:2.2 1 0;font-size:.82rem}
+@media (max-width:640px){.laptop-key{min-height:42px;font-size:.82rem;padding:5px 1px}.laptop-key.wide{font-size:.74rem}#laptop-keys{width:96%;padding:6px;gap:4px}.laptop-key-row{gap:4px}}
+@media (prefers-reduced-transparency:reduce){#laptop-keys{background:#0a265c}.cart-shelf button,.side-slot{background:#0a265c}}
+
+/* v2.5 audit fixes: laptop fit, glitter specificity, duo3d keys */
+#device[data-pose="laptop"]{height:min(98dvh,900px);top:50%}
+#device[data-pose="laptop"] #duo-body{flex:1 1 auto;min-height:120px;aspect-ratio:auto}
+body.duo3d #laptop-keys{visibility:hidden;pointer-events:none}
+.cart-shelf button[data-finish="holographic"],.cart-shelf button[data-finish="glitter"],.side-slot[data-finish="holographic"],.side-slot[data-finish="glitter"]{background-image:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.3px,transparent 2.4px),radial-gradient(circle at 78% 40%,rgba(255,255,255,.9) 0 1.2px,transparent 2.3px),radial-gradient(circle at 42% 74%,rgba(255,233,168,.95) 0 1.3px,transparent 2.4px),linear-gradient(150deg,rgba(125,211,252,.42),rgba(244,114,182,.3) 35%,color-mix(in srgb,var(--cart,#7dd3fc) 42%,transparent) 62%,rgba(52,211,153,.3));background-size:22px 22px,28px 28px,24px 24px,100% 100%}
+.laptop-key{min-height:clamp(44px,7dvh,52px)}
+.laptop-key-head{display:flex;align-items:center;gap:6px}
+.laptop-key-head #laptop-mirror{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#ffe9a8;font-size:.85rem}
+.laptop-key-head button{min-height:40px;padding:5px 10px;border-radius:10px;font-weight:900}
+.laptop-key-head button[aria-pressed="true"]{box-shadow:0 0 0 2px #f2c94c inset}
+.cart-shelf .cart-seal{font-size:.62rem}
+@media (max-width:640px){.laptop-key{min-height:44px}}

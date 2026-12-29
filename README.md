@@ -5,6 +5,23 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.5** — Like These (Cohen 2026-12-29: three reference photos —
+translucent sky-blue glitter cartridge with holographic star label,
+its see-through back showing inner board and screw, foldable in
+laptop posture with keyboard deck; inspiration only, original Pie
+design, no copied console/phone branding, logos or label art).
+Every cartridge wears the crystal look: glitter flecks through the
+translucent shell in its own colour, holographic front label
+(letter, title, cross seal, motto), flip button shows every back —
+Pie circuit board, gold contacts and screw through the clear shell,
+progress kept on the cartridge — on the office shelf, side slots,
+3D shelf and 3D side cartridges. Laptop posture gains a real
+keyboard deck on the Pie Duo typing into Pie OS search (letters,
+space, backspace, clear, enter opens first match). Save version 25,
+v24 saves migrate with progress, cartridges, stamps and observance
+kept. Phone verdict unverified: label/back readability at shelf
+size, keyboard deck fit in portrait, flip feel.
+
 **v2.4** — 3D at all times (Cohen 2026-12-29: Pie Duo is 3D at
 all times and the OS functions; cartridges added from a shelf in
 the office/media space; once inserted progress remains on the
