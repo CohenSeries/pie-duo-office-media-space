@@ -887,168 +887,26 @@ body.on-dock #pedestal{display:block}
   #btn-handheld-exit{padding:.5rem .6rem;white-space:nowrap}
 }
 
-
-/* v2.0 — four independently removable digital cartridge sockets. */
-.cart-inserted{display:grid;gap:6px;margin:10px 0;padding:10px;border:1px solid rgba(255,233,168,.35);border-radius:14px;background:rgba(5,15,38,.38)}
-.inserted-cart{display:flex;gap:6px;align-items:stretch;border:1px solid color-mix(in srgb,var(--cart) 55%,transparent);border-radius:10px;padding:4px;background:color-mix(in srgb,var(--cart) 10%,transparent)}
-.inserted-cart.active{box-shadow:inset 0 0 0 1px var(--cart),0 0 14px color-mix(in srgb,var(--cart) 28%,transparent)}
-.inserted-cart-select{flex:1;text-align:left;min-width:0;font-size:.82rem;overflow-wrap:anywhere}
-.inserted-cart-eject{flex:0 0 44px;min-width:44px;font-weight:900}
-.rack-note{margin:3px 0 0;font-size:.76rem;color:#d8e6ff;line-height:1.4}
-#cart-bay .bay-cart{display:flex;gap:3px;align-items:center;justify-content:flex-start;min-width:0;max-width:44%;overflow:hidden;background:transparent;box-shadow:none;padding:0;transform:none}
-.bay-mini-cart{display:grid;place-items:center;flex:0 0 23px;width:23px;height:27px;border-radius:5px 5px 2px 2px;border:1px solid color-mix(in srgb,var(--cart) 80%,white);background:linear-gradient(160deg,rgba(255,255,255,.8),color-mix(in srgb,var(--cart) 70%,transparent));color:#10233f;font-size:.72rem;font-weight:900;box-shadow:0 0 8px color-mix(in srgb,var(--cart) 55%,transparent)}
-.bay-mini-cart.active{outline:2px solid #fff3c4;transform:translateY(-3px)}
-#cart-shelf button.inserted{outline:2px solid var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent)}
-
-
-/* PIE DUO v2.1 — CRYSTAL ARCHITECTURE DESIGN SYSTEM
-   One material language; user-selected glass themes remain live. */
-:root{
-  color-scheme:light;
-  --surface-text:#202a32;
-  --glass-bg:rgba(250,249,245,.70);
-  --glass-border:rgba(174,137,70,.48);
-  --accent:#b78b3d;
-  --gold:#c49a50;
-  --glow:#79cbd0;
-  --shell:#effbfc;
-  --ink:#202a32;
-}
-body{
-  color:var(--ink);
-  background:
-    radial-gradient(ellipse at 16% 12%,rgba(255,255,255,.96),transparent 42%),
-    radial-gradient(ellipse at 86% 18%,rgba(143,216,220,.34),transparent 38%),
-    radial-gradient(ellipse at 72% 92%,rgba(219,190,137,.28),transparent 44%),
-    linear-gradient(145deg,#e9edf0 0%,#d8e1e4 46%,#f5f0e7 100%);
-}
-#device{
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.82),rgba(220,239,241,.38) 42%,rgba(255,255,255,.62)),
-    color-mix(in srgb,var(--shell) 30%,transparent);
-  border-color:rgba(196,154,80,.92);
-  box-shadow:
-    0 34px 90px rgba(34,51,59,.22),
-    0 0 54px color-mix(in srgb,var(--glow) 34%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.96),
-    inset 0 -1px 0 rgba(155,125,74,.20);
-}
-.screen{
-  color:var(--surface-text);
-  background:linear-gradient(155deg,rgba(255,255,255,.24),var(--glass-bg));
-  border-color:var(--glass-border);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 30px rgba(255,255,255,.25);
-}
-.screen h1,.screen h2,.screen h3,.screen strong,.screen p,.screen small,
-.screen label,.screen .kicker,.screen .motto,.screen .hint{text-shadow:none}
-.motto,.kicker,.panel h2{color:var(--surface-text)}
-.panel,.earth,.bottombar,.dock,.cart-panel{
-  color:var(--surface-text);
-  background:var(--glass-bg);
-  border-color:var(--glass-border);
-  box-shadow:0 8px 24px rgba(46,64,70,.07),inset 0 1px 0 rgba(255,255,255,.85);
-}
-button{
-  color:var(--surface-text);
-  background:linear-gradient(155deg,rgba(255,255,255,.24),var(--glass-bg));
-  border-color:var(--glass-border);
-  box-shadow:0 3px 12px rgba(48,65,71,.08),inset 0 1px 0 rgba(255,255,255,.92);
-  -webkit-backdrop-filter:blur(14px) saturate(145%);
-  backdrop-filter:blur(14px) saturate(145%);
-}
-button:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 20px rgba(48,65,71,.12)}
-button[aria-pressed="true"]{
-  color:var(--surface-text);
-  background:linear-gradient(150deg,rgba(255,255,255,.32),var(--glass-bg));
-  box-shadow:0 0 0 2px var(--accent) inset,0 5px 16px rgba(48,65,71,.10);
-}
-.hero{
-  color:#f9fbfa;
-  background:linear-gradient(120deg,#24464d 0%,#39717a 54%,#947447 100%);
-  border-color:rgba(220,187,125,.92);
-  box-shadow:0 12px 30px rgba(38,66,72,.18),inset 0 1px 0 rgba(255,255,255,.30);
-}
-.hero strong,.hero small,.hero em{color:#fff}
-.search input{color:#202a32;background:rgba(255,255,255,.94);border-color:var(--glass-border)}
-#hinge{
-  background:linear-gradient(90deg,#88652d,#d8b56d 34%,#fff5d8 52%,#c49a50 72%,#80602d);
-  box-shadow:0 0 18px rgba(196,154,80,.38),inset 0 0 2px rgba(255,255,255,.9);
-}
-.emblem{background:rgba(255,255,255,.52);color:#a77a31}
-#pedestal{filter:drop-shadow(0 12px 20px rgba(44,57,61,.16))}
-.cart-inserted{background:var(--glass-bg);border-color:var(--glass-border)}
-.inserted-cart{background:color-mix(in srgb,var(--cart) 12%,var(--glass-bg))}
-.rack-note{color:var(--surface-text)}
-.space-preview{background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#b78b3d) 18%,transparent),var(--glass-bg));color:var(--surface-text)}
-#closed,#back{
-  color:var(--surface-text);
-  background:linear-gradient(145deg,rgba(255,255,255,.24),var(--glass-bg));
-  border-color:var(--glass-border);
-}
-#status,.status,.hint{color:var(--surface-text)}
-:focus-visible{outline-color:#a8792f}
-@media(prefers-reduced-transparency:reduce){
-  .screen,.panel,.earth,.bottombar,.dock,button,#device,.cart-inserted{
-    -webkit-backdrop-filter:none;backdrop-filter:none;background-color:#edf1ef;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #device,button,.screen{transition-duration:.01ms!important}
-}
-
-/* v2.1.1 coherence fix — orientation controls must change the actual
-   display geometry, not just the device frame. Portrait stacks the
-   two live panels; landscape keeps them side by side; Auto follows
-   the browser viewport. The hinge remains a visible, usable divider. */
-body[data-display-orientation="landscape"] #duo-body{
-  display:flex!important;flex-direction:row;min-height:0;
-}
-body[data-display-orientation="landscape"] #duo-body>.screen{
-  flex:1 1 0;min-width:0;min-height:0;width:0;
-}
-body[data-display-orientation="landscape"] #hinge{
-  flex:0 0 12px;width:12px;height:auto;min-height:0;
-}
-body[data-display-orientation="portrait"] #device{
-  width:min(100dvw,620px)!important;height:100dvh!important;max-height:none;
-}
-body[data-display-orientation="portrait"] #duo-body{
-  display:grid!important;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:minmax(0,1fr) 12px minmax(0,1fr);min-height:0;
-}
-body[data-display-orientation="portrait"] #duo-body>.screen{
-  width:100%;min-width:0;min-height:0;overflow:auto;
-}
-body[data-display-orientation="portrait"] .screen-left{grid-column:1;grid-row:1}
-body[data-display-orientation="portrait"] #hinge{
-  grid-column:1;grid-row:2;width:100%;height:12px;min-height:12px;flex:0 0 12px;
-}
-body[data-display-orientation="portrait"] .screen-right{grid-column:1;grid-row:3}
-@media (orientation:portrait){
-  body[data-display-orientation="auto"] #device{
-    width:min(100dvw,620px)!important;height:100dvh!important;max-height:none;
-  }
-  body[data-display-orientation="auto"] #duo-body{
-    display:grid!important;grid-template-columns:minmax(0,1fr);
-    grid-template-rows:minmax(0,1fr) 12px minmax(0,1fr);min-height:0;
-  }
-  body[data-display-orientation="auto"] #duo-body>.screen{
-    width:100%;min-width:0;min-height:0;overflow:auto;
-  }
-  body[data-display-orientation="auto"] .screen-left{grid-column:1;grid-row:1}
-  body[data-display-orientation="auto"] #hinge{
-    grid-column:1;grid-row:2;width:100%;height:12px;min-height:12px;flex:0 0 12px;
-  }
-  body[data-display-orientation="auto"] .screen-right{grid-column:1;grid-row:3}
-}
-@media (orientation:landscape){
-  body[data-display-orientation="auto"] #duo-body{
-    display:flex!important;flex-direction:row;min-height:0;
-  }
-  body[data-display-orientation="auto"] #duo-body>.screen{
-    flex:1 1 0;min-width:0;min-height:0;width:0;
-  }
-  body[data-display-orientation="auto"] #hinge{
-    flex:0 0 12px;width:12px;height:auto;min-height:0;
-  }
-}
+/* v2.0 gang persistent: Unified Display wash across both mounted
+ * screens (DOM/scroll/focus never move), gold hinge seam rests
+ * but stays the fold target; Digital Shelf filters; Pie OS Tree. */
+#device.unified-display .screen{background:linear-gradient(120deg,rgba(237,247,242,.30),rgba(18,58,143,.88) 38%,rgba(29,143,224,.72) 62%,rgba(226,239,244,.26)),linear-gradient(170deg,rgba(18,58,143,.88),rgba(14,124,134,.85))}
+#device.unified-display .screen-left{border-radius:24px 0 0 24px}
+#device.unified-display .screen-right{border-radius:0 24px 24px 0}
+#device.unified-display #hinge{flex-basis:10px;opacity:.55;box-shadow:0 0 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+#device.unified-display #duo-body{gap:0}
+.shelf-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.shelf-filters button{flex:1 1 auto;min-height:40px;font-weight:800;font-size:.82rem}
+#display-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.os-tree{margin:10px 0;padding:12px;border-radius:16px;background:rgba(4,20,50,.55);border:1.5px solid var(--glass-border);text-align:left}
+.os-tree p{margin:4px 0;line-height:1.35}
+.os-tree .tree-root{font-weight:900;color:#ffe9a8}
+.os-tree .tree-os{font-weight:800}
+.os-tree .tree-node small,.os-tree .tree-node em{display:block;margin-left:2.2em}
+.os-tree .tree-node em{font-style:normal;color:#a7f3d0;font-size:.85rem}
+.os-tree .depth-2{margin-left:1.2em}.os-tree .depth-3{margin-left:2.4em}
+@media (prefers-reduced-transparency:reduce){#device.unified-display .screen{background:#0a265c}}
+/* Precedence: Handheld/books keep their own hinge + chrome. */
+#device.handheld.unified-display #hinge{flex:0 0 14px;opacity:1}
+#device.handheld.unified-display .screen-left{border-radius:24px 24px 6px 6px}
+#device.handheld.unified-display .screen-right{border-radius:6px 6px 24px 24px}

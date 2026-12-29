@@ -1,19 +1,40 @@
-# Pie Duo — Crystal Architecture / Office & Cinema Environment
-
-Supporting Pie Duo Office/Cinema workbench — a visual and interaction prototype. The canonical interactive 3D Device Lab and Shalom Town experiences are maintained in `CohenSeries/shalom-town-3d`.
-
-**v2.1 — Crystal Architecture design system**
-
-Deployment rule: `dist/` is generated from `src/` on each feature/main push and committed by CI; the GitHub Pages site serves this verified browser bundle rather than an out-of-date checked-in build.
-
-The default Crystal Gold glass theme now uses a luminous opal surface with champagne-gold trim and teal light. Electric Cobalt, Magenta Sunset, Emerald Abyss and Amber Neon remain selectable; their contrast adapts with the theme. The four-slot cartridge magazine from v2.0 is preserved: up to four cartridges can be inserted, selected independently and ejected individually. Product hierarchy is explicit: Pie Duo is the digital platform, Pie OS is its operating system, and Cohen Laban Universe, learning, games and cartridges run inside it. Typecheck, browser build and regression QA are automated in GitHub Actions. The workflow rebuilds the browser bundle from a clean dist folder and commits the generated bundle on feature/main pushes so GitHub Pages serves the tested code; phone-specific interaction and performance still require real-device verification.
+# Pie Duo Office / Media Space — separate project
 
 Cohen, 2026-12-23: "Take their codes to make a Pie Duo/ office/ media
 space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
-**v2.0** — Better cohesive merge
+**v2.0** — Gang persistent build
+(Cohen 2026-12-29: supplied GPT Pie Duo HTML in chat and his
+Pie OS tree — Pie Duo > Pie OS > Display Manager, Cartridge
+Manager, Save Manager, Game Runtime (World, Player Controller,
+Camera, Character Animation, Collision, Interaction, NPC
+Intelligence, Missions, Inventory, Audio, Progression > Cohen
+Series) — said "Build", then "Gang persistent"). GPT lessons
+built in original code as one Pie OS: Dual Display and Unified
+Display modes on the Duo (unified widescreen wash across both
+mounted screens, gold hinge seam rests but stays the fold
+target, Lock freezes it, Handheld precedence kept), Digital
+Shelf with All/Worlds/Study/Media/Spaces filters over the 17
+clear cartridges (loaded cartridge always visible, no new
+cartridge invented), Welcome Home with Learn/Play/Gallery/
+Store, Morning Glass light theme (translucent, words readable),
+and a Pie OS Tree bench in Design Studio showing Cohen's tree
+with live manager/Game Runtime status from this device.
+Audit fixes: Handheld exit restores flipped posture, boot and
+import preserve picked-up, Book cartridge auto-opens from the
+shelf, boot layout and aria-current sync. Crew gang persistent:
+Ren builds/checks, Claude mechanics merged, Gemini glass
+consulted, GPT HTML supplied by Cohen and built here, Copilot
+misread — nothing adopted. Canon kept over the GPT page:
+controls on the Duo, translucent shell, wide Fill screens,
+real apps, cross only, motto "Be a light. Be saved." Save
+version 20, v19 saves migrate with progress kept. Cohen phone
+proof pending: Unified wash readability, shelf filter taps,
+Tree bench fit in portrait Fill.
+
+**v1.9** — Better cohesive merge
 (Cohen 2026-12-25: "Make it better cohesive", after supplying
 Claude's exact Pie Duo desk prototype code in chat — the first
 time the exact code was captured; earlier builds applied
@@ -40,7 +61,7 @@ every canon colour, strongest in Crystal Clear. Canon kept
 over the prototype: translucent colour-coded shell, never
 opaque navy; wide screens filling the user's screen; real
 apps, no "isn't built yet"; Cohen's cartridge set; cross
-only; motto "Be a light. Be saved." Save version 20, v18
+only; motto "Be a light. Be saved." Save version 19, v18
 saves migrate with progress, cartridge and Space preview
 kept. QA executed in qa/test-office-media.ts (lock table,
 haptic patterns, Handheld played hold-collect-jump-land,
@@ -458,12 +479,13 @@ cartridges integrated all around. Office one side, IMAX-type
 giant Pie Cinema Wall the other (original, not IMAX), other-wall
 options and 3D Zen Calm kept.
 
-This repository is the supporting **Office/Cinema workbench**, not a second canonical Pie Duo build. The canonical interactive 3D Device Lab and Shalom Town experience live in the [Pie Duo Device Lab](https://cohenseries.github.io/shalom-town-3d/duo-lab/). Keep device geometry, display modes, and cartridge behavior authoritative in `CohenSeries/shalom-town-3d`; port reviewed Office/Cinema and Pie OS improvements into that project through its integration pull requests. This workbench has a separate GitHub Pages workflow, but its browser route and real-device behavior are not independently verified by this README.
+This is a **standalone project**. It does not change Pie Duo v4.8 live
+at https://cohenseries.github.io/shalom-town-3d/ and is not deployed.
 
 ## Merge, honest
 
 - **Claude** Pie Duo desk prototype: Cohen supplied the exact code
-  in chat 2026-12-24/25; v2.0 merges its mechanics (Lock view,
+  in chat 2026-12-24/25; v1.9 merges its mechanics (Lock view,
   haptics, Handheld gamepad, drag cartridge, twist sideways,
   pick up/dock, holy-water bubbles) in original project code.
 - **Gemini** Pie Duo Textures Canvas: translucent glass, live colour
@@ -508,13 +530,11 @@ This repository is the supporting **Office/Cinema workbench**, not a second cano
   always Pie OS; one finger scrolls, horizontal flicks the room,
   two fingers pinch/twist.
 - Digital 3D cartridges (canon set + Book Pie + Space cartridges):
-  insert up to four cartridges simultaneously into independent
-  sockets; inserting one never ejects another. Select any inserted
-  cartridge as active, open it, or eject any one independently.
-  The bay and cartridge rack show all inserted pieces; each has
-  its own eject control. Old single-cartridge saves migrate safely;
-  collection, stamps, and progress remain. Four slots are a current
-  prototype limit, not a hardware specification.
+  tap or drag into the glowing bay, drag out to eject; tap
+  shelf or the 3D cartridge in the space to load — slot pedestal
+  cartridge rises and glows, screens + cinema wall + office
+  monitor + room light answer, app joins Added-by-cartridge
+  drawer, stamp collected. Open / unload / swap, nothing lost.
   Physical cartridges concept only, not made/sold, no price.
 - Fun for people: sparkles, stamps, tap letter gems to learn,
   pass and play, no losing.
@@ -548,26 +568,3 @@ bun run serve # http://localhost:8091
 
 Static files: `index.html`, `styles.css`, `dist/app.js`.
 Cohen phone proof pending — not claimed verified.
-
-
-## v2.0 cartridge magazine QA
-
-- Four independent cartridge slots; insertion never swaps out an existing cartridge.
-- Any inserted cartridge can be selected as active and opened.
-- Each inserted cartridge has its own eject control; ejection preserves the collection and progress.
-- Legacy v1.9 single-cartridge saves migrate into the new inserted-cartridge list.
-- The current prototype limits simultaneous insertion to four; this is a software prototype limit, not a physical hardware specification.
-
-
-## v2.1.1 orientation consistency fix
-
-The display-orientation control now changes the screen geometry, not only the outer device frame:
-- **Portrait:** the two live Pie OS panels stack vertically with the hinge as a horizontal divider.
-- **Landscape:** the two panels remain side by side with the hinge as a vertical divider.
-- **Auto:** follows the browser viewport orientation and reflows when the viewport changes.
-- The orientation status text describes the selected layout accurately. The app remains a browser prototype; real-device touch, rotation, and performance still require device testing.
-
-
-## Cohen Series Bible cartridge — honest MVP scope
-
-The Pie OS Bible app now opens a two-passage reader (Genesis 1:1 in Biblical Hebrew and John 1:1 in Koine Greek) with parallel KJV pages and token-level study cards. The cards show source text, transliteration, a preliminary gloss, and a contextual KJV phrase. A KJV phrase is not assumed to be a one-to-one translation of a source token. The Hebrew/Greek transliterations and glosses are preliminary and require independent language-scholar review before publication. This is not a complete Bible text pack or a certified interlinear edition. Complete book coverage, verified lexicon/Strong's data, and scholarly review remain release gates.
