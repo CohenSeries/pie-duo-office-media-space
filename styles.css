@@ -1524,3 +1524,64 @@ body.rpg-on .rpg-stage{height:100%;min-height:0}
   body.dock-hidden .screen{padding-bottom:56px}
 }
 @media (prefers-reduced-transparency:reduce){.bay-slot{background:#0a265c}}
+
+/* v3.7 All-Space Screens (Cohen 2026-12-29: "Slots are to
+ * big redo the pie Duo 3D digital PC so that its screens
+ * take up all the space it can. Fix better fitting
+ * orientations. Get reviews on its functionality")
+ * Slots = one slim 48px rail always. Thin gold frame.
+ * Screens take ALL remaining space, every orientation. */
+#device{padding:2px;border-width:2px;border-radius:16px;gap:0}
+#duo-body{gap:4px;flex:1 1 auto;min-height:0}
+#hinge{flex-basis:6px}
+.screen{padding:6px;border-width:2px;border-radius:12px;min-height:0}
+#inserted-cartridges{height:48px;max-height:48px;min-height:0;padding:2px 4px;gap:6px;flex:0 0 auto}
+#device[data-slot-strip="mini"] #inserted-cartridges{height:48px;max-height:48px;padding:2px 4px}
+.bay-slot{grid-template-columns:1fr auto;grid-template-rows:44px;align-items:center;padding:0 4px;gap:4px;border-radius:12px}
+.bay-main{min-height:44px;height:44px;gap:6px}
+.bay-main .bay-mouth{flex-basis:30px;width:30px;height:36px;border-radius:8px}
+.bay-actions{display:flex;gap:4px;width:auto;margin:0}
+.bay-actions button{min-height:44px;height:44px;min-width:44px;padding:2px 6px}
+.bay-label{display:none}
+#duo-deck{min-height:48px;padding:2px 6px calc(2px + env(safe-area-inset-bottom));margin-top:0}
+#control-dock button{min-height:44px}
+body.dock-hidden .screen{padding-bottom:48px}
+/* Portrait phone: both screens side by side, full height */
+@media (orientation:portrait) and (max-width:640px){
+  #device[data-screen-size="fill"]{width:100dvw;height:100dvh;border-radius:0}
+  .screen{padding:5px}
+  .brand strong{font-size:.95rem}
+  .motto{margin:.15rem 0;font-size:.82rem}
+}
+/* Landscape-short phone sideways: chrome slim, screens
+ * keep the height — the fitting orientation for play */
+@media (orientation:landscape) and (max-height:560px){
+  #device[data-screen-size="fill"]{width:100dvw;height:100dvh;border-radius:0;padding:2px}
+  #inserted-cartridges,#device[data-slot-strip="mini"] #inserted-cartridges{height:48px;max-height:48px}
+  #duo-deck{min-height:48px}
+  .screen{padding:4px}
+  #device:not([data-app="home"]) .brand{display:none}
+  #device:not([data-app="home"]) .motto{display:none}
+  #hinge{flex-basis:6px}
+}
+/* Wide: same slim rail, screens full */
+#device[data-fit="wide"] .screen{padding:8px}
+#device[data-shape="wide"] #inserted-cartridges{height:48px;max-height:48px}
+#device[data-shape="wide"][data-slot-strip="mini"] #inserted-cartridges{height:48px;max-height:48px}
+#device[data-shape="wide"] .bay-slot{grid-template-rows:44px}
+@media (prefers-reduced-transparency:reduce){.bay-slot{background:#0a265c}}
+
+/* v3.7 review fixes (audit agent): fill padding specificity,
+ * wide slot row clip, dock-hidden reserve, panel scroll,
+ * RPG stage breakout, empty-slot dead actions rest. */
+#device[data-layout="fill"] .screen{padding:5px}
+#device[data-layout="fill"] .screen-left{padding-right:5px}
+#device[data-layout="fill"] .screen-right{padding-left:5px}
+#device[data-shape="wide"] .bay-slot{grid-template-rows:44px}
+body.dock-hidden .screen{padding-bottom:8px}
+#info-panel,#universe-left,#book-left{touch-action:pan-y;overscroll-behavior:contain}
+.bay-slot[data-phase="empty"] .bay-actions{display:none}
+#dock-fold,#dock-rotate,#dock-flip,#dock-space{min-height:44px}
+body.rpg-on .screen-right{padding:0}
+body.rpg-on #info-panel{padding:0;border:0;margin:0;border-radius:0}
+body.rpg-on .kicker,body.rpg-on #info-title,body.rpg-on #info-body{display:none}

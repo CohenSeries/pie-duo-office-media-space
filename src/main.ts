@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
   RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, type RpgWorld,
-  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, mirrorCartSave, removeCartridgeData, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
+  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -212,6 +212,7 @@ function syncLayoutPose() {
   const react = screenReact(bw, bh);
   dev.dataset.shape = react.shape;
   dev.dataset.slotStrip = slotStrip(currentApp).mode;
+  dev.dataset.fit = orientationFit(window.innerWidth, window.innerHeight).fit; /* v3.7 orientation fit */
   dev.style.setProperty("--duo-w", `${Math.round(bw)}px`);
   dev.style.setProperty("--duo-h", `${Math.round(bh)}px`);
   const hint = document.getElementById("rotate-hint") as HTMLButtonElement | null;
@@ -1955,7 +1956,7 @@ function renderApp(id: string, cartId?: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 36)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 37)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -2036,6 +2037,15 @@ function renderApp(id: string, cartId?: string) {
     })));
     if (tab.id === "specs") {
       extra.append(mkP("📏 Pie Duo specs + designs — one cohesive digital 3D Pie Duo. Concept-model dimensions only; no hardware made, sold, priced or manufacturing-specified.", "teach"));
+      extra.append(mkP("🧭 Functionality review — reviewed area by area; Cohen phone verdict is the final review.", "teach"));
+      const reviewCards = document.createElement("div"); reviewCards.className = "ar-specs";
+      FUNCTIONALITY_REVIEW.forEach((r) => {
+        const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("strong"); h.textContent = r.area;
+        const plain = document.createElement("small"); plain.textContent = r.verdict;
+        card.append(h, plain); reviewCards.append(card);
+      });
+      extra.append(reviewCards);
       const specCards = document.createElement("div"); specCards.className = "ar-specs";
       PIE_DUO_SPECS.forEach((s) => {
         const card = document.createElement("article"); card.className = "ar-spec";
@@ -2998,10 +3008,10 @@ window.addEventListener("pointerdown", (e) => {
   const zone = t.closest(".edge-fold") ? "edge" : t === hingeEl ? "hinge" : t.closest("#closed") ? "closed" : t.closest("#back") ? "back"
     : t.closest("#grab-handle") ? "handle" : t.closest("#control-dock") ? "dock"
     : t.closest("#inserted-cartridges") ? "cartBay" : t.closest("#cartridge-shelf, #hold-shelf") ? "cartShelf" : t.closest(".hold-edge") ? "edge"
-    : t.closest(".first-duo-stage") ? "bench" : t.closest("#handheld-pad") ? "handheldPad" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
+    : t.closest(".rpg-stage") ? "handheldPad" : t.closest(".first-duo-stage") ? "bench" : t.closest("#handheld-pad") ? "handheldPad" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
     : isFormControl(t) ? "form" : "screen";
   if (inputAction(zone) !== "pie-os" && inputAction(zone) !== "scroll") return; // strict UI vs camera separation
-  const scroller = t.closest<HTMLElement>(".screen, #customize");
+  const scroller = t.closest<HTMLElement>("#info-panel, #universe-left, #book-left, .screen, #customize"); /* v3.7 review: innermost scroller actually scrolls */
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY,
     lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), velX: 0,
     axis: null, scroller, form: isFormControl(t) });
@@ -3647,6 +3657,7 @@ function unloadCartridge(slot?: CartSlotId) {
 function removeCartridge(slot: CartSlotId) {
   const c = cartridge(cartInSlot(bayState(), slot));
   if (!c) return;
+  if (cartBusy(slot)) { setStatus(`Slot ${slot} cartridge sliding — one moment, then Remove.`); return; } /* v3.7 review P0 */
   if (removeArmed !== slot) {
     removeArmed = slot; buzzKind("seat"); syncCartridgeUi();
     const btn = document.querySelector<HTMLButtonElement>(`[data-bay-remove="${slot}"]`);
@@ -5781,4 +5792,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false);
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v3.6 🥧 Max screens — insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v3.7 🥧 Screens take all the space — insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

@@ -1,4 +1,29 @@
-# Pie Duo — Office / Media Space v3.6 (Max Screens)
+# Pie Duo — Office / Media Space v3.7 (All-Space Screens)
+
+**v3.7** — Cohen 2026-12-29: "Slots are to big redo the pie
+Duo 3D digital PC so that its screens take up all the space
+it can. Fix better fitting orientations. Get reviews on its
+functionality"
+
+- Slots are one slim 48px rail in every view — crystal
+  thumb, letter, name, Play / Eject / dedicated Remove
+  still 44px. No showcase block eating screen height.
+- Thin gold frame, trimmed hinge and screen padding; both
+  screens take all remaining space.
+- Better fitting orientations: portrait both screens side
+  by side full height; landscape-short chrome slim so
+  screens keep the height; wide same slim rail. Single
+  spans one continuous screen; books stay dual.
+- Functionality review built into Design Studio → Specs:
+  screens/orientations, slots/cartridges, gestures,
+  3D RPG cartridges, OS cleanliness, save/progress —
+  reviewed honestly, Cohen phone verdict final.
+- Insert activates; progress on cartridge + Duo OS;
+  Library shelved in the office media space. Canon kept.
+- Save version 37; v36 saves keep pose, dock choice,
+  progress, cartridges, stamps, observance, RPG state.
+  Honest limit: polished browser 3D, not AAA/Unreal/a
+  film. Phone unverified.
 
 **v3.6** — Cohen 2026-12-29: "The slots are entirely too
 large now. The pie Duo screens need to optimize the Max to
