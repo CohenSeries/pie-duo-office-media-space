@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=310">
+<link rel="stylesheet" href="./styles.css?v=320">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -112,7 +112,7 @@
         <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
       </div>
     </div>
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v3.1 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v3.2 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -172,8 +172,11 @@
   <div id="gesture-toast" aria-live="polite"></div>
   <button type="button" id="rotate-hint" hidden>↻ Turn phone sideways — widest screens ✕</button>
   <div id="laptop-keys" hidden role="group" aria-label="Laptop keyboard deck — real keys typing into Pie OS search"></div>
-  <section id="hold-shelf" aria-label="Cartridge shelf — grab a clear cartridge and drag it up onto Pie Duo to insert, or tap to insert">
-    <p class="hold-shelf-head">💎 Cartridge shelf — grab one, drag it up onto Pie Duo</p>
+  <p id="hold-hint" aria-hidden="true">🥧 One Pie Duo — drag it to turn · gold edges close / open · tap a screen for Pie OS</p>
+  <button type="button" class="hold-edge hold-edge-left" data-hold-edge="left" aria-label="Gold left edge — drag inward to close Pie Duo yourself, outward to open">◀<span>close</span></button>
+  <button type="button" class="hold-edge hold-edge-right" data-hold-edge="right" aria-label="Gold right edge — drag inward to close Pie Duo yourself, outward to open"><span>close</span>▶</button>
+  <section id="hold-shelf" aria-label="Cartridge shelf — grab a clear cartridge and drag it up onto Pie Duo to insert, or tap to insert. Swipe sideways to see more cartridges.">
+    <p class="hold-shelf-head">💎 Cartridge shelf — grab one, drag it up onto Pie Duo · swipe sideways for more</p>
     <div id="hold-shelf-row"></div>
   </section>
   <div id="duo-deck">
@@ -286,6 +289,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=310"></script>
+<script type="module" src="./dist/app.js?v=320"></script>
 </body>
 </html>

@@ -1186,3 +1186,55 @@ body.duo3d #control-dock{gap:12px;padding:10px 12px}
 #device[data-app="gold"] .screen-right .hint{display:none}
 @media (max-width:640px){.gold-rooms button{min-height:56px}.gold-hud{padding:10px}}
 @media (prefers-reduced-motion:reduce){.gold-canvas{box-shadow:none}}
+
+/* v3.2 One Duo, shelf in reach (Cohen 2026-12-29: "We still
+ * can't reach the shelf you still have two pie duos the gestures
+ * are all incorrect study to make this better look at it make it
+ * attractive"). Hold mode is FULL SIZE — no 62% shrink of the
+ * shelf/dock, hidden screens take no room, shelf + one dock row
+ * sit big at the bottom in thumb reach. Gold edge handles are
+ * visible: drag inward to close, outward to open. */
+#hold-hint,.hold-edge{display:none}
+body.duo3d #device{width:100vw;height:100dvh;top:50%;padding:0;gap:8px;transform:translate(-50%,-50%)!important; /* shelf+dock never rotate with the Duo */
+  justify-content:flex-end;background:transparent;border-color:transparent;box-shadow:none;pointer-events:none}
+body.duo3d #device::after{display:none}
+body.duo3d #duo-body,body.duo3d #inserted-cartridges,body.duo3d #side-slots,
+body.duo3d #pedestal,body.duo3d #laptop-keys{display:none!important}
+body.duo3d #hold-hint{display:block;position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;
+  transform:translateX(-50%);z-index:8;margin:0;padding:8px 14px;border-radius:999px;white-space:nowrap;
+  max-width:96vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none;
+  color:#ffe9a8;font-weight:800;font-size:13px;letter-spacing:.01em;
+  background:linear-gradient(170deg,rgba(10,25,55,.72),rgba(20,40,80,.5));
+  border:1px solid rgba(212,175,55,.55);backdrop-filter:blur(10px)}
+body.duo3d .hold-edge{display:flex;align-items:center;gap:2px;position:absolute;top:20%;height:36%;
+  width:46px;z-index:8;pointer-events:auto;touch-action:none;cursor:grab;
+  writing-mode:vertical-rl;color:#3a2403;font-weight:900;font-size:15px;
+  background:linear-gradient(180deg,#ffe9a8,#f2c94c 55%,#b8860b);
+  border:2px solid #fff3c4;border-radius:999px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(242,201,76,.55)}
+body.duo3d .hold-edge:active{cursor:grabbing;filter:brightness(1.12)}
+body.duo3d .hold-edge-left{left:8px}
+body.duo3d .hold-edge-right{right:8px}
+body.duo3d #hold-shelf{display:block;position:relative;z-index:8;pointer-events:auto;
+  margin:0 10px;padding:12px 12px 8px;border-radius:24px;
+  background:linear-gradient(170deg,rgba(10,25,55,.74),rgba(20,40,80,.52));
+  border:1.5px solid rgba(212,175,55,.6);backdrop-filter:blur(12px);
+  box-shadow:0 22px 50px rgba(0,0,0,.5)}
+body.duo3d #duo-deck{position:relative;z-index:8;pointer-events:auto;
+  margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:8px;border-radius:22px;
+  background:linear-gradient(170deg,rgba(10,25,55,.74),rgba(20,40,80,.52));
+  border:1.5px solid rgba(212,175,55,.6);backdrop-filter:blur(12px)}
+.hold-cart{width:112px;min-height:138px;touch-action:pan-x}
+#hold-shelf-row{touch-action:pan-x;padding-bottom:10px}
+#control-dock{touch-action:pan-x}
+#control-dock button{touch-action:pan-x}
+@media (max-width:640px){
+  .hold-cart{width:104px;min-height:130px}
+  body.duo3d .hold-edge{width:42px;top:17%;height:34%}
+  body.duo3d #hold-hint{font-size:12px;padding:7px 10px}
+}
+@media (prefers-reduced-transparency:reduce){
+  body.duo3d #hold-shelf,body.duo3d #duo-deck,body.duo3d #hold-hint{background:#0a265c}
+}
+
+#control-dock #grab-handle{touch-action:none} /* v3.2 drag handle turns, never scrolls dock */

@@ -5,6 +5,24 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v3.2** — One Duo, shelf in reach (Cohen 2026-12-29:
+"We still can't reach the shelf you still have two pie duos
+the gestures are all incorrect study to make this better
+look at it make it attractive"). Root causes fixed: hold
+mode shrank the whole device to 62% including shelf and
+dock, and hidden screens still ate the height, so the shelf
+sat tiny below the fold. Now hold mode is full size, hidden
+screens take no room, and the cartridge shelf plus one dock
+row sit big at the bottom in thumb reach. The 3D room
+shelf, pedestal and slot station rest in every view —
+exactly one Pie Duo and one shelf. Gestures plain and
+visible: gold edge handles drag inward to close and outward
+to open, drag the Duo to turn, swipe the shelf sideways,
+drag a cartridge up onto the Duo or tap it, tap a screen
+for Pie OS full. Save version 32; v31 saves land in hold
+mode once, progress kept. Phone verdict unverified: shelf
+reach, edge handles, swipe vs grab.
+
 **v3.1** — Gold Alone game (Cohen 2026-12-29: "Build Gold
 Alone game and cartridge use agents to assist make a high
 quality graphics game. That plays like cinematic Home Alone

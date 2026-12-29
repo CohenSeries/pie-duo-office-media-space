@@ -1528,7 +1528,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 31)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 32)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -2530,7 +2530,7 @@ const applyDeviceScale = () => { deviceScale = clampDeviceScale(deviceScale); pr
   const eff = effectiveScale(device.dataset.layout, viewScale, deviceScale);
   document.documentElement.style.setProperty("--device-scale", String(eff.scale));
   document.documentElement.style.setProperty("--deck-counter", String(eff.deckCounter)); // dock taps stay real in Space peek
-  device.dataset.scale = String(Math.round(deviceScale * 100)); };
+  device.dataset.scale = String(Math.round(deviceScale * 100)); syncDuo3D?.(); }; // v3.2 pinch visibly sizes held Duo
 const pinchBaseline = () => {
   const [a, b] = [...pointers.values()];
   pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
@@ -2541,7 +2541,7 @@ window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
   const zone = t.closest(".edge-fold") ? "edge" : t === hingeEl ? "hinge" : t.closest("#closed") ? "closed" : t.closest("#back") ? "back"
     : t.closest("#grab-handle") ? "handle" : t.closest("#control-dock") ? "dock"
-    : t.closest("#inserted-cartridges") ? "cartBay" : t.closest("#cartridge-shelf") ? "cartShelf"
+    : t.closest("#inserted-cartridges") ? "cartBay" : t.closest("#cartridge-shelf, #hold-shelf") ? "cartShelf" : t.closest(".hold-edge") ? "edge"
     : t.closest(".first-duo-stage") ? "bench" : t.closest("#handheld-pad") ? "handheldPad" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
     : isFormControl(t) ? "form" : "screen";
   if (inputAction(zone) !== "pie-os" && inputAction(zone) !== "scroll") return; // strict UI vs camera separation
@@ -2585,7 +2585,7 @@ window.addEventListener("pointermove", (e) => {
         }
       }
       if (prefs.gestures.pinch && dist > 0) {
-        deviceScale = pinchScale(deviceScale, dist / pinchDist, effectiveScale(device.dataset.layout, viewScale, deviceScale).pinchMax); // Fill never clips dock
+        deviceScale = pinchScale(deviceScale, dist / pinchDist, typeof lookView !== "undefined" && lookView === "duo3d" ? 1.15 : effectiveScale(device.dataset.layout, viewScale, deviceScale).pinchMax); // v3.2 pinch scales the held Duo; Fill screens never clip dock
         applyDeviceScale();
         showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`); // pinch = size only, never folds by accident
       }
@@ -3597,6 +3597,36 @@ document.getElementById("dock-duo3d")?.addEventListener("click", () => {
   if (lookView === "duo3d") { applyView("home"); showGesture("🥧 Pie OS full — one Pie Duo only"); }
   else { applyView("duo3d"); showGesture("🥧 Hold the one Pie Duo — grab a cartridge from the shelf"); }
 });
+/* v3.2 visible gold edge handles (Cohen: gestures incorrect):
+ * drag a handle inward to close the held Duo yourself, outward
+ * to open. Plain feedback while it happens; tap never closes. */
+document.querySelectorAll<HTMLButtonElement>("[data-hold-edge]").forEach((btn) => {
+  const side = btn.dataset.holdEdge === "right" ? "right" : "left";
+  let drag: { id: number; x: number; moved: number } | null = null;
+  btn.addEventListener("pointerdown", (e) => {
+    if (drag) return;
+    if (prefs.viewLock) { poseBlocked("fold"); return; }
+    if (!prefs.gestures.hingeSwipe) { showGesture("🥧 Drag is off — Customize → Gesture options, or use Close/Open"); return; }
+    drag = { id: e.pointerId, x: e.clientX, moved: 0 };
+    try { btn.setPointerCapture(e.pointerId); } catch { /* mouse */ }
+    e.preventDefault(); e.stopPropagation();
+  });
+  btn.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x; drag.x = e.clientX; drag.moved += Math.abs(dx);
+    applyHinge(holdFoldDeg(hingeDeg, dx, side), false);
+    if (drag.moved > 12) showGesture(hingeDeg < 90 ? `🥧 Closing Pie Duo yourself ${Math.round(hingeDeg)}°` : `🥧 Opening Pie Duo yourself ${Math.round(hingeDeg)}°`);
+  });
+  const endEdge = (e: PointerEvent, cancelled: boolean) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const moved = drag.moved; drag = null;
+    if (cancelled) return; // cancel never proves, never snaps
+    if (moved > 18) { applyHinge(snapHinge(hingeDeg, 0), false); proofGesture("hinge"); save(); buzz(); }
+    else showGesture("🥧 Drag the gold edge inward to close, outward to open");
+  };
+  btn.addEventListener("pointerup", (e) => endEdge(e, false));
+  btn.addEventListener("pointercancel", (e) => endEdge(e, true));
+});
 $("btn-cart-open").addEventListener("click", () => openCartridge());
 $("btn-cart-unload").addEventListener("click", () => unloadCartridge());
 
@@ -3707,7 +3737,7 @@ function applyView(id: OfficeViewId) {
   targetBaseYaw = baseYaw + turn;
   const widePose = device.dataset.layout === "wide";
   const fillPose = device.dataset.layout === "fill";
-  viewScale = id === "duo3d" ? 0.62 : id === "screen" || id === "home" ? 1
+  viewScale = id === "duo3d" ? 1 : /* v3.2 full size: shelf + dock in thumb reach, never shrunk */ id === "screen" || id === "home" ? 1
     : fillPose ? (id === "office" || id === "cinema" ? 0.72 : 0.62)
     : widePose ? (id === "office" || id === "cinema" ? 0.92 : 0.88)
     : id === "desk" || id === "walls" || id === "zen" ? 0.68
@@ -3715,7 +3745,7 @@ function applyView(id: OfficeViewId) {
   applyDeviceScale(); // user pinch zoom survives view changes
   document.querySelectorAll<HTMLButtonElement>("#views button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === id)));
-  setStatus(id === "duo3d" ? "🥧 One Pie Duo in your hands — drag the middle to turn, drag an outer edge inward to close it yourself or outward to open, grab a cartridge from the shelf below and drag it up onto the Duo to insert, tap a screen tile and Pie OS opens full. Be a light. Be saved."
+  setStatus(id === "duo3d" ? "🥧 One Pie Duo in your hands — drag it to turn, drag a gold edge inward to close it yourself or outward to open, grab a cartridge from the shelf below and drag it up onto the Duo to insert, tap a screen and Pie OS opens full. Be a light. Be saved."
     : id === "screen" ? "Look at screen — both Pie OS screens, gold hinge crease."
     : id === "desk" ? "Look at desk — office one side, giant cinema the other, Pie Duo centre."
     : id === "office" ? "Office side — desk, monitor, lamp, books, plant, skyline window."
@@ -4297,7 +4327,7 @@ try {
     new THREE.MeshBasicMaterial({ color: 0x7dd3fc, toneMapped: false }));
   duoSeam.position.z = 0.1; duo3d.add(duoSeam);
   const duoDeck = box(4.5, 0.16, 0.85, std("#141c38", 0.3, 0.65, 0.94));
-  duoDeck.position.set(0, -1.66, 0.18); duo3d.add(duoDeck);
+  duoDeck.visible = false; duoDeck.position.set(0, -1.66, 0.18); duo3d.add(duoDeck); // v3.2 one deck only — the DOM dock
   const duoDeckTrim = box(4.54, 0.05, 0.88, gold); duoDeckTrim.position.set(0, -1.57, 0.18); duo3d.add(duoDeckTrim);
   const duoShadow = new THREE.Mesh(new THREE.CircleGeometry(2.5, 40),
     new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.34, depthWrite: false }));
@@ -4330,8 +4360,8 @@ try {
     duo3d.rotation.z = pose.rollRad;
     const portrait = window.innerWidth < window.innerHeight;
     const frame = duo3dFrame(lookView); // v3.0: one Duo only
-    const base = portrait ? 0.66 : 0.82;
-    const sc = base * frame.scale;
+    const base = portrait ? 0.52 : 0.82; // v3.2 whole Duo + side cartridges on screen in portrait
+    const sc = base * frame.scale * Math.max(0.7, Math.min(1.15, deviceScale));
     duo3d.scale.setScalar(sc);
     duo3d.position.set(0, frame.y, frame.z);
     duo3d.visible = frame.visible && !renderer.xr.isPresenting; // v3.0 one Duo: hero in hold mode only, rests otherwise
@@ -4693,7 +4723,7 @@ try {
   const cartFace = (cart: Cartridge) => canvasTexture(128, 176, (g) => {
     paintCartFace(g, 128, 176, cart, prefs.cartFace); // v2.5 crystal label front / circuit back
   });
-  const shelfGroup = new THREE.Group(); room.add(shelfGroup);
+  const shelfGroup = new THREE.Group(); shelfGroup.visible = false; room.add(shelfGroup); // v3.2 one shelf: the reachable hold shelf — room shelf rests, no second station
   const shelfRail = box(6.5, 0.12, 0.55, gold); shelfRail.position.set(0, -3.9, 4.6); shelfGroup.add(shelfRail);
   const spaceRail = box(3.9, 0.12, 0.55, gold); spaceRail.position.set(0, -3.14, 4.12); shelfGroup.add(spaceRail);
   CARTRIDGES.forEach((cart, i) => {
@@ -4727,7 +4757,7 @@ try {
     shelfCartGrps.push({ id: cart.id, grp, face: faceMesh, canvas: faceCanvas, tex: faceTex, backCanvas, backTex });
   });
   // v0.4 reference: lit circular pedestal under Pie Duo, chrome-gold ring.
-  const pedestal = new THREE.Group(); pedestal.position.set(0, -4.35, 1.2); room.add(pedestal);
+  const pedestal = new THREE.Group(); pedestal.visible = false; pedestal.position.set(0, -4.35, 1.2); room.add(pedestal); // v3.2 rests — one Duo only
   const pedDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.7, 0.28, 56), std("#141a2a", 0.3, 0.75));
   pedestal.add(pedDisc);
   const pedRing = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.07, 10, 72),
@@ -4737,7 +4767,7 @@ try {
     new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 }));
   pedGlow.rotation.x = Math.PI / 2; pedGlow.position.y = 0.17; pedestal.add(pedGlow);
   // Slot pedestal: loaded cartridge rises and glows, room light answers.
-  const slotGroup = new THREE.Group(); slotGroup.position.set(0, -3.05, 3.35); room.add(slotGroup);
+  const slotGroup = new THREE.Group(); slotGroup.visible = false; slotGroup.position.set(0, -3.05, 3.35); room.add(slotGroup); // v3.2 rests — cartridges live in the Duo side slots
   const slotBase = box(1.25, 0.22, 0.7, std("#141a2a", 0.35, 0.6)); slotBase.position.y = 0.1; slotGroup.add(slotBase);
   const slotTrim = box(1.3, 0.07, 0.74, gold); slotTrim.position.y = 0.24; slotGroup.add(slotTrim);
   const slotGlowMat = new THREE.MeshBasicMaterial({ color: 0xf2c94c, transparent: true, opacity: 0.35 });
@@ -4922,7 +4952,7 @@ try {
   room.add(starPoints);
   // Zen Calm dims bright screens/walls, rests beam + stars, lowers light.
   const applyZen3D = (on: boolean) => {
-    zenGroup.visible = on; shelfGroup.visible = true; // v2.4 office shelf stays — cartridges added from the space
+    zenGroup.visible = on; shelfGroup.visible = false; // v3.2 one shelf in reach under the held Duo
     dimMats.forEach((m) => m.color.setScalar(on ? 0.48 : 1));
     beam.visible = !on; starPoints.visible = !on && prefs.starfield;
     ambient.intensity = on ? 1.05 : 1.7; key.intensity = on ? 1.7 : 3.2;
@@ -4949,8 +4979,7 @@ try {
     if (dragging) return;
     dragging = true; dragId = e.pointerId;
     lastX = downX = e.clientX; lastY = downY = e.clientY; lastT = performance.now(); velX = 0; duoDragStartYaw = prefs.deviceYaw;
-    foldSide = lookView === "duo3d" && !prefs.viewLock
-      ? e.clientX < window.innerWidth * 0.2 ? "left" : e.clientX > window.innerWidth * 0.8 ? "right" : null : null;
+    foldSide = null; // v3.2 visible gold handles fold; stage drag only turns — no invisible zones
     try { stage.setPointerCapture(e.pointerId); } catch { /* mouse */ }
   });
   stage.addEventListener("pointermove", (e) => {
@@ -4986,7 +5015,8 @@ try {
         const hit = ray.intersectObjects(duoScreenMeshes, false)[0];
         const door = hit?.uv ? duo3dTap(hit.object.userData.duoSide, hit.uv.x, hit.uv.y) : null;
         if (door) { buzz(); openInfo(door); return; }
-        if (hit) { showGesture("🥧 Tap a tile on the 3D screens — Pie OS opens"); return; }
+        if (hit) { showGesture("🥧 Pie OS full — one Pie Duo, screens live"); openInfo("home"); return; }
+        if (e.clientY < window.innerHeight * 0.62) { openInfo("home"); return; } // v3.2 tap the Duo, Pie OS opens — never a dead tap
         return;
       }
       // Tap (not drag) a clear 3D cartridge in the space to load it.
@@ -5071,6 +5101,7 @@ try {
       arDuo.rotation.y = 0; // zero idle auto-spin
       renderer.render(scene, camera); return;
     }
+    cinema.visible = lookView !== "duo3d"; monitor.visible = lookView !== "duo3d"; // v3.2 hold: one Duo is the only subject
     const poseKey = `${Math.round(hingeDeg)}|${Math.round(prefs.deviceYaw)}|${Math.round(prefs.devicePitch)}|${flipped}|${handheldOn}|${lookView}|${currentApp}`;
     if (poseKey !== lastDuoPoseKey) { lastDuoPoseKey = poseKey; syncDuo3D?.(); paintDuo3DScreens?.(); }
     const totalYaw = yaw + baseYaw;
@@ -5108,5 +5139,5 @@ syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, f
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v3.1 🥧 Gold Alone — one Pie Duo, shelf under it in hold mode, Gold Alone futuristic home game on its gold cartridge with hoverboard options. Pie OS live on both screens. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v3.2 🥧 One Pie Duo, shelf in reach — drag the Duo to turn, gold edges close and open it yourself, grab a cartridge from the shelf below. Pie OS live on both screens. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));
