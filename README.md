@@ -5,6 +5,29 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v3.1** — Gold Alone game (Cohen 2026-12-29: "Build Gold
+Alone game and cartridge use agents to assist make a high
+quality graphics game. That plays like cinematic Home Alone
+Game type set in the future. It should feel like a futuristic
+home Alone type experience. an options for hoverboard ect").
+Audit agent applied. Gold Alone 👑 ט is now its own playable
+cartridge game, not the generic game door: cinematic
+letterboxed futuristic glass home at night on the right
+screen, blueprint HUD and controls on the left, clutter rests
+while it runs. Prep by day — walk, hoverboard or Turbo Glide
+(Night 2) room to room, set Verse Light, Holy-Water Bubble,
+Glow Rug and Shalom Chime traps — then green bad bots slip
+in for the golden lamp and every bot is sent home righteous,
+never harmed; letters are allies. Lamp hearts, energy, score,
+Pure Shekels, nights that grow. Progress remains on the
+cartridge: night, best cleared, bots home, best score, ride
+choice. Exact-cartridge launch fixed (Gold in Slot 2 never
+runs Universe in Slot 1). Original Pie design — premise
+inspiration only, no copied characters or branding; polished
+2.5D canvas, honestly not AAA/Unreal/a film. Save version 31;
+v30 saves migrate with progress kept. Phone verdict
+unverified: stage size, trap readability, hoverboard feel.
+
 **v3.0** — One Pie Duo (Cohen 2026-12-29: "There shouldn't be
 two pie duos. There should be one similar to the one that you
 have stationed and hold mode. Everything seems compact it

@@ -10,6 +10,7 @@ import {
   appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
+  GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -76,6 +77,7 @@ function suspendRunning(): string | null {
   if (!was) return null;
   runningCartId = null; prefs.cartRunning = null;
   if (was === "music") stopMusic();
+  if (was === "gold-alone") stopGoldAnim();
   panelPlaying = ""; window.clearInterval(movieTimer);
   return was;
 }
@@ -227,11 +229,12 @@ const INFO: Record<string, [string, string]> = {
   spaces: ["🧩 Muse Spaces — Space Cartridges", "Clear cartridges for your Meta Muse Spaces, placed inside the Pie Duo like every cartridge. Preview and place are kept here on the screens — this page cannot load, embed or sign into a Space, and no Space link is invented. Open the real Space in Muse, then come back to your cartridge."],
   encyclopedia: ["📚 Cohen Series Encyclopedia", "Everything Cohen Series in one place — 22 letters, clear cartridges, digital books, Pie OS tree, Bible study references, shell colours. Search, filter, bookmark, tap through to the real app. Built only from this project only; no verse text generated."],
   office: ["🏢 Pie Office — Office Zones", "Six zones, one compressed registry: Executive Office, Media Studio, Creation Lab, Media Theater, Digital Library, Collaboration Room. Entering a zone turns the 3D room and loads its apps on both Pie Duo screens — Pie Duo parent, 3D at all times, Pie OS functioning. Documents, Calendar, Projects and Whiteboard are real local tools kept on this device; Video Editor, Presentations and Meetings are planned and labelled, doors open what exists today. No AI chat, meeting or upload claimed."],
+  gold: ["👑 Gold Alone ט — Night Watch", "Cinematic futuristic home-alone game on its own gold cartridge: one kid, one glass home at night, green bad bots after the golden lamp. Prep by day — walk or hoverboard room to room, set kind traps — then the night plays: verse light and hoverboard dash send every bot home righteous. Letters are allies, never attacked. Progress remains on the cartridge."],
   zen: ["🌿 Zen Calm", "Quiet 3D garden around Pie Duo — bamboo, stone lanterns, still pond, raked gravel rings and slow breathing gold light. Be a light. Be saved."],
 };
 function progress(): ProgressState {
   return { cartStamps: prefs.cartStamps, quizRight: prefs.quizRight, quizBest: prefs.quizBest,
-    duelWins: prefs.duelWins, gemsSeen: prefs.gemsSeen, bibleMarks: prefs.bibleMarks, zenCalm: prefs.zenCalm, bookTurns: prefs.bookTurns, achievementsSeen: prefs.achievementsSeen };
+    duelWins: prefs.duelWins, gemsSeen: prefs.gemsSeen, bibleMarks: prefs.bibleMarks, zenCalm: prefs.zenCalm, bookTurns: prefs.bookTurns, achievementsSeen: prefs.achievementsSeen, goldBest: prefs.goldBest, goldHome: prefs.goldHome };
 }
 function notice(text: string) {
   prefs.notices = pushNotice(prefs.notices, text); save(); showGesture(text);
@@ -495,6 +498,240 @@ function renderUniverse(extra: HTMLElement) {
   drawUniverse(canvas);
   if (!reduced) { const tick=(t:number)=>{ if(currentApp!=="game") return; drawUniverse(canvas,t); universeRaf=requestAnimationFrame(tick); }; universeRaf=requestAnimationFrame(tick); }
 }
+/* v3.1 Gold Alone — cinematic futuristic home game on the
+ * Pie Duo screens. Left screen: blueprint HUD + controls.
+ * Right screen: letterboxed cinematic stage (polished 2.5D
+ * canvas, honestly not AAA/Unreal). Green bad bots are sent
+ * home righteous; letters are allies, never attacked. */
+let goldState: GoldState | null = null;
+let goldRaf = 0;
+let goldRewarded = false;
+function stopGoldAnim() { if (goldRaf) cancelAnimationFrame(goldRaf); goldRaf = 0; }
+function goldEnsure(): GoldState {
+  if (!goldState) { goldState = goldStart(prefs.goldNight, prefs.goldRide); goldRewarded = false; }
+  return goldState;
+}
+function goldAct(action: Parameters<typeof goldAction>[1]) {
+  const before = goldEnsure();
+  const { state, events } = goldAction(before, action);
+  goldState = state;
+  const sentHome = Math.max(0, state.home - before.home);
+  if (sentHome) prefs.goldHome += sentHome;
+  prefs.goldScore = Math.max(prefs.goldScore, state.score);
+  prefs.goldRide = state.ride;
+  if (state.phase === "won" && !goldRewarded) {
+    goldRewarded = true;
+    const firstClear = state.night > prefs.goldBest;
+    prefs.goldBest = Math.max(prefs.goldBest, state.night);
+    const reward = firstClear ? 10 + state.night * 2 : 2;
+    prefs.shekels += reward;
+    notice(`👑 Gold Alone Night ${state.night} clear — +${reward} Pure Shekels (in-game only)`);
+    sparkles(); chime(); buzzKind("collect");
+  }
+  if (sentHome) { chime(); buzzKind("collect"); }
+  save(); checkAchievements(); syncProfile();
+  setStatus(`👑 Gold Alone — ${state.message}`);
+  if (currentApp === "gold") renderApp("gold");
+  return events;
+}
+function goldNewNight(night: number) {
+  prefs.goldNight = Math.max(1, Math.min(99, night));
+  goldState = goldStart(prefs.goldNight, prefs.goldRide);
+  goldRewarded = false;
+  save(); setStatus(`👑 Gold Alone — ${goldState.message}`);
+  renderApp("gold");
+}
+function drawGold(canvas: HTMLCanvasElement, t = 0) {
+  const g = canvas.getContext("2d"); if (!g) return;
+  const st = goldEnsure();
+  const w = canvas.width, h = canvas.height;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const time = reduced ? 0 : t;
+  // Night sky + future city parallax.
+  const sky = g.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, "#050a24"); sky.addColorStop(.55, "#123a8f"); sky.addColorStop(1, "#3b1d5e");
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) {
+    const x = (i * 137.5) % w, y = (i * 89.3) % (h * .5);
+    g.globalAlpha = .35 + .6 * Math.abs(Math.sin(time / 900 + i));
+    g.fillStyle = "#fff3c4"; g.fillRect(x, y, 2, 2);
+  }
+  g.globalAlpha = 1;
+  g.fillStyle = "#fff8e6"; g.beginPath(); g.arc(w * .88, h * .13, 26, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#123a8f"; g.beginPath(); g.arc(w * .88 - 12, h * .13 - 6, 22, 0, Math.PI * 2); g.fill();
+  for (let i = 0; i < 14; i++) {
+    const bw = 34 + (i % 4) * 14, bh = 70 + ((i * 53) % 130), x = i * (w / 13) - 10;
+    g.fillStyle = i % 2 ? "rgba(10,25,60,.9)" : "rgba(20,40,90,.9)";
+    g.fillRect(x, h - 46 - bh, bw, bh);
+    g.fillStyle = "rgba(255,233,168,.95)";
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++)
+      if ((i + r + c) % 3) g.fillRect(x + 6 + c * 11, h - 38 - bh + r * 18, 5, 7);
+  }
+  // Glass home cross-section.
+  const hx = w * .06, hy = h * .16, hw = w * .88, hh = h * .68;
+  const rw = hw / 4, rh = hh / 2;
+  g.save();
+  g.shadowColor = "rgba(242,201,76,.55)"; g.shadowBlur = 34;
+  g.fillStyle = "rgba(125,211,252,.10)";
+  g.beginPath(); g.roundRect(hx - 8, hy - 8, hw + 16, hh + 16, 26); g.fill();
+  g.restore();
+  // Roof + gold cross finial.
+  g.fillStyle = "#0a265c";
+  g.beginPath(); g.moveTo(hx - 18, hy); g.lineTo(w / 2, hy - 52); g.lineTo(hx + hw + 18, hy); g.closePath(); g.fill();
+  g.strokeStyle = "#f2c94c"; g.lineWidth = 4; g.stroke();
+  g.fillStyle = "#ffe9a8"; g.font = "900 30px Georgia,serif"; g.textAlign = "center";
+  g.fillText("✝", w / 2, hy - 34);
+  const roomXY = (id: string) => { const r = goldRoom(id); return { x: hx + r.col * rw, y: hy + r.row * rh, cx: hx + (r.col + .5) * rw, cy: hy + (r.row + .5) * rh }; };
+  GOLD_ROOMS.forEach((room) => {
+    const { x, y, cx, cy } = roomXY(room.id);
+    const warm = room.id === "living";
+    const grad = g.createLinearGradient(x, y, x, y + rh);
+    grad.addColorStop(0, warm ? "rgba(242,201,76,.34)" : "rgba(56,189,248,.20)");
+    grad.addColorStop(1, warm ? "rgba(146,64,14,.42)" : "rgba(10,38,84,.55)");
+    g.fillStyle = grad; g.fillRect(x + 3, y + 3, rw - 6, rh - 6);
+    g.strokeStyle = st.player === room.id ? "#ffe9a8" : "rgba(255,255,255,.4)";
+    g.lineWidth = st.player === room.id ? 4 : 2;
+    g.strokeRect(x + 3, y + 3, rw - 6, rh - 6);
+    // Window with night glow.
+    g.fillStyle = "rgba(186,230,253,.28)"; g.fillRect(x + rw * .62, y + 14, rw * .28, rh * .34);
+    g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1.5; g.strokeRect(x + rw * .62, y + 14, rw * .28, rh * .34);
+    g.font = "30px system-ui"; g.fillText(room.icon, x + 30, y + 42);
+    g.fillStyle = "#fff8e6"; g.font = "900 15px system-ui"; g.textAlign = "left";
+    g.fillText(room.name, x + 12, y + rh - 14);
+    g.textAlign = "center";
+    const trapId = st.traps[room.id];
+    if (trapId) {
+      const trap = GOLD_TRAPS.find((tr) => tr.id === trapId)!;
+      const pulse = reduced ? 0 : Math.sin(time / 300) * 3;
+      g.save(); g.shadowColor = "#f2c94c"; g.shadowBlur = 18;
+      g.font = "30px system-ui"; g.fillText(trap.icon, cx, cy + rh * .28 + pulse); g.restore();
+    }
+    void cx; void cy;
+  });
+  // Golden lamp in the Living Room.
+  const lamp = roomXY("living");
+  const glowR = 44 + (reduced ? 0 : Math.sin(time / 420) * 7) + st.lamp * 7;
+  const glow = g.createRadialGradient(lamp.cx, lamp.cy - 18, 4, lamp.cx, lamp.cy - 18, glowR * 2);
+  glow.addColorStop(0, "rgba(255,233,168,.95)"); glow.addColorStop(.4, "rgba(242,201,76,.45)"); glow.addColorStop(1, "rgba(242,201,76,0)");
+  g.fillStyle = glow; g.beginPath(); g.arc(lamp.cx, lamp.cy - 18, glowR * 2, 0, Math.PI * 2); g.fill();
+  g.font = "44px system-ui"; g.fillText("🪔", lamp.cx, lamp.cy - 4);
+  g.fillStyle = "#ffe9a8"; g.font = "900 17px system-ui";
+  g.fillText("✝ " + "♥".repeat(Math.max(0, st.lamp)) + "♡".repeat(Math.max(0, 3 - st.lamp)), lamp.cx, lamp.cy + 30);
+  // Green bad bots — drawn robots, sent home righteous.
+  st.bots.forEach((bot, i) => {
+    const p = roomXY(bot.room);
+    const off = (i % 3 - 1) * 30;
+    const bob = reduced ? 0 : Math.sin(time / 240 + bot.id * 2) * 3;
+    const bx = p.cx + off, by = p.cy + 16 + bob, s = bot.kind === "sturdy" ? 1.25 : bot.kind === "speedy" ? .88 : 1;
+    g.save(); g.translate(bx, by); g.scale(s, s);
+    g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(0, 26, 24, 6, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#22c55e"; g.beginPath(); g.roundRect(-19, -8, 38, 34, 10); g.fill();
+    g.fillStyle = "#15803d"; g.beginPath(); g.roundRect(-15, -34, 30, 28, 9); g.fill();
+    g.strokeStyle = "#bbf7d0"; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(0, -34); g.lineTo(0, -46); g.stroke();
+    g.fillStyle = "#f2c94c"; g.beginPath(); g.arc(0, -49, 5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#052e16";
+    g.beginPath(); g.arc(-7, -21, 4, 0, Math.PI * 2); g.arc(7, -21, 4, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#dcfce7"; g.fillRect(-9, 4, 18, 5);
+    if (bot.stun > 0) { g.font = "20px system-ui"; g.fillText("💧", 18, -34); }
+    if (bot.hp > 1) { g.fillStyle = "#fff"; g.font = "900 13px system-ui"; g.fillText("♥♥", 0, 42); }
+    g.restore();
+  });
+  // Player scholar + hoverboard option.
+  const pp = roomXY(st.player);
+  const bob = reduced ? 0 : Math.sin(time / 320) * 4;
+  const px = pp.cx - 34, py = pp.cy + 8 + bob;
+  if (st.ride !== "walk") {
+    const trail = g.createLinearGradient(px - 66, py + 30, px + 34, py + 30);
+    trail.addColorStop(0, "rgba(125,211,252,0)"); trail.addColorStop(1, "rgba(242,201,76,.9)");
+    g.fillStyle = trail; g.beginPath(); g.ellipse(px - 16, py + 32, 52, 8, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#f2c94c"; g.beginPath(); g.ellipse(px, py + 27, 34, 8, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#38bdf8"; g.beginPath(); g.ellipse(px, py + 24, 28, 6, 0, 0, Math.PI * 2); g.fill();
+  }
+  g.font = "46px system-ui"; g.fillText("🧑🏽‍🦱", px, py + 18);
+  g.fillStyle = "#ffe9a8"; g.font = "900 22px Georgia,serif"; g.fillText("✝", px + 27, py - 22);
+  g.font = "20px system-ui"; g.fillText("ט", px - 28, py - 20);
+  // Ground + cinematic letterbox.
+  g.fillStyle = "rgba(4,20,50,.92)"; g.fillRect(0, h - 46, w, 46);
+  g.fillStyle = "rgba(125,211,252,.5)"; g.fillRect(0, h - 48, w, 2);
+  g.fillStyle = "#000"; g.fillRect(0, 0, w, 40); g.fillRect(0, h - 40, w, 40);
+  g.fillStyle = "#ffe9a8"; g.font = "900 19px Georgia,serif"; g.textAlign = "left";
+  g.fillText(`👑 GOLD ALONE ט · Night ${st.night}`, 16, 27);
+  g.textAlign = "right"; g.font = "900 16px system-ui";
+  g.fillText(`${st.phase === "prep" ? "☀️ Prep" : st.phase === "night" ? `🌙 Turn ${st.turn}` : st.phase === "won" ? "🌅 Dawn — clear!" : "🌙 Lamp rests"} · Score ${st.score}`, w - 16, 27);
+  g.textAlign = "center"; g.fillStyle = "#fff8e6"; g.font = "italic 700 15px Georgia,serif";
+  g.fillText(st.phase === "prep" ? "Set kind traps. The city glows. Be a light. Be saved."
+    : st.phase === "won" ? "Every bot home righteous. Be a light. Be saved."
+    : "Protect the golden lamp — send every bot home righteous.", w / 2, h - 15);
+}
+function renderGoldAlone(extra: HTMLElement) {
+  stopGoldAnim();
+  const st = goldEnsure();
+  const left = document.getElementById("universe-left");
+  const hud = document.createElement("div"); hud.className = "gold-hud";
+  const phaseLabel = st.phase === "prep" ? "☀️ Prep by day" : st.phase === "night" ? `🌙 Night · turn ${st.turn}` : st.phase === "won" ? "🌅 Dawn — night clear!" : "🌙 Lamp rests — try again";
+  hud.innerHTML = `<h2>👑 Gold Alone ט</h2>
+    <p><strong>${phaseLabel}</strong> · Night ${st.night} · Best ${prefs.goldBest} cleared</p>
+    <p>🪔 Lamp ${"♥".repeat(Math.max(0, st.lamp))}${"♡".repeat(Math.max(0, 3 - st.lamp))} · ⚡ Energy ${st.energy} · ⭐ Score ${st.score}</p>
+    <p>🤖 Bots home righteous ${st.home}/${st.total} · In house ${st.bots.length} · Still coming ${Math.max(0, st.total - st.spawned)}</p>
+    <p class="gold-msg">${esc(st.message)}</p>`;
+  hud.append(mkP("🛹 Ride options — walk to set traps, hoverboard to dash:", "teach"));
+  hud.append(appRow(...GOLD_RIDES.map((r) => {
+    const b = mkBtn(`${st.ride === r.id ? "✓ " : ""}${r.icon} ${r.name}${st.night < r.unlockNight ? ` · Night ${r.unlockNight}` : ""}`,
+      () => goldAct({ type: "ride", ride: r.id }));
+    b.setAttribute("aria-pressed", String(st.ride === r.id));
+    b.title = r.plain; b.setAttribute("aria-label", `${r.name} — ${r.plain}`);
+    return b;
+  })));
+  hud.append(mkP(`📍 You: ${goldRoom(st.player).icon} ${goldRoom(st.player).name} — tap a room to ${st.ride === "walk" ? "walk" : "glide"}:`, "teach"));
+  const rooms = document.createElement("div"); rooms.className = "gold-rooms";
+  GOLD_ROOMS.forEach((room) => {
+    const botsHere = st.bots.filter((b) => b.room === room.id).length;
+    const b = mkBtn(`${room.icon} ${room.name}${st.player === room.id ? " ✝" : ""}${st.traps[room.id] ? " " + (GOLD_TRAPS.find((tr) => tr.id === st.traps[room.id])?.icon ?? "") : ""}${botsHere ? ` 🤖×${botsHere}` : ""}`,
+      () => goldAct({ type: "move", room: room.id }));
+    b.setAttribute("aria-label", `${room.name} — ${room.plain}${botsHere ? `, ${botsHere} green bad bots here` : ""}`);
+    if (st.player === room.id) b.setAttribute("aria-current", "true");
+    rooms.append(b);
+  });
+  hud.append(rooms);
+  hud.append(mkP("🪤 Kind traps — set in your room:", "teach"));
+  hud.append(appRow(...GOLD_TRAPS.map((trap) => {
+    const b = mkBtn(`${trap.icon} ${trap.name} · ⚡${trap.cost}`, () => goldAct({ type: "trap", trap: trap.id }));
+    b.title = trap.plain; b.setAttribute("aria-label", `${trap.name}, cost ${trap.cost} energy — ${trap.plain}`);
+    return b;
+  })));
+  if (st.phase === "prep") hud.append(appRow(mkBtn("🌙 Start the night ▶", () => goldAct({ type: "start" }), "gold-big")));
+  else if (st.phase === "night") hud.append(appRow(
+    mkBtn("✨ Verse Light zap", () => goldAct({ type: "zap" }), "gold-big"),
+    mkBtn("🪔 Hold the light (wait)", () => goldAct({ type: "wait" }))));
+  else if (st.phase === "won") hud.append(appRow(
+    mkBtn(`🌅 Night ${st.night + 1} ▶`, () => goldNewNight(st.night + 1), "gold-big"),
+    mkBtn("↻ Replay night", () => goldNewNight(st.night))));
+  else hud.append(appRow(mkBtn("↻ Try the night again", () => goldNewNight(st.night), "gold-big")));
+  hud.append(mkP(`Progress on cartridge: best night ${prefs.goldBest} cleared · ${prefs.goldHome} bots sent home righteous · best score ${prefs.goldScore}. Eject any time — it stays on the Gold Alone cartridge.`, "teach"));
+  if (left) { left.hidden = false; left.innerHTML = ""; left.append(hud); }
+  const wrap = document.createElement("div"); wrap.className = "gold-stage";
+  const canvas = document.createElement("canvas");
+  canvas.width = 720; canvas.height = 560; canvas.className = "gold-canvas";
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", `Gold Alone cinematic stage — futuristic glass home at night, you in the ${goldRoom(st.player).name}, ${st.bots.length} green bad bots in the house, golden lamp ${st.lamp} lights. Use the left-screen room buttons, traps and Verse Light.`);
+  canvas.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    const rect = canvas.getBoundingClientRect();
+    const col = Math.max(0, Math.min(3, Math.floor(((e.clientX - rect.left) / rect.width - .06) / .22)));
+    const row = (e.clientY - rect.top) / rect.height < .5 ? 0 : 1;
+    const room = GOLD_ROOMS.find((r) => r.col === col && r.row === row);
+    if (room) goldAct({ type: "move", room: room.id });
+  });
+  wrap.append(canvas, mkP("🎬 Cinematic stage — tap a room to move there. Left screen: ride options, traps, Verse Light. Green bots go home righteous, never harmed. Original Pie design, polished 2.5D canvas — honest, not a film.", "teach"));
+  extra.append(wrap);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  drawGold(canvas);
+  if (!reduced) {
+    const tick = (t: number) => { if (currentApp !== "gold") return; drawGold(canvas, t); goldRaf = requestAnimationFrame(tick); };
+    goldRaf = requestAnimationFrame(tick);
+  }
+}
 let currentApp = "home";
 let communityScore: [number, number] = [0, 0];
 let quizIdx = 0, quizStreak = 0, quizSeed = 1;
@@ -638,7 +875,8 @@ function renderApp(id: string) {
   currentApp = id;
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
   if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
-  if (id !== "game") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } stopUniverseAnim(); }
+  if (id !== "game" && id !== "gold") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } stopUniverseAnim(); }
+  if (id !== "gold") stopGoldAnim();
   const extra = infoExtra;
   const focusLabel = extra.contains(document.activeElement) ? (document.activeElement as HTMLElement).textContent : null;
   extra.innerHTML = "";
@@ -652,7 +890,7 @@ function renderApp(id: string) {
       mkBtn("💎 Library", () => openInfo("library")), mkBtn("🏆 Collection", () => openInfo("achievements")),
       mkBtn(`🏢 Pie Office · ${officeZone(prefs.officeZone).name}`, () => openInfo("office"))));
     extra.append(appRow(mkBtn("📏 Specs + Designs", () => { prefs.designTab = "specs"; save(); openInfo("design"); }),
-      mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")),
+      mkBtn("👑 Gold Alone", () => openInfo("gold")), mkBtn("📚 Encyclopedia", () => openInfo("encyclopedia")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces")),
       mkBtn("🥽 AR Glasses", () => openInfo("ar"))));
     if (prefs.recents.length) extra.append(mkP("Recent — tap to resume:"), appRow(...prefs.recents.map((r) => mkBtn(`▶ ${appInfo(r).label}`, () => openInfo(r)))));
     if (prefs.notices.length) extra.append(mkP("🔔 " + prefs.notices.slice(0, 3).join(" · ")));
@@ -896,6 +1134,7 @@ function renderApp(id: string) {
   }
   if (id === "game") {
     renderUniverse(extra);
+    extra.append(appRow(mkBtn("👑 Gold Alone — futuristic home game", () => openInfo("gold"))));
     extra.append(mkP("⚔️ Alef-Bet Dual Cluster War — quick match below. Letters are allies; verse light sends bad bots home righteous.", "teach"));
     if (!duelHand.length) { duelHand = drawHand(); duelScore = [0, 0]; duelRound = 0; }
     extra.append(mkP(`Cluster Dual quick match — battle ${Math.min(duelRound + 1, 4)} of 4 · You ${duelScore[0]} — ${duelScore[1]} Computer · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
@@ -925,6 +1164,7 @@ function renderApp(id: string) {
     }, "card-btn")));
     extra.append(handRow, result);
   }
+  if (id === "gold") renderGoldAlone(extra);
   if (id === "bible") {
     const v = VERSES[clampIndex(prefs.bibleAt, VERSES.length)];
     const marked = prefs.bibleMarks.includes(prefs.bibleAt);
@@ -1288,7 +1528,7 @@ function renderApp(id: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 30)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 31)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -1772,7 +2012,7 @@ function enterOfficeZone(id: OfficeZoneId) {
   setStatus(plan.status + " Tap 🌍 See the zone to turn the 3D room there.");
   buzz(); chime();
 }
-function openInfo(id: string) {
+function openInfo(id: string, carrierId?: string) {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then open Pie OS apps."); return; }
   const app = appInfo(id);
   /* v2.7 lifecycle gate: a cartridge application launches only
@@ -1782,7 +2022,10 @@ function openInfo(id: string) {
   if (!isSystemApp(app.id)) {
     const bay = bayState();
     const inside = [bay.slot1, bay.slot2].map((x) => cartridge(x)).find((c) => c && c.door === app.id);
-    const carrier = inside ?? doorCartridge(app.id);
+    /* v3.1 audit: exact cartridge tapped wins — Gold Alone in
+     * Slot 2 never marks Universe in Slot 1 as running. */
+    const exact = carrierId ? cartridge(carrierId) : null;
+    const carrier = (exact && exact.door === app.id ? exact : null) ?? inside ?? doorCartridge(app.id);
     if (carrier && cartLaunchGate(bay, carrier.id).action === "insert-launch") {
       loadCartridge(carrier.id, false);
       setStatus(`💎 Inserted ${carrier.icon} ${carrier.name} — launching ${carrier.application}.`);
@@ -1944,6 +2187,7 @@ $("search").addEventListener("keydown", (e) => {
   else if (/holy water/.test(query.toLowerCase())) { openInfo("gallery"); setStatus("💧 Holy water — Shores of Sharon and Jordan, in every capsule. Be a light. Be saved."); }
   else if (/\b(claude|copilot|gemini|gpt|crew)\b/.test(query.toLowerCase())) { prefs.designTab = "crew"; save(); openInfo("design"); setStatus("🫡 Crew bench — gang persistent, honest crew state."); }
   else if (officeSearch(query)) { enterOfficeZone(officeSearch(query)!); }
+  else if (goldSearch(query)) { openInfo("gold"); setStatus("👑 Gold Alone ט — cinematic futuristic home game. Prep traps, ride the hoverboard, send green bad bots home righteous."); }
   else if (cartridgeSearch(query) && !/\btree\b/.test(query.toLowerCase())) { openInfo("cartridges"); setStatus("💎 Cartridge Manager — Slot 1 + Slot 2 independent ejection, clear cases shelved, Gold Alone beside Alef-Bet Journey."); }
   else if (treeSearch(query)) { prefs.designTab = "tree"; save(); openInfo("design"); setStatus("🌳 Pie OS Tree — Display, Cartridge and Save Managers, Game Runtime to Cohen Series, live status."); }
   else if (cohesiveSearch(query)) { openInfo("settings"); setCustomize(true); setStatus("🔒 Lock view and 📳 Haptics live in Customize → Options; 🎮 Pad and ⚓ Dock are in the gold dock."); }
@@ -2012,6 +2256,17 @@ window.addEventListener("gamepaddisconnected", () => {
 document.addEventListener("keydown", (e) => {
   const t = e.target as HTMLElement;
   if (t.closest("input, textarea, select")) return;
+  if (currentApp === "gold" && (e.key.startsWith("Arrow") || e.key.toLowerCase() === "z")) {
+    e.preventDefault();
+    if (e.key.toLowerCase() === "z") { goldAct({ type: "zap" }); return; }
+    const here = goldRoom(goldState?.player ?? "living");
+    const d: Record<string,[number,number]> = { ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0] };
+    const [dx, dy] = d[e.key];
+    const target = GOLD_ROOMS.find((r) => r.col === here.col + dx * goldRide(goldState?.ride ?? prefs.goldRide).move && r.row === here.row + dy)
+      ?? GOLD_ROOMS.find((r) => r.col === here.col + dx && r.row === here.row + dy);
+    if (target) goldAct({ type: "move", room: target.id });
+    return;
+  }
   if (currentApp === "game" && e.key.startsWith("Arrow")) {
     e.preventDefault();
     const d: Record<string,[number,number]> = { ArrowUp:[0,-9], ArrowDown:[0,9], ArrowLeft:[-9,0], ArrowRight:[9,0] };
@@ -2930,7 +3185,7 @@ function openCartridge(slot?: CartSlotId) {
   else if (cart.place === "office") applyView("office");
   else if (cart.place === "walls") applyView("walls");
   else if (cart.place === "desk") applyView("desk");
-  openInfo(cart.door);
+  openInfo(cart.door, cart.id);
   setStatus(`▶ Running · Slot ${s} — ${cart.name} (${cart.application}).  ${cart.integration}.`);
 }
 ([1, 2] as CartSlotId[]).forEach((n) => {
@@ -4853,5 +5108,5 @@ syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, f
 setStatus(hingeState(prefs.hingeDeg) === "closed"
   ? "Pie Duo closed — translucent shell, Pie OS rests inside. Open any time."
   : prefs.zenCalm ? "🌿 Zen Calm — quiet garden around Pie Duo. Be a light. Be saved."
-  : "Pie Duo v3.0 🥧 Cohesive Specs — upright front like your reference, Pie OS live on both screens, office/media space cohesive around the Duo, crystal cartridges and Specs + Designs in Design Studio. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
+  : "Pie Duo v3.1 🥧 Gold Alone — one Pie Duo, shelf under it in hold mode, Gold Alone futuristic home game on its gold cartridge with hoverboard options. Pie OS live on both screens. Be a light. Be saved." + (prefs.viewLock ? " View is locked — tap 🔒 Locked to unlock." : "") + (prefs.fullscreenPref && !document.fullscreenElement ? " Fullscreen preference kept — tap ⛶ Full to enter (browser needs a tap)." : "")
     + (roomFailed ? " 3D room paused on this device — Pie OS on the screens still works." : ""));

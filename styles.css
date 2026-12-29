@@ -1157,3 +1157,32 @@ body.duo3d #control-dock{gap:12px;padding:10px 12px}
   #hold-shelf-row{gap:14px}
   .screen{padding:14px}
 }
+
+/* v3.1 Gold Alone — cinematic futuristic home game. Left
+ * screen blueprint HUD + controls, right screen letterboxed
+ * stage; home clutter rests while it runs (audit), gold dock
+ * and side slots stay. Big tap targets, spaced rooms. */
+.gold-hud{padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(20,12,2,.88),rgba(10,38,84,.72));border:2px solid #f2c94c;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.gold-hud h2{margin:0 0 6px;color:#ffe9a8}
+.gold-hud p{margin:6px 0;line-height:1.45}
+.gold-msg{background:rgba(255,243,196,.14);border:1px solid rgba(255,233,168,.5);border-radius:12px;padding:8px}
+.gold-rooms{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.gold-rooms button{min-height:52px;font-weight:800}
+.gold-rooms button[aria-current="true"]{box-shadow:0 0 0 2px #ffe9a8 inset,0 0 16px rgba(242,201,76,.65)}
+.gold-big{min-height:56px;font-size:1.05rem;font-weight:900;background:linear-gradient(180deg,#ffe9a8,#f2c94c);color:#3a2403}
+.gold-stage{margin:8px 0}
+.gold-canvas{width:100%;height:auto;display:block;border-radius:18px;border:2px solid #f2c94c;background:#050a24;box-shadow:0 18px 40px rgba(0,0,0,.55);touch-action:manipulation}
+#device[data-app="gold"] .screen-left>*:not(.brand):not(.motto):not(#universe-left){display:none}
+#device[data-app="gold"] .screen-right .kicker,
+#device[data-app="gold"] .screen-right .hero,
+#device[data-app="gold"] .screen-right .shalom-card,
+#device[data-app="gold"] .screen-right .ref-apps,
+#device[data-app="gold"] .screen-right .bottombar,
+#device[data-app="gold"] .screen-right .tiles,
+#device[data-app="gold"] .screen-right .cart-panel,
+#device[data-app="gold"] .screen-right .gems,
+#device[data-app="gold"] .screen-right .capsule,
+#device[data-app="gold"] .screen-right .motto-bar,
+#device[data-app="gold"] .screen-right .hint{display:none}
+@media (max-width:640px){.gold-rooms button{min-height:56px}.gold-hud{padding:10px}}
+@media (prefers-reduced-motion:reduce){.gold-canvas{box-shadow:none}}

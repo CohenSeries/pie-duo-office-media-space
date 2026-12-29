@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v3.1 — separate project. Gold Alone game build 2026-12-29: Cohen said build Gold Alone game and cartridge, use agents to assist, high quality graphics game, plays like a cinematic futuristic home-alone type experience, options for hoverboard etc. Gold Alone is now its own playable cartridge game on the Pie Duo screens — one kid, one futuristic glass home at night, green bad bots slipping in for the golden lamp, kind traps and verse light send every bot home righteous, letters are allies and never attacked. Prep by day: walk or ride the hoverboard room to room, place Verse Light, Holy-Water Bubble, Glow Rug and Shalom Chime traps. Night falls cinematic: bots path through the house, hoverboard dash, Turbo Glide from Night 2, lamp hearts, score and Pure Shekels. Progress remains on the Gold Alone cartridge: night, best night cleared, bots sent home, best score, ride choice. Original Pie design — home-alone premise inspiration only, no copied characters, names, scenes or branding. Save version 31, v30 saves migrate with progress, cartridges, stamps, observance and cartridge progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.0 — separate project. One Pie Duo build 2026-12-29: Cohen said there should not be two Pie Duos, there should be one similar to the stationed and hold mode, everything compact needs to be spaced out, the shelf should be accessible and he should be able to grab a cartridge off the shelf and insert it, and hold the Duo and open and close it himself. Now exactly one Pie Duo shows at a time: hold mode is the real 3D Pie Duo big and spaced in the office media space with the cartridge shelf right under it — grab a clear cartridge, drag it up onto the Duo and let go to insert into Slot 1 or Slot 2, tap to insert, tap again to play; drag an outer edge of the held Duo inward to close it himself, outward to open, drag the middle to turn. Using Pie OS full shows the one Duo screens with no second 3D Duo behind them. Individual cartridges Cohen named each stand alone on the shelf: Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone Game, Bible, Gallery and Marketplace, beside the rest of the collection, 22 clear cartridges, progress remains on each cartridge, Full Shelf earned before stays earned. Play Shalom Town and Gold Alone from their own cartridges on the Duo screens. Spaced out: bigger gaps, shelf cards and dock breathing room. Save version 30, v29 saves migrate to hold mode once with progress, cartridges, stamps, observance and cartridge progress kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v2.9 — separate project. Cohesive Specs build 2026-12-29: Cohen said I hate this, resent his clean upright translucent Pie Duo references, and asked for specs and designs for the digital 3D Pie Duo. First v2.9 open from a pre-v29 save resets once to the reference — upright front, hinge open, unlocked, Fun gestures on, desk props hidden, full Fill size, reference Home with Pie OS live on both screens, office/media space cohesive around the Duo instead of competing with it; progress, cartridges, stamps, observance, cartridge progress and office tools kept. After that Cohen own pose choices are kept. Home is compressed to the reference composition. Design Studio gains a Specs bench and Encyclopedia gains design entries from one compressed PIE_DUO_SPECS registry: digital device, two displays, hinge postures, translucent shell, Pie OS, crystal cartridges, office/media space, design language, gesture rules and honest limits. Dimensions are concept-model targets only; no hardware made, sold, priced or manufacturing-specified. Save version 29, v28 saves migrate with progress kept. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.8 — separate project. Office Zones build 2026-12-29: Cohen said compression of this is key and supplied his Pie Duo 3D Digital Platform, Pie Duo OS glass, and Pie Duo 3D Office specs with PieOffice zones — Executive Office (Documents Calendar Projects), Media Studio (Video Editor Audio Studio Camera), Creation Lab (3D Studio CAD Design), Media Theater (Movies Music Presentations), Digital Library (Bible Books Research), Collaboration Room (Meetings Whiteboard AI Assistant). Compression built as one compressed registry: a single OFFICE_ZONES table in logic drives the zone doors on the Pie OS screens, the 3D room view each zone turns to, search routing, and Encyclopedia entries — no duplicate zone systems, one save. Entering a zone loads its apps on both screens with the Pie Duo parent visible in 3D at all times and Pie OS functioning, controls on the Duo, never a button outside; the camera never auto-moves — See the zone turns the 3D room when tapped. Small real local tools built here: Documents note, Calendar month, Projects checklist and Whiteboard drawing, all kept on this device only. Honest labels: Video Editor, Presentations and Meetings are planned, not faked — their doors open the real panel player, gallery and pass-and-play that exist today; AI Assistant is Ren the tutor in Academy and the Crew bench, no AI chat claimed; Camera is the permission-first AR camera, nothing recorded or uploaded. Cartridge lifecycle, crystal cartridges, reference home and progress on the cartridge kept. Save version 28, v27 saves migrate with progress, cartridges, stamps, observance and cartridge progress kept; zone, document, projects and whiteboard start clean. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.7 — separate project. Fix All Inconsistencies build 2026-12-29: Cohen supplied his Pie Duo Cartridge System spec — exactly two displays (left-display, right-display), Cartridge Bay with inserted cartridges, My Cartridge Collection shelf, and every DigitalCartridge carrying id, name, category, colour, artwork and application with one lifecycle: stored, inserted, running, suspended back to inserted, ejected back to stored. Now every one of the 19 clear cartridges carries those spec fields (Translucent Bible bible-001 Learning crystal-gold, Alef-Bet Dual Cluster War game-001 Gaming crystal-blue, Cohen Gallery gallery-001 Gallery crystal-violet), status is one derived truth shown with the same word on shelf, bay, side slots and Library, a cartridge application only launches while inserted (a Pie OS door tap inserts then launches, labelled, never launches stored), navigating away, swapping or ejecting suspends first, opens and stamps count on launch not insert, and Pie OS system apps stay exempt and labelled. Search, shelf naming, fold slider, Store cases and 3D shelf counts fixed to agree. Save version 27, v26 saves migrate with progress, cartridges, stamps, observance and cartridge progress kept; a running cartridge reopens suspended inserted, never auto-running. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.6 — separate project. Reference Upright build 2026-12-29: Cohen sent three screenshots — this space tilted and cluttered on his phone with overlapping controls and a locked pose, his reference poster of a clean upright translucent Pie Duo (left Cohen Laban Universe Bible Games Academy Store, right Shalom peace Hebrew 3D World Duel More, translucent colour editions, motto Be a light. Be saved.), and blank dark screens with an outside open button elsewhere. Here Pie Duo opens upright and front like the reference: one-time rescue straightens a saved tilt, unlocks the view, hides overlapping desk props, restores full size and opens the reference home with Pie OS live on both screens — never blank screens, never a button outside the Duo, one fun unity. The gold dock is one clean row on the Duo deck; Lock Pad Dock Full stay one swipe along the row or in Customize. Left screen reference doors Bible Games Academy Store with World Avatar Gallery Settings; right screen Shalom peace card with Hebrew 3D World Duel More — every door opens a real app. Translucent colour editions dress the shell; 3D Pie Duo stays visible at all times as chassis or hero. Save version 26, v25 saves migrate upright with progress, cartridges, stamps, observance and cartridge progress kept. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.5 — separate project. Like These build 2026-12-29: Cohen sent three reference photos and said Like These — a translucent sky-blue glitter cartridge with a holographic star label on the front, its see-through back showing the inner board and a gold screw, and a foldable in laptop posture with a keyboard deck under the screen (inspiration only, original Pie design, no copied console or phone branding, logos or label art). Every Pie cartridge now wears that crystal look: glitter flecks through the translucent shell in its own colour, a holographic front label with letter, title, cross seal and motto, and a flip-to-back view showing the Pie circuit board, gold contacts and screw through the clear shell with progress kept on the cartridge — on the office shelf, in the side slots and on the 3D shelf and side cartridges. Laptop posture gains a real keyboard deck on the Pie Duo that types into Pie OS search — letters, space, backspace, clear and enter all work, nothing fake. Save version 25, v24 saves migrate with progress, cartridges, stamps and observance kept. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.4 — separate project. 3D at all times build 2026-12-29: Cohen said Pie Duo is 3D at all times and the OS functions, cartridges are added from a shelf in the office media space, once inserted progress remains on the cartridge, a cartridge slot off to the side showcasing a portion of the cartridge, translucent colour-coded cartridges, some holographic, some glitter, themed to their content (clear-cartridge inspiration only, original Pie design, no copied console branding). The real Three.js Pie Duo now stays visible in every view as the translucent chassis around the live Pie OS screens — hold it centre stage or use Pie OS full, the 3D device never disappears. Slot 1 shows a portion of its cartridge out the left side, Slot 2 out the right side, tap to open, independent ejection kept. The office media shelf holds every themed cartridge in its clear case; tap or drag from the shelf into a side slot. Every cartridge has a themed translucent finish — holographic, glitter or clear colour — and its own progress kept on the cartridge: opens, stamp and content progress stay when ejected and return when reinserted. Save version 24, v23 saves migrate with progress, cartridges, stamps and observance kept. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.3 — separate project. Encyclopedia build 2026-12-29: Cohen said Encyclopedia. A Cohen Series Encyclopedia now lives inside Pie OS, built only from this project own entries — 22 Hebrew letters with the Cohen 5 (letter sound meaning number picture-word), 19 clear cartridges with their doors, 7 digital books, Pie OS tree managers and Game Runtime, Bible study references and themes only (no verse text generated, full interlinear reader in Pie Duo), 8 translucent shell colours. Search it, filter by category, open an entry, bookmark it on this device, tap through to the real app door. Reachable from Home, search, and a tile on the real 3D Pie Duo screens. Save version 23, v22 saves migrate with bookmarks empty and progress, cartridges, stamps and observance kept. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.2 — separate project. Real 3D Pie Duo build 2026-12-29: Cohen said if there is no 3D Pie Duo like Shalom Town is 3D with the OS functioning properly then we are not doing anything. Now Pie Duo itself is a real Three.js 3D device centre stage — two translucent shell halves with real thickness, gold hinge cylinder and seam, gold trim, holy-water bubbles inside the shell, clear Cartridge Bay Slot 1 and Slot 2 cartridges standing in the top spine, deck and pedestal shadow — first thing on open. Drag the 3D Pie Duo to turn and tilt it, fold and flip it with the gold dock, shell colour dresses the 3D body. Its two 3D screens show live Pie OS (menu left, Universe and tiles right, current app and loaded cartridges named); tap a 3D screen tile and that real Pie OS app opens full on both DOM screens, functioning properly — one Pie OS, the 3D device is the parent and the OS lives on its screens, never a picture of a device. Save version 22, v21 saves migrate to the 3D Pie Duo first view with progress, cartridges, stamps and observance kept. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.1 — separate project. Cartridge Bay build 2026-12-29: Cohen tree Pie Duo, Pie OS with Cartridge Manager, Cartridge Store, Digital Cartridge Shelf, Save Manager and Multiplayer Services, Cartridge Bay Slot 1 and Slot 2 with Independent Ejection, Cartridge Experiences Gaming Learning Gallery Bible and Cohen Laban Universe, futuristic digital handheld cartridges in original Pie design (no copied console branding), Gold Alone game cartridge next to Alef-Bet Journey cartridge, every cartridge in a clear case you can shelve or unshelve. Slot 1 keeps the old cartLoaded save, Slot 2 is independent: load swap open and eject one slot and the other stays inside, target slot chosen on the Duo, drag to the bay fills the target slot, drag a slot out ejects only that slot. Cartridge Store is enquiries only, no price, no fake checkout, physical cartridges and cases concept only not made or sold. Multiplayer Services honest: same-device pass and play and Cluster Dual here, no online account, chat or matchmaking claimed. Save version 21, v20 saves migrate with Slot 1, progress, stamps and observance kept, cases shelved by default. Cohen phone verdict unverified. Pie Duo Office / Media Space v2.0 — separate project. Gang persistent build 2026-12-29: Cohen supplied GPT Pie Duo HTML in chat and his Pie OS tree (Pie Duo, Pie OS, Display Manager, Cartridge Manager, Save Manager, Game Runtime with World Player Controller Camera Character Animation Collision Interaction NPC Intelligence Missions Inventory Audio and Progression to Cohen Series) and said Build, then Gang persistent. GPT lessons built in original code as one Pie OS: Dual Display and Unified Display modes on the Duo (unified widescreen wash across both screens, gold hinge seam rests, status plain), Digital Shelf with Worlds Study Media Spaces filters over the clear cartridges, Welcome Home with Learn Play Gallery Store, Morning Glass light theme, and a Pie OS Tree bench in Design Studio showing every manager and Game Runtime system with live status from this device. Crew gang persistent: Ren builds and checks, Claude desk mechanics merged, Gemini glass consulted, GPT HTML supplied by Cohen and built here, Copilot answered but misread so nothing adopted — honest crew state kept across versions. Canon kept over the GPT page: controls on the Duo never outside, translucent colour shell, wide screens filling the user screen, real apps, cross only, motto Be a light. Be saved. Save version 20, v19 saves migrate with display mode and shelf filter kept, progress untouched. Cohen phone verdict unverified. v1.9 — separate project. Better cohesive merge 2026-12-25: Cohen supplied Claude exact Pie Duo desk prototype code in chat, and its mechanics are merged here in original project code as one Pie OS — Lock view freezes fold rotate orbit while screen taps stay Pie OS, Haptics on off toggle, Handheld sideways game on one screen and translucent gamepad on the other with hold to ride jump and collect, drag a clear cartridge from the shelf into the glowing bay and drag out to eject, twist far to turn sideways into Handheld, pick up or set on dock, holy-water layer with bubbles inside the translucent shell. Canon kept over the prototype: translucent colour-coded shell never opaque navy, wide screens filling the user screen, real apps, Cohen cartridge set, cross only, motto Be a light. Be saved. Save version 19, v18 saves migrate, progress untouched. Cohen phone verdict unverified. v1.8 — separate project. Ren first Pie Duo bench 2026-12-24: Cohen supplied Claude code in chat (Three.js scene camera renderer, lights, two halves, fold slider, drag spin, challenges change body colour, gold hinge CylinderGeometry, button snap fold 105) — steps and challenges applied here in original bench code on the real Duo: colour challenge dresses the translucent shell, gold hinge challenge highlights the hinge, Snap 105 button folds the real Duo to Laptop, mini Duo preview folds and drag-spins, challenge progress kept on this device. Cinematic brief shot list in the bench, direction only. Audit fixes: bench owns its drag (never room orbit or pinch), fold slider floored so it never inerts its own bench and syncs with the real hinge, search bench words land on First Pie Duo, Snap 105 enters real Laptop mode, mini Duo back shows when spun around. Earlier Claude desk artifact code still not captured; this supplied snippet is credited as supplied in chat, not claimed as an artifact download. Save version 18, progress untouched. v1.7 — separate project. Better interactive 3D Pie Duo + holographic glitter 2026-12-24: Cohen asked to get Claude desk code and apply it — code still not captured, so Claude lessons only in original code, nothing copied or claimed. Audit fixes: slow sideways swipe waits then looks around the room, pinch in Fill never pushes the gold dock off-screen and Space peek keeps dock taps real, Customize never destroys saved rotate, gold outer edges have a wide hit area and can open Pie Duo from closed, hinge snap lands Book and Laptop by hand, phone check counts net change only and proof never travels in a save file. Holographic glitter: rainbow sheen and sparkle over the translucent shell that shifts as Pie Duo turns and folds, toggle in Customize, still under Reduced Motion, cross only. Save version 17, progress untouched. v1.6 — separate project. Intellectual persistent mode, crew complete 2026-12-24: Ren builds and checks, Claude desk lessons applied, Gemini glass consulted, GPT and Copilot both answered but misread Pie Duo (GPT literal pies, Copilot looked for a market device) so nothing from either is adopted — honest crew bench for all five, improved Copilot prompt packet that says Pie Duo is Cohen own digital device, not a product to look up. Outer-edge fold now real: drag either gold outer edge inward to fold, outward to open, tap never toggles. Phone check: this device records which gestures actually happened here — hinge drag, edge fold, drag turn, pinch, twist, flip — kept on this device only, so Cohen phone proof is seen, not guessed. Save version 16, progress untouched. v1.5 — separate project. Claude desk lessons + Copilot blocked 2026-12-24: Claude Pie Duo desk prototype was inspected (gold dual screens on pedestal, sunset skyline, left menu, right Universe tiles, Psalms Quest and Scholar Academy book props, drag outer edge to fold, drag device to turn, pinch zoom, Closed Laptop Flat Reset to Book 135) and its lessons are applied here in original code — desk book props on the Duo deck opening real apps, Reset view to Book 135 front, posture row, plain drag instructions, narrow-screen framing so scene fills, props stay inside, controls keep safe-area room and no striped gap below. Claude code was not captured or copied. Copilot was asked for again but remains blocked by human verification, no Copilot answer or code was received, so Copilot is not claimed as integrated; a copyable Copilot prompt packet is kept in Design Studio Crew bench for when verification passes. Save version 15, progress untouched. v1.4 — separate project. Complete target build 2026-12-24: modular deviceRig cartridgeManager pieOS universeEngine persistenceStore architecture, mm-proportioned digital concept model, asset manifest with KTX2 GLB HDRI image swap hooks and procedural fallbacks, WebGPU probe and preview where browser supports it with WebGL room fallback, hardware closed open flat references, cartridge inlay and scholar turnaround bracer sheets in Design Studio. External Gemini Claude GPT Copilot assets or code are not claimed as captured or integrated; original procedural assets here, 4K PBR and HDRI are asset-pack targets not present in this package, digital concept only, no hardware made sold or priced, zero idle auto-spin, strict UI versus camera input separation. Save version 14, progress untouched. v1.3 — separate project. Unified upgrade brief 2026-12-24: Cohen Laban Universe runs natively inside Pie Duo on both screens — left map HUD controls, right Shalom Town hoverboard world, span option — not a detached page. Persistent mode keeps last app cartridge hinge orientation camera view layout fullscreen preference screen focus and Universe glyphs score objective place across reloads. Orientation Closed 0 Laptop 105 Book 135 Flat 180 plus portrait landscape layout rotate reflow, strict input separation, true fullscreen button where browser allows plus screen-focus mode. Upgraded translucent colour shell gold hinge seam ports speaker grille details, swappable clear cartridges Cohen Laban Universe Alef-Bet Dual Cluster War Cohen Academy Translucent Bible update screens room light and save slot. Cleaner architectural office walnut stone desk cartridge tray charging ring glass depth, Pie Duo hero. Original procedural code and assets here; external visual or code assists are not claimed as integrated, no copied branding, digital concept only, no hardware made sold or priced. Save version 13, progress untouched. v1.2 — separate project. Cohen 2026-12-24: what if a Pie Duo could have cartridges for Meta Muse Spaces — Space cartridges. Six clear Space cartridges for Cohen Spaces (Cohen Series, Biblical Hebrew, Biblical Hearts RPG, Shalom Town 3D, COHEN LABAN YouTube Study, Manufacturing Study) slide inside the Pie Duo bay like every cartridge, stamps and room light answer, and open a Muse Spaces preview on the screens. Honest: this static page cannot load, embed or sign into a Meta Muse Space and no Space link is invented — preview and place kept here, open the real Space in Muse. Digital cartridges here, physical concept only not made or sold, no price. Save version 12, progress untouched. v1.1 — separate project. Cohen 2026-12-24: CAD design graphic designer gaming design flat-pack room type stuff. Design Studio built here: CAD blueprint bench with translucent colour shell options and concept model dimensions in Pie units (digital concept sketch, not for making hardware, no hardware made sold or priced), graphic designer poster bench with Cohen Series palettes and layouts, gaming design setup bench, flat-pack room planner with pieces footprint and assembly steps (original Cohen Series designs, flat-pack inspiration only, no copied store branding, no prices). Choices kept on this device, save version 11, progress untouched. GPT assist note: GPT was consulted and misread Pie Duo as literal pies, so nothing from GPT is used or claimed here — original code. v1.0 — separate project. Cohen 2026-12-24: Specs, Glasses AR, Pie Duo 3D, Both. AR glasses concept target specs and AR Pie Duo 3D built here: dual micro-OLED target 1920x1200 per eye, 52-58 degree field of view target, 90-120Hz target, under 90g target, 6DoF tracking target, phone or USB-C compute — concept targets only, no glasses made sold or priced, no hardware claimed. AR modes Anchor Follow Cinema Study, camera AR only after Cohen taps and allows, camera stops on exit and nothing is recorded or uploaded, WebXR immersive-ar tried only where the browser and headset support it with honest fallback, true 3D translucent Pie Duo model with gold hinge and cross, Pie OS still on both screens. Save version 10, progress untouched. v0.9 — separate project. Cohen 2026-12-24: observance card for collection, add card to collection. Christmas Eve Nun observance card is in the collection: Nun, ner lamp, Psalm 119:105, Be a light. Be saved. Cross only. Kept on this device in Achievements Collection and Library, searchable as christmas nun observance collection, save version 9, progress untouched. v0.8 — separate project. Cohen 2026-12-24: get agents to assist test play upgrade. Two audit agents test-played v0.7 in code and their findings are applied: book Home/contents bar and aligned spread, Gallery Pie opens Gallery, bay/deck inert under closed/flipped/Customize, Home refills after Space peek, ranked token search, quiz practice cannot farm, gem tap real navigation, import validation and shared reset, music list kept, Customize normalizes pose, cartridge slide token lock, charity paid once in its own pref, notices capped, save version 8, gamepad typing guard, pointercancel never taps, WebGL rests behind Fill screens, lighter glass blur, reduced-motion autoplay off, portrait tap targets bigger. Cohen phone proof pending. v0.7 — separate project. Cohen 2026-12-24: cartridge for books, it reads like a digital 3D book on the Pie Duo — games, learning, community, gallery etc — place it in Storehouse first, make everything perfect smooth and easy and glass and Cohen Series. Book Pie cartridge (Samekh, sefer book scroll) is placed in the Storehouse first as the featured enquiry, then slides inside the Pie Duo bay like every cartridge and opens a glass digital 3D book: two pages side by side on the screens, smooth page turn, contents for games learning community gallery Bible study and Storehouse, bookmarks and place kept on this device, bigger text choice. Original Cohen Series book pages here; Bible book is study references and themes only, no verse text generated, full interlinear reader in Pie Duo. Digital book here, physical cartridge concept only not made or sold, Storehouse enquiries only no prices no fake checkout. v0.6 — separate project. Cohen 2026-12-24: wide and fill the user screen, fix the OS on the Pie Duo, Pie OS digital 3D cartridges the user places inside the Pie Duo like a futuristic Game Boy (original Pie design, no copied branding). Fill is the new default: the two wide screens fill the user screen edge to edge in portrait and landscape, office cinema Zen space still one View away (device eases smaller so the room shows). Orientation utility options: Fill Wide, Laptop, Book, Flat. Cartridge bay inside the Pie Duo body: tap a clear cartridge on the shelf and it slides inside the Duo with a click, top peeking out; tap the bay to open, eject slides it back out, swap ejects then inserts, nothing lost, never auto-opened on reload. Digital cartridges here, physical concept only not made or sold. v0.5.1 — separate project. Cohen 2026-12-24: wide screens match similar specs, flip clean smooth laptop mode. Wide screens similar look to Cohen reference image — two wide screens on a deck, screen shape only, not hardware specs, no claimed resolution inches refresh rate or battery. Wide home opens to a taller use pose for apps and Customize so taps stay real; turn phone sideways for widest screens. Flip clean smooth: back always rendered, no blank swap, no mirrored screens, session-only. Laptop mode: hinge 105 degrees, wide screens tilted up on the deck, both Pie OS screens live — a laptop angle pose, no fake keyboard. v0.5 — separate project. Cohen 2026-12-24: larger screens and make the Pie Duo better, 3D digital idle with color options, open close rotate flip etc, graphics 1000x aim. Aim is ambition, not a claim: web graphics here are honest — sharper rendering, richer light and glass, still a browser, not a console and not Unreal. GPT, Copilot, Unreal Engine and Fable were asked for but are not available here and did not build this — original code only. Larger Pie Duo screens in this space with Cozy Large Max choice, gentle idle float or glow when untouched (stops on touch, still under Reduced Motion), colour options easier to reach with shell glow following your colour, real 3D flip to the translucent back with cross emblem, gold dock Open Close Drag Rotate Flip always on the Duo. v0.4.1 totally fix open close rotate kept. Cohen 2026-12-24: totally fix open close rotate — always-visible Open Close Drag Rotate dock on the Duo, real perspective rotate, stronger visible fold, wider gold hinge, rescue reset so stale switches cannot block gestures. v0.4 fully functional reference home kept. Cohen 2026-12-24: fully functional 3D Pie Duo, better than PlayStation aim, better iPhone Duo aim, reference image home (gold cross book emblem, Earth and stone city, menu Home Universe Academy Gallery Store Settings, tiles Bible Hebrew Learning Games Movies Achievements Community Cloud Sync Charity, motto bar). Aim is ambition, not a claim: original design, no PlayStation or iPhone branding copied. Every tile opens a real working app on the screens here — Bible study reader, Hebrew quiz with Ren, playable Cluster Dual, movie panel player, music from your files, achievements, library and quick resume, profile, save export import honestly labelled no account cloud yet, charity and store enquiries only no fake checkout or donation, gamepad and keyboard control. Gestures fixed v0.3.2 kept: all on, gold drag handle, pinch twist anywhere, live feedback. Office one side, IMAX-type giant Pie Cinema Wall other (original, not IMAX), other-wall options, 3D Zen Calm, digital 3D cartridges integrated all around. Claude working 3D office + Gemini translucent glass merged, original code, no copying; Gemini preview blank and unproven. Cohen phone proof pending.";
 
@@ -177,6 +178,9 @@ export interface Prefs {
   cohesive29: boolean;
   /* v3.0 One Pie Duo: one-time move to hold mode done. */
   oneDuo30: boolean;
+  /* v3.1 Gold Alone cartridge game: progress on the cartridge. */
+  goldNight: number; goldBest: number; goldHome: number;
+  goldScore: number; goldRide: GoldRideId;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
 }
@@ -226,7 +230,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const slot2Cart = CARTRIDGES.some((c) => c.id === o.cartSlot2) && o.cartSlot2 !== loadedCart ? String(o.cartSlot2) : null;
   const loadedCarts = [loadedCart, slot2Cart].filter((x): x is string => Boolean(x));
   return {
-    saveVersion: 30,
+    saveVersion: 31,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -361,6 +365,11 @@ export function sanitizePrefs(raw: unknown): Prefs {
     cartRunning: loadedCarts.includes(String(o.cartRunning)) ? String(o.cartRunning) : null,
     officeZone: officeZone(o.officeZone).id,
     officeTool: officeTool(o.officeTool),
+    goldNight: Math.max(1, Math.min(99, clampCount(o.goldNight, 99) || 1)),
+    goldBest: clampCount(o.goldBest, 99),
+    goldHome: clampCount(o.goldHome, 999999),
+    goldScore: clampCount(o.goldScore, 999999),
+    goldRide: goldRide(o.goldRide).id,
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
     officeBoard: sanitizeOfficeBoard(o.officeBoard),
@@ -578,7 +587,7 @@ const CARTRIDGE_BASE: CartridgeBase[] = [
    * shelve" — Gold Alone sits right beside Alef-Bet Journey on
    * the shelf, each in its own clear case. Original Pie design,
    * futuristic digital handheld feel, no copied console brand. */
-  { id: "gold-alone", name: "Gold Alone Pie", letter: "ט", color: "#d4af37", icon: "👑", plain: "Gold Alone — standalone gold game cartridge in its clear case, next to Alef-Bet Journey. Playable game screen here, letter allies never attacked", door: "game", place: "cinema", integration: "Gold Alone light fills the bay and cinema wall; playable game opens on the screens" },
+  { id: "gold-alone", name: "Gold Alone Pie", letter: "ט", color: "#d4af37", icon: "👑", plain: "Gold Alone — cinematic futuristic home-alone game on its own gold cartridge beside Alef-Bet Journey. One kid, one glass home, green bad bots after the golden lamp; kind traps, verse light and hoverboard options send every bot home righteous. Letter allies never attacked", door: "gold", place: "cinema", integration: "Gold Alone light fills the bay and cinema wall; the futuristic home game opens on both screens, progress stays on the cartridge" },
   { id: "alef-bet-journey", name: "Alef-Bet Journey Pie", letter: "כ", color: "#818cf8", icon: "🧭", plain: "Alef-Bet Journey — travel the 22 letters with Ren, sound meaning number one word, in its clear case beside Gold Alone", door: "learn", place: "office", integration: "Journey light in the bay; Academy quiz opens, letters are living allies" },
   /* v3.0 Cohen: individual cartridges — Shalom Town, Alef-Bet
    * Journey, Hebrew Grammar Journey, Gold Alone Game, Bible,
@@ -770,7 +779,7 @@ export function isSystemApp(id: unknown): boolean {
 }
 /** Default cartridge that carries each cartridge application. */
 export const DOOR_CARTRIDGE: Record<string, string> = {
-  game: "game", learn: "hebrew", bible: "bible", movies: "movie",
+  game: "game", gold: "gold-alone", learn: "hebrew", bible: "bible", movies: "movie",
   music: "music", gallery: "gallery", books: "book", spaces: "space-cohenseries",
   store: "store", community: "community", zen: "zen",
 };
@@ -959,7 +968,8 @@ export function cartridgeProgressLine(id: unknown, st: {
   if (prog?.opens) bits.push(`opened ${prog.opens}×`);
   const n = (v: unknown) => clampCount(v, 999999);
   if (c.id === "alef-bet-journey" || c.id === "hebrew") bits.push(`${n(st?.quizRight)} quiz right`);
-  if (c.id === "duel" || c.id === "gold-alone") bits.push(`${n(st?.duelWins)} duel wins · ${n(st?.handheldCoins)} letter coins`);
+  if (c.id === "duel") bits.push(`${n(st?.duelWins)} duel wins · ${n(st?.handheldCoins)} letter coins`);
+  if (c.id === "gold-alone") bits.push(`Night ${Math.max(1, n((st as {goldNight?:unknown})?.goldNight) || 1)} · best night ${n((st as {goldBest?:unknown})?.goldBest)} cleared · ${n((st as {goldHome?:unknown})?.goldHome)} bots sent home righteous · best score ${n((st as {goldScore?:unknown})?.goldScore)}`);
   if (c.id === "game") bits.push(`Universe score ${n(st?.universeScore)} · ${Array.isArray(st?.universeGlyphs) ? sanitizeIds(st.universeGlyphs, UNIVERSE_GLYPHS.map((g) => g.id)).length : 0} glyphs`);
   if (c.id === "book") bits.push(`${n(st?.bookTurns)} page turns · ${st?.bookPlaces && typeof st.bookPlaces === "object" ? Object.keys(st.bookPlaces as object).length : 0} books placed`);
   if (c.id === "bible") bits.push(`${Array.isArray(st?.bibleMarks) ? st.bibleMarks.length : 0} study marks`);
@@ -1046,7 +1056,7 @@ export function sideSlotShowcase(state: CartBayState): { slot: CartSlotId; side:
  * Gallery, Bible, Cohen Laban Universe — each opens a real
  * app/panel here, honestly labelled. */
 export const CARTRIDGE_EXPERIENCES = [
-  { id: "gaming", name: "Gaming", icon: "🎮", door: "game", plain: "Gold Alone, Alef-Bet Dual Cluster War, handheld ride — playable here" },
+  { id: "gaming", name: "Gaming", icon: "🎮", door: "game", plain: "Gold Alone futuristic home game, Alef-Bet Dual Cluster War, handheld ride — playable here" },
   { id: "learning", name: "Learning", icon: "🎓", door: "learn", plain: "Alef-Bet Journey and Academy quiz with Ren" },
   { id: "gallery", name: "Gallery", icon: "🖼️", door: "gallery", plain: "Journey panels and Christian art" },
   { id: "bible", name: "Bible", icon: "📖", door: "bible", plain: "Translucent Bible study — opened and studied, never a weapon" },
@@ -1275,6 +1285,7 @@ export function moveUniverse(state: UniverseState, dx: unknown, dy: unknown): Un
 export const APPS = [
   { id: "home", label: "Home", icon: "⌂", plain: "Welcome Home — your world begins here, continue, profile, both screens yours" },
   { id: "game", label: "Cohen Laban Universe", icon: "🌍", plain: "Games — Cohen Laban Universe native inside Pie Duo, Shalom Town hoverboard, glyphs, Cluster Dual, handheld gamepad" },
+  { id: "gold", label: "Gold Alone", icon: "👑", plain: "Gold Alone game cartridge — cinematic futuristic home alone at night, kind traps, verse light, hoverboard and Turbo Glide options, green bad bots sent home righteous, golden lamp, score and Pure Shekels" },
   { id: "learn", label: "Academy", icon: "🎓", plain: "Hebrew Learning quiz with Ren scholar academy — letters, sounds, one word" },
   { id: "bible", label: "Bible", icon: "📖", plain: "Bible study reader — opened and studied, never a weapon" },
   { id: "movies", label: "Movies", icon: "🎬", plain: "Giant Pie Cinema Wall panel player — not a finished feature" },
@@ -1473,11 +1484,13 @@ export const ACHIEVEMENTS = [
   { id: "gems-8", icon: "א", name: "Letter Friends", plain: "Meet 8 letter gems" },
   { id: "bible-mark", icon: "📖", name: "Lamp Bookmark", plain: "Bookmark a Bible verse" },
   { id: "zen", icon: "🌿", name: "Zen Calm", plain: "Rest in the quiet garden" },
+  { id: "gold-night-1", icon: "👑", name: "Gold Alone — First Night", plain: "Clear Night 1 in Gold Alone — every bot home righteous, lamp still shining" },
+  { id: "gold-home-25", icon: "🛹", name: "Hoverboard Guardian", plain: "Send 25 green bad bots home righteous in Gold Alone" },
 ] as const;
 export interface ProgressState {
   cartStamps: string[]; quizRight: number; quizBest: number;
   duelWins: number; gemsSeen: string[]; bibleMarks: number[]; zenCalm: boolean;
-  bookTurns?: number; achievementsSeen?: string[];
+  bookTurns?: number; achievementsSeen?: string[]; goldBest?: number; goldHome?: number;
 }
 export function earnedAchievements(s: ProgressState): string[] {
   const out = ["first-light"];
@@ -1495,11 +1508,14 @@ export function earnedAchievements(s: ProgressState): string[] {
   if (s.bibleMarks.length >= 1) out.push("bible-mark");
   if (s.zenCalm) out.push("zen");
   if ((s.bookTurns ?? 0) >= 1) out.push("book-1");
+  if ((s.goldBest ?? 0) >= 1) out.push("gold-night-1");
+  if ((s.goldHome ?? 0) >= 25) out.push("gold-home-25");
   return out;
 }
 export function xpTotal(s: ProgressState): number {
   return s.cartStamps.length * 20 + s.quizRight * 10 + s.duelWins * 25
-    + s.gemsSeen.length * 5 + s.bibleMarks.length * 10 + Math.min(s.bookTurns ?? 0, 50) * 2;
+    + s.gemsSeen.length * 5 + s.bibleMarks.length * 10 + Math.min(s.bookTurns ?? 0, 50) * 2
+    + Math.min(s.goldBest ?? 0, 20) * 30 + Math.min(s.goldHome ?? 0, 200);
 }
 export function levelFromXp(xp: number): { level: number; into: number; need: number } {
   const x = clampCount(xp, 999999);
@@ -1914,7 +1930,7 @@ export const BUILD_MODULES = [
   { id: "cartridgeManager", name: "cartridgeManager", plain: "Cartridge Manager — office shelf, side slots showcasing a portion, insert eject swap, progress on the cartridge", owns: ["cartLoaded", "cartSlot2", "cartProgress"] },
   { id: "pieOS", name: "pieOS", plain: "Left rail menu and right viewport tiles, apps on both screens", owns: ["lastApp", "recents", "favourites"] },
   { id: "universeEngine", name: "universeEngine", plain: "Shalom Town RPG hoverboard slice, glyph allies, objectives", owns: ["universeX", "universeY", "universeGlyphs", "universeScore"] },
-  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 29, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
+  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 31, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
   { id: "assetPipeline", name: "assetPipeline", plain: "KTX2 GLB HDRI image manifest hooks, procedural fallback always", owns: ["renderMode", "assetQuality"] },
   { id: "pieOffice", name: "pieOffice", plain: "Office Zones — one compressed OFFICE_ZONES registry: Executive Media Creation Theater Library Collaboration, documents calendar projects whiteboard local tools", owns: ["officeZone", "officeTool", "officeDoc", "officeProjects", "officeBoard"] },
 ] as const;
@@ -2536,7 +2552,7 @@ export function treeStatus(state: TreeState): { id: string; name: string; depth:
     cartridge: `Slot 1 ${cart ? cart.name : "empty"} · Slot 2 ${cart2 ? cart2.name : "empty"} · stamps ${stamps}/${CARTRIDGES.length}`,
     "cart-store": `Enquiries ${enquiryCount} awaiting confirmation · no price, no checkout`,
     "digital-shelf": `${shelvedCount}/${CARTRIDGES.length} clear cases shelved · Gold Alone beside Alef-Bet Journey`,
-    save: `Save version ${clampCount(st.saveVersion, 999) || 28} on this device`,
+    save: `Save version ${clampCount(st.saveVersion, 999) || 31} on this device`,
     multiplayer: "Pass and play + Cluster Dual live here · online not yet, honest",
     bay: cartBaySummary(bay),
     slot1: cartSlotLabel(bay, 1),
@@ -2854,4 +2870,248 @@ export function monthGrid(year: unknown, month: unknown): { year: number; month:
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
   const label = new Date(y, m, 1).toLocaleDateString([], { month: "long", year: "numeric" });
   return { year: y, month: m, label, weeks };
+}
+
+/* v3.1 Gold Alone (Cohen 2026-12-29: "Build Gold Alone game
+ * and cartridge use agents to assist make a high quality
+ * graphics game. That plays like cinematic Home Alone Game
+ * type set in the future. It should feel like a futuristic
+ * home Alone type experience. an options for hoverboard
+ * ect."). Original Pie design: one kid alone in a futuristic
+ * glass home at night, green bad bots slip in after the
+ * golden lamp, kind traps + verse light send every bot home
+ * righteous — never killed, letters are allies, never
+ * attacked. Premise inspiration only; no copied characters,
+ * names, scenes or branding. Pure engine: prep by day, then
+ * the night plays turn by turn so phone taps stay ergonomic
+ * and every step is QA-pinned. */
+export type GoldRideId = "walk" | "hover" | "turbo";
+export const GOLD_RIDES = [
+  { id: "walk", icon: "🚶", name: "Walk", move: 1, unlockNight: 1,
+    plain: "Walk room to room — set traps and verse-light zap at full strength" },
+  { id: "hover", icon: "🛹", name: "Hoverboard", move: 2, unlockNight: 1,
+    plain: "Hoverboard — glide 2 rooms, dash into a bot to send it home righteous" },
+  { id: "turbo", icon: "✨", name: "Turbo Glide", move: 3, unlockNight: 2,
+    plain: "Turbo Glide — 3 rooms on a gold light trail, unlocks Night 2" },
+] as const;
+export function goldRide(id: unknown): (typeof GOLD_RIDES)[number] {
+  return GOLD_RIDES.find((r) => r.id === id) ?? GOLD_RIDES[1];
+}
+export const GOLD_ROOMS = [
+  { id: "bedroom", name: "Bedroom", icon: "🛏️", col: 0, row: 0, spawn: false, plain: "Star window, soft bed, letter posters" },
+  { id: "stairs", name: "Stairs", icon: "🪜", col: 1, row: 0, spawn: false, plain: "Glass stairs with gold rail" },
+  { id: "study", name: "Study", icon: "📚", col: 2, row: 0, spawn: true, plain: "Books and a round window bots slip through" },
+  { id: "balcony", name: "Balcony", icon: "🌙", col: 3, row: 0, spawn: true, plain: "Moon balcony over the future city" },
+  { id: "garden", name: "Garden", icon: "🌿", col: 0, row: 1, spawn: true, plain: "Glowing garden gate" },
+  { id: "entry", name: "Entry", icon: "🚪", col: 1, row: 1, spawn: true, plain: "Front door with a cross of light" },
+  { id: "living", name: "Living Room", icon: "🪔", col: 2, row: 1, spawn: false, plain: "The golden lamp shines here — protect it" },
+  { id: "kitchen", name: "Kitchen", icon: "🍳", col: 3, row: 1, spawn: true, plain: "Warm kitchen, window bots love" },
+] as const;
+export type GoldRoomId = (typeof GOLD_ROOMS)[number]["id"];
+export function goldRoom(id: unknown): (typeof GOLD_ROOMS)[number] {
+  return GOLD_ROOMS.find((r) => r.id === id) ?? GOLD_ROOMS[6];
+}
+export function goldAdjacent(a: unknown, b: unknown): boolean {
+  const x = goldRoom(a), y = goldRoom(b);
+  return Math.abs(x.col - y.col) + Math.abs(x.row - y.row) === 1;
+}
+export function goldDistance(a: unknown, b: unknown): number {
+  const x = goldRoom(a), y = goldRoom(b);
+  return Math.abs(x.col - y.col) + Math.abs(x.row - y.row);
+}
+/** Next room a bot takes toward the golden lamp (BFS-free:
+ * grid home, greedy step that shortens the path, stable). */
+export function goldBotNext(from: unknown): GoldRoomId {
+  const here = goldRoom(from);
+  if (here.id === "living") return "living";
+  const d = goldDistance(here.id, "living");
+  const step = GOLD_ROOMS.find((r) => goldAdjacent(here.id, r.id) && goldDistance(r.id, "living") === d - 1);
+  return (step ?? here).id;
+}
+export const GOLD_TRAPS = [
+  { id: "light", icon: "✨", name: "Verse Light", cost: 2,
+    plain: "A ring of verse light — a bot stepping in is sent home righteous" },
+  { id: "bubbles", icon: "💧", name: "Holy-Water Bubbles", cost: 2,
+    plain: "Shores of Sharon and Jordan bubbles — bot floats, stunned 2 turns" },
+  { id: "rug", icon: "🧶", name: "Glow Rug", cost: 1,
+    plain: "Slippery glow rug — bot slides all the way back outside" },
+  { id: "chime", icon: "🔔", name: "Shalom Chime", cost: 3,
+    plain: "Peace chime — every bot in this room stops and listens, stunned" },
+] as const;
+export type GoldTrapId = (typeof GOLD_TRAPS)[number]["id"];
+export function goldTrap(id: unknown): (typeof GOLD_TRAPS)[number] | null {
+  return GOLD_TRAPS.find((t) => t.id === id) ?? null;
+}
+export interface GoldBot { id: number; room: GoldRoomId; hp: number; kind: "bot" | "speedy" | "sturdy"; stun: number }
+export interface GoldState {
+  night: number; phase: "prep" | "night" | "won" | "lost";
+  player: GoldRoomId; lamp: number; energy: number; score: number;
+  home: number; turn: number; ride: GoldRideId;
+  traps: Partial<Record<GoldRoomId, GoldTrapId>>;
+  bots: GoldBot[]; spawned: number; total: number; message: string;
+}
+export function goldWaveTotal(night: unknown): number {
+  const n = Math.max(1, Math.min(99, clampCount(night, 99) || 1));
+  return Math.min(16, 4 + n * 2);
+}
+const GOLD_SPAWNS: GoldRoomId[] = ["garden", "kitchen", "study", "balcony", "entry"];
+export function goldStart(night: unknown, ride: unknown): GoldState {
+  const n = Math.max(1, Math.min(99, clampCount(night, 99) || 1));
+  const r = goldRide(ride);
+  return {
+    night: n, phase: "prep", player: "living", lamp: 3,
+    energy: 6 + n, score: 0, home: 0, turn: 0,
+    ride: n >= r.unlockNight ? r.id : "hover",
+    traps: {}, bots: [], spawned: 0, total: goldWaveTotal(n),
+    message: `Night ${n} — the house is quiet. Walk or hoverboard room to room, set kind traps, then tap 🌙 Start the night.`,
+  };
+}
+function goldClone(s: GoldState): GoldState {
+  return { ...s, traps: { ...s.traps }, bots: s.bots.map((b) => ({ ...b })) };
+}
+function goldSpawn(s: GoldState, events: string[]): void {
+  const perTurn = s.night >= 4 ? 2 : 1;
+  for (let i = 0; i < perTurn && s.spawned < s.total; i++) {
+    const idx = s.spawned;
+    const kind: GoldBot["kind"] = idx % 5 === 4 ? "sturdy" : idx % 3 === 2 ? "speedy" : "bot";
+    const room = GOLD_SPAWNS[idx % GOLD_SPAWNS.length];
+    s.bots.push({ id: idx + 1, room, hp: kind === "sturdy" ? 2 : 1, kind, stun: 0 });
+    s.spawned++;
+    events.push(`🤖 A green ${kind === "bot" ? "bad bot" : kind + " bad bot"} slips in at the ${goldRoom(room).name}.`);
+  }
+}
+function goldSendHome(s: GoldState, bot: GoldBot, how: string, events: string[]): void {
+  s.bots = s.bots.filter((b) => b.id !== bot.id);
+  s.home++; s.score += 100; s.energy = Math.min(20, s.energy + 1);
+  events.push(`${how} — bot sent home righteous ✝️ +100`);
+}
+function goldTrapHit(s: GoldState, bot: GoldBot, events: string[]): boolean {
+  const trapId = s.traps[bot.room];
+  if (!trapId) return false;
+  delete s.traps[bot.room];
+  const trap = goldTrap(trapId)!;
+  if (trapId === "light") { goldSendHome(s, bot, `✨ Verse Light in the ${goldRoom(bot.room).name}`, events); return true; }
+  if (trapId === "rug") {
+    bot.room = GOLD_SPAWNS[(bot.id - 1) % GOLD_SPAWNS.length];
+    events.push(`🧶 Glow Rug — the bot slides back outside to the ${goldRoom(bot.room).name}!`);
+    return false;
+  }
+  if (trapId === "bubbles") { bot.stun = Math.max(bot.stun, 2); events.push(`💧 Holy-water bubbles float the bot in the ${goldRoom(bot.room).name} — stunned.`); return false; }
+  s.bots.filter((b) => b.room === bot.room).forEach((b) => { b.stun = Math.max(b.stun, 1); });
+  events.push(`🔔 Shalom Chime rings in the ${goldRoom(bot.room).name} — peace, bots stop and listen.`);
+  return false;
+}
+function goldBotsAct(s: GoldState, events: string[]): void {
+  for (const bot of [...s.bots]) {
+    if (!s.bots.includes(bot)) continue;
+    if (bot.stun > 0) { bot.stun--; continue; }
+    const steps = bot.kind === "speedy" && s.turn % 2 === 0 ? 2 : 1;
+    for (let i = 0; i < steps; i++) {
+      if (!s.bots.includes(bot)) break;
+      bot.room = goldBotNext(bot.room);
+      if (goldTrapHit(s, bot, events)) break;
+      if (bot.room === "living") {
+        if (s.player === "living") { events.push("🪔 A bot reaches for the golden lamp — you are right there! Zap it!"); }
+        else {
+          s.lamp--; s.score = Math.max(0, s.score - 50);
+          s.bots = s.bots.filter((b) => b.id !== bot.id);
+          events.push(`🪔 A bot dims the golden lamp — ${s.lamp} light${s.lamp === 1 ? "" : "s"} left. Guard the Living Room!`);
+        }
+        break;
+      }
+    }
+  }
+}
+function goldFinish(s: GoldState, events: string[]): void {
+  if (s.phase !== "night") return;
+  if (s.lamp <= 0) {
+    s.phase = "lost";
+    events.push("🌙 The lamp rests tonight. No losing punished — set more traps and try the night again. Be a light. Be saved.");
+  } else if (s.spawned >= s.total && s.bots.length === 0) {
+    s.phase = "won";
+    s.score += 250 + s.lamp * 50;
+    events.push(`👑 Night ${s.night} clear — every bot home righteous, the golden lamp still shines! +${250 + s.lamp * 50}`);
+  }
+}
+export type GoldAction =
+  | { type: "move"; room: unknown }
+  | { type: "trap"; trap: unknown }
+  | { type: "zap" } | { type: "wait" } | { type: "start" }
+  | { type: "ride"; ride: unknown };
+/** One player action. Prep is free (move/trap/ride); at night
+ * every action lets the bots move. Junk actions never break
+ * the state — they answer with a plain message. */
+export function goldAction(state: GoldState, action: GoldAction): { state: GoldState; events: string[] } {
+  const s = goldClone(state);
+  const events: string[] = [];
+  if (s.phase === "won" || s.phase === "lost") return { state: s, events: [s.message] };
+  if (action.type === "ride") {
+    const r = goldRide(action.ride);
+    if (s.night < r.unlockNight) { s.message = `✨ Turbo Glide unlocks Night ${r.unlockNight} — clear Night 1 first.`; return { state: s, events: [s.message] }; }
+    s.ride = r.id;
+    s.message = `${r.icon} ${r.name} — ${r.plain}.`;
+    return { state: s, events: [s.message] };
+  }
+  if (action.type === "start") {
+    if (s.phase !== "prep") return { state: s, events: ["🌙 The night is already playing."] };
+    s.phase = "night"; s.turn = 1;
+    events.push(`🎬 Night ${s.night} — lights low, city glowing. Protect the golden lamp in the Living Room!`);
+    goldSpawn(s, events);
+    s.message = events.join(" ");
+    return { state: s, events };
+  }
+  if (action.type === "trap") {
+    const trap = goldTrap(action.trap);
+    if (!trap) return { state: s, events: ["Pick a trap first."] };
+    if (s.traps[s.player]) { s.message = `A trap already waits in the ${goldRoom(s.player).name}. Move to another room.`; return { state: s, events: [s.message] }; }
+    if (s.energy < trap.cost) { s.message = `Not enough gold energy for ${trap.name} (${trap.cost}) — send bots home to earn more.`; return { state: s, events: [s.message] }; }
+    s.energy -= trap.cost;
+    s.traps[s.player] = trap.id;
+    events.push(`${trap.icon} ${trap.name} set in the ${goldRoom(s.player).name}.`);
+    if (s.phase === "prep") { s.message = events.join(" ") + " Keep preparing, or start the night."; return { state: s, events }; }
+  } else if (action.type === "move") {
+    const room = goldRoom(action.room);
+    const ride = goldRide(s.ride);
+    const d = goldDistance(s.player, room.id);
+    if (d === 0) return { state: s, events: [`You are in the ${room.name}.`] };
+    if (d > ride.move) {
+      s.message = `${ride.icon} ${ride.name} moves ${ride.move} room${ride.move === 1 ? "" : "s"} — the ${room.name} is ${d} away. ${s.ride === "walk" ? "Ride the hoverboard to glide farther." : "Move closer first."}`;
+      return { state: s, events: [s.message] };
+    }
+    s.player = room.id;
+    events.push(`${ride.icon} ${s.ride === "walk" ? "You walk" : "You glide"} to the ${room.name}.`);
+    if (s.phase === "night" && s.ride !== "walk") {
+      const hit = s.bots.find((b) => b.room === s.player);
+      if (hit) {
+        hit.hp--;
+        if (hit.hp <= 0) goldSendHome(s, hit, `🛹 Hoverboard dash in the ${room.name}`, events);
+        else events.push(`🛹 Hoverboard dash bumps the sturdy bot in the ${room.name} — one more light!`);
+      }
+    }
+    if (s.phase === "prep") { s.message = events.join(" "); return { state: s, events }; }
+  } else if (action.type === "zap") {
+    if (s.phase === "prep") { s.message = "✨ Verse light rests until the night — set traps first."; return { state: s, events: [s.message] }; }
+    const here = s.bots.filter((b) => b.room === s.player);
+    if (!here.length) events.push("✨ Verse light shines — no bot in this room. Move to a bot, or guard the lamp.");
+    here.forEach((bot) => {
+      bot.hp--;
+      if (bot.hp <= 0) goldSendHome(s, bot, `✨ Verse light in the ${goldRoom(s.player).name}`, events);
+      else events.push("✨ Verse light — the sturdy bot wobbles, one more!");
+    });
+  } else if (action.type === "wait") {
+    if (s.phase === "prep") { s.message = "The house breathes. Set traps, then start the night."; return { state: s, events: [s.message] }; }
+    events.push("🪔 You hold the light and wait.");
+  }
+  if (s.phase === "night") {
+    goldBotsAct(s, events);
+    if (s.spawned < s.total && s.lamp > 0) goldSpawn(s, events);
+    s.turn++;
+    goldFinish(s, events);
+  }
+  s.message = events.join(" ");
+  return { state: s, events };
+}
+export function goldSearch(query: unknown): boolean {
+  const q = typeof query === "string" ? query.trim().toLowerCase() : "";
+  return /\b(gold alone|hoverboard game|turbo glide|golden lamp|home alone game|futuristic home)\b/.test(q);
 }

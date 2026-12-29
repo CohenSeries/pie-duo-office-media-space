@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v3.0 \u2014 One Pie Duo: exactly one Pie Duo at a time, hold mode big and spaced with the cartridge shelf under it, grab a cartridge and drag it onto the Duo to insert, drag an outer edge to open/close it yourself. Individual cartridges Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone, Bible, Gallery, Marketplace; 22 clear cartridges, progress on each. Save version 30. Original Pie design. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v3.1 \u2014 Gold Alone game: cinematic futuristic home-alone cartridge game on the Pie Duo screens, kind traps, verse light, hoverboard and Turbo Glide options, green bad bots sent home righteous, progress on the cartridge. One Pie Duo, hold mode shelf, 22 clear cartridges. Save version 31. Original Pie design. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "3.0.0"
+  "version": "3.1.0"
 }
