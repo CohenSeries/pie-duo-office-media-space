@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Pie Duo Office & Cinema Environment v2.1 — crystal-glass visual identity, Pie OS, Cohen Laban Universe, and four independently ejectable digital cartridge slots.",
+  "description": "Pie Duo Office & Cinema workbench v2.2 — crystal-glass 3D environment, Pie OS, Cohen Laban Universe, four-slot digital cartridge magazine, and translucent Bible scroll reader.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "2.1.0"
+  "version": "2.2.0"
 }
