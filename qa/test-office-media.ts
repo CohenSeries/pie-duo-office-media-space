@@ -114,7 +114,7 @@ ok(main.includes("syncOverlayInert") && main.includes("webglcontextrestored"), "
 // Package shape.
 ok(existsSync("dist/app.js") && read("dist/app.js").length > 100000, "dist bundle built");
 const pkg = JSON.parse(read("package.json"));
-ok(pkg.version === "2.1.0" && pkg.name === "pie-duo-office-media-space", "package separate v2.0");
+ok(pkg.version === "2.2.0" && pkg.name === "pie-duo-office-media-space", "package separate v2.2");
 
 
 /* v0.3 open/close/rotate/gestures/cartridges/fun */
