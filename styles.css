@@ -959,7 +959,7 @@ body.on-dock #pedestal{display:block}
  * the Duo, Customize stays usable. Tap a 3D screen tile and
  * Pie OS returns full. */
 body.duo3d #device{pointer-events:none;background:transparent;border-color:transparent;box-shadow:none}
-body.duo3d .screen,body.duo3d #inserted-cartridges,body.duo3d #hinge,body.duo3d .edge-fold,body.duo3d #pedestal,body.duo3d #closed,body.duo3d #back{visibility:hidden}
+body.duo3d .screen,body.duo3d #side-slots,body.duo3d #inserted-cartridges,body.duo3d #hinge,body.duo3d .edge-fold,body.duo3d #pedestal,body.duo3d #closed,body.duo3d #back{visibility:hidden}
 body.duo3d #duo-deck,body.duo3d #customize{pointer-events:auto;visibility:visible}
 body.duo3d #stage{cursor:grab}
 #dock-duo3d{font-weight:900}
@@ -1124,4 +1124,36 @@ body.duo3d #laptop-keys{visibility:hidden;pointer-events:none}
 }
 @media (prefers-reduced-transparency:reduce){
   #device[data-app="home"] .ref-apps button,#device[data-app="home"] .shalom-card{background:#0a265c}
+}
+
+/* v3.0 One Pie Duo, spaced out (Cohen: no two Duos, compact
+ * needs spacing, shelf accessible, grab + insert, hold and
+ * open/close yourself). Hold mode: one big 3D Duo, spaced
+ * shelf cards under it, one dock row. Use mode: the one Duo
+ * screens with breathing room around them. */
+#hold-shelf{display:none}
+body.duo3d #hold-shelf{display:block;pointer-events:auto;position:relative;z-index:7;
+  margin:10px 14px 4px;padding:12px 14px 14px;border-radius:22px;
+  background:linear-gradient(170deg,rgba(10,25,55,.66),rgba(20,40,80,.42));
+  border:1px solid rgba(212,175,55,.5);backdrop-filter:blur(10px)}
+.hold-shelf-head{margin:0 0 10px;color:#ffe9a8;font-weight:800;font-size:15px;letter-spacing:.02em}
+#hold-shelf-row{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 12px;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x}
+.hold-cart{flex:0 0 auto;width:104px;min-height:128px;scroll-snap-align:start;touch-action:none;
+  display:grid;justify-items:center;align-content:center;gap:6px;padding:12px 8px;border-radius:18px;
+  border:2px solid color-mix(in srgb,var(--cart,#7dd3fc) 70%,white);
+  color:#fff8e6;font-weight:700;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 46%,transparent),rgba(10,25,55,.78));
+  box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 22px color-mix(in srgb,var(--cart,#7dd3fc) 45%,transparent)}
+.hold-cart:active{transform:scale(.97)}
+body.duo3d #duo-deck{margin-top:8px}
+body.duo3d #control-dock{gap:12px;padding:10px 12px}
+#control-dock{gap:10px}
+#duo-body{gap:14px}
+.screen{padding:18px}
+@media (max-width:640px){
+  body.duo3d #hold-shelf{margin:8px 10px 2px;padding:10px 12px 12px}
+  .hold-cart{width:96px;min-height:120px}
+  #hold-shelf-row{gap:14px}
+  .screen{padding:14px}
 }

@@ -5,6 +5,27 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v3.0** — One Pie Duo (Cohen 2026-12-29: "There shouldn't be
+two pie duos. There should be one similar to the one that you
+have stationed and hold mode. Everything seems compact it
+needs to be spaced out the shelf should be accessible and I
+should be able to grab one of the cartridges off the shelf
+and inserted into the [Duo]. As well as hold the duo open and
+close it myself"). Exactly one Pie Duo shows at a time: hold
+mode is the one real 3D Pie Duo, big and spaced in the office
+media space, cartridge shelf right under it — grab a clear
+cartridge, drag it up onto the Duo (left half Slot 1, right
+half Slot 2) or tap to insert, tap again to play. Drag an
+outer edge inward to close it yourself, outward to open; drag
+the middle to turn. Pie OS full shows the one Duo screens
+with no second 3D Duo behind them. Individual cartridges
+stand alone on the shelf: Shalom Town, Alef-Bet Journey,
+Hebrew Grammar Journey, Gold Alone Game, Bible, Gallery,
+Marketplace — 22 clear cartridges total, progress on each,
+Full Shelf earned before stays earned. Save version 30; v29
+saves land in hold mode once, progress kept. Phone verdict
+unverified: one Duo, shelf grab-insert, edge open/close.
+
 **v2.9** — Cohesive Specs (Cohen 2026-12-29: "I hate this" +
 clean upright translucent Pie Duo reference images + "Are you
 able to get specs and designs ect for this for the pie Duo 3D

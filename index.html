@@ -7,7 +7,7 @@
 <meta name="description" content="Separate project: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=290">
+<link rel="stylesheet" href="./styles.css?v=300">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -112,7 +112,7 @@
         <button type="button" class="pad-stick" data-stick="right" aria-label="Right stick — hold a side to ride"><span></span></button>
       </div>
     </div>
-    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v2.9 separate project</small></p>
+    <p class="kicker"><span id="battery"></span> ● Pie OS <small>Office / Cinema Space · v3.0 separate project</small></p>
     <button type="button" class="hero" id="hero">
       <span><strong>Cohen Laban Universe</strong><small>Learn · Play · Collect · Interact</small><em>Enter the Universe ▶</em></span>
       <span class="hero-castle" aria-hidden="true">🏰✝</span>
@@ -137,7 +137,7 @@
       <div class="slot-target" id="slot-target" role="group" aria-label="Cartridge Bay target slot — next cartridge goes to Slot 1 or Slot 2"></div>
       <div class="shelf-filters" id="shelf-filters" role="group" aria-label="Digital Shelf filters — All, Worlds, Study, Media, Spaces"></div>
       <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
-      <div class="cartridge-shelf" id="cartridge-shelf" role="group" aria-label="My Cartridge Collection — tap a clear case, or drag it into the glowing Cartridge Bay, to place it in the chosen slot inside Pie Duo"></div>
+      <div class="cart-shelf" id="cartridge-shelf" role="group" aria-label="My Cartridge Collection — tap a clear case, or drag it into the glowing Cartridge Bay, to place it in the chosen slot inside Pie Duo"></div>
       <div class="cart-actions" id="slot-actions" role="group" aria-label="Open or eject Slot 1 and Slot 2 independently"></div>
       <div class="cart-actions">
         <button type="button" id="btn-cart-open">▶ Open chosen slot</button>
@@ -172,6 +172,10 @@
   <div id="gesture-toast" aria-live="polite"></div>
   <button type="button" id="rotate-hint" hidden>↻ Turn phone sideways — widest screens ✕</button>
   <div id="laptop-keys" hidden role="group" aria-label="Laptop keyboard deck — real keys typing into Pie OS search"></div>
+  <section id="hold-shelf" aria-label="Cartridge shelf — grab a clear cartridge and drag it up onto Pie Duo to insert, or tap to insert">
+    <p class="hold-shelf-head">💎 Cartridge shelf — grab one, drag it up onto Pie Duo</p>
+    <div id="hold-shelf-row"></div>
+  </section>
   <div id="duo-deck">
   <span id="deck-name" aria-hidden="true">✝ Pie Duo</span>
   <div id="desk-props" role="group" aria-label="Desk book props on the Pie Duo deck">
@@ -182,7 +186,7 @@
     <button type="button" id="dock-fold" aria-expanded="true" aria-label="Open or close Pie Duo">● Close</button>
     <button type="button" id="grab-handle" aria-label="Drag Pie Duo — hold and move your finger to turn and tilt it. Tap to turn a step.">✋ Drag</button>
     <button type="button" id="dock-rotate" aria-label="Rotate Pie Duo a step">⟳ Turn</button>
-    <button type="button" id="dock-duo3d" aria-pressed="true" aria-label="3D Pie Duo at all times — hold it centre stage, or tap for full Pie OS with the 3D chassis around the screens">🥧 Pie OS</button>
+    <button type="button" id="dock-duo3d" aria-pressed="true" aria-label="One Pie Duo — hold it centre stage with the cartridge shelf under it, or tap for full Pie OS on its screens. Never two Duos.">🥧 Pie OS</button>
     <button type="button" id="dock-space" aria-label="Space — peek at office, cinema and Zen around Pie Duo, tap again to fill screen">🌍 Space</button>
     <button type="button" id="dock-fullscreen" aria-pressed="false" aria-label="Full screen Pie Duo">⛶ Full</button>
     <button type="button" id="dock-flip" aria-pressed="false" aria-label="Flip Pie Duo over — clear back with cross emblem, tap again for screens">↻ Flip</button>
@@ -282,6 +286,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=290"></script>
+<script type="module" src="./dist/app.js?v=300"></script>
 </body>
 </html>
