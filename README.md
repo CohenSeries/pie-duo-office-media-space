@@ -5,6 +5,35 @@ space" — then "New project separate", then "Office space on one side
 and IMAX type on the other with options for the other walls", then
 "Pie Duo 3D Zen calm".
 
+**v2.7** — Fix All Inconsistencies (Cohen 2026-12-29 supplied
+his Pie Duo Cartridge System spec: exactly two displays,
+Cartridge Bay, My Cartridge Collection, DigitalCartridge with
+id/name/category/colour/artwork/application and lifecycle
+stored → inserted → running → suspended → ejected). Audit
+agent found no lifecycle existed: apps launched with no
+cartridge, insert auto-launched 7 of 19, eject never suspended,
+opens double-counted. Now all 19 cartridges carry spec fields
+(Translucent Bible bible-001 Learning crystal-gold, Alef-Bet
+Dual Cluster War game-001 Gaming crystal-blue, Cohen Gallery
+gallery-001 Gallery crystal-violet; internal ids stable so
+saves never break), status is one derived truth with the same
+word on shelf, bay, side slots and Library, a cartridge
+application launches only while inserted (door tap inserts
+then launches, labelled), navigating away / swapping /
+ejecting suspends first, insert and launch are separate
+labelled steps, opens and stamps count on launch, Pie OS
+system apps exempt and labelled, spec DOM ids
+(left-display, right-display, inserted-cartridges,
+cartridge-shelf), one shelf name, search routing fixed
+(cartridge store, multiplayer, holy water, crew), fold slider
+20–180 fixed, Store Clear Cases item reachable, 3D shelf
+13 + 6 within rails, Save Backup label, verse-light duel copy.
+Save version 27, v26 saves migrate with progress, cartridges,
+stamps, observance and cartridge progress kept; a running
+cartridge reopens suspended inserted, never auto-running.
+Phone verdict unverified: insert then launch feel, status
+words on shelf, door auto-insert.
+
 **v2.6** — Reference Upright (Cohen 2026-12-29 screenshots:
 this space tilted and cluttered on his phone with overlapping
 controls and a locked pose; his reference poster of a clean
@@ -69,7 +98,7 @@ saves migrate with progress, cartridges, stamps and observance
 kept. Phone verdict unverified: chassis gutter fit in portrait,
 side-slot tap targets, shelf visibility around the screens.
 
-**v2.3** — Real 3D Pie Duo first (Cohen 2026-12-29: 3D like Shalom Town is 3D, OS functioning properly, or we are doing nothing). Pie Duo itself is Three.js geometry centre stage: two translucent halves with thickness on a gold hinge cylinder, gold trim, holy-water bubbles, clear Slot 1/Slot 2 bay cartridges in the top spine, deck + shadow. Drag it to turn/tilt, dock folds/flips it, shell colour dresses the 3D body. Its screens show live Pie OS; tap a tile and that app opens full on both screens. Save v22, v21 saves open on the 3D Duo, progress kept. Phone verdict unverified.
+**v2.2** — Real 3D Pie Duo first (Cohen 2026-12-29: 3D like Shalom Town is 3D, OS functioning properly, or we are doing nothing). Pie Duo itself is Three.js geometry centre stage: two translucent halves with thickness on a gold hinge cylinder, gold trim, holy-water bubbles, clear Slot 1/Slot 2 bay cartridges in the top spine, deck + shadow. Drag it to turn/tilt, dock folds/flips it, shell colour dresses the 3D body. Its screens show live Pie OS; tap a tile and that app opens full on both screens. Save v22, v21 saves open on the 3D Duo, progress kept. Phone verdict unverified.
 
 **v2.1** — Cartridge Bay Slot 1 + Slot 2
 (Cohen 2026-12-29 tree: Pie Duo > Pie OS — Cartridge Manager,

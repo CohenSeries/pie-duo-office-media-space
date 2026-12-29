@@ -448,7 +448,7 @@ body.zen-calm #device{transition:width .8s cubic-bezier(.22,.61,.21,1),height .8
 #device[data-layout="fill"] .screen-right{padding-left:18px}
 #device[data-layout="fill"] #pedestal{display:none}
 #device[data-layout="fill"] #customize{inset:44px 6px 64px}
-#cart-bay{flex:0 0 38px;position:relative;display:flex;align-items:center;gap:10px;width:100%;
+#inserted-cartridges{flex:0 0 38px;position:relative;display:flex;align-items:center;gap:10px;width:100%;
   margin:0 0 5px;padding:3px 12px;border-radius:14px;border:2px solid rgba(255,233,168,.75);
   background:linear-gradient(180deg,rgba(255,243,196,.28),rgba(10,25,55,.72));overflow:hidden;text-align:left}
 .bay-mouth{flex:0 0 92px;height:26px;border-radius:8px;background:rgba(2,8,24,.92);
@@ -457,11 +457,11 @@ body.zen-calm #device{transition:width .8s cubic-bezier(.22,.61,.21,1),height .8
   font-weight:900;color:#10233f;background:linear-gradient(180deg,#fff8e6,var(--cart,#f2c94c));
   box-shadow:0 0 16px var(--cart,#f2c94c);transform:translateY(3px);transition:transform .38s cubic-bezier(.22,.61,.21,1)}
 .bay-cart[hidden]{display:none}
-#cart-bay[data-phase="inserting"] .bay-cart{animation:bay-insert .38s cubic-bezier(.22,.61,.21,1)}
-#cart-bay[data-phase="ejecting"] .bay-cart{transform:translateY(-22px)}
-#cart-bay[data-phase="inside"]{border-color:var(--accent);box-shadow:inset 0 0 18px rgba(242,201,76,.35)}
+#inserted-cartridges[data-phase="inserting"] .bay-cart{animation:bay-insert .38s cubic-bezier(.22,.61,.21,1)}
+#inserted-cartridges[data-phase="ejecting"] .bay-cart{transform:translateY(-22px)}
+#inserted-cartridges[data-phase="inside"]{border-color:var(--accent);box-shadow:inset 0 0 18px rgba(242,201,76,.35)}
 @keyframes bay-insert{0%{transform:translateY(-24px)}70%{transform:translateY(6px)}100%{transform:translateY(3px)}}
-@media (prefers-reduced-motion:reduce){.bay-cart{transition:none}#cart-bay[data-phase="inserting"] .bay-cart{animation:none}}
+@media (prefers-reduced-motion:reduce){.bay-cart{transition:none}#inserted-cartridges[data-phase="inserting"] .bay-cart{animation:none}}
 .bay-label{flex:1;min-width:0;font-weight:900;font-size:.86rem;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bay-eject{font-size:1rem;opacity:.85}
 #orientations button{min-height:44px;font-weight:800}
@@ -482,14 +482,14 @@ body.zen-calm #device{transition:width .8s cubic-bezier(.22,.61,.21,1),height .8
 }
 @media (max-height:500px){
   #device[data-screen-size="fill"]{height:100dvh;top:50%}
-  #cart-bay{flex-basis:34px}
+  #inserted-cartridges{flex-basis:34px}
 }
 /* v0.6 audit-applied: safe-area fill, bay above closed/flip,
    deck Space peek, Customize one screen + live preview wide. */
 #device[data-screen-size="fill"]{
   width:calc(100dvw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
   height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-#cart-bay{z-index:7}
+#inserted-cartridges{z-index:7}
 #dock-space{min-height:48px;padding:.55rem .7rem;border-radius:999px;border:2.5px solid #fff3c4;
   background:linear-gradient(180deg,#3a2f6e,#141c3f);color:#ffe9a8;font-weight:900;font-size:.9rem;white-space:nowrap}
 @media (max-width:640px){#dock-space{padding:.5rem .45rem;font-size:.8rem}}
@@ -589,7 +589,7 @@ body.zen-calm #device{transition:width .8s cubic-bezier(.22,.61,.21,1),height .8
 button{backdrop-filter:none;-webkit-backdrop-filter:none}
 .panel,.bottombar,.dock,.profile-bar{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #customize{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-#cart-bay{flex-basis:44px}
+#inserted-cartridges{flex-basis:44px}
 #device[data-layout="fill"] #hinge::after{inset:0 -8px}
 .tiles .badge{font-size:.68rem}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff3c4;outline-offset:2px;box-shadow:0 0 0 5px rgba(10,25,55,.9)}
@@ -855,13 +855,13 @@ body.on-dock #pedestal{display:block}
   .pad-centre p{font-size:.82rem}
 }
 /* Drag cartridge: ghost follows finger, bay glows near. */
-#cart-shelf button,#cart-bay{touch-action:none}
+#cartridge-shelf button,#inserted-cartridges{touch-action:none}
 .cart-ghost{position:fixed;z-index:40;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);
   display:grid;justify-items:center;gap:1px;padding:10px 14px;border-radius:14px;font-weight:900;color:#fff8e6;
   border:2px solid var(--cart,#f2c94c);background:linear-gradient(165deg,color-mix(in srgb,var(--cart,#f2c94c) 46%,transparent),rgba(10,25,55,.78));
   box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 26px var(--cart,#f2c94c)}
-#cart-bay.drag-near{box-shadow:0 0 0 3px #fff3c4,0 0 34px rgba(125,211,252,.95);filter:brightness(1.25)}
-#cart-bay.drag-out{filter:brightness(1.18)}
+#inserted-cartridges.drag-near{box-shadow:0 0 0 3px #fff3c4,0 0 34px rgba(125,211,252,.95);filter:brightness(1.25)}
+#inserted-cartridges.drag-out{filter:brightness(1.18)}
 @media (prefers-reduced-motion:reduce){.cart-ghost{transform:translate(-50%,-50%)}.pad-stick span{transition:none}}
 :root{--device-roll:0deg}
 #device{transform:perspective(1500px) translate(-50%,-50%) translateY(var(--idle-y)) scale(var(--device-scale)) rotateZ(var(--device-roll)) rotateY(calc(var(--device-yaw) + var(--idle-yaw))) rotateX(calc(var(--device-pitch) + var(--idle-pitch)))}
@@ -914,7 +914,7 @@ body.on-dock #pedestal{display:block}
 /* v2.1 Cartridge Bay Slot 1 + Slot 2, independent ejection,
  * clear cases you can shelve. Bay stays one inert container;
  * each slot is a real >=44px target, label short, name in aria. */
-#cart-bay{flex:0 0 auto;min-height:52px;display:flex;align-items:stretch;gap:6px;padding:4px 8px}
+#inserted-cartridges{flex:0 0 auto;min-height:52px;display:flex;align-items:stretch;gap:6px;padding:4px 8px}
 .bay-slot{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;gap:6px;padding:3px 8px;
   border-radius:11px;border:2px solid rgba(255,233,168,.65);text-align:left;touch-action:none;
   background:linear-gradient(180deg,rgba(255,243,196,.20),rgba(10,25,55,.72))}
@@ -927,7 +927,7 @@ body.on-dock #pedestal{display:block}
 .bay-slot .bay-mouth{flex:0 0 54px;height:24px}
 .bay-slot-label{flex:1;min-width:0;font-weight:900;font-size:.78rem;color:#ffe9a8;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cart-bay .bay-label{flex:0 1 auto;align-self:center;font-size:.72rem;max-width:150px}
+#inserted-cartridges .bay-label{flex:0 1 auto;align-self:center;font-size:.72rem;max-width:150px}
 .slot-target{display:flex;gap:6px;margin:0 0 8px}
 .slot-target button{flex:1;min-height:44px;font-weight:900}
 .slot-target button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff3c4 inset,0 0 14px rgba(242,201,76,.6)}
@@ -943,8 +943,8 @@ body.on-dock #pedestal{display:block}
 .cart-slot{flex-wrap:wrap}
 .cart-slot>span{min-width:0}
 @media (max-width:640px) and (orientation:portrait){
-  #cart-bay{gap:4px;padding:4px 5px}
-  #cart-bay .bay-label{display:none}
+  #inserted-cartridges{gap:4px;padding:4px 5px}
+  #inserted-cartridges .bay-label{display:none}
   .bay-slot{padding:3px 5px;gap:4px}
   .bay-slot .bay-mouth{flex-basis:40px}
   .bay-slot-label{font-size:.7rem}
@@ -959,7 +959,7 @@ body.on-dock #pedestal{display:block}
  * the Duo, Customize stays usable. Tap a 3D screen tile and
  * Pie OS returns full. */
 body.duo3d #device{pointer-events:none;background:transparent;border-color:transparent;box-shadow:none}
-body.duo3d .screen,body.duo3d #cart-bay,body.duo3d #hinge,body.duo3d .edge-fold,body.duo3d #pedestal,body.duo3d #closed,body.duo3d #back{visibility:hidden}
+body.duo3d .screen,body.duo3d #inserted-cartridges,body.duo3d #hinge,body.duo3d .edge-fold,body.duo3d #pedestal,body.duo3d #closed,body.duo3d #back{visibility:hidden}
 body.duo3d #duo-deck,body.duo3d #customize{pointer-events:auto;visibility:visible}
 body.duo3d #stage{cursor:grab}
 #dock-duo3d{font-weight:900}
