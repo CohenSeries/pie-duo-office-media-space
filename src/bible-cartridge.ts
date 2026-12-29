@@ -116,24 +116,49 @@ export function renderBibleCartridge(root: HTMLElement): void {
       }, "bible-bookmark"));
     root.append(toolbar);
 
-    const spread = el("section", "bible-spread");
-    spread.setAttribute("aria-label", "Translucent two-page Bible reader");
-    const sourcePage = el("article", "bible-page bible-source-page");
-    sourcePage.style.setProperty("--book-tint", p.color);
-    sourcePage.append(el("div", "bible-page-kicker", p.book.toUpperCase() + " · " + p.sourceLabel.toUpperCase()));
-    sourcePage.append(el("h3", "bible-reference", p.book + " " + p.chapter + ":" + p.verse));
-    sourcePage.append(el("div", "bible-original", p.sourceText));
-    sourcePage.append(el("div", "bible-transliteration", p.transliteration));
-    sourcePage.append(el("p", "bible-page-note", p.note));
-    const englishPage = el("article", "bible-page bible-english-page");
-    englishPage.style.setProperty("--book-tint", p.color);
-    englishPage.append(el("div", "bible-page-kicker", "KING JAMES VERSION · ENGLISH"));
-    englishPage.append(el("h3", "bible-reference", p.book + " " + p.chapter + ":" + p.verse));
-    const verse = el("p", "bible-kjv", p.kjv);
+    const scrollFrame = el("section", "bible-scroll-frame");
+    scrollFrame.setAttribute("aria-label", "Translucent Bible scroll reader");
+    const scrollStyle = el("style", "bible-scroll-style");
+    scrollStyle.textContent = `
+      .bible-scroll-frame{position:relative;max-width:980px;margin:1rem auto 1.35rem;padding:0 12px}
+      .bible-scroll-roller{height:18px;border-radius:999px;border:1px solid rgba(196,157,83,.72);background:linear-gradient(180deg,#fff9e9 0%,#d9bd83 38%,#fff0c8 58%,#b58b49 100%);box-shadow:0 5px 14px rgba(75,54,24,.18),inset 0 2px 3px rgba(255,255,255,.9)}
+      .bible-scroll-sheet{position:relative;margin:-5px 7px;padding:clamp(1rem,3vw,2rem);border:1px solid color-mix(in srgb,var(--book-tint) 48%,white);border-radius:12px;background:linear-gradient(112deg,rgba(255,255,255,.94),color-mix(in srgb,var(--book-tint) 12%,rgba(255,255,255,.91)) 48%,rgba(255,255,255,.94));box-shadow:0 12px 30px rgba(36,44,54,.12),inset 0 0 30px rgba(255,255,255,.65);backdrop-filter:blur(10px);overflow:hidden}
+      .bible-scroll-sheet:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(90deg,var(--book-tint),transparent);opacity:.5}
+      .bible-scroll-kicker{font-size:.72rem;letter-spacing:.12em;font-weight:800;color:#78633d}
+      .bible-scroll-reference{font-size:clamp(1.25rem,3vw,1.65rem);margin:.4rem 0 .9rem;color:#27313a}
+      .bible-scroll-source{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.9;color:#1f2933;overflow-wrap:anywhere}
+      .bible-scroll-transliteration{font-size:clamp(.9rem,2vw,1.05rem);line-height:1.65;color:#5b6470;margin:.55rem 0 1rem}
+      .bible-scroll-divider{height:1px;background:linear-gradient(90deg,transparent,var(--book-tint),transparent);margin:1rem 0}
+      .bible-scroll-kjv-label{font-size:.72rem;letter-spacing:.12em;font-weight:800;color:#78633d}
+      .bible-scroll-kjv{font-family:Georgia,"Times New Roman",serif;line-height:1.75;color:#202b34;margin:.45rem 0;font-size:1.16rem}
+      .bible-scroll-note{font-size:.84rem;line-height:1.55;color:#626b74;margin:.9rem 0 0}
+      .bible-scroll-foot{font-size:.72rem;color:#81765f;margin-top:1rem}
+      @media(max-width:560px){.bible-scroll-frame{padding:0 2px}.bible-scroll-sheet{padding:1rem}.bible-scroll-source{line-height:1.8}.bible-scroll-roller{height:15px}}
+      @media(prefers-reduced-motion:no-preference){.bible-scroll-sheet{animation:bibleScrollReveal .45s ease-out both}@keyframes bibleScrollReveal{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+    `;
+    root.append(scrollStyle);
+    const topRoller = el("div", "bible-scroll-roller");
+    topRoller.setAttribute("aria-hidden", "true");
+    const sheet = el("article", "bible-scroll-sheet");
+    sheet.style.setProperty("--book-tint", p.color);
+    sheet.append(el("div", "bible-scroll-kicker", p.book.toUpperCase() + " · " + p.sourceLabel.toUpperCase()));
+    sheet.append(el("h3", "bible-scroll-reference", p.book + " " + p.chapter + ":" + p.verse));
+    const sourceText = el("div", "bible-scroll-source", p.sourceText);
+    sourceText.dir = p.sourceLanguage === "Hebrew" ? "rtl" : "ltr";
+    sourceText.lang = p.sourceLanguage === "Hebrew" ? "he" : "el";
+    sheet.append(sourceText);
+    sheet.append(el("div", "bible-scroll-transliteration", p.transliteration));
+    sheet.append(el("div", "bible-scroll-divider", ""));
+    sheet.append(el("div", "bible-scroll-kjv-label", "KING JAMES VERSION · ENGLISH"));
+    const verse = el("p", "bible-scroll-kjv", p.kjv);
     verse.style.fontSize = (1.16 * state.fontScale) + "rem";
-    englishPage.append(verse, el("div", "bible-page-foot", "Cohen Series · Be a light. Be saved."));
-    spread.append(sourcePage, el("div", "bible-page-spine", ""), englishPage);
-    root.append(spread);
+    sheet.append(verse);
+    sheet.append(el("p", "bible-scroll-note", p.note));
+    sheet.append(el("div", "bible-scroll-foot", "COHEN SERIES · BE A LIGHT. BE SAVED."));
+    const bottomRoller = el("div", "bible-scroll-roller");
+    bottomRoller.setAttribute("aria-hidden", "true");
+    scrollFrame.append(topRoller, sheet, bottomRoller);
+    root.append(scrollFrame);
 
     const interlinear = el("section", "bible-interlinear");
     interlinear.append(el("h3", "", "Word-by-word study"));
