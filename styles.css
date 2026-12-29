@@ -1385,7 +1385,7 @@ body.duo3d #duo-deck{position:relative;z-index:8;pointer-events:auto;
   box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(242,201,76,.5);touch-action:pan-y}
 #dock-show[hidden]{display:none}
 body.dock-hidden #duo-deck,body.dock-hidden .bottombar,body.dock-hidden .screen-left .dock{display:none!important}
-body.dock-hidden #device{padding-bottom:52px}
+/* v3.6 dock-hide returns space — see Max Screens block */
 /* Single: game spans the one continuous screen */
 #span-game{display:none;width:100%;height:100%}
 #span-screen.span-game-on{padding:0;pointer-events:auto}
@@ -1434,3 +1434,93 @@ body.dock-hidden #device{padding-bottom:52px}
 .rpg-mode{pointer-events:auto;min-height:40px;padding:6px 12px;border-radius:999px;font-weight:900;color:#3a2403;
   background:linear-gradient(180deg,#ffe9a8,#f2c94c);border:2px solid #fff3c4}
 #device:not([data-app="home"]) .screen-mode{display:none}
+
+/* v3.6 Max Screens (Cohen 2026-12-29: "The slots are
+ * entirely too large now. The pie Duo screens need to
+ * optimize the Max to show case the full of the content on
+ * the cartridges. Each screen needs to react properly.")
+ * Audit: v3.5 strip stacked to ~214px portrait, dock-hide
+ * reserved its space back, RPG Dual was a squeezed sliver.
+ * Now: compact strip, mini while content runs, screens max. */
+#device{padding:4px}
+#duo-body{gap:6px;flex:1 1 auto;min-height:0}
+#hinge{flex-basis:12px}
+.screen{container-type:inline-size;padding:10px;min-height:0}
+#inserted-cartridges{min-height:0;height:100px;max-height:100px;padding:4px 6px;gap:8px;flex:0 0 auto}
+.bay-slot{padding:4px 6px;gap:4px;border-radius:16px;grid-template-rows:auto 44px;overflow:hidden}
+.bay-main{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;min-height:40px;height:40px;text-align:left;padding:0}
+.bay-main .bay-mouth{flex:0 0 38px;width:38px;height:40px;border-radius:10px;overflow:hidden}
+.bay-cart{flex-direction:row;align-items:center;gap:2px}
+.bay-cart-scene{font-size:1rem}
+.bay-cart-letter{font-size:1rem}
+.bay-cart small{display:none}
+.bay-cart-ghost{font-size:1.2rem}
+.bay-slot-label{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bay-actions{max-width:none;margin:0;gap:4px}
+.bay-actions button{min-height:44px;height:44px;padding:2px 4px;font-size:.8rem}
+.bay-slot.drag-near{transform:none}
+/* Mini-strip while a cartridge app runs: content gets max */
+#device[data-slot-strip="mini"] #inserted-cartridges{height:56px;max-height:56px;padding:3px 6px}
+#device[data-slot-strip="mini"] .bay-slot{grid-template-columns:1fr auto;grid-template-rows:44px;align-items:center;padding:3px 6px}
+#device[data-slot-strip="mini"] .bay-main{min-height:44px;height:44px}
+#device[data-slot-strip="mini"] .bay-main .bay-mouth{flex-basis:32px;width:32px;height:36px}
+#device[data-slot-strip="mini"] .bay-slot-label{font-size:.76rem}
+#device[data-slot-strip="mini"] .bay-actions{display:flex;gap:4px;width:auto}
+#device[data-slot-strip="mini"] .bay-actions button{min-width:44px;padding:2px 6px}
+/* Dock-hide truly returns its space to the screens */
+body.dock-hidden #device{padding-bottom:4px}
+body.dock-hidden .screen{padding-bottom:56px}
+/* Screens fill: app panel is the screen, not a card in it */
+.screen{display:flex;flex-direction:column}
+.screen>*{flex:none}
+#info-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+#info-extra{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#universe-left,#book-left{flex:1 1 auto;min-height:0;overflow-y:auto}
+.rpg-stage{flex:1 1 auto;height:auto;min-height:220px}
+.rpg-stage::before,.rpg-stage::after{height:10px}
+.rpg-hud{top:16px}
+body.rpg-on .screen-right{overflow:hidden}
+body.rpg-on #info-panel{overflow:hidden}
+body.rpg-on .rpg-stage{height:100%;min-height:0}
+#span-screen.span-game-on .rpg-stage{height:100%;min-height:0}
+.gold-canvas{max-height:100%;object-fit:contain}
+/* Single for non-RPG apps: slim system rail, app screen max.
+ * Books/handheld stay dual (canon, side by side). */
+#device.unified-display:not([data-app="home"]):not([data-app="books"]):not(.handheld):not(.span-one) .screen-left{flex:0 0 72px;padding:8px 6px;overflow:hidden}
+#device.unified-display:not([data-app="home"]):not([data-app="books"]):not(.handheld):not(.span-one) .screen-right{flex:1 1 auto}
+#device.unified-display:not([data-app="home"]):not([data-app="books"]):not(.handheld):not(.span-one) .screen-left .motto,
+#device.unified-display:not([data-app="home"]):not([data-app="books"]):not(.handheld):not(.span-one) .screen-left .search,
+#device.unified-display:not([data-app="home"]):not([data-app="books"]):not(.handheld):not(.span-one) .screen-left .status{display:none}
+/* Each screen reacts to its own width */
+@container (max-width:190px){
+  .clean-os{grid-template-columns:1fr}
+  .clean-os button{min-height:52px}
+  .screen-mode{grid-template-columns:1fr}
+  .cart-banner{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rpg-hud{flex-wrap:wrap}
+  .rpg-hud span{font-size:.7rem;padding:4px 7px}
+  .rpg-joy{width:92px;height:92px;left:10px;bottom:26px}
+  .rpg-action{width:64px;height:64px;right:12px;bottom:32px}
+  .rpg-boost{width:48px;height:48px;right:84px;bottom:26px}
+  .brand small,.motto small{display:none}
+}
+@container (min-width:300px){
+  .clean-os button{min-height:72px}
+  .rpg-joy{width:124px;height:124px}
+}
+/* Shape reaction from real Duo size */
+#device[data-shape="tall"] .screen{padding:9px}
+#device[data-shape="wide"] #inserted-cartridges{height:72px;max-height:72px}
+#device[data-shape="wide"][data-slot-strip="mini"] #inserted-cartridges{height:52px;max-height:52px}
+#device[data-shape="wide"] .bay-slot{grid-template-columns:1fr auto;grid-template-rows:52px;align-items:center}
+#device[data-shape="wide"] .bay-actions{display:flex;width:auto}
+#device[data-shape="wide"] .bay-actions button{min-width:52px}
+@media (max-width:640px){
+  #inserted-cartridges{height:96px;max-height:96px;padding:4px;gap:6px}
+  .bay-main .bay-mouth{flex-basis:34px;width:34px;height:38px}
+  .bay-slot-label{font-size:.78rem}
+  .bay-actions button{font-size:.74rem}
+  .screen{padding:9px}
+  body.dock-hidden .screen{padding-bottom:56px}
+}
+@media (prefers-reduced-transparency:reduce){.bay-slot{background:#0a265c}}

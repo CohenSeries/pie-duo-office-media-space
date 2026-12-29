@@ -1,4 +1,31 @@
-# Pie Duo — Office / Media Space v3.5 (Showcase Slots + 3D Free-Roam RPG Cartridges)
+# Pie Duo — Office / Media Space v3.6 (Max Screens)
+
+**v3.6** — Cohen 2026-12-29: "The slots are entirely too
+large now. The pie Duo screens need to optimize the Max to
+show case the full of the content on the cartridges. Each
+screen needs to react properly." Audit agent applied: the
+v3.5 showcase stacked to about 214px in portrait and took
+screen height 1:1; dock-hide reserved its space back; the
+Dual RPG stage was a squeezed, distorted sliver.
+
+- Slots are a compact crystal strip (~100px Home/Library,
+  56px mini-strip while a cartridge app runs); Play, Eject
+  and dedicated Remove stay 44px. Crystal, letter, name and
+  colour glow still showcase each cartridge.
+- Both screens get the max remaining room; dock-hide truly
+  returns its space. App panel fills its screen.
+- Each screen reacts properly: per-screen container queries,
+  Duo shape from real size, orientation/viewport re-fit,
+  Single gives the app screen the max with a slim system
+  rail (books/handheld stay dual, side by side), and the
+  3D RPG stage fills its screen in Dual and Single with
+  exact canvas size and aspect-aware field of view.
+- Insert still activates; progress on cartridge + Duo OS;
+  Library shelved in the office media space. Canon kept.
+- Save version 36; v35 saves keep pose, dock choice,
+  progress, cartridges, stamps, observance, RPG state.
+  Honest limit: polished browser 3D, not AAA/Unreal/a film.
+  Phone unverified.
 
 **v3.5** — Cohen 2026-12-29: likes the slots but utilize the negative space to
 showcase the cartridges; OS messy, upgrade it; bottom buttons hideable; dual

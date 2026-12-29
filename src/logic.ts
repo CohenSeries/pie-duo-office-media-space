@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v3.6 — separate project. Max Screens build 2026-12-29: Cohen said the slots are entirely too large now, the Pie Duo screens need to optimize the max to showcase the full content on the cartridges, and each screen needs to react properly. Audit found the v3.5 showcase stacked to about 214px in portrait, taking screens 1:1, and dock-hide reserved its space back. Now slots are a compact crystal strip (about 100px on Home and Library, a 56px mini-strip while a cartridge app runs, Play Eject and dedicated Remove still 44px), dock-hide truly returns its space, and both screens get the max remaining room. Each screen reacts properly: container queries per screen, Duo shape from its real size, orientation and viewport changes re-fit, Single gives the app screen the max with a slim system rail (books and handheld stay dual, side by side), and the 3D RPG stage fills its screen in Dual and Single with exact canvas size and aspect-aware field of view — no squeezed sliver, no distorted canvas. Insert still activates, progress stays on cartridge and Duo OS, Library stays shelved in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 36, v35 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.5 — separate project. Showcase Slots + 3D Free-Roam RPG Cartridges build 2026-12-29: Cohen likes the slots but said utilize the negative space to showcase the cartridges, OS needs upgrading and is messy, buttons at the bottom of the Pie Duo should be hideable, go from dual screen to single screen, inserting a cartridge activates its game on Pie Duo OS, the 3D free-roam RPG cartridges must bring those games once inserted, build complete games and cartridge behaviour for all cartridges, shelved in the office media space, gestures better, intuitive and ergonomic. Now the two slots are a spacious crystal showcase in negative space, the bottom dock hides to a slim gold handle (swipe or tap, choice kept), Dual and Single (one continuous screen) are one clear toggle and Single carries the game across both displays, and inserting any cartridge seats it with haptics then activates it on Pie OS — no second Play tap needed. Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey and Gold Alone are real Three.js 3D free-roam RPG worlds on the Duo screens: thumb joystick, drag to look, verse-light action, letter allies to meet, places to visit, green bad bots sent home righteous, cinematic letterbox, progress kept on the cartridge and in Duo OS. Every other cartridge activates its own complete app on insert; all stay shelved in the Library in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 35, v34 saves keep pose, progress, cartridges, stamps, observance and Gold Alone. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.4 — separate project. Clean OS build 2026-12-29: Cohen said heap of words, thing should just be or be expressed as needed, get rid of redundancies, fix Duo OS, if it is on a cartridge it is not housed or explained on Pie Duo OS, fix screens, OS clean and a way to activate and play cartridges, inserting and removing with haptics feel, library accessible from office media space, progress saved to Duo OS and cartridge for continual play, dedicated button to remove cartridges and data from Duo OS, slot system messy and must showcase cartridges better, everything with intention. Now Pie OS home is clean system only — Library, Office, Settings, Save — cartridge content lives on cartridges, not housed or explained on OS home. One intentional crystal slot showcase on the Duo: Slot 1 and Slot 2 big, Play, Eject, and dedicated Remove cartridge + OS data (tap twice; cartridge progress stays on the cartridge). Side tabs and duplicate slot rows rest. Library is in the gold dock in the office/media space and the shelf stands in the room. Insert seats with a tick, click and settle buzz; eject releases; progress mirrors to cartridge and Duo OS. Save version 34, v33 saves keep pose and progress, cartridges, stamps, observance and Gold Alone kept. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.3 — separate project. Thick 3D PC, one continuous screen, environment shelf build 2026-12-29: Cohen said think more Meta like, it has to feel like a 3D thick 3D digital PC, not only two screens — the two screens can function as one continuous screen, the Pie Duo environment should be interactive, he should grab cartridges off the shelf and place them in the Pie Duo himself from the office space and theater space there, consider the Game Boy and those who utilized it, cartridges are very important and should represent their content in translucent colour-coded form, just as intriguing as a crystal cartridge (inspiration only, original Pie design, no copied branding, logos or label art). Now the held Pie Duo is a thick translucent digital PC: deep chassis halves, gold hinge barrel, side walls, top spine, vents, speaker and keyboard deck you see turn in 3D. Unified Display is one continuous screen: Pie OS spans both displays as a single surface, hinge seam a hairline, home and the 3D screens paint one scene across the seam; Dual Display stays two screens, one tap in the gold dock Span button. The environment is interactive: one crystal cartridge shelf stands in the office space and the theater space — grab a translucent colour-coded cartridge off that shelf yourself, drag it onto the Pie Duo and let go into Slot 1 or Slot 2, or tap it; the hold shelf under the Duo stays in thumb reach, never two Duos and never two shelves at once. Every cartridge face shows its content — icon scene, Hebrew letter, title, finish — glitter through the clear shell, grip ridges, gold contacts, flip to the Pie circuit back, progress remains on the cartridge. Save version 33, v32 saves migrate once to the held thick Pie Duo upright with gestures on, progress, cartridges, stamps, observance and Gold Alone progress kept. Cohen phone verdict unverified. " +
@@ -196,6 +197,8 @@ export interface Prefs {
   goldScore: number; goldRide: GoldRideId;
   /* v3.5 showcase slots + hideable dock + 3D RPG cartridges. */
   dockHidden: boolean; rpg35: boolean;
+  /* v3.6 Max Screens: compact slots, screens react. */
+  maxScreens36: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -264,7 +267,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const slot2Cart = CARTRIDGES.some((c) => c.id === o.cartSlot2) && o.cartSlot2 !== loadedCart ? String(o.cartSlot2) : null;
   const loadedCarts = [loadedCart, slot2Cart].filter((x): x is string => Boolean(x));
   return {
-    saveVersion: 35,
+    saveVersion: 36,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -407,7 +410,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true,
+    rpg35: true, maxScreens36: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -1135,6 +1138,35 @@ export function slotShowcase(state: CartBayState, runningId: unknown):
     return { slot, cart, status: cart ? cartStatus(clean, runningId, cart.id) : "stored", portion: cart ? 0.62 : 0 };
   });
 }
+/** v3.6 Max Screens (Cohen: slots entirely too large, screens
+ * optimize the max for full cartridge content, each screen
+ * reacts properly). Pure layout truth the CSS follows:
+ * Home/Library keep a compact showcase strip; while a
+ * cartridge app runs the strip miniaturises so content gets
+ * the room. Play/Eject/Remove stay 44px in both. */
+export function slotStrip(appId: unknown): { mode: "showcase" | "mini"; heightPx: number; plain: string } {
+  const app = typeof appId === "string" ? appId : "home";
+  return app === "home" || app === "library" || app === "cartridges"
+    ? { mode: "showcase", heightPx: 100, plain: "Compact crystal slots — screens get the max" }
+    : { mode: "mini", heightPx: 56, plain: "Mini slots while content runs — full screen for the cartridge" };
+}
+/** v3.6 each screen reacts: shape from the Duo body's real
+ * size, FOV from the stage aspect (narrow portrait sees more,
+ * wide sees cinematic), junk-safe. */
+export function screenReact(bodyW: unknown, bodyH: unknown): { shape: "tall" | "wide" | "square"; eachAspect: number; fov: number } {
+  const w = typeof bodyW === "number" && Number.isFinite(bodyW) && bodyW > 0 ? bodyW : 390;
+  const h = typeof bodyH === "number" && Number.isFinite(bodyH) && bodyH > 0 ? bodyH : 700;
+  const aspect = w / h;
+  const eachAspect = Math.round(((w - 18) / 2) / h * 100) / 100;
+  return { shape: aspect < 0.72 ? "tall" : aspect > 1.25 ? "wide" : "square",
+    eachAspect, fov: eachAspect < 0.55 ? 68 : eachAspect > 1.2 ? 55 : 60 };
+}
+export function stageFov(stageW: unknown, stageH: unknown): number {
+  const w = typeof stageW === "number" && Number.isFinite(stageW) && stageW > 0 ? stageW : 360;
+  const h = typeof stageH === "number" && Number.isFinite(stageH) && stageH > 0 ? stageH : 480;
+  const a = w / h;
+  return a < 0.6 ? 68 : a > 1.4 ? 55 : 60;
+}
 /** v3.4 progress saved to cartridge AND Duo OS: mirror the
  * cartridge entry into the OS save (max opens, latest time). */
 export function mirrorCartSave(cartProgress: unknown, cartOsSave: unknown, id: unknown):
@@ -1251,8 +1283,9 @@ export function screenLayout(id: unknown, viewportW: unknown, viewportH: unknown
   const vh = typeof viewportH === "number" && Number.isFinite(viewportH) && viewportH > 0 ? viewportH : 844;
   const size = screenSize(id).id;
   if (size === "fill") {
-    // v0.6 fill the user's screen: full viewport, deck included.
-    const bodyHeight = Math.max(120, vh - 54);
+    // v0.6 fill the user's screen; v3.6 truthful geometry:
+    // compact slot strip (~100) + deck (~52) + padding.
+    const bodyHeight = Math.max(120, vh - 160);
     const eachAspect = Math.round(((vw - 26) / 2) / Math.max(1, bodyHeight - 8) * 100) / 100;
     return { width: vw, height: vh, bodyHeight, eachAspect };
   }
@@ -2059,7 +2092,7 @@ export const BUILD_MODULES = [
   { id: "cartridgeManager", name: "cartridgeManager", plain: "Cartridge Manager — office shelf, side slots showcasing a portion, insert eject swap, progress on the cartridge", owns: ["cartLoaded", "cartSlot2", "cartProgress"] },
   { id: "pieOS", name: "pieOS", plain: "Left rail menu and right viewport tiles, apps on both screens", owns: ["lastApp", "recents", "favourites"] },
   { id: "universeEngine", name: "universeEngine", plain: "Shalom Town RPG hoverboard slice, glyph allies, objectives", owns: ["universeX", "universeY", "universeGlyphs", "universeScore"] },
-  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 35, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
+  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 36, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
   { id: "assetPipeline", name: "assetPipeline", plain: "KTX2 GLB HDRI image manifest hooks, procedural fallback always", owns: ["renderMode", "assetQuality"] },
   { id: "pieOffice", name: "pieOffice", plain: "Office Zones — one compressed OFFICE_ZONES registry: Executive Media Creation Theater Library Collaboration, documents calendar projects whiteboard local tools", owns: ["officeZone", "officeTool", "officeDoc", "officeProjects", "officeBoard"] },
 ] as const;
@@ -2685,7 +2718,7 @@ export function treeStatus(state: TreeState): { id: string; name: string; depth:
     cartridge: `Slot 1 ${cart ? cart.name : "empty"} · Slot 2 ${cart2 ? cart2.name : "empty"} · stamps ${stamps}/${CARTRIDGES.length}`,
     "cart-store": `Enquiries ${enquiryCount} awaiting confirmation · no price, no checkout`,
     "digital-shelf": `${shelvedCount}/${CARTRIDGES.length} clear cases shelved · Gold Alone beside Alef-Bet Journey`,
-    save: `Save version ${clampCount(st.saveVersion, 999) || 35} on this device`,
+    save: `Save version ${clampCount(st.saveVersion, 999) || 36} on this device`,
     multiplayer: "Pass and play + Cluster Dual live here · online not yet, honest",
     bay: cartBaySummary(bay),
     slot1: cartSlotLabel(bay, 1),

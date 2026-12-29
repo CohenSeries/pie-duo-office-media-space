@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
   RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, type RpgWorld,
-  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, mirrorCartSave, removeCartridgeData, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
+  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, mirrorCartSave, removeCartridgeData, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -205,6 +205,15 @@ function syncLayoutPose() {
   if (searchInput) { if (laptopPose) searchInput.setAttribute("inputmode", "none"); else searchInput.removeAttribute("inputmode"); }
   const lay = screenLayout(prefs.screenSize, window.innerWidth, window.innerHeight);
   dev.dataset.eachAspect = String(lay.eachAspect);
+  /* v3.6 each screen reacts properly: shape + real Duo size
+   * drive CSS; slot strip mode follows the running app. */
+  const body = document.getElementById("duo-body");
+  const bw = body?.clientWidth || window.innerWidth, bh = body?.clientHeight || window.innerHeight;
+  const react = screenReact(bw, bh);
+  dev.dataset.shape = react.shape;
+  dev.dataset.slotStrip = slotStrip(currentApp).mode;
+  dev.style.setProperty("--duo-w", `${Math.round(bw)}px`);
+  dev.style.setProperty("--duo-h", `${Math.round(bh)}px`);
   const hint = document.getElementById("rotate-hint") as HTMLButtonElement | null;
   if (hint) hint.hidden = !(wide && !rotateHintDismissed
     && window.matchMedia("(max-width: 640px) and (orientation: portrait)").matches);
@@ -898,6 +907,7 @@ let rpgAltMode = ""; // "duel" | "traps" | "quiz" session modes
 function stopRpg() {
   if (rpgCleanup) { const fn = rpgCleanup; rpgCleanup = null; fn(); }
   rpgActiveWorld = null;
+  document.body.classList.remove("rpg-on");
 }
 function rpgTextSprite(text: string, color = "#fff3c4", size = 92): THREE.Sprite {
   const c = document.createElement("canvas"); c.width = 256; c.height = 256;
@@ -912,6 +922,7 @@ function rpgTextSprite(text: string, color = "#fff3c4", size = 92): THREE.Sprite
 }
 function renderRpg(world: RpgWorld, extra: HTMLElement) {
   stopRpg();
+  document.body.classList.add("rpg-on"); // v3.6 stage fills its screen
   rpgActiveWorld = world.id;
   const single = spanScreen(prefs.displayMode, world.door).span && !handheldOn;
   const stage = document.createElement("div");
@@ -1197,10 +1208,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let raf = 0, last = performance.now(), saveAt = 0, alive = true;
   const resize = () => {
-    const w = Math.max(280, stage.clientWidth || 720);
-    const h = Math.max(240, stage.clientHeight || 440);
+    /* v3.6 exact stage size — no 280px floor squeezing the
+     * canvas into a narrow Dual screen; FOV reacts to aspect. */
+    const w = Math.max(1, stage.clientWidth || 360);
+    const h = Math.max(1, stage.clientHeight || 480);
     renderer!.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.aspect = w / h; camera.fov = stageFov(w, h); camera.updateProjectionMatrix();
   };
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
   ro?.observe(stage); resize();
@@ -1292,6 +1305,8 @@ function syncSpanScreen() {
 }
 function renderApp(id: string, cartId?: string) {
   currentApp = id;
+  document.getElementById("device")!.dataset.slotStrip = slotStrip(id).mode;
+  document.body.classList.remove("rpg-on");
   syncSpanScreen();
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
   if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
@@ -1940,7 +1955,7 @@ function renderApp(id: string, cartId?: string) {
           const parsed = JSON.parse(text) as Record<string, unknown>;
           const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
           if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 35)) throw new Error("not a save");
+            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > 36)) throw new Error("not a save");
           if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
@@ -2635,6 +2650,8 @@ $("search").addEventListener("keydown", (e) => {
 $("search").addEventListener("blur", () => { searchExpanded = false; syncLayoutPose(); });
 window.addEventListener("resize", syncLayoutPose);
 window.visualViewport?.addEventListener("resize", syncLayoutPose);
+window.addEventListener("orientationchange", () => requestAnimationFrame(syncLayoutPose));
+window.matchMedia("(orientation: portrait)").addEventListener?.("change", () => requestAnimationFrame(syncLayoutPose));
 $("search").addEventListener("focus", (e) => {
   searchExpanded = true; syncLayoutPose(); // typing gets the taller use pose
   const input = e.target as HTMLElement, scroller = input.closest<HTMLElement>(".screen");
@@ -5764,4 +5781,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false);
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v3.5 🥧 Insert a cartridge — it activates. Play." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v3.6 🥧 Max screens — insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
