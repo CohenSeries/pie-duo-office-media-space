@@ -1668,3 +1668,32 @@ body.rpg-on .kicker,body.rpg-on #info-title,body.rpg-on #info-body{display:none}
   .bay-slot-label{font-size:.72rem;min-width:60px}
   .bay-actions{gap:2px}
 }
+
+/* v4.1 3D RPG free roam: cinematic intro, gold guide. */
+.rpg-intro-card{position:absolute;left:50%;top:16%;transform:translateX(-50%);z-index:6;
+  display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;max-width:86%;
+  padding:12px 18px;border-radius:18px;pointer-events:none;transition:opacity .5s ease;
+  background:rgba(4,20,50,.62);border:1px solid rgba(242,201,76,.65);color:#fff3c4;
+  backdrop-filter:blur(6px)}
+.rpg-intro-card strong{font-size:1.35rem;letter-spacing:.02em}
+.rpg-intro-card span{font-size:.82rem;font-weight:700;opacity:.92}
+.rpg-stage.rpg-intro::before,.rpg-stage.rpg-intro::after{height:34px}
+.rpg-stage::before,.rpg-stage::after{transition:height .6s ease}
+.rpg-guide{display:inline-flex;align-items:center;gap:5px}
+.rpg-guide-arrow{display:inline-block;color:#f2c94c;transition:transform .25s ease}
+@media (prefers-reduced-motion:reduce){.rpg-intro-card,.rpg-guide-arrow,.rpg-stage::before,.rpg-stage::after{transition:none}}
+
+.rpg-teach-pill{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:7;
+  max-width:88%;padding:8px 14px;border-radius:999px;text-align:center;pointer-events:none;
+  background:rgba(4,20,50,.78);border:1px solid rgba(255,233,168,.55);color:#fff3c4;
+  font-weight:800;font-size:.85rem}
+.rpg-teach-pill[hidden]{display:none}
+body.rpg-on .rpg-stage.rpg-dual::before,body.rpg-on .rpg-stage.rpg-dual::after{height:0}
+.rpg-stage.rpg-dual .rpg-joy{width:84px;height:84px;left:8px;bottom:18px}
+.rpg-stage.rpg-dual .rpg-action{width:60px;height:60px;right:10px;bottom:24px}
+.rpg-stage.rpg-dual .rpg-boost{width:44px;height:44px;right:76px;bottom:18px}
+.rpg-stage.rpg-dual .rpg-gift{width:44px;height:44px;right:10px}
+.rpg-stage.rpg-dual .rpg-gift-0{bottom:92px}.rpg-stage.rpg-dual .rpg-gift-1{bottom:142px}
+.rpg-stage.rpg-dual .rpg-trap{width:44px;height:44px;right:76px;bottom:70px}
+.rpg-stage.rpg-dual .rpg-objective{max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpg-stage.rpg-dual .rpg-teach-pill{bottom:112px;font-size:.78rem}

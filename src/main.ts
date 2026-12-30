@@ -11,7 +11,7 @@ import {
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, type RpgWorld,
+  RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -965,7 +965,22 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     const r = rpgSelectLevel(world, prefs.rpg[world.id], prefs.rpg[world.id].level);
     prefs.rpg[world.id] = r.state; save(); paintHud(); paintLeft(); paintLevels();
     setStatus(`${world.icon} Level ${r.level.n} replay — progress and companions kept.`); });
-  hud.append(objective, levelsBtn, score, loopBtn, modeBtn);
+  const guide = document.createElement("span"); guide.className = "rpg-guide";
+  guide.setAttribute("aria-label", "Gold guide to the level target");
+  guide.innerHTML = `<b class="rpg-guide-arrow">➤</b> <span class="rpg-guide-dist"></span>`;
+  hud.append(objective, guide, levelsBtn, score, loopBtn, modeBtn);
+  /* v4.1 cinematic title card over the opening sweep. */
+  const introCard = document.createElement("div"); introCard.className = "rpg-intro-card";
+  introCard.innerHTML = `<strong>${world.icon} ${world.name}</strong><span>${world.objective}</span>`;
+  stage.append(introCard);
+  stage.classList.toggle("rpg-dual", !single);
+  /* v4.1 audit: teach pill inside the stage — Single keeps
+   * the teaching layer, Dual keeps it off the left screen. */
+  const teachPill = document.createElement("div");
+  teachPill.className = "rpg-teach-pill"; teachPill.hidden = true;
+  teachPill.setAttribute("role", "status");
+  stage.append(teachPill);
+  let teachSeen = "", teachUntil = 0;
   const joy = document.createElement("div"); joy.className = "rpg-joy";
   joy.setAttribute("aria-label", "Joystick — drag to roam");
   const knob = document.createElement("span"); knob.className = "rpg-knob"; knob.textContent = "✝";
@@ -1146,7 +1161,21 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(world.sky);
-  scene.fog = new THREE.Fog(new THREE.Color(world.sky), 26, 58);
+  scene.fog = new THREE.Fog(new THREE.Color(world.sky), 30, 68);
+  /* v4.1 gradient sky dome — one draw, cinematic depth. */
+  {
+    const c = document.createElement("canvas"); c.width = 4; c.height = 128;
+    const g = c.getContext("2d")!;
+    const grad = g.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0, world.night ? "#081a4a" : world.sky);
+    grad.addColorStop(0.55, world.sky);
+    grad.addColorStop(1, world.night ? "#1d3a5f" : "#fef3c7");
+    g.fillStyle = grad; g.fillRect(0, 0, 4, 128);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(70, 20, 14),
+      new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false }));
+    dome.position.y = 6; scene.add(dome);
+  }
   const camera = new THREE.PerspectiveCamera(58, 16 / 10, 0.1, 120);
   scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(world.ground), world.night ? 0.75 : 1.15));
   const sun = new THREE.DirectionalLight(world.night ? 0xbfd4ff : 0xfff2cc, world.night ? 1.1 : 2.0);
@@ -1159,7 +1188,20 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     m.position.set(x, y, z); return m;
   };
   /* Ground, paths, water — the town you roam. */
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(24, 40), std(world.ground, 0.95));
+  const groundTex = (() => {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+    const g = c.getContext("2d")!;
+    g.fillStyle = world.ground; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = i % 3 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.07)";
+      g.fillRect((Math.sin(i * 12.9898) * 0.5 + 0.5) * 256, (Math.cos(i * 7.233) * 0.5 + 0.5) * 256, 3, 3);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(9, 9);
+    tex.colorSpace = THREE.SRGBColorSpace; return tex;
+  })();
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(24, 40),
+    new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95 }));
   ground.rotation.x = -Math.PI / 2; scene.add(ground);
   const pathMat = std("#e8dcc0", 0.9);
   [[0, 0, 2.4, 36, 0], [0, 0, 36, 2.4, 0]].forEach(([x, z, w, d]) => {
@@ -1173,6 +1215,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const placeSigns: { pl: (typeof world.places)[number]; sign: THREE.Sprite }[] = [];
   world.places.forEach((pl) => {
     const grp = new THREE.Group(); grp.position.set(pl.x, 0, pl.z);
+    const blob = new THREE.Mesh(new THREE.CircleGeometry(2.9, 20),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18, depthWrite: false }));
+    blob.rotation.x = -Math.PI / 2; blob.position.set(0.5, 0.015, 0.5); grp.add(blob);
     grp.add(box(3.4, pl.h, 3.4, std(pl.color), 0, pl.h / 2, 0));
     const roof = new THREE.Mesh(new THREE.ConeGeometry(2.9, 1.5, 4), std(world.night ? "#1d3468" : "#8a5a2b"));
     roof.position.y = pl.h + 0.75; roof.rotation.y = Math.PI / 4; grp.add(roof);
@@ -1185,23 +1230,97 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     placeSigns.push({ pl, sign });
     scene.add(grp);
   });
-  /* Trees, lamps, mountains, stars/clouds. */
-  for (let i = 0; i < 26; i++) {
-    const a = i * 2.399963, r = 8 + (i % 5) * 2.6;
+  /* v4.1 instanced scenery — trees, lamps, flowers, rocks
+   * and the boundary fence each draw once, so the phone
+   * spends its budget on the roam, not on repeats. */
+  const dummy = new THREE.Object3D();
+  const treeSpots: [number, number][] = [];
+  for (let i = 0; i < 34; i++) {
+    const a = i * 2.399963, r = 7.5 + (i % 6) * 2.1;
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
-    if (world.places.some((pl) => Math.hypot(pl.x - x, pl.z - z) < 3)) continue;
-    const tree = new THREE.Group(); tree.position.set(x, 0, z);
-    tree.add(box(0.22, 0.9, 0.22, std("#6b4a2a"), 0, 0.45, 0));
-    const top = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.2, 7), std(world.night ? "#14532d" : "#1e7a4a"));
-    top.position.y = 1.9; tree.add(top); scene.add(tree);
+    if (world.places.some((pl) => Math.hypot(pl.x - x, pl.z - z) < 3.2)) continue;
+    if (Math.abs(x) < 2.2 || Math.abs(z) < 2.2) continue;
+    treeSpots.push([x, z]);
   }
-  for (let i = 0; i < 8; i++) {
-    const a = i / 8 * Math.PI * 2;
-    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10),
-      new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: 1.6 }));
-    lamp.position.set(Math.cos(a) * 6.5, 1.7, Math.sin(a) * 6.5);
-    scene.add(lamp, box(0.09, 1.7, 0.09, std("#334155"), lamp.position.x, 0.85, lamp.position.z));
+  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.13, 0.18, 0.9, 6), std("#6b4a2a"), treeSpots.length);
+  const canopies = new THREE.InstancedMesh(new THREE.ConeGeometry(0.95, 2.3, 7), std(world.night ? "#14532d" : "#1e7a4a"), treeSpots.length);
+  treeSpots.forEach(([x, z], i) => {
+    dummy.position.set(x, 0.45, z); dummy.rotation.set(0, i, 0); dummy.scale.setScalar(0.9 + (i % 4) * 0.14);
+    dummy.updateMatrix(); trunks.setMatrixAt(i, dummy.matrix);
+    dummy.position.y = 1.95; dummy.updateMatrix(); canopies.setMatrixAt(i, dummy.matrix);
+  });
+  scene.add(trunks, canopies);
+  const lampPosts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 1.7, 6), std("#334155"), 10);
+  const lampGlows = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 10, 10),
+    new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: 1.6 }), 10);
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2, x = Math.cos(a) * 6.5, z = Math.sin(a) * 6.5;
+    dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1);
+    dummy.position.set(x, 0.85, z); dummy.updateMatrix(); lampPosts.setMatrixAt(i, dummy.matrix);
+    dummy.position.y = 1.75; dummy.updateMatrix(); lampGlows.setMatrixAt(i, dummy.matrix);
   }
+  scene.add(lampPosts, lampGlows);
+  const flowers = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 7, 7),
+    new THREE.MeshStandardMaterial({ roughness: 0.6 }), 90);
+  const flowerCols = ["#f472b6", "#f2c94c", "#ffffff", "#a78bfa", "#fb923c"].map((c) => new THREE.Color(c));
+  for (let i = 0; i < 90; i++) {
+    const a = i * 2.399963, r = 3 + (i % 13);
+    dummy.position.set(Math.cos(a) * r, 0.16, Math.sin(a) * r);
+    dummy.rotation.set(0, i, 0); dummy.scale.setScalar(0.8 + (i % 3) * 0.3);
+    dummy.updateMatrix(); flowers.setMatrixAt(i, dummy.matrix);
+    flowers.setColorAt(i, flowerCols[i % flowerCols.length]);
+  }
+  if (flowers.instanceColor) flowers.instanceColor.needsUpdate = true;
+  scene.add(flowers);
+  const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.34), std("#8b98a8", 0.95), 26);
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.399963 + 1, r = 5 + (i % 11);
+    dummy.position.set(Math.cos(a) * r, 0.16, Math.sin(a) * r);
+    dummy.rotation.set(i, i * 2, 0); dummy.scale.set(1, 0.6, 1);
+    dummy.updateMatrix(); rocks.setMatrixAt(i, dummy.matrix);
+  }
+  scene.add(rocks);
+  /* Boundary fence at the roam edge — the world reads held,
+   * never an invisible wall. Gold posts, one instanced draw. */
+  const fence = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.95, 0.12), goldMat, 72);
+  for (let i = 0; i < 72; i++) {
+    const a = i / 72 * Math.PI * 2;
+    dummy.position.set(Math.cos(a) * 18.2, 0.48, Math.sin(a) * 18.2);
+    dummy.rotation.set(0, -a, 0); dummy.scale.setScalar(1);
+    dummy.updateMatrix(); fence.setMatrixAt(i, dummy.matrix);
+  }
+  scene.add(fence);
+  /* Drifting clouds (day) — soft sprites, slow, honest. */
+  const cloudGroup = new THREE.Group();
+  if (!world.night) {
+    for (let i = 0; i < 7; i++) {
+      const cloud = rpgTextSprite("☁️", "#ffffff", 120);
+      cloud.scale.set(9, 4.5, 1);
+      cloud.position.set(-30 + i * 10, 15 + (i % 3) * 2.5, -24 - (i % 4) * 5);
+      (cloud.material as THREE.SpriteMaterial).opacity = 0.75;
+      cloudGroup.add(cloud);
+    }
+  }
+  scene.add(cloudGroup);
+  /* Centre fountain / lamp heart — holy-water sparkle rising. */
+  const fountain = new THREE.Group(); fountain.position.set(0, 0, 0);
+  const basin = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 0.5, 22), std("#e7d8b7"));
+  basin.position.y = 0.25; fountain.add(basin);
+  const fWater = new THREE.Mesh(new THREE.CircleGeometry(1.5, 22),
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(world.water), roughness: 0.2, transparent: true, opacity: 0.9 }));
+  fWater.rotation.x = -Math.PI / 2; fWater.position.y = 0.52; fountain.add(fWater);
+  fountain.add(box(0.12, 1.15, 0.12, goldMat, 0, 1.1, 0), box(0.62, 0.12, 0.12, goldMat, 0, 1.28, 0));
+  const dropGeo = new THREE.BufferGeometry();
+  const dropPts = new Float32Array(90 * 3);
+  for (let i = 0; i < 90; i++) {
+    const a = i * 2.399963, r = 0.25 + (i % 7) * 0.16;
+    dropPts[i * 3] = Math.cos(a) * r; dropPts[i * 3 + 1] = 0.6 + (i % 11) * 0.13; dropPts[i * 3 + 2] = Math.sin(a) * r;
+  }
+  dropGeo.setAttribute("position", new THREE.BufferAttribute(dropPts, 3));
+  const drops = new THREE.Points(dropGeo,
+    new THREE.PointsMaterial({ color: 0xbfe9ff, size: 0.09, transparent: true, opacity: 0.85 }));
+  fountain.add(drops);
+  scene.add(fountain);
   for (let i = 0; i < 7; i++) {
     const a = i / 7 * Math.PI * 2 + 0.4;
     const mtn = new THREE.Mesh(new THREE.ConeGeometry(7, 9 + (i % 3) * 2.5, 5),
@@ -1263,6 +1382,58 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const pLabel = rpgTextSprite(world.letter, "#ffe9a8", 100);
   pLabel.position.y = 2.55; pLabel.scale.set(1.15, 1.15, 1); player.add(pLabel);
   scene.add(player);
+  const playerShadow = new THREE.Mesh(new THREE.CircleGeometry(0.62, 18),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }));
+  playerShadow.rotation.x = -Math.PI / 2; playerShadow.position.y = 0.02; scene.add(playerShadow);
+  /* v4.1 neighbours — wandering, teaching a Hebrew word
+   * when Cohen comes near. Labels near only. */
+  const neighbourMeshes = (RPG_NEIGHBOURS[world.id] ?? []).map((n) => {
+    const grp = new THREE.Group();
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 16),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; grp.add(shadow);
+    grp.add(box(0.46, 0.8, 0.34, std(n.color, 0.65), 0, 0.72, 0));
+    const nHead = new THREE.Mesh(new THREE.SphereGeometry(0.29, 14, 14), std("#d9a066", 0.65));
+    nHead.position.y = 1.42; grp.add(nHead);
+    const nHair = new THREE.Mesh(new THREE.SphereGeometry(0.31, 14, 10), std("#3a2a18", 0.9));
+    nHair.position.set(0, 1.54, -0.04); nHair.scale.y = 0.7; grp.add(nHair);
+    const label = rpgTextSprite(n.word, "#fff3c4", n.word.length > 2 ? 58 : 84);
+    label.position.y = 2.25; label.scale.set(1.5, 1.5, 1); label.visible = false; grp.add(label);
+    scene.add(grp);
+    return { n, grp, label };
+  });
+  /* Verse-light beam + hearts home — one reusable effect. */
+  const beamMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.2, 1, 10, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0, depthWrite: false }));
+  beamMesh.visible = false; scene.add(beamMesh);
+  let beamUntil = 0;
+  const hearts: { sp: THREE.Sprite; until: number }[] = [];
+  function verseBeamTo(x: number, z: number) {
+    const cur = prefs.rpg[world.id];
+    const from = new THREE.Vector3(cur.x + 0.48, 1.7, cur.z + 0.18);
+    const to = new THREE.Vector3(x, 1.1, z);
+    const mid = from.clone().add(to).multiplyScalar(0.5);
+    beamMesh.position.copy(mid);
+    beamMesh.scale.set(1, from.distanceTo(to), 1);
+    beamMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
+      to.clone().sub(from).normalize());
+    (beamMesh.material as THREE.MeshBasicMaterial).opacity = 0.85;
+    beamMesh.visible = true; beamUntil = performance.now() + 650;
+    for (let i = 0; i < 3; i++) {
+      const sp = rpgTextSprite("💛", "#ffe9a8", 84);
+      sp.scale.set(0.9, 0.9, 1);
+      sp.position.set(x + (i - 1) * 0.45, 1.6 + i * 0.3, z);
+      scene.add(sp); hearts.push({ sp, until: performance.now() + 1400 });
+    }
+  }
+  /* Hoverboard sparkle trail. */
+  const trailGeo = new THREE.BufferGeometry();
+  const trailPts = new Float32Array(60 * 3);
+  trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPts, 3));
+  const trail = new THREE.Points(trailGeo,
+    new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.14, transparent: true, opacity: 0.75 }));
+  trail.frustumCulled = false; scene.add(trail);
+  let trailAt = 0;
   /* v3.9 gold target beacon — one reusable marker repositions
    * per level/stage (meet ally, then gold gate). Labels near
    * only: place signs fade beyond 9 units in the tick. */
@@ -1309,11 +1480,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   /* v3.9 one bot-home path for verse light, companion gifts
    * and kind traps. Shekels pay on level clear only — no
    * farming loop. */
-  function sendBotHome(idx: number) {
+  function sendBotHome(idx: number, countsTrial = true) {
     if (sentHome.has(idx)) return;
+    const bp = rpgBotPos(world, idx, performance.now(), [...sentHome]);
+    verseBeamTo(bp.x, bp.z); // v4.1 verse light seen, bot home righteous
     sentHome.add(idx);
     const st = prefs.rpg[world.id];
     st.home += 1; st.score += 15;
+    if (!countsTrial) st.levelHomeStart += 1; // lamp touch is not trial progress
     if (world.id === "gold-alone") prefs.goldHome += 1;
     chime(); buzzKind("collect"); sparkles();
     prefs.rpg[world.id].botsHome = [...sentHome];
@@ -1365,19 +1539,46 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   };
   joy.addEventListener("pointerup", joyEnd);
   joy.addEventListener("pointercancel", joyEnd);
-  let lookId: number | null = null, lookX = 0;
+  /* v4.1 ergonomic look: drag turns AND tilts, two fingers
+   * pinch the camera nearer/farther, first tap skips the
+   * cinematic sweep. One finger, one owner, still. */
+  let lookId: number | null = null, lookX = 0, lookY = 0;
+  let camPitch = 0.62, camDist = 11;
+  const lookPointers = new Map<number, { x: number; y: number }>();
+  let pinchDist = 0;
+  let introStart = performance.now();
+  const introMs = 2400;
   renderer.domElement.addEventListener("pointerdown", (e) => {
-    lookId = e.pointerId; lookX = e.clientX;
+    if (performance.now() - introStart < introMs) introStart = performance.now() - introMs;
+    lookPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (lookPointers.size === 2) {
+      const [a, b] = [...lookPointers.values()];
+      pinchDist = Math.hypot(a.x - b.x, a.y - b.y); lookId = null;
+    } else { lookId = e.pointerId; lookX = e.clientX; lookY = e.clientY; }
     renderer!.domElement.setPointerCapture(e.pointerId);
     e.preventDefault(); e.stopPropagation();
   });
   renderer.domElement.addEventListener("pointermove", (e) => {
+    if (lookPointers.has(e.pointerId)) lookPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (lookPointers.size === 2) {
+      const [a, b] = [...lookPointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0 && d > 0) camDist = Math.max(6.5, Math.min(17, camDist * pinchDist / d));
+      pinchDist = d; e.preventDefault(); return;
+    }
     if (e.pointerId !== lookId) return;
     const st = prefs.rpg[world.id];
     st.yaw -= (e.clientX - lookX) * 0.008; lookX = e.clientX;
+    camPitch = Math.max(0.28, Math.min(1.15, camPitch + (e.clientY - lookY) * 0.005));
+    lookY = e.clientY;
     e.preventDefault();
   });
-  const lookEnd = (e: PointerEvent) => { if (e.pointerId === lookId) lookId = null; save(); };
+  const lookEnd = (e: PointerEvent) => {
+    lookPointers.delete(e.pointerId);
+    if (e.pointerId === lookId) lookId = null;
+    if (lookPointers.size < 2) pinchDist = 0;
+    save();
+  };
   renderer.domElement.addEventListener("pointerup", lookEnd);
   renderer.domElement.addEventListener("pointercancel", lookEnd);
   const keys = new Set<string>();
@@ -1393,6 +1594,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   stage.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let playerFace = prefs.rpg[world.id].yaw;
+  let neighbourCheckAt = 0;
+  const neighboursMet = new Set<string>();
   let raf = 0, last = performance.now(), saveAt = 0, alive = true;
   let levelCheckAt = 0; const lampTouched = new Set<number>();
   let padPrev = [false, false];
@@ -1415,9 +1619,11 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     if (keys.has("d") || keys.has("arrowright")) jx += 1;
     if (keys.has("w") || keys.has("arrowup")) jz -= 1;
     if (keys.has("s") || keys.has("arrowdown")) jz += 1;
+    const jLen = Math.hypot(jx, jz);
+    if (jLen > 1) { jx /= jLen; jz /= jLen; } // diagonal never faster
     const st = prefs.rpg[world.id];
     if (Math.hypot(jx, jz) > 0.12) {
-      const r = rpgMove(world, st, jx, jz, dt * (boost ? 1.7 : 1));
+      const r = rpgMove(world, st, jx, jz, dt, boost ? 1.75 : 1); // v4.1 boost speed, not dt (clamp ate it)
       prefs.rpg[world.id] = r.state;
       if (r.found) {
         teach.textContent = `✨ ${r.found.glyph} ${r.found.name} ally — ${r.found.teach}.`;
@@ -1452,7 +1658,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
             lampTouched.add(i);
             const st2 = prefs.rpg[world.id];
             st2.lamp = Math.max(0, st2.lamp - 1);
-            sendBotHome(i);
+            sendBotHome(i, false);
             teach.textContent = st2.lamp > 0
               ? `🪔 A bot reached the lamp — ${st2.lamp} light${st2.lamp > 1 ? "s" : ""} left. Verse-light them home sooner.`
               : "🪔 Lamp dimmed — dawn retry, no progress lost. Level restarts, companions kept.";
@@ -1474,11 +1680,72 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
       }
     }
     const cur = prefs.rpg[world.id];
-    const bob = reduced ? 0 : Math.sin(t / 300) * 0.07;
+    const moving = Math.hypot(jx, jz) > 0.12;
+    const bob = reduced ? 0 : Math.sin(t / (moving ? 150 : 300)) * (moving ? 0.1 : 0.07);
     player.position.set(cur.x, bob, cur.z);
-    player.rotation.y = Math.atan2(Math.sin(cur.yaw), Math.cos(cur.yaw));
+    playerShadow.position.set(cur.x, 0.02, cur.z);
+    /* v4.1 scholar turns and leans the way Cohen steers. */
+    const faceTarget = rpgFacing(cur.yaw, jx, jz);
+    if (faceTarget !== null) playerFace = rpgTurnToward(playerFace, faceTarget, dt);
+    player.rotation.y = playerFace;
+    player.rotation.z = reduced ? 0 : -jx * 0.16;
+    player.rotation.x = reduced ? 0 : (moving ? (boost ? 0.14 : 0.07) : 0);
     companionGroup.position.set(cur.x, bob, cur.z);
-    companionGroup.rotation.y = player.rotation.y;
+    companionGroup.rotation.y = playerFace;
+    if (moving && !reduced && t - trailAt > 60) {
+      trailAt = t;
+      const arr = trailGeo.attributes.position.array as Float32Array;
+      arr.copyWithin(0, 3);
+      arr[arr.length - 3] = cur.x; arr[arr.length - 2] = 0.18; arr[arr.length - 1] = cur.z;
+      trailGeo.attributes.position.needsUpdate = true;
+    }
+    /* Neighbours wander; near one teaches, label near only. */
+    neighbourMeshes.forEach(({ grp, label }, i) => {
+      const np = rpgNeighbourPos(world, i, t);
+      grp.position.set(np.x, reduced ? 0 : Math.abs(Math.sin(t / 340 + i * 2)) * 0.06, np.z);
+      grp.rotation.y = Math.atan2(cur.x - np.x, cur.z - np.z);
+      label.visible = Math.hypot(np.x - cur.x, np.z - cur.z) <= 6.5;
+    });
+    if (t - neighbourCheckAt > 700) {
+      neighbourCheckAt = t;
+      const near = rpgNearestNeighbour(world, cur, t);
+      if (near && !neighboursMet.has(near.neighbour.name)) {
+        neighboursMet.add(near.neighbour.name);
+        teach.textContent = `💬 ${near.neighbour.teach}`;
+        setStatus(`${world.icon} ${teach.textContent}`);
+        chime();
+      }
+      if (teach.textContent && teach.textContent !== teachSeen) {
+        teachSeen = teach.textContent;
+        teachPill.textContent = teachSeen;
+        teachPill.hidden = false; teachUntil = t + 4200;
+      }
+      if (!teachPill.hidden && t > teachUntil) teachPill.hidden = true;
+      /* Gold guide arrow + distance, word-light. */
+      const gd = rpgGuide(world, cur, t);
+      const arrow = guide.querySelector<HTMLElement>(".rpg-guide-arrow");
+      const distEl = guide.querySelector<HTMLElement>(".rpg-guide-dist");
+      if (arrow) arrow.style.transform = `rotate(${gd.bearing - 90}deg)`;
+      if (distEl) distEl.textContent = `${gd.label} ${gd.dist}m`;
+      guide.title = `Guide to ${gd.label} — ${gd.dist} metres`;
+    }
+    if (!reduced) {
+      cloudGroup.children.forEach((cloud, i) => {
+        cloud.position.x += dt * (0.35 + i * 0.05);
+        if (cloud.position.x > 38) cloud.position.x = -38;
+      });
+      drops.rotation.y = t / 900;
+      fountain.position.y = Math.sin(t / 700) * 0.03;
+    }
+    if (beamMesh.visible && t > beamUntil) {
+      const m = beamMesh.material as THREE.MeshBasicMaterial;
+      m.opacity -= dt * 2.4;
+      if (m.opacity <= 0) beamMesh.visible = false;
+    }
+    for (let i = hearts.length - 1; i >= 0; i--) {
+      hearts[i].sp.position.y += dt * 0.9;
+      if (t > hearts[i].until) { scene.remove(hearts[i].sp); hearts.splice(i, 1); }
+    }
     const lvNow = rpgLevel(world, cur.level);
     const targetNow = cur.stage === "gate" ? RPG_GATE : lvNow;
     beacon.position.set(targetNow.x, 0, targetNow.z);
@@ -1506,11 +1773,24 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
       grp.position.set(b.x, reduced ? 0 : Math.abs(Math.sin(t / 260 + i * 2)) * 0.12, b.z);
       grp.rotation.y = Math.atan2(cur.x - b.x, cur.z - b.z);
     });
-    const fx = Math.sin(cur.yaw), fz = Math.cos(cur.yaw);
-    const camTarget = new THREE.Vector3(cur.x - fx * 11, 7.2, cur.z - fz * 11);
+    /* v4.1 cinematic camera: opening sweep (tap skips, still
+     * under Reduced Motion), then pitch/zoom Cohen controls,
+     * hoverboard boost widens the view a breath. */
+    const intro = reduced ? rpgCameraIntro(1) : rpgCameraIntro((t - introStart) / introMs);
+    stage.classList.toggle("rpg-intro", !intro.done);
+    introCard.style.opacity = intro.done ? "0" : "1";
+    const camYaw = cur.yaw + intro.yawOff;
+    const fx = Math.sin(camYaw), fz = Math.cos(camYaw);
+    const dist = intro.done ? camDist : intro.dist;
+    const height = intro.done ? Math.max(2.6, camDist * Math.tan(camPitch) * 0.72) : intro.height;
+    const camTarget = new THREE.Vector3(cur.x - fx * dist, height, cur.z - fz * dist);
     if (reduced || camera.position.lengthSq() === 0) camera.position.copy(camTarget);
-    else camera.position.lerp(camTarget, 0.08);
+    else camera.position.lerp(camTarget, intro.done ? 0.09 : 0.16);
     camera.lookAt(cur.x + fx * 4, 1.4, cur.z + fz * 4);
+    const wantFov = stageFov(stage.clientWidth || 360, stage.clientHeight || 480) + (boost && moving ? 5 : 0);
+    if (Math.abs(camera.fov - wantFov) > 0.1) {
+      camera.fov += (wantFov - camera.fov) * 0.08; camera.updateProjectionMatrix();
+    }
     renderer!.render(scene, camera);
   };
   paintHud(); paintLeft(); stage.focus({ preventScroll: true }); // WASD works without a tap hunt
@@ -6084,4 +6364,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v4.0 — Single spans both screens. Insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.1 — 3D RPG free roam. Insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

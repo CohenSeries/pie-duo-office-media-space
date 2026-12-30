@@ -1,4 +1,34 @@
-# Pie Duo — Office / Media Space v4.0 (Single Spans + Futuristic Cartridges)
+# Pie Duo — Office / Media Space v4.1 (3D RPG Free Roam)
+
+**v4.1** — Cohen 2026-12-30: "3D RPG free roaming game
+Gemini". Gemini consult was still running when this built,
+so no Gemini answer is claimed; agents audited the RPG
+against Cohen's own asks instead.
+
+- Four cartridges roam cinematic: Shalom Town, Alef-Bet
+  Journey, Hebrew Grammar Journey, Gold Alone. Opening
+  camera sweep with title card (tap skips, still under
+  Reduced Motion), scholar turns and leans the way Cohen
+  steers, drag looks up/down, pinch zooms, hoverboard
+  boost widens the view and truly speeds the roam.
+- Neighbours wander each world and teach a Hebrew word
+  when near; labels near only. Gold guide arrow + distance
+  point to the level target. Verse light beams to the bot
+  it sends home righteous, hearts rise.
+- Trees, lamps, flowers, rocks and the boundary fence are
+  instanced (one draw each); gradient sky, textured
+  ground, centre fountain, drifting clouds, blob shadows.
+  Strafe fixed: right on the stick is right on screen.
+  Building collision is box-true, no corner clipping.
+- Levels, Ren quiz, companions, replay, insert activates,
+  Single spans both screens, clean OS, slim slots,
+  progress on cartridge + Duo OS kept.
+- Save version 41; v40 saves keep everything. Phone
+  unverified; Cohen verdict final. Honest limit: polished
+  browser 3D, not AAA, Unreal or a film.
+
+**v4.0** heading kept below.
+
 
 **v4.0** — Cohen 2026-12-30: "Single screen mode should span
 the length of both screens" + futuristic reference list with

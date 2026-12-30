@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.1 — separate project. 3D RPG Free Roam build 2026-12-30: Cohen said 3D RPG free roaming game Gemini, after asking Grok and Gemini to assist with all the levels and games and what he actually asked for. Gemini consult was still running when this built, so no Gemini answer is claimed; agents audited the RPG against Cohen's own asks instead. The four cartridges — Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone — now roam like a cinematic game: opening camera sweep into the world (tap to skip, still under Reduced Motion), the scholar turns and leans the way Cohen steers, drag looks up and down, pinch zooms, hoverboard boost widens the view, neighbours wander and teach a Hebrew word when near (labels near only), a gold guide arrow and distance point to the level target, verse light beams to the bot it sends home righteous, and trees, lamps, flowers, rocks and the boundary fence are instanced so the phone draws far less. Levels, Ren quiz, companions, replay, insert activates, Single spans both screens, clean OS, slim slots, progress on cartridge and Duo OS all kept. Save version 41, v40 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v4.0 — separate project. Single Spans + Futuristic Cartridges build 2026-12-30: Cohen said Single screen mode should span the length of both screens, and to turn Pie Duo into a futuristic handheld/console/dual-screen/home/computer experience (his long reference list) with cartridges intuitively set up, agents assisting with proper information. References are inspiration only — original Pie design, no copied branding, logos, UI, characters or assets. Agents found Single only truly spanned on Home and in the 3D RPG; every other app kept a 72px left rail, so content never took the full length. Now Single spans the full length of both screens for every app (Bible/book pages and handheld stay dual side by side, canon), hinge seam rests, no rail. Cartridges: tap or drag from the shelf, seat glow + haptics, insert activates, eject keeps progress, dedicated Remove clears Duo OS data only. Grok review applied honestly: small worlds, letters allies, bots home righteous, phone-web proves the loops and is not claimed as the full physical device or AAA. Save version 40, v39 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.9 — separate project. Levels and Games build 2026-12-30: Cohen said Grok assist you with all the levels and games and what I actually have asked for. Grok sign-in was still pending when this built, so no Grok answer is claimed; agents audited the games against Cohen's own asks instead. Now every 3D free-roam RPG cartridge has real levels: Alef-Bet Journey is the full 23 levels — Alef to Tav, each letter freed and taught sound, meaning, number and one word, then Level 23 Journey with Tav earning the Cluster Pie Piece Card Level 1. Shalom Town, Hebrew Grammar Journey and Gold Alone each have chapter levels with Why, Do, Earn and Journey-next on screen, a gold target beacon in the 3D world, and a level map to replay any passed level for more Pure Shekels. Progress never resets and replay never loses a companion: beating a level earns that letter as a companion option, Cohen chooses up to two, they follow in the world and widen verse light. Letters are allies never attacked, green bots go home righteous, Bible studied never a weapon, insert activates, progress on cartridge and Duo OS, clean OS, slim slots, screens take all the space. Save version 39, v38 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.8 — separate project. Agent Fix build 2026-12-30: Cohen said can you fix the Pie Duo, get agents to assist and tell you what is wrong and what I am looking for. Two audit agents found the painted hero screens were a second pretend OS, Single and Hide were scrolled off a 13-button dock, hiding buttons did not survive reload, landscape hold mode was mostly shelf, a loaded slot hid its own name, the OS auto-inserted cartridges Cohen never grabbed, ejecting the other slot could kill the running game, and the environment shelf cartridge bodies were commented out. v3.8 fixes those: one clean OS everywhere (Library Office Settings Save), five visible dock buttons with the rest in Customize, dock-hidden restored at boot, slim landscape shelf, icon slot actions so the name survives, no auto-insert anywhere — Cohen grabs it himself, independent ejection, activation cancelled by navigation, cartridge progress slice snapshot and restore so Remove truly clears Duo OS data while the cartridge keeps progress, thick env-shelf bodies back, Library shelf scrolls and hold-to-grab. Save version 38, v37 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state — no rescue reset. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
@@ -107,7 +108,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 40;
+export const SAVE_VERSION = 41;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean;
@@ -208,6 +209,8 @@ export interface Prefs {
   allSpace37: boolean;
   /* v4.0 Single spans both screens + futuristic cartridges. */
   span40: boolean;
+  /* v4.1 3D RPG free-roam cinematic pass. */
+  freeRoam41: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -419,7 +422,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -3452,7 +3455,7 @@ export const RPG_WORLDS: RpgWorld[] = [
     places: [
       { id: "gate", name: "Alef Gate", icon: "א", x: 0, z: 13, color: "#e7d8b7", h: 4.6, plain: "Beginnings" },
       { id: "doors", name: "Dalet Doors", icon: "🚪", x: -11, z: 2, color: "#b8c7dd", h: 3.6, plain: "Doors open" },
-      { id: "edges", name: "Zayin Edges", icon: "⚔️", x: 11, z: -2, color: "#dcc79d", h: 4, plain: "Verse light, never harm" },
+      { id: "edges", name: "Zayin Edges", icon: "✦", x: 11, z: -2, color: "#dcc79d", h: 4, plain: "Verse light, never harm" },
       { id: "lifeflow", name: "Mem LifeFlow", icon: "💧", x: -8, z: -11, color: "#9db8d2", h: 3, plain: "Water of life" },
       { id: "gate-tav", name: "Tav Final Gate", icon: "ת", x: 8, z: -13, color: "#f5e6c4", h: 5.2, plain: "Completion" },
     ],
@@ -3567,20 +3570,27 @@ export function sanitizeRpg(raw: unknown): Record<string, RpgProgress> {
 }
 /** Free-roam step: joystick vector in camera space, world
  * bounds + building collision push-out. Pure, junk-safe. */
-export function rpgMove(world: RpgWorld, st: RpgProgress, jx: unknown, jz: unknown, dt: unknown):
+export function rpgMove(world: RpgWorld, st: RpgProgress, jx: unknown, jz: unknown, dt: unknown, speed: unknown = 1):
   { state: RpgProgress; found: RpgGlyph | null; place: string; cleared: boolean } {
   const clean = sanitizeRpg({ [world.id]: st })[world.id];
   const ax = rpgNum(jx, 0, -1, 1), az = rpgNum(jz, 0, -1, 1);
-  const step = rpgNum(dt, 0, 0, 0.05) * 7;
+  const step = rpgNum(dt, 0, 0, 0.05) * 7 * rpgNum(speed, 1, 0.4, 2.4);
   const sin = Math.sin(clean.yaw), cos = Math.cos(clean.yaw);
   /* Camera looks along yaw; forward on the stick walks away
    * from the camera, sideways strafes. */
-  let x = clean.x + (ax * cos - az * sin) * step;
-  let z = clean.z + (-ax * sin - az * cos) * step;
+  /* v4.1 strafe fix: right on the stick is right on screen.
+   * Forward F=(sin,cos), right R=(-cos,sin); move R*ax - F*az. */
+  let x = clean.x + (-ax * cos - az * sin) * step;
+  let z = clean.z + (ax * sin - az * cos) * step;
   x = Math.max(-17, Math.min(17, x)); z = Math.max(-17, Math.min(17, z));
   world.places.forEach((pl) => {
-    const dx = x - pl.x, dz = z - pl.z, d = Math.hypot(dx, dz), min = 2.1;
-    if (d > 0.001 && d < min) { x = pl.x + dx / d * min; z = pl.z + dz / d * min; }
+    /* v4.1 box push-out: buildings are 3.4 wide, a circle let
+     * Cohen clip through corners. Push out the shallow axis. */
+    const half = 2.05, dx = x - pl.x, dz = z - pl.z;
+    if (Math.abs(dx) < half && Math.abs(dz) < half) {
+      if (half - Math.abs(dx) < half - Math.abs(dz)) x = pl.x + (dx >= 0 ? half : -half);
+      else z = pl.z + (dz >= 0 ? half : -half);
+    }
   });
   const foundGlyph = world.glyphs.find((g) => !clean.found.includes(g.id)
     && Math.hypot(g.x - x, g.z - z) <= 1.9) ?? null;
@@ -3667,7 +3677,15 @@ function letterQuiz(i: number): RpgLevel["quiz"] {
     teach: `${q.letter.glyph} ${q.letter.name} — ${q.letter.sound}, ${q.letter.meaning}, number ${q.letter.value}, ${q.letter.word} ${q.letter.translit}, ${q.letter.gloss}.`,
   };
 }
+const rpgLevelsCache = new Map<string, RpgLevel[]>();
 export function rpgLevels(world: RpgWorld): RpgLevel[] {
+  const cached = rpgLevelsCache.get(world.id);
+  if (cached) return cached;
+  const built = buildRpgLevels(world);
+  rpgLevelsCache.set(world.id, built);
+  return built;
+}
+function buildRpgLevels(world: RpgWorld): RpgLevel[] {
   if (world.id === "alef-bet-journey") {
     const levels = LETTERS.map((l, i): RpgLevel => {
       const [x, z] = rpgRoad[i % rpgRoad.length];
@@ -3678,7 +3696,7 @@ export function rpgLevels(world: RpgWorld): RpgLevel[] {
         earn: `${l.name} card · ${l.name} companion option · Pure Shekels`,
         journey: i + 1 < 22 ? `Next: Level ${i + 2} — free ${LETTERS[i + 1].name}.` : "Next: Level 23 — Journey with Tav.",
         teach: `${l.glyph} ${l.name} — sound ${l.sound}, meaning ${l.meaning}, number ${l.value}, word ${l.word} ${l.translit} (${l.gloss}).`,
-        x, z, bots: i < 7 ? 1 : i < 15 ? 2 : 3, companion: l.name,
+        x, z, bots: Math.min(world.bots, i < 7 ? 1 : i < 15 ? 2 : 3), companion: l.name,
         card: `card-${l.name.toLowerCase()}`, reward: 15, quiz: letterQuiz(i),
       };
     });
@@ -3689,7 +3707,7 @@ export function rpgLevels(world: RpgWorld): RpgLevel[] {
       earn: "Cluster Pie Piece Card — Level 1 · Tav companion · Pure Shekels",
       journey: "Piece 2 next: Hebrew Grammar Journey. Replay any level any time.",
       teach: "ת Tav — T, mark, final gate, number 400, תּוֹרָה Torah, teaching. Alef to Tav, complete.",
-      x: 8, z: -11, bots: 3, companion: "Tav", card: "cluster-pie-piece-1", reward: 50,
+      x: 8, z: -11, bots: Math.min(world.bots, 3), companion: "Tav", card: "cluster-pie-piece-1", reward: 50,
       quiz: letterQuiz(21),
     });
     return levels;
@@ -3720,8 +3738,8 @@ export function rpgLevels(world: RpgWorld): RpgLevel[] {
         why, doText: `Roam to the gold beacon, learn it with Ren, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate.`,
         earn: `${name} card · ${companion} companion option · Pure Shekels`,
         journey: i + 1 < rows.length ? `Next: Level ${i + 2} — ${rows[i + 1][0]}.` : "Grammar Journey complete — replay any level.",
-        teach, x, z, bots, companion, card: `grammar-card-${i + 1}`, reward: 15,
-        quiz: { prompt: `Ren asks: which piece is this level about — ${name}?`, choices: order, answer: order.indexOf(glyph), teach },
+        teach, x, z, bots: Math.min(world.bots, bots), companion, card: `grammar-card-${i + 1}`, reward: 15,
+        quiz: { prompt: `Ren asks: ${why} Which piece carries it?`, choices: order, answer: order.indexOf(glyph), teach },
       };
     });
   }
@@ -3752,7 +3770,7 @@ export function rpgLevels(world: RpgWorld): RpgLevel[] {
     ["Storehouse", "🛒", "Honest labels, enquiries only.", "אוֹצָר otsar — storehouse, treasure.", "Tsadi", 2],
     ["Dalet Hangar", "🚪", "Hoverboards and the sky door.", "ד Dalet — D, 4, door.", "Dalet", 2],
     ["Riverfront", "💧", "Mem water along the town edge.", "מַיִם mayim — water.", "Mem", 2],
-    ["Neighbour Round", "🏘️", "Fourteen neighbours, each teaching a word.", "שָׁכֵן shakhen — neighbour.", "Nun", 3],
+    ["Neighbour Round", "🏘️", "Neighbours round the town, each teaching a word.", "שָׁכֵן shakhen — neighbour.", "Nun", 3],
     ["Sky Drive Gate", "🛹", "The sky road opens above the town.", "שָׁמַיִם shamayim — heavens, sky.", "Shin", 3],
     ["Town at Peace", "🏰", "Every place visited, every bot home righteous.", "שָׁלוֹם shalom — Be a light. Be saved.", "Tav", 3],
   ];
@@ -3943,4 +3961,117 @@ export function rpgLevelLine(world: RpgWorld, st: RpgProgress): string {
       ? `send ${Math.max(0, level.bots - (clean.home - clean.levelHomeStart))} more bot(s) home ✨`
       : "return to the gold gate";
   return `Level ${level.n}/${rpgLevels(world).length} ${level.name} · Do: ${stageText}`;
+}
+
+/* v4.1 3D RPG Free Roam (Cohen 2026-12-30: "3D RPG free
+ * roaming game Gemini" — Gemini consult still running when
+ * this built, no Gemini answer claimed; agents audited the
+ * RPG against Cohen's asks). Pure helpers: the scholar faces
+ * where Cohen steers, a gold guide points to the level
+ * target, neighbours wander and teach near-only, and the
+ * cinematic camera sweep is one eased pose. Letters allies,
+ * bots home righteous, Bible studied, cross only. */
+export function rpgFacing(yaw: unknown, jx: unknown, jz: unknown): number | null {
+  const ax = rpgNum(jx, 0, -1, 1), az = rpgNum(jz, 0, -1, 1);
+  if (Math.hypot(ax, az) < 0.12) return null;
+  const y = rpgNum(yaw, Math.PI, -Math.PI * 4, Math.PI * 4);
+  const dx = -ax * Math.cos(y) - az * Math.sin(y);
+  const dz = ax * Math.sin(y) - az * Math.cos(y);
+  return Math.atan2(dx, dz);
+}
+export function rpgTurnToward(current: unknown, target: unknown, dt: unknown, rate = 9): number {
+  const cur = rpgNum(current, 0, -Math.PI * 4, Math.PI * 4);
+  const tgt = rpgNum(target, cur, -Math.PI * 4, Math.PI * 4);
+  let diff = (tgt - cur) % (Math.PI * 2);
+  if (diff > Math.PI) diff -= Math.PI * 2;
+  if (diff < -Math.PI) diff += Math.PI * 2;
+  const step = Math.max(0, Math.min(1, rpgNum(dt, 0, 0, 0.05) * rate));
+  return cur + diff * step;
+}
+/** Gold guide: where the level wants Cohen next, as a
+ * word-light arrow bearing (degrees, 0 = straight ahead)
+ * plus distance. Trial stage points at the nearest bot. */
+export function rpgGuide(world: RpgWorld, st: RpgProgress, tMs: unknown = 0):
+  { x: number; z: number; dist: number; bearing: number; label: string } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const level = rpgLevel(world, clean.level);
+  let tx = level.x, tz = level.z, label = level.icon;
+  if (clean.stage === "gate") { tx = RPG_GATE.x; tz = RPG_GATE.z; label = "✦"; }
+  if (clean.stage === "trial") {
+    let best = Infinity;
+    for (let i = 0; i < world.bots; i++) {
+      const b = rpgBotPos(world, i, tMs, clean.botsHome);
+      if (b.home) continue;
+      const d = Math.hypot(b.x - clean.x, b.z - clean.z);
+      if (d < best) { best = d; tx = b.x; tz = b.z; label = "✨"; }
+    }
+  }
+  const dx = tx - clean.x, dz = tz - clean.z;
+  const dist = Math.hypot(dx, dz);
+  const worldAngle = Math.atan2(dx, dz);
+  let rel = (worldAngle - clean.yaw) % (Math.PI * 2);
+  if (rel > Math.PI) rel -= Math.PI * 2;
+  if (rel < -Math.PI) rel += Math.PI * 2;
+  return { x: tx, z: tz, dist: Math.round(dist * 10) / 10,
+    bearing: Math.round(-rel * 180 / Math.PI), label }; // + = target to the right
+}
+export interface RpgNeighbour { name: string; word: string; teach: string; color: string; x: number; z: number; r: number }
+export const RPG_NEIGHBOURS: Record<string, RpgNeighbour[]> = {
+  "shalom-town": [
+    { name: "Noa", word: "שלום", teach: "Noa: שָׁלוֹם shalom — peace, wholeness.", color: "#e11d63", x: -4, z: 8, r: 3 },
+    { name: "Eli", word: "טוב", teach: "Eli: טוֹב tov — good.", color: "#2563eb", x: 6, z: 10, r: 2.6 },
+    { name: "Tamar", word: "אור", teach: "Tamar: אוֹר or — light. Be a light.", color: "#d97706", x: -9, z: -1, r: 2.8 },
+    { name: "Yonah", word: "מים", teach: "Yonah: מַיִם mayim — water.", color: "#0e7490", x: 10, z: 5, r: 2.4 },
+    { name: "Hannah", word: "ספר", teach: "Hannah: סֵפֶר sefer — book.", color: "#7c3aed", x: 5, z: -7, r: 2.6 },
+    { name: "Shimon", word: "נר", teach: "Shimon: נֵר ner — lamp. Thy word is a lamp.", color: "#059669", x: -6, z: -9, r: 2.4 },
+  ],
+  "alef-bet-journey": [
+    { name: "Traveller", word: "דרך", teach: "Traveller: דֶּרֶךְ derekh — the way, the road.", color: "#b45309", x: -5, z: 11, r: 2.6 },
+    { name: "Guide", word: "אות", teach: "Guide: אוֹת ot — a sign, a letter.", color: "#2563eb", x: 8, z: 6, r: 2.6 },
+    { name: "Singer", word: "שיר", teach: "Singer: שִׁיר shir — a song.", color: "#e11d63", x: -9, z: -6, r: 2.4 },
+    { name: "Keeper", word: "שער", teach: "Keeper: שַׁעַר sha'ar — a gate.", color: "#059669", x: 4, z: -12, r: 2.2 },
+  ],
+  "hebrew-grammar": [
+    { name: "Student", word: "למד", teach: "Student: לָמַד lamad — he learned.", color: "#2563eb", x: -6, z: 10, r: 2.6 },
+    { name: "Scribe", word: "כתב", teach: "Scribe: כָּתַב katav — he wrote.", color: "#7c3aed", x: 8, z: 9, r: 2.4 },
+    { name: "Guard", word: "שמר", teach: "Guard: שָׁמַר shamar — he kept, guarded.", color: "#059669", x: -3, z: -5, r: 2.6 },
+    { name: "Reader", word: "קרא", teach: "Reader: קָרָא qara — he called, he read.", color: "#d97706", x: 9, z: -6, r: 2.4 },
+  ],
+  "gold-alone": [
+    { name: "Neighbour", word: "בית", teach: "Neighbour at the fence: בַּיִת bayit — house, home.", color: "#38bdf8", x: -14, z: 12, r: 1.8 },
+    { name: "Friend", word: "טוב", teach: "Friend on the path: טוֹב tov — good. Guard the lamp.", color: "#f2c94c", x: 14, z: 12, r: 1.8 },
+    { name: "Watchman", word: "לילה", teach: "Watchman: לַיְלָה laylah — night. Dawn is coming.", color: "#a78bfa", x: 0, z: 16, r: 1.6 },
+  ],
+};
+export function rpgNeighbourPos(world: RpgWorld, i: number, tMs: unknown):
+  { x: number; z: number; neighbour: RpgNeighbour | null } {
+  const list = RPG_NEIGHBOURS[world.id] ?? [];
+  const idx = clampCount(i, 99);
+  const n = list[idx] ?? null;
+  if (!n) return { x: 0, z: -20, neighbour: null };
+  const t = (typeof tMs === "number" && Number.isFinite(tMs) ? tMs : 0) / 1000;
+  const a = t * 0.16 + idx * 2.399963;
+  return { x: n.x + Math.cos(a) * n.r, z: n.z + Math.sin(a) * n.r * 0.7, neighbour: n };
+}
+export function rpgNearestNeighbour(world: RpgWorld, st: RpgProgress, tMs: unknown):
+  { neighbour: RpgNeighbour; dist: number } | null {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  let best: { neighbour: RpgNeighbour; dist: number } | null = null;
+  (RPG_NEIGHBOURS[world.id] ?? []).forEach((_, i) => {
+    const p = rpgNeighbourPos(world, i, tMs);
+    if (!p.neighbour) return;
+    const dist = Math.hypot(p.x - clean.x, p.z - clean.z);
+    if (dist <= 3 && (!best || dist < best.dist)) best = { neighbour: p.neighbour, dist };
+  });
+  return best;
+}
+/** Cinematic opening sweep: eased camera pose from high and
+ * wide to behind the scholar. progress 0..1, junk-safe. */
+export function rpgCameraIntro(progress: unknown):
+  { dist: number; height: number; yawOff: number; done: boolean } {
+  const raw = typeof progress === "number" && Number.isFinite(progress) ? progress : 1;
+  const p = Math.max(0, Math.min(1, raw));
+  const e = 1 - Math.pow(1 - p, 3);
+  return { dist: 27 + (11 - 27) * e, height: 17 + (7.2 - 17) * e,
+    yawOff: (1 - e) * 0.9, done: p >= 1 };
 }
