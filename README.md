@@ -1,4 +1,26 @@
-# Pie Duo — Office / Media Space v3.9 (Levels and Games)
+# Pie Duo — Office / Media Space v4.0 (Single Spans + Futuristic Cartridges)
+
+**v4.0** — Cohen 2026-12-30: "Single screen mode should span
+the length of both screens" + futuristic reference list with
+cartridges intuitively set up, agents assisting. References
+are inspiration only — original Pie design, no copied
+branding, logos, UI, characters or assets.
+
+- Agents found Single only truly spanned on Home and in the
+  3D RPG; other apps kept a 72px left rail. Now Single spans
+  the full length of both screens for every app; Bible/book
+  pages and handheld stay dual side by side.
+- Cartridges intuitive: tap or drag from the shelf, seat
+  glow + haptics, insert activates, eject keeps progress,
+  dedicated Remove clears Duo OS data only.
+- Inspiration lessons in Specs/Encyclopedia, principles
+  only. Grok review applied honestly: small worlds, letters
+  allies, bots home righteous, phone-web not claimed as the
+  full device or AAA.
+- Save version 40; v39 saves keep everything. Phone
+  unverified; Cohen verdict final.
+
+**v3.9** heading kept below.
 
 **v3.9** — Cohen 2026-12-30: "Grok assist you with all the
 levels and games and what I actually have asked for". Grok

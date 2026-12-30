@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
-<meta name="description" content="v3.9 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
+<meta name="description" content="v4.0 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=390">
+<link rel="stylesheet" href="./styles.css?v=400">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -172,12 +172,13 @@
   </section>
 
   <button type="button" class="edge-fold edge-right" data-edge="right" aria-label="Gold right outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
-  <section id="span-screen" hidden aria-label="Single screen — one continuous Pie OS surface spanning both Pie Duo displays">
+  <section id="span-screen" hidden aria-label="Single screen — one continuous Pie OS surface spanning the full length of both Pie Duo displays">
    <div id="span-home">
     <p class="span-brand">✝ Pie Duo <small>Cohen Laban Series · thick 3D digital PC</small></p>
     <p class="span-shalom"><span lang="he">שלום</span> Shalom</p>
     <p class="span-scene" aria-hidden="true">🌍 🏰✝</p>
     <nav class="span-doors" aria-label="Pie OS doors on the one continuous screen">
+      <button type="button" id="span-play">▶ Play inserted</button>
       <button type="button" data-door="library">Library</button>
       <button type="button" data-door="office">Office</button>
       <button type="button" data-door="settings">Settings</button>
@@ -210,7 +211,7 @@
   <button type="button" class="hold-edge hold-edge-left" data-hold-edge="left" aria-label="Gold left edge — drag inward to close Pie Duo yourself, outward to open">◀<span>close</span></button>
   <button type="button" class="hold-edge hold-edge-right" data-hold-edge="right" aria-label="Gold right edge — drag inward to close Pie Duo yourself, outward to open"><span>close</span>▶</button>
   <section id="hold-shelf" aria-label="Cartridge shelf — grab a clear cartridge and drag it up onto Pie Duo to insert, or tap to insert. Swipe sideways to see more cartridges.">
-    <p class="hold-shelf-head">💎 Library — grab a cartridge</p>
+    <p class="hold-shelf-head" id="hold-shelf-head">💎 Library — grab a cartridge · Next → Slot 1</p>
     <div id="hold-shelf-row"></div>
   </section>
   <div id="duo-deck">
@@ -337,6 +338,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=390"></script>
+<script type="module" src="./dist/app.js?v=400"></script>
 </body>
 </html>

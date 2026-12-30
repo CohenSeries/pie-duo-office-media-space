@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.0 — separate project. Single Spans + Futuristic Cartridges build 2026-12-30: Cohen said Single screen mode should span the length of both screens, and to turn Pie Duo into a futuristic handheld/console/dual-screen/home/computer experience (his long reference list) with cartridges intuitively set up, agents assisting with proper information. References are inspiration only — original Pie design, no copied branding, logos, UI, characters or assets. Agents found Single only truly spanned on Home and in the 3D RPG; every other app kept a 72px left rail, so content never took the full length. Now Single spans the full length of both screens for every app (Bible/book pages and handheld stay dual side by side, canon), hinge seam rests, no rail. Cartridges: tap or drag from the shelf, seat glow + haptics, insert activates, eject keeps progress, dedicated Remove clears Duo OS data only. Grok review applied honestly: small worlds, letters allies, bots home righteous, phone-web proves the loops and is not claimed as the full physical device or AAA. Save version 40, v39 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.9 — separate project. Levels and Games build 2026-12-30: Cohen said Grok assist you with all the levels and games and what I actually have asked for. Grok sign-in was still pending when this built, so no Grok answer is claimed; agents audited the games against Cohen's own asks instead. Now every 3D free-roam RPG cartridge has real levels: Alef-Bet Journey is the full 23 levels — Alef to Tav, each letter freed and taught sound, meaning, number and one word, then Level 23 Journey with Tav earning the Cluster Pie Piece Card Level 1. Shalom Town, Hebrew Grammar Journey and Gold Alone each have chapter levels with Why, Do, Earn and Journey-next on screen, a gold target beacon in the 3D world, and a level map to replay any passed level for more Pure Shekels. Progress never resets and replay never loses a companion: beating a level earns that letter as a companion option, Cohen chooses up to two, they follow in the world and widen verse light. Letters are allies never attacked, green bots go home righteous, Bible studied never a weapon, insert activates, progress on cartridge and Duo OS, clean OS, slim slots, screens take all the space. Save version 39, v38 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.8 — separate project. Agent Fix build 2026-12-30: Cohen said can you fix the Pie Duo, get agents to assist and tell you what is wrong and what I am looking for. Two audit agents found the painted hero screens were a second pretend OS, Single and Hide were scrolled off a 13-button dock, hiding buttons did not survive reload, landscape hold mode was mostly shelf, a loaded slot hid its own name, the OS auto-inserted cartridges Cohen never grabbed, ejecting the other slot could kill the running game, and the environment shelf cartridge bodies were commented out. v3.8 fixes those: one clean OS everywhere (Library Office Settings Save), five visible dock buttons with the rest in Customize, dock-hidden restored at boot, slim landscape shelf, icon slot actions so the name survives, no auto-insert anywhere — Cohen grabs it himself, independent ejection, activation cancelled by navigation, cartridge progress slice snapshot and restore so Remove truly clears Duo OS data while the cartridge keeps progress, thick env-shelf bodies back, Library shelf scrolls and hold-to-grab. Save version 38, v37 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state — no rescue reset. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.7 — separate project. All-Space Screens build 2026-12-29: Cohen said slots are too big, redo the Pie Duo 3D digital PC so its screens take up all the space they can, fix better fitting orientations, and get reviews on its functionality. Now the slots are one slim 48px rail in every view (crystal thumb, letter, name, Play Eject Remove still 44px), the device frame is a thin gold edge, hinge and screen padding are trimmed, and both screens take all remaining space in portrait and landscape. Orientations fit the real viewport: portrait keeps both screens side by side full height, landscape-short shrinks chrome so screens keep the height, Single spans one continuous screen, books stay dual side by side. A functionality review is built into Design Studio Specs — each area reviewed honestly, phone verdict still Cohen\u2019s. Insert activates, progress on cartridge and Duo OS, Library shelved in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 37, v36 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Cohen phone verdict unverified. " +
@@ -106,7 +107,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 39;
+export const SAVE_VERSION = 40;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean;
@@ -205,6 +206,8 @@ export interface Prefs {
   maxScreens36: boolean;
   /* v3.7 All-Space Screens: slim slot rail, fit orientations. */
   allSpace37: boolean;
+  /* v4.0 Single spans both screens + futuristic cartridges. */
+  span40: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -416,7 +419,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -1103,6 +1106,28 @@ export function spanScreen(mode: unknown, appId?: unknown): { span: boolean; pla
     ? { span: true, plain: "One continuous screen — Pie OS spans both displays, hinge seam a hairline" }
     : { span: false, plain: "Dual Display — two screens, gold hinge seam" };
 }
+/** v4.0 Single spans the LENGTH of both screens (Cohen
+ * 2026-12-30). Before: only Home + RPG spanned; other apps
+ * kept a 72px left rail. Now every app spans full length;
+ * Bible/book + handheld stay dual (canon). Pure. */
+export function spanLayout(mode: unknown, appId?: unknown, handheld?: unknown): { span: boolean; railPx: number; seamPx: number; plain: string } {
+  const dual = appId === "books" || appId === "handheld" || handheld === true;
+  return displayMode(mode).id === "unified" && !dual
+    ? { span: true, railPx: 0, seamPx: 0, plain: "Single — one screen spanning the full length of both displays" }
+    : { span: false, railPx: 0, seamPx: 6, plain: "Dual — two screens side by side" };
+}
+/** v4.0 inspiration lessons, original Pie design only.
+ * Cohen's reference list distilled to principles, never
+ * copied branding/UI/characters/assets. */
+export const INSPIRATION_LESSONS = [
+  { from: "cartridge handhelds", lesson: "Grab the crystal cartridge yourself, seat it with a click, it activates — no menu hunt" },
+  { from: "dual-screen devices", lesson: "Dual for menu + world, Single spans both screens as one; postures by use: play, read, watch, compose" },
+  { from: "home consoles", lesson: "One dock row, hideable; big targets; game first, words only as needed" },
+  { from: "open-world RPGs", lesson: "Small free-roam worlds that run well, gold thread levels, companions walk with you" },
+  { from: "home-alone / adventure films", lesson: "Gold Alone: kind traps, hoverboard, lamp guarded, bots sent home righteous" },
+  { from: "sci-fi ships + gadgets", lesson: "Thick translucent 3D PC, glass + gold, holographic crystal, one unity in your hands" },
+  { from: "learning worlds", lesson: "Letters are living allies who teach; Ren quizzes, wrong answers teach, replay never resets" },
+] as const;
 /** v2.6 Reference Upright home (Cohen poster 2026-12-29):
  * left Bible Games Academy Store + World Avatar Gallery
  * Settings; right Shalom peace + Hebrew 3D World Duel More.
@@ -1189,8 +1214,9 @@ export const FUNCTIONALITY_REVIEW = [
   { area: "Gestures + ergonomics", verdict: "Reviewed — gold edges fold, stage drag turns, shelf swipe scrolls and drag-up inserts, dock hides to a handle. Real-finger feel unverified." },
   { area: "3D free-roam RPG cartridges", verdict: "Reviewed — Shalom Town, both journeys and Gold Alone roam in 3D with joystick, look, verse-light; progress kept. Phone heat/fps unverified." },
   { area: "Pie OS cleanliness", verdict: "Reviewed — system-only Home (Library, Office, Settings, Save); cartridge content lives on cartridges, not housed on the OS." },
-  { area: "Save + progress", verdict: "Reviewed — save version 39, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
+  { area: "Save + progress", verdict: "Reviewed — save version 40, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
   { area: "Agent fix v3.8", verdict: "Two audit agents: painted hero OS matched to clean OS, five visible dock buttons, hide survives reload, no auto-insert, independent ejection, env shelf bodies restored. Phone verdict still Cohen\u2019s." },
+  { area: "Single spans + futuristic v4.0", verdict: "Reviewed — Single spans full length of both screens for every app (books/handheld dual), no 72px rail; cartridge tap/drag seat glow + haptics, insert activates. Inspiration lessons original only. Phone fit unverified." },
   { area: "Levels and games v3.9", verdict: "Reviewed — Alef-Bet Journey 23 levels to Cluster Pie Piece Card, Shalom/Grammar/Gold chapter levels, Ren quiz gate, companions up to two, replay never resets. Grok answer not captured; agents audited against Cohen asks. Phone fit unverified." },
 ] as const;
 /** v3.6 each screen reacts: shape from the Duo body's real
@@ -2187,7 +2213,7 @@ export const BUILD_MODULES = [
   { id: "cartridgeManager", name: "cartridgeManager", plain: "Cartridge Manager — office shelf, side slots showcasing a portion, insert eject swap, progress on the cartridge", owns: ["cartLoaded", "cartSlot2", "cartProgress"] },
   { id: "pieOS", name: "pieOS", plain: "Left rail menu and right viewport tiles, apps on both screens", owns: ["lastApp", "recents", "favourites"] },
   { id: "universeEngine", name: "universeEngine", plain: "Shalom Town RPG hoverboard slice, glyph allies, objectives", owns: ["universeX", "universeY", "universeGlyphs", "universeScore"] },
-  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 39, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
+  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 40, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
   { id: "assetPipeline", name: "assetPipeline", plain: "KTX2 GLB HDRI image manifest hooks, procedural fallback always", owns: ["renderMode", "assetQuality"] },
   { id: "pieOffice", name: "pieOffice", plain: "Office Zones — one compressed OFFICE_ZONES registry: Executive Media Creation Theater Library Collaboration, documents calendar projects whiteboard local tools", owns: ["officeZone", "officeTool", "officeDoc", "officeProjects", "officeBoard"] },
 ] as const;
@@ -2234,7 +2260,7 @@ export const PIE_DUO_SPECS = [
     plain: "Pie Duo is the parent: a digital 3D device and interactive operating environment, visible in 3D at all times. Cohen Laban Universe is one destination inside it. Pick it up and use Pie OS at the same time — one fun unity, no outside button, no double-click, no stationing.",
     keywords: "specs designs digital 3d pie duo device concept model dimensions parent unity" },
   { id: "displays", name: "Two displays", icon: "▭", door: "design",
-    value: `Exactly two displays · concept active area ${DEVICE_MM.screenActive.w}×${DEVICE_MM.screenActive.h} mm each · Dual Display and Unified Display`,
+    value: `Exactly two displays · concept active area ${DEVICE_MM.screenActive.w}×${DEVICE_MM.screenActive.h} mm each · Dual, and Single spanning the full length of both`,
     plain: "Pie OS is fully functional on Pie Duo's own two screens, side by side and never stacked. Left reference home: Bible, Games, Academy, Store with World, Avatar, Gallery, Settings. Right: Shalom שלום Peace with Hebrew, 3D World, Duel, More. Screens are never blank and there is no Open Pie OS button outside the Duo.",
     keywords: "specs displays screens dual unified left right reference home shalom" },
   { id: "hinge-postures", name: "Gold hinge + postures", icon: "✨", door: "design",
@@ -2265,6 +2291,10 @@ export const PIE_DUO_SPECS = [
     value: "Tap doors · drag turn · hinge/edge fold · pinch size · twist turn · flip back",
     plain: "Gestures must visibly happen from the first open: Fun mode on, view unlocked, upright front, full size. Screen taps and typing belong to Pie OS; device gestures belong to the Duo. Every gesture also has a button, slider or keyboard route.",
     keywords: "specs gestures drag hinge edge pinch twist flip tap typing unlocked" },
+  { id: "inspiration", name: "Inspiration lessons", icon: "✨", door: "design",
+    value: "Cartridge ritual · dual/single postures · one dock · small free-roam worlds · kind traps · glass crystal",
+    plain: "Cohen reference list distilled to principles in original Pie design: grab and seat crystal cartridges, Dual or Single spanning both screens, hideable dock, 3D free-roam RPG levels, Gold Alone kind traps and hoverboard, thick translucent 3D PC. Inspiration only — no copied branding, logos, UI, characters or assets, and no claim of AAA or hardware.",
+    keywords: "specs inspiration futuristic cartridge dual single console handheld rpg lessons original" },
   { id: "honest-limits", name: "Honest limits", icon: "📏", door: "design",
     value: "Digital concept model only · no hardware made, sold or priced",
     plain: "These specs describe the digital 3D Pie Duo design system and concept-model proportions. They are not manufacturing specifications, supplier quotes, retail prices or a claim that hardware exists. Storehouse orders remain enquiries awaiting confirmation; Pure Shekels stay in-game only.",

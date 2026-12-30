@@ -1643,3 +1643,28 @@ body.rpg-on .kicker,body.rpg-on #info-title,body.rpg-on #info-body{display:none}
   .rpg-gift-0{bottom:128px}.rpg-gift-1{bottom:184px}
   .rpg-trap{right:84px;bottom:100px;width:48px;height:48px}
 }
+
+/* v4.0 Single spans the LENGTH of both screens (Cohen
+ * 2026-12-30) + futuristic intuitive cartridges. Before:
+ * non-home/RPG Single kept a 72px left rail. Now content
+ * takes both screens full length; books/handheld dual. */
+#device.unified-display:not([data-app="books"]):not(.handheld) #duo-body{gap:0}
+#device.unified-display:not([data-app="books"]):not(.handheld) #hinge{flex:0 0 0;width:0;opacity:0;pointer-events:none}
+#device.unified-display:not([data-app="books"]):not(.handheld) .screen-left{display:none}
+#device.unified-display:not([data-app="books"]):not(.handheld) .screen-right{flex:1 1 100%;width:100%;border-radius:24px;border-left:3px solid rgba(255,233,168,.5)}
+#device.unified-display #span-screen{inset:0;border-radius:24px}
+#device.unified-display .bay-slot{box-shadow:0 0 0 1px rgba(255,233,168,.35),0 10px 26px rgba(0,0,0,.45)}
+/* Futuristic glass/crystal feel, original Pie design */
+#device{backdrop-filter:blur(14px) saturate(1.25)}
+.screen{background-image:radial-gradient(420px 220px at 18% 0%,rgba(125,211,252,.20),transparent 60%),radial-gradient(420px 260px at 88% 100%,rgba(167,139,250,.16),transparent 62%)}
+.hold-cart,#cartridge-shelf button{transition:transform .16s ease,box-shadow .16s ease}
+.hold-cart:active,#cartridge-shelf button:active{transform:scale(.96) translateY(2px);box-shadow:0 0 0 2px #ffe9a8,0 18px 40px rgba(0,0,0,.55),0 0 34px rgba(242,201,76,.75)}
+.bay-slot.seating{animation:cart-seat .55s ease}
+@keyframes cart-seat{0%{transform:translateY(-6px) scale(1.03);box-shadow:0 0 0 2px #ffe9a8,0 0 42px rgba(242,201,76,.9)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.bay-slot.seating{animation:none}.hold-cart,#cartridge-shelf button{transition:none}}
+/* v4.0 audit: portrait slot name survives */
+@media (max-width:640px){
+  .bay-main .bay-mouth{flex-basis:26px;width:26px}
+  .bay-slot-label{font-size:.72rem;min-width:60px}
+  .bay-actions{gap:2px}
+}

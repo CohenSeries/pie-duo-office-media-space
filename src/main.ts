@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
   RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, type RpgWorld,
-  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
+  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -1541,7 +1541,9 @@ function syncSpanScreen() {
   const el = document.getElementById("span-screen");
   if (!el) return;
   const rpgOn = Boolean(rpgActiveWorld) && ["game", "gold", "learn"].includes(currentApp);
-  const on = spanScreen(prefs.displayMode).span && (currentApp === "home" || rpgOn) && !handheldOn;
+  const layout = spanLayout(prefs.displayMode, currentApp, handheldOn);
+  device.dataset.span = layout.span ? "full" : "dual";
+  const on = layout.span && (currentApp === "home" || rpgOn);
   el.classList.toggle("span-game-on", on && rpgOn);
   el.hidden = !on;
   device.classList.toggle("span-one", on);
@@ -3832,6 +3834,21 @@ function syncCartridgeUi() {
   device.dataset.cartSlot1 = bay.slot1 ?? "";
   device.dataset.cartSlot2 = bay.slot2 ?? "";
   device.dataset.cartTargetSlot = String(bay.target);
+  // v4.0 audit: hold shelf shows target + card state, flip repaints
+  const hh = document.getElementById("hold-shelf-head");
+  if (hh) hh.textContent = `💎 Library — grab a cartridge · Next → Slot ${bay.target}`;
+  document.querySelectorAll<HTMLButtonElement>("#hold-shelf-row .hold-cart").forEach((b) => {
+    const fc = cartridge(b.dataset.cart ?? ""); if (!fc) return;
+    if (b.dataset.face !== prefs.cartFace) { b.innerHTML = cartShelfHtml(fc); b.dataset.face = prefs.cartFace; }
+    const inside = cartInside(fc.id);
+    b.dataset.slot = inside ? String(inside) : "";
+    b.setAttribute("aria-pressed", String(inside !== null));
+    const tag = b.querySelector(".cart-slot-tag");
+    if (tag) tag.textContent = cartStatusLabel(bay, runningCartId, fc.id);
+  });
+  const sp = document.getElementById("span-play") as HTMLButtonElement | null;
+  if (sp) { const c = cartridge(cartInSlot(bay, bay.target)) ?? cartridge(bay.slot1) ?? cartridge(bay.slot2);
+    sp.textContent = c ? `▶ Play ${c.name}` : "▶ Play inserted"; sp.disabled = !c; }
 }
 function loadCartridge(id: string, announce = true, target?: CartSlotId) {
   const plan = cartLoadPlan(bayState(), id, target ?? prefs.cartTargetSlot);
@@ -3846,6 +3863,7 @@ function loadCartridge(id: string, announce = true, target?: CartSlotId) {
   if (plan.ejected && runningCartId === plan.ejected) suspendRunning(); // swap suspends first, then ejects
   if (plan.ejected === "music") stopMusic(); // music stops only when it leaves its slot
   setBayState(plan.next);
+  document.querySelector(`.bay-slot[data-slot="${plan.slot}"]`)?.classList.add("seating"); window.setTimeout(()=>document.querySelector(`.bay-slot[data-slot="${plan.slot}"]`)?.classList.remove("seating"),600); // v4.0 seat glow, haptics follow
   rpgAltMode = ""; // v3.8 insert activates its own world, never a stale alt mode
   restoreCartSlice(cart.id); // cartridge progress returns with it
   if (cart.spaceSlug) prefs.spaceAt = cart.id;
@@ -4004,6 +4022,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-bay-main]").forEach((btn) =>
     else { chooseSlot(s, false); openInfo("library"); setStatus(`Slot ${s} — grab a cartridge.`); }
   });
 });
+document.getElementById("span-play")?.addEventListener("click", () => { const bay = bayState(); openCartridge(cartInSlot(bay, bay.target) ? bay.target : bay.slot1 ? 1 : 2); });
 document.querySelectorAll<HTMLButtonElement>("[data-bay-play]").forEach((btn) =>
   btn.addEventListener("click", () => openCartridge(cartSlotId(Number(btn.dataset.bayPlay)))));
 document.querySelectorAll<HTMLButtonElement>("[data-bay-eject]").forEach((btn) =>
@@ -6065,4 +6084,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v3.9 — insert a cartridge, it activates. Levels inside." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.0 — Single spans both screens. Insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
