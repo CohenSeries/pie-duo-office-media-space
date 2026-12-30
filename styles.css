@@ -1585,3 +1585,32 @@ body.dock-hidden .screen{padding-bottom:8px}
 body.rpg-on .screen-right{padding:0}
 body.rpg-on #info-panel{padding:0;border:0;margin:0;border-radius:0}
 body.rpg-on .kicker,body.rpg-on #info-title,body.rpg-on #info-body{display:none}
+
+/* v3.8 Agent Fix (Cohen 2026-12-30: fix the Pie Duo, agents
+ * tell what's wrong). Five visible dock buttons, no hidden
+ * scroll; landscape hold shelf slim; home word purge;
+ * targets >=44; Library shelf native scroll. */
+#control-dock{overflow:visible;justify-content:space-between}
+#control-dock .dock-more{display:none!important}
+#control-dock button{flex:1 1 0;min-height:44px}
+#dock-show{min-height:44px}
+#device[data-app="home"] .search,#device[data-app="home"] .status{display:none}
+.search input{min-height:44px}
+#cartridge-shelf button{touch-action:pan-y} /* v3.8 scroll both ways; hold to grab */
+@container (max-width:160px){
+  .clean-os{grid-template-columns:1fr}
+  .screen-mode{grid-template-columns:1fr}
+}
+@media (orientation:landscape) and (max-height:560px){
+  body.duo3d #hold-shelf{padding:6px 10px 4px;margin:0 8px}
+  body.duo3d .hold-shelf-head{display:none}
+  body.duo3d .hold-cart{width:84px;min-height:72px;padding:6px}
+  body.duo3d #hold-shelf-row{gap:10px;padding:2px 2px 6px}
+  body.duo3d #duo-deck{margin:0 8px calc(6px + env(safe-area-inset-bottom));padding:4px}
+  #inserted-cartridges,#device[data-slot-strip="mini"] #inserted-cartridges{height:44px;max-height:44px}
+  #duo-deck{min-height:44px}
+  .bay-actions button{min-height:44px;height:44px}
+}
+#hinge::after{content:"";position:absolute;inset:0 -19px} /* 44px hit, 6px visual */
+.edge-fold{min-width:44px}
+@media (prefers-reduced-transparency:reduce){#control-dock button{background:#0a265c}}

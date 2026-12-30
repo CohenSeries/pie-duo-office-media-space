@@ -1,4 +1,48 @@
-# Pie Duo — Office / Media Space v3.7 (All-Space Screens)
+# Pie Duo — Office / Media Space v3.8 (Agent Fix)
+
+**v3.8** — Cohen 2026-12-30: "Can you fix the pie Duo get
+agents to assist you and tell you what's wrong with it and
+what I'm looking for". Two audit agents (first screen /
+phone UX geometry; functionality / bugs) found and this
+build fixes:
+
+- Painted hero screens were a second pretend OS with
+  cartridge doors. Now they match the clean OS exactly:
+  Library, Office, Settings, Save — both screens, and in
+  Single. One Pie Duo, one OS.
+- Dock was 13 buttons in a hidden sideways scroll; Single
+  and Hide were off-screen. Now five visible buttons, no
+  scroll: Close, Drag, Hold/Use, Single/Dual, Hide. The
+  rest live in Customize. Hide choice survives reload.
+- Landscape hold mode shelf ate most of the height; now a
+  slim row, hero keeps the room. Bay Play/Eject/Remove are
+  icons so the cartridge name survives. Home words cut;
+  search/status rest on Home; no duplicate doors.
+- Nothing auto-inserts a cartridge Cohen did not grab:
+  Encyclopedia, Storehouse, Community, Spaces and in-game
+  buttons route to the Library shelf instead.
+- Exact-cartridge gate: a named stored cartridge goes to
+  Library even if a same-door cartridge is inserted.
+  Ejecting the other slot no longer kills the running
+  game. Insert-activate is cancelled by navigation/eject.
+  Alt modes reset on insert/eject; Duel never claims
+  Shalom Town.
+- Progress slice (RPG world / Gold Alone) snapshots onto
+  the cartridge and restores on reinsert; dedicated Remove
+  clears the Duo OS slice only. Bots sent home persist.
+- Environment shelf rail and cartridge bodies were
+  comment-swallowed code; restored. Library shelf scrolls
+  both ways; hold to grab, tap inserts. Room rendering
+  rests under the RPG; no-WebGL fallback fixed.
+- Save version 38; v37 saves keep pose, dock choice,
+  progress, cartridges, stamps, observance, RPG state —
+  no rescue reset. Boot never claims a cartridge running;
+  stamps earned on launch only.
+- Honest limit: geometry computed from layout constants,
+  QA is logic/behaviour tests, no screenshot or real-phone
+  proof on this VM. Phone unverified; Cohen verdict final.
+
+## v3.7 (All-Space Screens)
 
 **v3.7** — Cohen 2026-12-29: "Slots are to big redo the pie
 Duo 3D digital PC so that its screens take up all the space

@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v3.8 — separate project. Agent Fix build 2026-12-30: Cohen said can you fix the Pie Duo, get agents to assist and tell you what is wrong and what I am looking for. Two audit agents found the painted hero screens were a second pretend OS, Single and Hide were scrolled off a 13-button dock, hiding buttons did not survive reload, landscape hold mode was mostly shelf, a loaded slot hid its own name, the OS auto-inserted cartridges Cohen never grabbed, ejecting the other slot could kill the running game, and the environment shelf cartridge bodies were commented out. v3.8 fixes those: one clean OS everywhere (Library Office Settings Save), five visible dock buttons with the rest in Customize, dock-hidden restored at boot, slim landscape shelf, icon slot actions so the name survives, no auto-insert anywhere — Cohen grabs it himself, independent ejection, activation cancelled by navigation, cartridge progress slice snapshot and restore so Remove truly clears Duo OS data while the cartridge keeps progress, thick env-shelf bodies back, Library shelf scrolls and hold-to-grab. Save version 38, v37 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state — no rescue reset. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.7 — separate project. All-Space Screens build 2026-12-29: Cohen said slots are too big, redo the Pie Duo 3D digital PC so its screens take up all the space they can, fix better fitting orientations, and get reviews on its functionality. Now the slots are one slim 48px rail in every view (crystal thumb, letter, name, Play Eject Remove still 44px), the device frame is a thin gold edge, hinge and screen padding are trimmed, and both screens take all remaining space in portrait and landscape. Orientations fit the real viewport: portrait keeps both screens side by side full height, landscape-short shrinks chrome so screens keep the height, Single spans one continuous screen, books stay dual side by side. A functionality review is built into Design Studio Specs — each area reviewed honestly, phone verdict still Cohen\u2019s. Insert activates, progress on cartridge and Duo OS, Library shelved in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 37, v36 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.6 — separate project. Max Screens build 2026-12-29: Cohen said the slots are entirely too large now, the Pie Duo screens need to optimize the max to showcase the full content on the cartridges, and each screen needs to react properly. Audit found the v3.5 showcase stacked to about 214px in portrait, taking screens 1:1, and dock-hide reserved its space back. Now slots are a compact crystal strip (about 100px on Home and Library, a 56px mini-strip while a cartridge app runs, Play Eject and dedicated Remove still 44px), dock-hide truly returns its space, and both screens get the max remaining room. Each screen reacts properly: container queries per screen, Duo shape from its real size, orientation and viewport changes re-fit, Single gives the app screen the max with a slim system rail (books and handheld stay dual, side by side), and the 3D RPG stage fills its screen in Dual and Single with exact canvas size and aspect-aware field of view — no squeezed sliver, no distorted canvas. Insert still activates, progress stays on cartridge and Duo OS, Library stays shelved in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 36, v35 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.5 — separate project. Showcase Slots + 3D Free-Roam RPG Cartridges build 2026-12-29: Cohen likes the slots but said utilize the negative space to showcase the cartridges, OS needs upgrading and is messy, buttons at the bottom of the Pie Duo should be hideable, go from dual screen to single screen, inserting a cartridge activates its game on Pie Duo OS, the 3D free-roam RPG cartridges must bring those games once inserted, build complete games and cartridge behaviour for all cartridges, shelved in the office media space, gestures better, intuitive and ergonomic. Now the two slots are a spacious crystal showcase in negative space, the bottom dock hides to a slim gold handle (swipe or tap, choice kept), Dual and Single (one continuous screen) are one clear toggle and Single carries the game across both displays, and inserting any cartridge seats it with haptics then activates it on Pie OS — no second Play tap needed. Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey and Gold Alone are real Three.js 3D free-roam RPG worlds on the Duo screens: thumb joystick, drag to look, verse-light action, letter allies to meet, places to visit, green bad bots sent home righteous, cinematic letterbox, progress kept on the cartridge and in Duo OS. Every other cartridge activates its own complete app on insert; all stay shelved in the Library in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 35, v34 saves keep pose, progress, cartridges, stamps, observance and Gold Alone. Cohen phone verdict unverified. " +
@@ -104,6 +105,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
+export const SAVE_VERSION = 38;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean;
@@ -270,7 +272,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
   const slot2Cart = CARTRIDGES.some((c) => c.id === o.cartSlot2) && o.cartSlot2 !== loadedCart ? String(o.cartSlot2) : null;
   const loadedCarts = [loadedCart, slot2Cart].filter((x): x is string => Boolean(x));
   return {
-    saveVersion: 37,
+    saveVersion: SAVE_VERSION,
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
@@ -301,7 +303,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     // Invariant: a cartridge inside was placed — union into
     // placed + stamps once, never re-stamped after.
     cartAdded: sanitizeCartIds([...sanitizeCartIds(o.cartAdded), ...loadedCarts]),
-    cartStamps: sanitizeCartIds([...sanitizeCartIds(o.cartStamps), ...loadedCarts]),
+    cartStamps: sanitizeCartIds(o.cartStamps), // v3.8 stamp on launch only, never for merely being inserted
     profileName: typeof o.profileName === "string" && o.profileName.trim() ? o.profileName.trim().slice(0, 24) : "Player 1",
     avatar: AVATARS.some((a) => a.id === o.avatar) ? String(o.avatar) : "cross",
     lastApp: cohesive ? "home" : APPS.some((a) => a.id === o.lastApp) ? String(o.lastApp) : "home",
@@ -404,7 +406,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     cartOsSave: sanitizeCartProgress(o.cartOsSave ?? o.cartProgress),
     cartFace: cartFaceSide(o.cartFace),
     upright26: true, cohesive29: true, oneDuo30: true, holdFix32: true, thickPc33: true, cleanOs34: true,
-    cartRunning: loadedCarts.includes(String(o.cartRunning)) ? String(o.cartRunning) : null,
+    cartRunning: null, // v3.8 reopen = suspended inserted, never auto-running; save never claims running
     officeZone: officeZone(o.officeZone).id,
     officeTool: officeTool(o.officeTool),
     goldNight: Math.max(1, Math.min(99, clampCount(o.goldNight, 99) || 1)),
@@ -977,16 +979,28 @@ export function laptopKey(value: unknown, key: unknown, max: unknown = 80): { va
 }
 /** v2.4 progress remains on the cartridge: opens + last-opened
  * per cartridge, sanitized junk-safe, never cleared by eject. */
-export interface CartProgress { opens: number; lastAt: number }
+export interface CartGoldSlice { night: number; best: number; home: number; score: number; ride: string }
+export interface CartProgress { opens: number; lastAt: number; rpg?: RpgProgress; gold?: CartGoldSlice }
 export function sanitizeCartProgress(raw: unknown): Record<string, CartProgress> {
   const out: Record<string, CartProgress> = {};
   if (!raw || typeof raw !== "object") return out;
   for (const c of CARTRIDGES) {
     const v = (raw as Record<string, unknown>)[c.id];
     if (!v || typeof v !== "object") continue;
-    const opens = clampCount((v as Record<string, unknown>).opens, 99999);
-    const lastAt = clampCount((v as Record<string, unknown>).lastAt, 9999999999999);
-    if (opens > 0 || lastAt > 0) out[c.id] = { opens, lastAt };
+    const rec = v as Record<string, unknown>;
+    const opens = clampCount(rec.opens, 99999);
+    const lastAt = clampCount(rec.lastAt, 9999999999999);
+    const entry: CartProgress = { opens, lastAt };
+    const world = rpgWorld(c.id);
+    if (world && rec.rpg && typeof rec.rpg === "object")
+      entry.rpg = sanitizeRpg({ [world.id]: rec.rpg })[world.id];
+    if (rec.gold && typeof rec.gold === "object") {
+      const g = rec.gold as Record<string, unknown>;
+      entry.gold = { night: Math.max(1, Math.min(99, clampCount(g.night, 99) || 1)),
+        best: clampCount(g.best, 99), home: clampCount(g.home, 999999),
+        score: clampCount(g.score, 999999), ride: goldRide(g.ride).id };
+    }
+    if (opens > 0 || lastAt > 0 || entry.rpg || entry.gold) out[c.id] = entry;
   }
   return out;
 }
@@ -1174,7 +1188,8 @@ export const FUNCTIONALITY_REVIEW = [
   { area: "Gestures + ergonomics", verdict: "Reviewed — gold edges fold, stage drag turns, shelf swipe scrolls and drag-up inserts, dock hides to a handle. Real-finger feel unverified." },
   { area: "3D free-roam RPG cartridges", verdict: "Reviewed — Shalom Town, both journeys and Gold Alone roam in 3D with joystick, look, verse-light; progress kept. Phone heat/fps unverified." },
   { area: "Pie OS cleanliness", verdict: "Reviewed — system-only Home (Library, Office, Settings, Save); cartridge content lives on cartridges, not housed on the OS." },
-  { area: "Save + progress", verdict: "Reviewed — save version 37, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves." },
+  { area: "Save + progress", verdict: "Reviewed — save version 38, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
+  { area: "Agent fix v3.8", verdict: "Two audit agents: painted hero OS matched to clean OS, five visible dock buttons, hide survives reload, no auto-insert, independent ejection, env shelf bodies restored. Phone verdict still Cohen\u2019s." },
 ] as const;
 /** v3.6 each screen reacts: shape from the Duo body's real
  * size, FOV from the stage aspect (narrow portrait sees more,
@@ -1202,9 +1217,11 @@ export function mirrorCartSave(cartProgress: unknown, cartOsSave: unknown, id: u
   const c = cartridge(id);
   if (!c) return { cartProgress: prog, cartOsSave: os };
   const a = prog[c.id], b = os[c.id];
-  const merged = { opens: Math.max(a?.opens ?? 0, b?.opens ?? 0),
+  const merged: CartProgress = { ...(a ?? {}), opens: Math.max(a?.opens ?? 0, b?.opens ?? 0),
     lastAt: Math.max(a?.lastAt ?? 0, b?.lastAt ?? 0) };
-  if (merged.opens > 0 || merged.lastAt > 0) { prog[c.id] = merged; os[c.id] = { ...merged }; }
+  if (!merged.rpg && b?.rpg) merged.rpg = b.rpg;
+  if (!merged.gold && b?.gold) merged.gold = b.gold;
+  if (merged.opens > 0 || merged.lastAt > 0 || merged.rpg || merged.gold) { prog[c.id] = merged; os[c.id] = { ...merged }; }
   return { cartProgress: prog, cartOsSave: os };
 }
 /** v3.4 dedicated Remove: cartridge + its Duo OS data go.
@@ -1225,6 +1242,56 @@ export function removeCartridgeData(st: {
     recents: recents.filter((x) => x !== c.door),
     favourites: favourites.filter((x) => x !== c.door),
     removed: c.id };
+}
+/** v3.8 cartridge slice: real progress snapshot ON the
+ * cartridge record; Duo OS slice can be Removed and the
+ * cartridge restores it on reinsert. Junk-safe. */
+export function cartSliceSnapshot(cartProgress: unknown, id: unknown,
+  rpg: unknown, gold: unknown): Record<string, CartProgress> {
+  const prog = sanitizeCartProgress(cartProgress);
+  const c = cartridge(id); if (!c) return prog;
+  const entry: CartProgress = { ...(prog[c.id] ?? { opens: 0, lastAt: 0 }) };
+  const world = rpgWorld(c.id);
+  if (world && rpg && typeof rpg === "object")
+    entry.rpg = sanitizeRpg({ [world.id]: (rpg as Record<string, unknown>)[world.id] })[world.id];
+  if (c.id === "gold-alone" && gold && typeof gold === "object") {
+    const g = gold as Record<string, unknown>;
+    entry.gold = { night: Math.max(1, Math.min(99, clampCount(g.night, 99) || 1)),
+      best: clampCount(g.best, 99), home: clampCount(g.home, 999999),
+      score: clampCount(g.score, 999999), ride: goldRide(g.ride).id };
+  }
+  prog[c.id] = entry; return prog;
+}
+export function cartSliceRestore(cartProgress: unknown, id: unknown):
+  { rpg: RpgProgress | null; gold: CartGoldSlice | null } {
+  const c = cartridge(id);
+  const entry = c ? sanitizeCartProgress(cartProgress)[c.id] : undefined;
+  return { rpg: entry?.rpg ?? null, gold: entry?.gold ?? null };
+}
+/** v3.8 exact-cartridge gate: a named cartridge that is
+ * stored routes to Library even if a same-door cartridge is
+ * inserted. Door-only taps may use the inserted carrier. */
+export function exactCartGate(state: CartBayState, door: unknown, carrierId: unknown):
+  { action: "launch" | "library" | "none"; cartId: string | null } {
+  const exact = cartridge(carrierId);
+  if (exact) {
+    if (exact.door !== door) return { action: "none", cartId: null };
+    return cartSlotOf(state, exact.id)
+      ? { action: "launch", cartId: exact.id }
+      : { action: "library", cartId: exact.id };
+  }
+  const inside = [state?.slot1, state?.slot2].map((x) => cartridge(x))
+    .find((c) => c && c.door === door);
+  if (inside) return { action: "launch", cartId: inside.id };
+  const fallback = doorCartridge(typeof door === "string" ? door : "");
+  return fallback ? { action: "library", cartId: fallback.id } : { action: "none", cartId: null };
+}
+/** v3.8 activation token: insert-activate only fires if no
+ * navigation/eject/remove cancelled it meanwhile. */
+export function activationStillValid(token: unknown, current: unknown,
+  seatedId: unknown, cartId: unknown): boolean {
+  return typeof token === "number" && token === current
+    && typeof cartId === "string" && seatedId === cartId;
 }
 export function librarySearch(query: unknown): boolean {
   const q = typeof query === "string" ? query.trim().toLowerCase() : "";
@@ -2118,7 +2185,7 @@ export const BUILD_MODULES = [
   { id: "cartridgeManager", name: "cartridgeManager", plain: "Cartridge Manager — office shelf, side slots showcasing a portion, insert eject swap, progress on the cartridge", owns: ["cartLoaded", "cartSlot2", "cartProgress"] },
   { id: "pieOS", name: "pieOS", plain: "Left rail menu and right viewport tiles, apps on both screens", owns: ["lastApp", "recents", "favourites"] },
   { id: "universeEngine", name: "universeEngine", plain: "Shalom Town RPG hoverboard slice, glyph allies, objectives", owns: ["universeX", "universeY", "universeGlyphs", "universeScore"] },
-  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 37, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
+  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 38, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
   { id: "assetPipeline", name: "assetPipeline", plain: "KTX2 GLB HDRI image manifest hooks, procedural fallback always", owns: ["renderMode", "assetQuality"] },
   { id: "pieOffice", name: "pieOffice", plain: "Office Zones — one compressed OFFICE_ZONES registry: Executive Media Creation Theater Library Collaboration, documents calendar projects whiteboard local tools", owns: ["officeZone", "officeTool", "officeDoc", "officeProjects", "officeBoard"] },
 ] as const;
@@ -2744,7 +2811,7 @@ export function treeStatus(state: TreeState): { id: string; name: string; depth:
     cartridge: `Slot 1 ${cart ? cart.name : "empty"} · Slot 2 ${cart2 ? cart2.name : "empty"} · stamps ${stamps}/${CARTRIDGES.length}`,
     "cart-store": `Enquiries ${enquiryCount} awaiting confirmation · no price, no checkout`,
     "digital-shelf": `${shelvedCount}/${CARTRIDGES.length} clear cases shelved · Gold Alone beside Alef-Bet Journey`,
-    save: `Save version ${clampCount(st.saveVersion, 999) || 37} on this device`,
+    save: `Save version ${clampCount(st.saveVersion, 999) || SAVE_VERSION} on this device`,
     multiplayer: "Pass and play + Cluster Dual live here · online not yet, honest",
     bay: cartBaySummary(bay),
     slot1: cartSlotLabel(bay, 1),
@@ -2808,22 +2875,22 @@ export function duo3dPose(input: { hingeDeg?: unknown; yaw?: unknown; pitch?: un
 /* 3D screen tiles: left menu rows, right Universe hero + tiles.
  * UV (0..1, origin bottom-left as Three.js gives) -> real app
  * id, or null for dead space (never a fake door). */
-export const DUO3D_LEFT = ["home", "library", "office", "settings", "sync", "achievements"] as const;
-export const DUO3D_RIGHT = ["library", "office", "settings", "sync", "achievements", "encyclopedia", "design", "charity"] as const;
+export const DUO3D_LEFT = ["library", "office", "settings", "sync"] as const; // v3.8 painted hero = clean OS, same as DOM
+export const DUO3D_RIGHT = ["library", "office", "settings", "sync"] as const; // v3.8 no second pretend OS, no cartridge doors
 export function duo3dTap(side: unknown, u: unknown, v: unknown): string | null {
   if (typeof u !== "number" || typeof v !== "number" || !Number.isFinite(u) || !Number.isFinite(v)) return null;
   if (u < 0.04 || u > 0.96 || v < 0.04 || v > 0.96) return null;
   if (side === "left") {
-    if (v > 0.82) return "home"; // brand/clock row
-    const row = Math.floor((0.82 - v) / 0.13);
+    if (v > 0.84) return "home"; // brand row
+    const row = Math.floor((0.84 - v) / 0.17);
     return row >= 0 && row < DUO3D_LEFT.length ? DUO3D_LEFT[row] : null;
   }
   if (side === "right") {
-    if (v > 0.62) return "library"; // Library hero — insert a cartridge
+    if (v > 0.62) return "library"; // Shalom + Library hero
     if (v < 0.10) return null; // motto bar, not a door
-    const col = Math.min(3, Math.floor((u - 0.04) / 0.23));
+    const col = u < 0.5 ? 0 : 1;
     const row = v > 0.36 ? 0 : 1;
-    return DUO3D_RIGHT[row * 4 + col] ?? null;
+    return DUO3D_RIGHT[row * 2 + col] ?? null;
   }
   return null;
 }
@@ -3406,9 +3473,9 @@ export type RpgWorldId = (typeof RPG_WORLDS)[number]["id"];
 export function rpgWorld(id: unknown): RpgWorld | null {
   return RPG_WORLDS.find((w) => w.id === id || w.cartId === id) ?? null;
 }
-export interface RpgProgress { x: number; z: number; yaw: number; found: string[]; score: number; clears: number; home: number }
+export interface RpgProgress { x: number; z: number; yaw: number; found: string[]; score: number; clears: number; home: number; botsHome: number[] }
 export function rpgStart(world: RpgWorld): RpgProgress {
-  return { x: 0, z: 15, yaw: Math.PI, found: [], score: 0, clears: 0, home: 0 };
+  return { x: 0, z: 15, yaw: Math.PI, found: [], score: 0, clears: 0, home: 0, botsHome: [] };
 }
 const rpgNum = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === "number" && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
@@ -3424,6 +3491,9 @@ export function sanitizeRpg(raw: unknown): Record<string, RpgProgress> {
       found: sanitizeIds(r.found, w.glyphs.map((g) => g.id)),
       score: clampCount(r.score, 999999), clears: clampCount(r.clears, 9999),
       home: clampCount(r.home, 999999),
+      botsHome: Array.isArray(r.botsHome)
+        ? [...new Set(r.botsHome.filter((n): n is number =>
+            typeof n === "number" && Number.isInteger(n) && n >= 0 && n < w.bots))] : [],
     };
   });
   return out;

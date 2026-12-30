@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v3.7 \u2014 All-Space Screens: slim 48px slot rail, thin gold frame, both screens take all remaining space, orientation fits for portrait/landscape-short/wide, functionality review in Design Studio Specs. Save version 37. Original Pie design. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v3.8 \u2014 Agent Fix: painted hero screens match clean OS, five visible dock buttons, hide survives reload, no auto-insert, exact-cartridge gate, independent ejection, cartridge progress slice, env shelf bodies restored, landscape hold slim. Save version 38. Original Pie design. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "3.7.0"
+  "version": "3.8.0"
 }
