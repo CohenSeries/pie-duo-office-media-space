@@ -1820,7 +1820,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
 function syncSpanScreen() {
   const el = document.getElementById("span-screen");
   if (!el) return;
-  const rpgOn = Boolean(rpgActiveWorld) && ["game", "gold", "learn"].includes(currentApp);
+  const rpgOn = Boolean(rpgActiveWorld); // v4.2 all 22 worlds span in Single (Bible/book dual via spanLayout)
   const layout = spanLayout(prefs.displayMode, currentApp, handheldOn);
   device.dataset.span = layout.span ? "full" : "dual";
   const on = layout.span && (currentApp === "home" || rpgOn);
@@ -1854,6 +1854,19 @@ function renderApp(id: string, cartId?: string) {
     const banner = mkP(`${exactCart.icon} ${exactCart.name} ${exactCart.letter} · ${cartridgeFinish(exactCart.id).theme} · ${cartridgeProgressLine(exactCart.id, prefs)}`, "cart-banner");
     banner.style.setProperty("--cart", exactCart.color);
     extra.append(banner);
+  }
+  /* v4.2 22 Worlds: inserting any crystal cartridge opens its
+   * 3D free-roam world first; its real function stays one tap
+   * away and is never replaced. Flagship doors keep theirs. */
+  const exactWorld = exactCart ? rpgWorld(exactCart.id) : null;
+  if (exactWorld && exactCart && !["game", "gold", "learn"].includes(id)) {
+    if (rpgAltMode !== "real") {
+      renderRpg(exactWorld, extra);
+      extra.append(appRow(mkBtn(exactWorld.functionLabel ?? "Open its function", () => { rpgAltMode = "real"; renderApp(id, exactCart.id); })));
+      extra.append(mkP(exactWorld.previewOnly ? "🧩 Preview world only — open the real Space in Muse. Insert activates; eject keeps progress." : "💎 3D virtual cartridge world — insert activates, eject keeps progress, Remove clears OS data only.", "teach"));
+      syncSpanScreen(); return;
+    }
+    extra.append(appRow(mkBtn(`💎 ${exactWorld.name} 3D world`, () => { rpgAltMode = ""; renderApp(id, exactCart.id); })));
   }
   if (id === "home") {
     /* v3.4 Clean OS: system only. Cartridge content lives on
@@ -2076,12 +2089,14 @@ function renderApp(id: string, cartId?: string) {
     if (hits.length > 120) extra.append(mkP(`Showing first 120 of ${hits.length} — search or pick a category to narrow it.`));
   }
   if (id === "learn") {
-    const journey = exactCart?.id === "alef-bet-journey" || exactCart?.id === "hebrew-grammar"
-      ? rpgWorld(exactCart.id) : null;
-    if (journey) {
+    const journey = exactCart ? rpgWorld(exactCart.id) : null;
+    if (journey && rpgAltMode !== "real") {
       renderRpg(journey, extra);
+      extra.append(appRow(mkBtn(journey.functionLabel ?? "🎓 Ren quiz", () => { rpgAltMode = "real"; renderApp("learn", exactCart!.id); })));
       extra.append(mkP("🎓 Ren quiz gate — answer, then roam to the next ally:", "teach"));
+      syncSpanScreen(); return;
     }
+    if (journey) extra.append(appRow(mkBtn(`💎 ${journey.name} 3D world`, () => { rpgAltMode = ""; renderApp("learn", exactCart!.id); })));
     const q = makeQuiz(quizIdx, quizSeed);
     extra.append(mkP(`Ren asks: ${q.letter.glyph} ${q.letter.name} — what sound and meaning? Say it out loud first. Streak ${quizStreak} · best ${prefs.quizBest}`));
     const teach = mkP("", "teach");
@@ -2105,11 +2120,11 @@ function renderApp(id: string, cartId?: string) {
       mkBtn("↻ Alef again", () => { quizIdx = 0; renderApp("learn"); })));
   }
   if (id === "game") {
-    const duelMode = exactCart?.id === "duel" || (rpgAltMode === "duel" && exactCart?.id === "shalom-town");
+    const duelMode = (exactCart?.id === "duel" && rpgAltMode === "duel") || (rpgAltMode === "duel" && exactCart?.id === "shalom-town"); // v4.2 duel cart opens its arena world first
     if (!duelMode && exactCart?.id !== "duel") {
-      renderRpg(rpgWorld("shalom-town")!, extra);
+      renderRpg((exactCart ? rpgWorld(exactCart.id) : null) ?? rpgWorld("shalom-town")!, extra);
       extra.append(appRow(
-        mkBtn("⚔️ Cluster Dual", () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); }),
+        mkBtn("✦ Cluster Dual match", () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); }),
         mkBtn("💎 Gold Alone in Library", () => openInfo("library"))));
       extra.append(mkP("🕹️ Left thumb roams · drag looks · ✨ verse light. Single spans both screens.", "teach"));
     } else {
@@ -4240,12 +4255,7 @@ function openCartridge(slot?: CartSlotId) {
   save(); syncCartridgeUi(); paintLoadedCarts();
   buzz(); chime(); sparkles();
   if (cart.spaceSlug) { prefs.spaceAt = cart.id; save(); }
-  if (["book","game","gold-alone","alef-bet-journey","duel","bible","hebrew","shalom-town","hebrew-grammar","marketplace","gallery"].includes(cart.id) || cart.spaceSlug) applyView("home");
-  else if (cart.id === "zen") { applyZen(true, false); applyView("zen"); }
-  else if (cart.place === "cinema") applyView("cinema");
-  else if (cart.place === "office") applyView("office");
-  else if (cart.place === "walls") applyView("walls");
-  else if (cart.place === "desk") applyView("desk");
+  applyView("home"); // v4.2 every cartridge world opens on the Duo screens; room views stay in Space
   openInfo(cart.door, cart.id);
   setStatus(`▶ ${cart.name}`);
 }
@@ -5343,7 +5353,7 @@ try {
    * only by duo3dPose (hinge/yaw/pitch/flip), zero idle spin. */
   const duo3d = new THREE.Group(); duo3d.position.set(0, 0.42, 2.35); scene.add(duo3d);
   const duoShellC = shellColor(prefs.shell);
-  const duoShellMat = std(duoShellC.hex, 0.12, 0.22, duoShellC.opacity); duoShellMat.depthWrite = false;
+  const duoShellMat = new THREE.MeshPhysicalMaterial({ color: duoShellC.hex, roughness: 0.1, metalness: 0.15, transparent: true, opacity: duoShellC.opacity, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.8 }); duoShellMat.depthWrite = false; // v4.2 jewelry crystal, Gemini premium lesson
   duoShellMatRef = duoShellMat;
   const duoScreenMeshes: THREE.Object3D[] = [];
   const duoHalves: THREE.Group[] = [];
@@ -5364,8 +5374,22 @@ try {
       const sky = g.createLinearGradient(ox, 0, ox + 2 * W, H);
       sky.addColorStop(0, "#071033"); sky.addColorStop(0.5, "#1d4e89"); sky.addColorStop(1, "#2a1454");
       g.fillStyle = sky; g.fillRect(0, 0, W, H);
-      g.font = "150px system-ui,sans-serif"; g.fillText("🌍", ox + W * 0.42, H * 0.34);
-      g.font = "110px system-ui,sans-serif"; g.fillText("🏰", ox + W * 1.58, H * 0.34);
+      { /* v4.2 procedural Earth hero + stone-city hero, no emoji */
+        const ex = ox + W * 0.42, ey = H * 0.30, er = W * 0.30;
+        const eg2 = g.createRadialGradient(ex - er * 0.4, ey - er * 0.4, er * 0.1, ex, ey, er);
+        eg2.addColorStop(0, "#bae6fd"); eg2.addColorStop(0.45, "#2563eb"); eg2.addColorStop(1, "#071033");
+        g.fillStyle = eg2; g.beginPath(); g.arc(ex, ey, er, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "rgba(52,211,153,.85)";
+        [[-0.35,-0.2,0.34],[0.25,0.05,0.28],[-0.05,0.42,0.22]].forEach(([dx,dy,r]) => { g.beginPath(); g.arc(ex + dx * er, ey + dy * er, r * er, 0, Math.PI * 2); g.fill(); });
+        g.strokeStyle = "rgba(242,201,76,.8)"; g.lineWidth = 3; g.beginPath(); g.arc(ex, ey, er + 4, 0, Math.PI * 2); g.stroke();
+        const cx2 = ox + W * 1.58, base = H * 0.44;
+        g.fillStyle = "#e7d8b7";
+        [[-0.30,0.16],[-0.12,0.26],[0.06,0.20],[0.24,0.30]].forEach(([dx,h]) => g.fillRect(cx2 + dx * W, base - h * H, W * 0.13, h * H));
+        g.fillStyle = "#d4af37"; g.beginPath(); g.arc(cx2 + W * 0.30, base - H * 0.30, W * 0.09, Math.PI, 0); g.fill();
+        g.strokeStyle = "#f2c94c"; g.lineWidth = 5;
+        g.beginPath(); g.moveTo(cx2, base - H * 0.40); g.lineTo(cx2, base - H * 0.28);
+        g.moveTo(cx2 - W * 0.045, base - H * 0.36); g.lineTo(cx2 + W * 0.045, base - H * 0.36); g.stroke();
+      }
       g.fillStyle = "#f3e3bd"; g.font = "900 92px Georgia,serif";
       g.fillText("שלום Shalom", ox + W, H * 0.52);
       g.fillStyle = "#bae6fd"; g.font = "800 34px system-ui,sans-serif";
@@ -5909,7 +5933,7 @@ try {
   });
   const shelfGroup = new THREE.Group(); room.add(shelfGroup); // v3.3 one crystal shelf stands in the office/theater environment
   syncEnvShelf3D = () => { const pose = envShelfPose(lookView);
-    shelfGroup.visible = pose.visible;
+    shelfGroup.visible = pose.visible; pedestal.visible = lookView === "duo3d"; // v4.2 statue pedestal in hero view
     shelfGroup.position.set(pose.x, pose.y, pose.z); shelfGroup.rotation.y = pose.rotY;
     dirty = true; };
   const shelfRail = box(7.7, 0.12, 0.55, gold); // v3.8 rail actually added (was comment-swallowed)
@@ -5921,11 +5945,17 @@ try {
     const frontN = CARTRIDGES.filter((c) => !c.spaceSlug).length;
     const x = spaceRow ? -1.4 + rowI * 0.56 : -3.6 + i * (7.2 / Math.max(1, frontN - 1)); // v3.0 count-aware: whole front row spaced within the rail
     const grp = new THREE.Group(); grp.position.set(x, spaceRow ? -2.68 : -3.52, spaceRow ? 4.12 : 4.6); grp.rotation.y = 0.04; shelfGroup.add(grp);
-    const finMat = std(cart.color, 0.1, 0.16, cartridgeFinish(cart.id).finish === "translucent" ? 0.4 : 0.55);
+    const finMat = new THREE.MeshPhysicalMaterial({ color: cart.color, roughness: 0.1, metalness: 0.12, transparent: true, opacity: cartridgeFinish(cart.id).finish === "translucent" ? 0.42 : 0.58, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.9 }); // v4.2 premium crystal, not flat alpha
     finMat.depthWrite = false;
     const body = box(0.44, 0.8, 0.14, finMat); // v3.8 thick crystal body actually added
     body.userData.cartId = cart.id; grp.add(body);
     const caseSpine = box(0.05, 0.8, 0.11, gold); caseSpine.position.x = -0.22; grp.add(caseSpine);
+    /* v4.2 actual 3D virtual cartridge: inner board core + chip
+     * + gold contacts inside the clearcoat crystal shell. */
+    const core = box(0.34, 0.62, 0.045, std("#0e3a2e", 0.45, 0.3)); core.position.z = -0.01; grp.add(core);
+    const coreChip = box(0.16, 0.16, 0.03, std("#141c38", 0.35, 0.55)); coreChip.position.set(0, 0.12, 0.025); grp.add(coreChip);
+    for (let k = 0; k < 6; k++) { const pin = box(0.035, 0.09, 0.02, gold); pin.position.set(-0.13 + k * 0.052, -0.36, 0.03); grp.add(pin); }
+    const grip = box(0.46, 0.07, 0.16, gold); grip.position.y = 0.42; grp.add(grip);
     const faceCanvas = document.createElement("canvas"); faceCanvas.width = 128; faceCanvas.height = 176;
     paintCartFace(faceCanvas.getContext("2d")!, 128, 176, cart, prefs.cartFace);
     const faceTex = new THREE.CanvasTexture(faceCanvas); faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 8;
@@ -5947,7 +5977,8 @@ try {
     shelfCartGrps.push({ id: cart.id, grp, face: faceMesh, canvas: faceCanvas, tex: faceTex, backCanvas, backTex });
   });
   // v0.4 reference: lit circular pedestal under Pie Duo, chrome-gold ring.
-  const pedestal = new THREE.Group(); pedestal.visible = false; pedestal.position.set(0, -4.35, 1.2); room.add(pedestal); // v3.2 rests — one Duo only
+  const pedestal = new THREE.Group(); pedestal.position.set(0, -2.1, 2.35); room.add(pedestal); // v4.2 lit gold pedestal, jewelry statue — one Duo on it
+  const pedLight = new THREE.PointLight(0xffc46b, 10, 9); pedLight.position.set(0, 0.7, 0.6); pedestal.add(pedLight);
   const pedDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.7, 0.28, 56), std("#141a2a", 0.3, 0.75));
   pedestal.add(pedDisc);
   const pedRing = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.07, 10, 72),
@@ -6364,4 +6395,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v4.1 — 3D RPG free roam. Insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.2 — jewelry statue, 22 crystal cartridge worlds. Insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

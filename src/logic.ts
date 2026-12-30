@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.2 — separate project. Jewelry Statue + 22 Worlds build 2026-12-30: Cohen sent the crystal-and-gold reference and said change everything and make me one of these and have shalom town 22 3D type games on actual 3D virtual cartridges for it. Interpretation built, not Cohen-confirmed wording: one thick crystal-and-gold Pie Duo like a jewelry statue on a lit gold pedestal, cosmic deep-blue screens, Earth hero and stone-city hero, gold cross over open Bible, Be a light. Be saved., premium glass and gold — while clean word-light Pie OS only activates cartridges, slim slots, hideable dock, Single spans the full length of both screens, Bible and book stay dual side by side. All 22 crystal cartridges are actual 3D virtual cartridges on the shelf and each opens its own 3D free-roam world on insert, Shalom Town flagship; study, media and Space cartridges keep their real function one tap away, Space worlds labelled preview only. Device lessons applied from video summaries and hands-on text (footage not watched): postures by use, cartridge click ritual, quick resume, controls never over play. Gemini premium lessons applied: not cheap, light response, material contrast, clearcoat crystal with inner core, tone mapping, each world its own palette. Save version 42, v41 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels, one-time landing on the reference hero. Honest limit: polished browser 3D, not AAA, Unreal or hardware. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v4.1 — separate project. 3D RPG Free Roam build 2026-12-30: Cohen said 3D RPG free roaming game Gemini, after asking Grok and Gemini to assist with all the levels and games and what he actually asked for. Gemini consult was still running when this built, so no Gemini answer is claimed; agents audited the RPG against Cohen's own asks instead. The four cartridges — Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone — now roam like a cinematic game: opening camera sweep into the world (tap to skip, still under Reduced Motion), the scholar turns and leans the way Cohen steers, drag looks up and down, pinch zooms, hoverboard boost widens the view, neighbours wander and teach a Hebrew word when near (labels near only), a gold guide arrow and distance point to the level target, verse light beams to the bot it sends home righteous, and trees, lamps, flowers, rocks and the boundary fence are instanced so the phone draws far less. Levels, Ren quiz, companions, replay, insert activates, Single spans both screens, clean OS, slim slots, progress on cartridge and Duo OS all kept. Save version 41, v40 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v4.0 — separate project. Single Spans + Futuristic Cartridges build 2026-12-30: Cohen said Single screen mode should span the length of both screens, and to turn Pie Duo into a futuristic handheld/console/dual-screen/home/computer experience (his long reference list) with cartridges intuitively set up, agents assisting with proper information. References are inspiration only — original Pie design, no copied branding, logos, UI, characters or assets. Agents found Single only truly spanned on Home and in the 3D RPG; every other app kept a 72px left rail, so content never took the full length. Now Single spans the full length of both screens for every app (Bible/book pages and handheld stay dual side by side, canon), hinge seam rests, no rail. Cartridges: tap or drag from the shelf, seat glow + haptics, insert activates, eject keeps progress, dedicated Remove clears Duo OS data only. Grok review applied honestly: small worlds, letters allies, bots home righteous, phone-web proves the loops and is not claimed as the full physical device or AAA. Save version 40, v39 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.9 — separate project. Levels and Games build 2026-12-30: Cohen said Grok assist you with all the levels and games and what I actually have asked for. Grok sign-in was still pending when this built, so no Grok answer is claimed; agents audited the games against Cohen's own asks instead. Now every 3D free-roam RPG cartridge has real levels: Alef-Bet Journey is the full 23 levels — Alef to Tav, each letter freed and taught sound, meaning, number and one word, then Level 23 Journey with Tav earning the Cluster Pie Piece Card Level 1. Shalom Town, Hebrew Grammar Journey and Gold Alone each have chapter levels with Why, Do, Earn and Journey-next on screen, a gold target beacon in the 3D world, and a level map to replay any passed level for more Pure Shekels. Progress never resets and replay never loses a companion: beating a level earns that letter as a companion option, Cohen chooses up to two, they follow in the world and widen verse light. Letters are allies never attacked, green bots go home righteous, Bible studied never a weapon, insert activates, progress on cartridge and Duo OS, clean OS, slim slots, screens take all the space. Save version 39, v38 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
@@ -108,7 +109,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 41;
+export const SAVE_VERSION = 42;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean;
@@ -211,6 +212,8 @@ export interface Prefs {
   span40: boolean;
   /* v4.1 3D RPG free-roam cinematic pass. */
   freeRoam41: boolean;
+  /* v4.2 jewelry statue + 22 worlds one-time hero landing. */
+  jewel42: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -373,7 +376,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
       /* v2.6: reference home first — Pie OS live on both screens,
        * 3D chassis around them; a chosen office/cinema/zen/walls
        * view is kept. Hold in the dock reaches the 3D hero. */
-      return oneDuo || holdFix || thickPc || (prevVersion === 0 && o.lookView === undefined) ? "duo3d" : cohesive || (upright && (v === "duo3d" || v === "home" || v === "screen")) ? "home" : v; })(),
+      return (prevVersion >= 41 && o.jewel42 !== true) || oneDuo || holdFix || thickPc || (prevVersion === 0 && o.lookView === undefined) ? "duo3d" : cohesive || (upright && (v === "duo3d" || v === "home" || v === "screen")) ? "home" : v; })(),
     deviceScale: upright || cohesive || oneDuo || holdFix || thickPc ? 1 : clampDeviceScale(o.deviceScale),
     displayOrientation: cohesive ? "auto" : displayOrientation(o.displayOrientation).id,
     fullscreenPref: o.fullscreenPref === true,
@@ -422,7 +425,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -1016,7 +1019,7 @@ export function recordCartOpen(progress: Record<string, CartProgress>, id: unkno
   const c = cartridge(id);
   if (!c) return clean;
   const at = typeof now === "number" && Number.isFinite(now) && now > 0 ? Math.floor(now) : 0;
-  clean[c.id] = { opens: Math.min(99999, (clean[c.id]?.opens ?? 0) + 1), lastAt: at || (clean[c.id]?.lastAt ?? 0) };
+  clean[c.id] = { ...clean[c.id], opens: Math.min(99999, (clean[c.id]?.opens ?? 0) + 1), lastAt: at || (clean[c.id]?.lastAt ?? 0) }; // v4.2 keep rpg/gold slice
   return clean;
 }
 /** Content progress that lives with each cartridge, read from
@@ -1089,7 +1092,7 @@ export function envShelfPose(view: unknown): { visible: boolean; x: number; y: n
   if (view === "office") return { visible: true, x: -1.7, y: 0.62, z: -0.5, rotY: 0.34, label: "Office shelf" };
   if (view === "cinema") return { visible: true, x: 1.7, y: 0.62, z: -0.5, rotY: -0.34, label: "Theater shelf" };
   if (view === "desk" || view === "walls" || view === "zen") return { visible: true, x: 0, y: 0.62, z: -0.5, rotY: 0, label: "Environment shelf" };
-  if (view === "duo3d") return { visible: false, x: 0, y: 1.5, z: -1.3, rotY: 0, label: "Library" };
+  if (view === "duo3d") return { visible: true, x: 0, y: 1.35, z: -1.15, rotY: 0, label: "Crystal cartridge shelf" }; // v4.2 actual 3D cartridges in hero view
   return { visible: false, x: 0, y: 0.62, z: -0.5, rotY: 0, label: "Hold shelf" };
 }
 /** v3.3 drop a grabbed environment cartridge onto the Pie Duo
@@ -1105,7 +1108,7 @@ export function envDropSlot(x: unknown, y: unknown, rect: unknown): CartSlotId |
 /** v3.3 one continuous screen: Unified spans, Dual is two. */
 export function spanScreen(mode: unknown, appId?: unknown): { span: boolean; plain: string } {
   /* Bible pages stay side by side, handheld stays dual. */
-  return displayMode(mode).id === "unified" && appId !== "books" && appId !== "handheld"
+  return displayMode(mode).id === "unified" && appId !== "books" && appId !== "bible" && appId !== "handheld"
     ? { span: true, plain: "One continuous screen — Pie OS spans both displays, hinge seam a hairline" }
     : { span: false, plain: "Dual Display — two screens, gold hinge seam" };
 }
@@ -1114,7 +1117,7 @@ export function spanScreen(mode: unknown, appId?: unknown): { span: boolean; pla
  * kept a 72px left rail. Now every app spans full length;
  * Bible/book + handheld stay dual (canon). Pure. */
 export function spanLayout(mode: unknown, appId?: unknown, handheld?: unknown): { span: boolean; railPx: number; seamPx: number; plain: string } {
-  const dual = appId === "books" || appId === "handheld" || handheld === true;
+  const dual = appId === "books" || appId === "bible" || appId === "handheld" || handheld === true; // v4.2 Bible pages side by side
   return displayMode(mode).id === "unified" && !dual
     ? { span: true, railPx: 0, seamPx: 0, plain: "Single — one screen spanning the full length of both displays" }
     : { span: false, railPx: 0, seamPx: 6, plain: "Dual — two screens side by side" };
@@ -3427,6 +3430,9 @@ export interface RpgWorld {
   sky: string; ground: string; accent: string; water: string;
   objective: string; clearLine: string; night: boolean; bots: number;
   places: RpgPlace[]; glyphs: RpgGlyph[];
+  /* v4.2 themed worlds: real function label, dual-only canon,
+   * Space preview honesty. */
+  functionLabel?: string; dualOnly?: boolean; previewOnly?: boolean;
 }
 export const RPG_WORLDS: RpgWorld[] = [
   { id: "shalom-town", cartId: "shalom-town", door: "game", name: "Shalom Town", icon: "🏰", letter: "נ",
@@ -3504,7 +3510,72 @@ export const RPG_WORLDS: RpgWorld[] = [
       { id: "or", glyph: "אור", name: "Or light", x: -8, z: 10, teach: "אוֹר or — light" },
     ] },
 ];
-export type RpgWorldId = (typeof RPG_WORLDS)[number]["id"];
+
+/* v4.2 22 Worlds (Cohen 2026-12-30: "22 3D type games on
+ * actual 3D virtual cartridges"). The existing 22 crystal
+ * cartridges each open a 3D free-roam world; the four flagship
+ * campaigns above keep their levels exactly, the other 18 are
+ * themed worlds on the same engine. Study/media/Space
+ * cartridges keep their real function one tap away; Space
+ * worlds are labelled previews, never the real Space. */
+const THEMED_WORLDS: { cartId: string; name: string; sky: string; ground: string; accent: string; water: string; night?: boolean; bots: number; objective: string; places: [string, string][]; functionLabel: string; dualOnly?: boolean; previewOnly?: boolean }[] = [
+  { cartId: "book", name: "Library of Sefer", sky: "#2dd4bf", ground: "#1f5c50", accent: "#f2c94c", water: "#0e7490", bots: 2, objective: "Roam the crystal library — book stations teach, neighbours read with you.", places: [["Sefer Hall","📚"],["Scroll Steps","📜"],["Reading Garden","🌿"],["Story Arch","✝️"]], functionLabel: "📚 Open the 3D book", dualOnly: true },
+  { cartId: "game", name: "Cohen Laban Universe", sky: "#38bdf8", ground: "#2f7d5a", accent: "#f2c94c", water: "#0369a1", bots: 3, objective: "Earth hero to stone city — roam the Universe, meet allies, bots home righteous.", places: [["Earth Gate","🌍"],["Stone City","🏰"],["Universe Plaza","✝️"],["Sky Dock","🛹"]], functionLabel: "🌍 Universe ride" },
+  { cartId: "marketplace", name: "Crystal Marketplace", sky: "#f59e0b", ground: "#7c5a2e", accent: "#fde68a", water: "#0e7490", bots: 2, objective: "Crystal stalls and clear cases — enquiries only, honest labels, no fake checkout.", places: [["Case Stall","💎"],["Card Arcade","🃏"],["Gold Row","👑"],["Enquiry Desk","✉️"]], functionLabel: "🏪 Marketplace enquiries" },
+  { cartId: "movie", name: "Cinema Backlot", sky: "#312e81", ground: "#3b2f5e", accent: "#f472b6", water: "#1e3a8a", night: true, bots: 2, objective: "Panel stages under studio light — the journey panels, not a finished feature.", places: [["Panel Stage","🎬"],["Scroll Set","📜"],["Clay Corner","🏺"],["Cinema Wall","🎞️"]], functionLabel: "🎬 Journey panels" },
+  { cartId: "music", name: "Shalom Sound Garden", sky: "#2dd4bf", ground: "#14532d", accent: "#f2c94c", water: "#0f766e", bots: 2, objective: "A sound garden — your own music files only, nothing uploaded.", places: [["Harp Terrace","🎵"],["Psalm Steps","🎶"],["River Stage","💧"],["Quiet Grove","🌿"]], functionLabel: "🎵 Your music" },
+  { cartId: "bible", name: "Bible Study Garden", sky: "#f5b841", ground: "#5c4a1f", accent: "#fff3c4", water: "#0e7490", bots: 1, objective: "Study garden — the Bible opened and studied, verse light illuminates, never a weapon.", places: [["Study Table","📖"],["Lamp Path","🪔"],["Psalm Garden","🌿"],["Cross Light","✝️"]], functionLabel: "📖 Bible study", dualOnly: true },
+  { cartId: "hebrew", name: "Letter Academy Road", sky: "#a3e635", ground: "#3f6212", accent: "#f2c94c", water: "#0e7490", bots: 2, objective: "Academy road — Ren quizzes, letters teach sound, meaning, number, one word.", places: [["Academy Gate","🎓"],["Letter Court","א"],["Word Bridge","🌉"],["Ren Bench","✝️"]], functionLabel: "🎓 Ren quiz" },
+  { cartId: "duel", name: "Cluster Dual Arena", sky: "#3b82f6", ground: "#1e3a5f", accent: "#f2c94c", water: "#164e7a", bots: 3, objective: "Letter-ally arena — verse light only, allies never attacked, bots home righteous.", places: [["Arena Ring","✦"],["Ally Bench","א"],["Gate of Tav","ת"],["Light Fountain","💧"]], functionLabel: "✦ Cluster Dual match" },
+  { cartId: "gallery", name: "Gallery Frame Garden", sky: "#a855f7", ground: "#4c1d95", accent: "#f2c94c", water: "#312e81", bots: 2, objective: "Frame garden — journey panels and Christian art in crystal frames.", places: [["Frame Hall","🖼️"],["Panel Path","🎨"],["Gold Gallery","👑"],["Light Court","✝️"]], functionLabel: "🖼️ Gallery panels" },
+  { cartId: "store", name: "Storehouse Crystal Hall", sky: "#fbbf24", ground: "#6b4e1e", accent: "#fff3c4", water: "#0e7490", bots: 2, objective: "Storehouse shelves and clear cases — real designs, enquiries only.", places: [["Card Shelves","🃏"],["Capsule Row","💎"],["Notebook Nook","📓"],["Enquiry Desk","✉️"]], functionLabel: "🛒 Storehouse enquiries" },
+  { cartId: "zen", name: "Zen Calm Garden", sky: "#34d399", ground: "#134e3a", accent: "#f2c94c", water: "#0f766e", bots: 1, objective: "Raked gravel, pond and lanterns — breathe, roam slow, light stays kind.", places: [["Raked Gravel","🌿"],["Still Pond","💧"],["Stone Lanterns","🪔"],["Bamboo Gate","🎋"]], functionLabel: "🌿 Zen Calm" },
+  { cartId: "community", name: "Community Plaza", sky: "#60a5fa", ground: "#2f6e4f", accent: "#f2c94c", water: "#0369a1", bots: 2, objective: "Community plaza — pass and play, neighbours teach, no fake chat.", places: [["Plaza Fountain","💧"],["Crew Bench","👥"],["Pass-and-Play Court","🎮"],["Welcome Arch","✝️"]], functionLabel: "👥 Community" },
+  { cartId: "space-cohenseries", name: "Cohen Series Preview World", sky: "#f2c94c", ground: "#5c4a1f", accent: "#38bdf8", water: "#0e7490", bots: 2, objective: "Preview world only — open the real Cohen Series Space in Muse.", places: [["Series Gate","🧩"],["Learn Court","🎓"],["Play Court","🎮"],["Bible Court","📖"]], functionLabel: "🧩 Space preview", previewOnly: true },
+  { cartId: "space-biblical-hebrew", name: "Biblical Hebrew Preview World", sky: "#22c55e", ground: "#14532d", accent: "#f2c94c", water: "#0e7490", bots: 2, objective: "Preview world only — open the real Biblical Hebrew Space in Muse.", places: [["Dalet Door","🚪"],["Root Garden","🌱"],["Word Steps","📜"],["Ren Bench","✝️"]], functionLabel: "📜 Space preview", previewOnly: true },
+  { cartId: "space-biblical-hearts-rpg", name: "Biblical Hearts Preview World", sky: "#e879f9", ground: "#581c87", accent: "#f2c94c", water: "#312e81", bots: 2, objective: "Preview world only — open the real Biblical Hearts RPG Space in Muse.", places: [["Heart Gate","❤️"],["Verse Court","✝️"],["Ally Road","א"],["Light Fountain","💧"]], functionLabel: "❤️ Space preview", previewOnly: true },
+  { cartId: "space-shalom-town-3d", name: "Shalom Town 3D Preview World", sky: "#facc15", ground: "#2f7d5a", accent: "#38bdf8", water: "#0369a1", bots: 2, objective: "Preview world only — open the real Shalom Town 3D Space in Muse.", places: [["Town Gate","🏰"],["Plaza Preview","✝️"],["Hover Dock","🛹"],["Neighbour Row","🏘️"]], functionLabel: "🏰 Space preview", previewOnly: true },
+  { cartId: "space-cohenimlabanim-youtube-study", name: "COHEN LABAN Study Preview World", sky: "#f97316", ground: "#5e3418", accent: "#f2c94c", water: "#164e7a", bots: 2, objective: "Preview world only — open the real COHEN LABAN study Space in Muse.", places: [["Clay Stage","🏺"],["Scroll Set","📜"],["Panel Path","🎬"],["Study Bench","✝️"]], functionLabel: "🎞️ Space preview", previewOnly: true },
+  { cartId: "space-cohen-series-manufacturing-study", name: "Manufacturing Study Preview World", sky: "#fb7185", ground: "#5e2432", accent: "#f2c94c", water: "#164e7a", bots: 2, objective: "Preview world only — open the real manufacturing study Space in Muse.", places: [["Crystal Bench","💎"],["Case Moulds","🧩"],["Gold Finishing","👑"],["Study Desk","✝️"]], functionLabel: "🏭 Space preview", previewOnly: true },
+];
+const THEMED_POS: [number, number][] = [[0, 6], [-11, -7], [11, -7], [0, -13]];
+THEMED_WORLDS.forEach((t) => {
+  const cart = CARTRIDGES.find((c) => c.id === t.cartId);
+  if (!cart) return;
+  const li = Math.max(0, LETTERS.findIndex((l) => l.glyph === cart.letter));
+  RPG_WORLDS.push({
+    id: t.cartId, cartId: t.cartId, door: cart.door, name: t.name, icon: cart.icon, letter: cart.letter,
+    sky: t.sky, ground: t.ground, accent: t.accent, water: t.water, night: Boolean(t.night), bots: t.bots,
+    objective: t.objective, clearLine: `${t.name} clear — Be a light. Be saved.`,
+    functionLabel: t.functionLabel, dualOnly: t.dualOnly, previewOnly: t.previewOnly,
+    places: t.places.map(([name, icon], i) => ({ id: `${t.cartId}-place-${i + 1}`, name, icon, x: THEMED_POS[i][0], z: THEMED_POS[i][1], color: i % 2 ? "#b8c7dd" : "#e7d8b7", h: 3 + i * 0.7, plain: t.objective })),
+    glyphs: [0, 1, 2].map((k) => { const l = LETTERS[(li + k * 7) % LETTERS.length];
+      return { id: `${t.cartId}-${l.name.toLowerCase()}`, glyph: l.glyph, name: l.name, x: [-6, 6, 0][k], z: [2, 2, -9][k], teach: `${l.glyph} ${l.name} — ${l.sound}, ${l.meaning}, ${l.value}, ${l.word} ${l.translit}, ${l.gloss}.` }; }),
+  });
+});
+export const GAME_WORLDS = RPG_WORLDS.length;
+export const REFERENCE_LOOK = [
+  { id: "statue", plain: "One thick crystal-and-gold Pie Duo like a jewelry statue on a lit gold pedestal" },
+  { id: "cosmic", plain: "Cosmic deep-blue screens, Earth hero and stone-city hero, gold cross over open Bible" },
+  { id: "premium", plain: "Premium glass and gold, clearcoat crystal, matte against gloss — not cheap" },
+  { id: "clean-os", plain: "Clean word-light Pie OS only activates cartridges; content lives on cartridges" },
+] as const;
+export const VIRTUAL_POSTURES = [
+  { id: "hold", plain: "Hold and inspect — turn, flip, open and close the one Duo yourself" },
+  { id: "book", plain: "Book posture — Bible and book pages side by side, dual" },
+  { id: "single", plain: "Single span — one continuous screen the full length of both displays" },
+  { id: "laptop", plain: "Laptop posture — keyboard deck, type into Pie OS" },
+  { id: "cartridge", plain: "Cartridge ritual — grab from the crystal shelf, insert, it activates; eject keeps progress" },
+  { id: "play", plain: "Play — world fills the span, controls at thumb corners, gifts on LB/RB, hideable dock" },
+  { id: "watch", plain: "Watch tent — propped angle, world top, controls below, hinge eats nothing" },
+  { id: "dock", plain: "Dock pedestal — Duo on lit gold, lift out and the game continues" },
+  { id: "glance", plain: "Closed glance — motto, inserted cartridge and progress readable, never useless" },
+] as const;
+/* Device-video lessons 2026-12-30: researcher accessed video
+ * summaries/descriptions and hands-on text, did not watch
+ * footage. Inspiration only, original Pie design. */
+
+export type RpgWorldId = string;
 export function rpgWorld(id: unknown): RpgWorld | null {
   return RPG_WORLDS.find((w) => w.id === id || w.cartId === id) ?? null;
 }
@@ -3758,6 +3829,25 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
         teach: `${letter.glyph} ${letter.name} — ${letter.sound}, ${letter.meaning}, ${letter.value}, ${letter.word} ${letter.translit}, ${letter.gloss}. Kind traps only; bots go home righteous.`,
         x: place.x + (place.x > 0 ? -3 : 3), z: place.z + 2, bots, companion: letter.name,
         card: `gold-card-${i + 1}`, reward: 20, quiz: letterQuiz((8 + i) % LETTERS.length),
+      };
+    });
+  }
+  if (world.id !== "shalom-town") {
+    /* v4.2 themed world levels: stations, Ren quiz, bots home. */
+    const cart = CARTRIDGES.find((c) => c.id === world.cartId);
+    const li = Math.max(0, LETTERS.findIndex((l) => l.glyph === world.letter));
+    return world.places.map((place, i): RpgLevel => {
+      const letter = LETTERS[(li + i) % LETTERS.length];
+      const bots = Math.min(world.bots, i < 2 ? 1 : 2);
+      return {
+        n: i + 1, id: `${world.id}-${i + 1}`, name: place.name, icon: place.icon, glyph: letter.glyph,
+        why: world.objective,
+        doText: `Roam to the gold beacon near ${place.name}, answer Ren, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate.`,
+        earn: `${place.name} card · ${letter.name} companion option · Pure Shekels`,
+        journey: i + 1 < world.places.length ? `Next: Level ${i + 2} — ${world.places[i + 1].name}.` : `${world.name} complete — replay any level, or open ${world.functionLabel ?? "its function"}.`,
+        teach: `${letter.glyph} ${letter.name} — ${letter.sound}, ${letter.meaning}, ${letter.value}, ${letter.word} ${letter.translit}, ${letter.gloss}.`,
+        x: place.x + (place.x > 0 ? -3.2 : place.x < 0 ? 3.2 : 0), z: place.z + 2.4, bots, companion: letter.name,
+        card: `${world.id}-card-${i + 1}`, reward: 15, quiz: letterQuiz((li + i) % LETTERS.length),
       };
     });
   }
@@ -4043,6 +4133,15 @@ export const RPG_NEIGHBOURS: Record<string, RpgNeighbour[]> = {
     { name: "Watchman", word: "לילה", teach: "Watchman: לַיְלָה laylah — night. Dawn is coming.", color: "#a78bfa", x: 0, z: 16, r: 1.6 },
   ],
 };
+/* v4.2 neighbours in every one of the 22 worlds. */
+RPG_WORLDS.forEach((w) => {
+  if (RPG_NEIGHBOURS[w.id]?.length) return;
+  const words: [string, string, string][] = [["Noa", "שלום", "שָׁלוֹם shalom — peace."], ["Eli", "אור", "אוֹר or — light. Be a light."], ["Tamar", "טוב", "טוֹב tov — good."]];
+  RPG_NEIGHBOURS[w.id] = words.map(([name, word, teach], i) => ({
+    name, word, teach: `${name}: ${teach}`, color: ["#e11d63", "#2563eb", "#d97706"][i],
+    x: [-5, 6, 0][i], z: [9, 8, -6][i], r: 2.5,
+  }));
+});
 export function rpgNeighbourPos(world: RpgWorld, i: number, tMs: unknown):
   { x: number; z: number; neighbour: RpgNeighbour | null } {
   const list = RPG_NEIGHBOURS[world.id] ?? [];

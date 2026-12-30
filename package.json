@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v4.1 \u2014 3D RPG free-roam cinematic cartridges (Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone): opening camera sweep, scholar turns/leans, pitch+pinch camera, neighbours teach near-only, gold guide arrow, verse-light beam, instanced scenery. Single spans both screens, clean OS, insert activates. Save version 41. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v4.2 \u2014 jewelry statue crystal-and-gold Pie Duo on lit gold pedestal, 22 actual 3D virtual crystal cartridges each opening a 3D free-roam world (Shalom Town flagship), clean OS, Single spans both screens, insert activates. Save version 42. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "4.1.0"
+  "version": "4.2.0"
 }

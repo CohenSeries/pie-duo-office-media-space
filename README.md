@@ -1,3 +1,45 @@
+# Pie Duo — Office / Media Space v4.2 (Jewelry Statue + 22 Worlds)
+
+**v4.2** — Cohen 2026-12-30, with the crystal-and-gold
+reference image: "Can you change everything and make me one
+of these and have shalom town 22 3D type games on actual 3D
+virtual cartridges for it". Interpretation built (not
+Cohen-confirmed wording): one thick crystal-and-gold Pie Duo
+like a jewelry statue on a lit gold pedestal, cosmic
+deep-blue screens, Earth hero + stone-city hero, gold cross
+over open Bible, "Be a light. Be saved.", premium glass/gold
+— while clean word-light Pie OS only activates cartridges,
+slim slots, hideable dock, Single spans the full length of
+both screens, Bible/book/handheld stay dual side by side.
+
+- **22 actual 3D virtual cartridges, 22 worlds.** Every
+  crystal cartridge on the shelf (clearcoat shell, inner
+  board core + chip, gold contacts, grip, themed translucent
+  colour, holographic/glitter finishes) opens its own 3D
+  free-roam world on insert. Shalom Town flagship; Alef-Bet
+  Journey 23 levels, Grammar 12, Gold Alone 10 nights kept;
+  the other 18 are themed worlds (Library of Sefer, Universe,
+  Marketplace, Cinema Backlot, Sound Garden, Bible Study
+  Garden, Letter Academy, Dual Arena, Gallery, Storehouse,
+  Zen, Community, six Space preview worlds labelled preview
+  only). Study/media/Space real function stays one tap away.
+- Neighbours teach Hebrew words near-only in every world;
+  gold guide, Ren quiz, companions, replay, verse light bots
+  home righteous. Insert activates, eject keeps progress,
+  Remove clears OS data only.
+- Premium, not cheap: clearcoat/Fresnel-feel crystal, inner
+  depth core, PMREM reflections, tone mapping, matte-vs-gloss,
+  each world its own palette (Gemini lessons applied).
+- Device lessons applied from video summaries/descriptions
+  and hands-on text — footage was not watched: postures by
+  use (Hold, Book, Span, Play, Compose, Watch, Dock pedestal,
+  Closed glance), cartridge click ritual, quick resume,
+  controls never over play. Inspiration only, original design.
+- Save version 42; v41 saves keep everything, one-time
+  landing on the reference hero, then Cohen's view rules.
+- Honest limit: polished browser 3D, not AAA/Unreal/hardware.
+  Cohen phone verdict unverified.
+
 # Pie Duo — Office / Media Space v4.1 (3D RPG Free Roam)
 
 **v4.1** — Cohen 2026-12-30: "3D RPG free roaming game
