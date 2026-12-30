@@ -1857,3 +1857,44 @@ body.gaming-pad #pad-showcase{display:flex}
 body.gaming-pad #span-screen{position:fixed;inset:0;width:100vw;height:100dvh;z-index:24;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body.gaming-pad .rpg-stage{width:100%;height:100%}
+
+/* v4.6 Clear Screen (Cohen phone: black screen on top).
+ * Game layer now on body outside transformed Duo; span
+ * transparent in play; no black letterbox; all chrome
+ * hidden in gaming pad; larger ergonomic pad, no overlaps;
+ * HUD objective+Pause only; Cohen Series crystal/gold. */
+#span-screen.span-game-on{background:transparent;box-shadow:none;border-radius:0}
+.rpg-stage::before,.rpg-stage::after{height:0!important;background:transparent!important}
+.rpg-stage{background:linear-gradient(180deg,#38bdf8,#14532d)}
+.rpg-intro-card{top:max(64px,env(safe-area-inset-top));padding:8px 14px;border-radius:999px;background:rgba(4,20,50,.45)}
+.rpg-intro-card strong{font-size:1.05rem}.rpg-intro-card span{font-size:.74rem}
+body.gaming-pad #customize,body.gaming-pad #closed,body.gaming-pad #back,
+body.gaming-pad #holo-glitter,body.gaming-pad #holy-water,body.gaming-pad #gesture-toast,
+body.gaming-pad #rotate-hint,body.gaming-pad #laptop-keys,body.gaming-pad .edge-fold,
+body.gaming-pad #stage,body.gaming-pad #starfield{display:none!important}
+.rpg-hud{top:max(64px,env(safe-area-inset-top))}
+.rpg-hud .hud-extra{display:none}
+.rpg-mode{min-height:48px;padding:8px 14px}
+.gaming-pad-stage .rpg-joy{width:128px;height:128px}
+.gaming-pad-stage .rpg-action{width:84px;height:84px;right:max(16px,env(safe-area-inset-right));bottom:max(104px,env(safe-area-inset-bottom))}
+.gaming-pad-stage .rpg-boost{width:60px;height:60px;right:max(24px,env(safe-area-inset-right));bottom:max(200px,env(safe-area-inset-bottom))}
+.gaming-pad-stage .rpg-trap{right:max(96px,env(safe-area-inset-right));bottom:max(200px,env(safe-area-inset-bottom));width:56px;height:56px}
+.rpg-dpad{width:144px;height:144px;bottom:164px}
+.rpg-dpad-btn{width:48px;height:48px;min-width:48px;min-height:48px}
+.dpad-up{left:48px}.dpad-left{top:48px}.dpad-right{top:48px}.dpad-down{left:48px}
+.rpg-shoulder{min-width:56px;min-height:48px;top:max(116px,env(safe-area-inset-top))}
+.gaming-pad-stage.pad-idle .rpg-joy,.gaming-pad-stage.pad-idle .rpg-dpad,
+.gaming-pad-stage.pad-idle .rpg-rstick,.gaming-pad-stage.pad-idle .rpg-action,
+.gaming-pad-stage.pad-idle .rpg-boost,.gaming-pad-stage.pad-idle .rpg-gift,
+.gaming-pad-stage.pad-idle .rpg-trap,.gaming-pad-stage.pad-idle .rpg-shoulder{opacity:.7}
+.rpg-levels{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;max-height:55dvh;background:rgba(8,18,44,.88)}
+.seat-cart{width:132px;padding:10px 10px 14px}
+.seat-letter{font-size:1.9rem}.seat-icon{font-size:1.5rem}
+#pad-showcase{position:fixed;z-index:30}
+#seat-showcase{position:fixed;z-index:40}
+.bay-actions button{min-width:48px;min-height:48px}
+@media (orientation:portrait){
+  .rpg-dpad{width:132px;height:132px;bottom:156px}
+  .dpad-up{left:42px}.dpad-left{top:42px}.dpad-right{top:42px}.dpad-down{left:42px}
+  .rpg-dpad-btn{width:48px;height:48px}
+}

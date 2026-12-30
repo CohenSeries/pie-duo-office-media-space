@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v4.5 \u2014 Cartridge Showcase: inserted crystal cartridges seen in slim rail, seat READY plate and in-play pill, original cinematic synthesized sound with volume/mute, colour-coded Library Bible/Learn/Game/Museum/Storehouse, flagships Bible/Shalom Town/Journey 1+2/Gold Alone, all 22 same-tap full-screen. Save version 45. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v4.6 \u2014 Clear Screen: black-screen fix (game layer on body outside transformed Duo, sky clear colour, no letterbox, first-frame title rest, watchdog Retry), larger ergonomic gaming pad, Duel arena first, twist fixed, Cohen Series crystal/gold theme, all 22 cartridges functional 3D. Save version 46. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "4.5.0"
+  "version": "4.6.0"
 }

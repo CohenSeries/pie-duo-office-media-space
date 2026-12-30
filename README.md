@@ -1,4 +1,37 @@
-# Pie Duo — Office / Media Space v4.5 (Cartridge Showcase)
+# Pie Duo — Office / Media Space v4.6 (Clear Screen)
+
+**v4.6** — Cohen 2026-12-30 18:36 EST: "Shalom Town has a
+black screen on top of it so I can't see the game" + larger
+better ergonomics, gaming pad intuitive for cartridges,
+clean up Pie Duo/code/errors, correct functional 3D games
+and cartridges, build each cartridge, fix Pie OS/gestures/
+options/behaviours/appearance, theme for Cohen Series.
+
+- **Black screen fixed at the root.** Audit proved the fixed
+  game overlay lived inside the 3D-transformed Duo, so it
+  never reached the viewport and its dark background painted
+  over both screens; the canvas was opaque black until first
+  render with no context-restored/tick-error recovery; Duel
+  got a dark fallback card by construction; letterbox bars
+  were pure black. Now the game layer lives on the body
+  outside the transformed Duo, span transparent in play,
+  sky clear colour, no letterbox, small title pill hides
+  after first frame (timeout fallback), watchdog shows
+  Retry/Exit if no frame draws, context loss stops and
+  restored context rebuilds once, Duel opens its arena
+  first. First visible frame is the world.
+- **Larger ergonomics.** 48px+ pad targets, bigger stick/
+  action, boost/trap moved clear of the right stick (they
+  overlapped), HUD objective + Pause only, idle fade gentler.
+- **Gestures/OS.** Twist-to-handheld was dead (mode cleared
+  before check) — fixed. Launch is lock-proof. Gaming pad
+  hides all chrome. Cohen Series crystal/gold/cross theme,
+  family colours, cinematic sound with mute kept.
+- All 22 cartridges insert → visible full-screen 3D world →
+  pad roam → pause/exit/eject/resume; flagships kept.
+  Save version 46, v45 progress/exact place migrate.
+  Cache-bust ?v=460. Phone-unverified — Cohen's phone proof.
+
 
 **v4.5** — Cohen 2026-12-30 18:23 EST: "Cartridges should be
 able to displayed and seen better when in the Pie Duo. Sound

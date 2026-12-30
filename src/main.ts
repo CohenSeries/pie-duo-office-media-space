@@ -11,7 +11,7 @@ import {
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -995,20 +995,21 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const stage = document.createElement("div");
   stage.className = "rpg-stage gaming-pad-stage"; stage.tabIndex = 0; stage.dataset.pad = "gaming-pad"; stage.dataset.fullscreen = "single-span";
   stage.setAttribute("role", "application");
+  stage.style.background = `linear-gradient(180deg, ${world.sky}, ${world.ground})`; // v4.6 first frame is the world, never black
   stage.setAttribute("aria-label", `${world.name} 3D free-roam RPG — left thumb joystick to roam, drag to look, verse-light button sends green bots home righteous. Keyboard WASD or arrows, Space for verse light.`);
   const hud = document.createElement("div"); hud.className = "rpg-hud";
   const objective = document.createElement("span"); objective.className = "rpg-objective";
   const score = document.createElement("span"); score.className = "rpg-score";
   const modeBtn = document.createElement("button"); modeBtn.type = "button";
-  modeBtn.className = "rpg-mode"; modeBtn.textContent = single ? "▦ Dual" : "▭ Single";
+  modeBtn.className = "rpg-mode hud-extra"; modeBtn.textContent = single ? "▦ Dual" : "▭ Single";
   modeBtn.setAttribute("aria-label", single ? "Dual — two screens" : "Single — one continuous screen");
   modeBtn.addEventListener("click", (e) => { e.stopPropagation(); applyDisplayMode(single ? "dual" : "unified"); });
   const levelsBtn = document.createElement("button"); levelsBtn.type = "button";
-  levelsBtn.className = "rpg-mode"; levelsBtn.textContent = "☰ Levels";
+  levelsBtn.className = "rpg-mode hud-extra"; levelsBtn.textContent = "☰ Levels";
   levelsBtn.setAttribute("aria-label", "Levels, Ren quiz, companions and cards");
   levelsBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleLevels(); });
   const loopBtn = document.createElement("button"); loopBtn.type = "button";
-  loopBtn.className = "rpg-mode"; loopBtn.textContent = "↻ Replay";
+  loopBtn.className = "rpg-mode hud-extra"; loopBtn.textContent = "↻ Replay";
   loopBtn.setAttribute("aria-label", "Replay this level — progress and companions kept");
   loopBtn.addEventListener("click", (e) => { e.stopPropagation();
     const r = rpgSelectLevel(world, prefs.rpg[world.id], prefs.rpg[world.id].level);
@@ -1256,7 +1257,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
 
   let renderer: THREE.WebGLRenderer | null = null;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); // v4.6 alpha + sky clear: never opaque black
   } catch { renderer = null; }
   if (!renderer) {
     showRpgFallback(stage, world, extra, fn); // v4.4 never blank: Retry / Exit in-stage
@@ -1283,10 +1284,17 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   renderer.toneMapping = THREE.ACESFilmicToneMapping; // tone mapping polish
   renderer.toneMappingExposure = 1.12;
   if (gfx.shadowMap > 0) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+  renderer.setClearColor(new THREE.Color(world.sky), 1); // v4.6 sky, never black
+  let contextRetried = false;
   renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault();
+    alive = false; cancelAnimationFrame(raf); // v4.6 stop rendering into a dead context
     teach.textContent = "3D paused — graphics context lost on this device. Pie OS still works; tap Retry to roam again.";
     setStatus(`${world.icon} 3D paused — context lost, progress kept.`);
-    showRpgFallback(stage, world, extra, fn); // v4.4 visible in-stage, teach pill is hidden in Single
+    showRpgFallback(stage, world, extra, fn); // visible in-stage, teach pill is hidden in Single
+  });
+  renderer.domElement.addEventListener("webglcontextrestored", () => {
+    if (contextRetried) return; contextRetried = true; // v4.6 restored context rebuilds once, never stays black
+    renderRpg(world, extra, fn); syncSpanScreen();
   });
   renderer.domElement.className = "rpg-canvas";
   stage.prepend(renderer.domElement);
@@ -1812,7 +1820,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const lookPointers = new Map<number, { x: number; y: number }>();
   let pinchDist = 0;
   let introStart = performance.now();
-  const introMs = 2400;
+  const introMs = 1400; // v4.6 title pill rests fast, world first
   renderer.domElement.addEventListener("pointerdown", (e) => {
     if (performance.now() - introStart < introMs) introStart = performance.now() - introMs;
     lookPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1864,6 +1872,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   let neighbourCheckAt = 0;
   const neighboursMet = new Set<string>();
   let raf = 0, last = performance.now(), saveAt = 0, alive = true;
+  let framesDrawn = 0; const launchAt = performance.now();
+  window.setTimeout(() => { // v4.6 watchdog: no frame = Retry/Exit, never black
+    if (alive && firstFramePlan(framesDrawn, performance.now() - launchAt).fallback) {
+      alive = false; cancelAnimationFrame(raf);
+      showRpgFallback(stage, world, extra, fn);
+      setStatus(`${world.icon} 3D could not start — tap Retry, progress kept.`);
+    }
+  }, blackScreenPlan().watchdogMs);
   let levelCheckAt = 0; const lampTouched = new Set<number>();
   let padPrev = [false, false];
   const resize = () => {
@@ -2073,7 +2089,15 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     if (Math.abs(camera.fov - wantFov) > 0.1) {
       camera.fov += (wantFov - camera.fov) * dampFactor(dt, 5); camera.updateProjectionMatrix();
     }
-    renderer!.render(scene, camera);
+    try {
+      renderer!.render(scene, camera);
+      framesDrawn++;
+      if (framesDrawn === 1) { introCard.style.opacity = "0"; stage.classList.remove("rpg-intro"); } // v4.6 title hides after first frame
+    } catch {
+      alive = false; cancelAnimationFrame(raf); // v4.6 tick error: fallback once, no black loop
+      showRpgFallback(stage, world, extra, fn);
+      setStatus(`${world.icon} 3D paused — tap Retry, progress kept.`);
+    }
   };
   paintHud(); paintLeft(); stage.focus({ preventScroll: true }); // WASD works without a tap hunt
   raf = requestAnimationFrame(tick);
@@ -2407,7 +2431,7 @@ function renderApp(id: string, cartId?: string) {
   }
   if (id === "game") {
     const duelMode = (exactCart?.id === "duel" && rpgAltMode === "duel") || (rpgAltMode === "duel" && exactCart?.id === "shalom-town"); // v4.2 duel cart opens its arena world first
-    if (!duelMode && exactCart?.id !== "duel") {
+    if (!duelMode) { // v4.6 Duel opens its arena world first, Cluster Dual match in Pause
       renderRpg((exactCart ? rpgWorld(exactCart.id) : null) ?? rpgWorld("shalom-town")!, extra,
         { label: "✦ Cluster Dual match", run: () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); } });
     } else {
@@ -3920,9 +3944,10 @@ const endPointer = (e: PointerEvent) => {
   pointers.delete(e.pointerId);
   if (twoFinger && pointers.size === 2) { pinchBaseline(); twistResidual = 0; return; } // third finger lifted
   if (twoFinger && pointers.size < 2) {
+    const endedMode = twoFingerMode; // v4.6 capture before clearing — twist was dead
     twoFinger = false; pinchDist = 0; twoFingerMode = null; device.classList.remove("gesturing");
     document.documentElement.style.setProperty("--device-roll", "0deg");
-    const sideways = prefs.gestures.twist && twoFingerMode === "twist" ? twistSideways(twistTotal, handheldOn) : "rotate";
+    const sideways = prefs.gestures.twist && endedMode === "twist" ? twistSideways(twistTotal, handheldOn) : "rotate";
     if (sideways === "enter") enterHandheld(twistStartYaw);
     else if (sideways === "exit") exitHandheld();
     suppressClickUntil = performance.now() + 400;
@@ -4479,7 +4504,7 @@ function showSeatShowcase(cart: Cartridge, slot: CartSlotId) {
   el.innerHTML = `<span class="seat-cart"><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="seat-icon" aria-hidden="true">${cart.icon}</span><span class="seat-letter" lang="he">${cart.letter}</span><strong>${cart.name.replace(" Pie", "")}</strong><small>${fam.icon} ${fam.name} · Slot ${slot} · READY</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦▦</span><span class="light-pipe" aria-hidden="true"></span></span>`;
   el.hidden = false; el.classList.add("show");
   window.clearTimeout(seatShowTimer);
-  seatShowTimer = window.setTimeout(() => { el.classList.remove("show"); el.hidden = true; }, 950);
+  seatShowTimer = window.setTimeout(() => { el.classList.remove("show"); el.hidden = true; }, 650); // v4.6 brief, never over the game
 }
 function loadCartridge(id: string, announce = true, target?: CartSlotId) {
   const plan = cartLoadPlan(bayState(), id, target ?? prefs.cartTargetSlot);
@@ -4588,18 +4613,20 @@ function openCartridge(slot?: CartSlotId) {
    * mirror, closed hinge, tiny/tilted pose all clear first. */
   rpgAltMode = "";
   try { setCustomize(false); } catch { /* not built yet at boot */ }
-  if (handheldOn) exitHandheld(false);
-  if (flipped) setFlipped(false, false);
-  if (hingeDeg < 90) applyHinge(174, false);
-  deviceScale = 1; viewScale = 1; applyDeviceScale();
-  applyRotate(0, 0, false);
+  withPoseForce(() => { // v4.6 lock never blocks a cartridge game
+    if (handheldOn) exitHandheld(false);
+    if (flipped) setFlipped(false, false);
+    if (hingeDeg < 90) applyHinge(174, false);
+    deviceScale = 1; viewScale = 1; applyDeviceScale();
+    applyRotate(0, 0, false);
+  });
   prefs.cartTargetSlot = s; // launch: inserted -> running (opens counted once in the gate)
   save(); syncCartridgeUi(); paintLoadedCarts();
   buzz(); playCue("activate"); sparkles();
   if (prefs.fullscreenPref && !document.fullscreenElement && document.documentElement.requestFullscreen)
     void document.documentElement.requestFullscreen().catch(() => {}); // bonus where supported; iPhone Safari uses fixed 100dvh overlay
   if (cart.spaceSlug) { prefs.spaceAt = cart.id; save(); }
-  applyView("home"); // every cartridge world opens on the Duo screens; room views stay in Space
+  withPoseForce(() => applyView("home")); // every cartridge world opens on the Duo screens; room views stay in Space
   const plan = gameLaunchPlan(cart.id);
   if (plan) { // insert initiates full-screen gaming pad play
     prefs.displayMode = plan.displayMode; save();
@@ -6860,4 +6887,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v4.5 — Cartridge Showcase. Inserted crystal cartridges seen in the Duo, cinematic sound, colour-coded Library — tap a cartridge, its game opens full screen — 22 crystal cartridge worlds." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.6 — Clear Screen. Tap a cartridge, its game opens full screen and visible — no black screen on top. 22 crystal cartridge worlds, gaming pad, Cohen Series crystal and gold." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

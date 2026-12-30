@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
-<meta name="description" content="v4.5 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
+<meta name="description" content="v4.6 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=450">
+<link rel="stylesheet" href="./styles.css?v=460">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -41,8 +41,6 @@
     </div>
     <span class="bay-label" id="bay-label">💎 Slots</span>
   </div>
-  <button type="button" id="pad-showcase" hidden aria-label="Inserted cartridge — tap for Pause menu"></button>
-  <div id="seat-showcase" hidden aria-hidden="true"></div>
   <div id="side-slots" role="group" aria-label="Side cartridge slots — Slot 1 left, Slot 2 right, a portion of each cartridge showcased out the side">
     <button type="button" class="side-slot side-left" data-side-slot="1" aria-label="Slot 1 side slot empty"><span class="side-cart" id="side-cart-1"></span><span class="side-label" id="side-label-1">S1</span></button>
     <button type="button" class="side-slot side-right" data-side-slot="2" aria-label="Slot 2 side slot empty"><span class="side-cart" id="side-cart-2"></span><span class="side-label" id="side-label-2">S2</span></button>
@@ -176,23 +174,6 @@
   </section>
 
   <button type="button" class="edge-fold edge-right" data-edge="right" aria-label="Gold right outer edge — drag inward to fold Pie Duo, outward to open. Tap never closes it. Arrow keys work too." title="Drag gold edge to fold"></button>
-  <section id="span-screen" hidden aria-label="Single screen — one continuous Pie OS surface spanning the full length of both Pie Duo displays">
-   <div id="span-home">
-    <p class="span-brand">✝ Pie Duo <small>Cohen Laban Series · thick 3D digital PC</small></p>
-    <p class="span-shalom"><span lang="he">שלום</span> Shalom</p>
-    <p class="span-scene" aria-hidden="true">🌍 🏰✝</p>
-    <nav class="span-doors" aria-label="Pie OS doors on the one continuous screen">
-      <button type="button" id="span-play">▶ Play inserted</button>
-      <button type="button" data-door="library">Library</button>
-      <button type="button" data-door="office">Office</button>
-      <button type="button" data-door="settings">Settings</button>
-      <button type="button" data-door="sync">Save</button>
-      <button type="button" data-screen-mode="dual">▦ Dual</button>
-    </nav>
-    <p class="span-motto">Be a light. Be saved.</p>
-   </div>
-   <div id="span-game" aria-label="3D game on the one continuous screen"></div>
-  </section>
   <div id="holy-water" aria-hidden="true"></div>
   <div id="holo-glitter" aria-hidden="true"></div>
   <div id="closed" hidden>
@@ -344,6 +325,26 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=450"></script>
+<!-- v4.6 Clear Screen: game layer on body, outside the 3D-transformed Duo — fixed overlay reaches the viewport, no black screen on top. -->
+  <section id="span-screen" hidden aria-label="Single screen — one continuous Pie OS surface spanning the full length of both Pie Duo displays">
+   <div id="span-home">
+    <p class="span-brand">✝ Pie Duo <small>Cohen Laban Series · thick 3D digital PC</small></p>
+    <p class="span-shalom"><span lang="he">שלום</span> Shalom</p>
+    <p class="span-scene" aria-hidden="true">🌍 🏰✝</p>
+    <nav class="span-doors" aria-label="Pie OS doors on the one continuous screen">
+      <button type="button" id="span-play">▶ Play inserted</button>
+      <button type="button" data-door="library">Library</button>
+      <button type="button" data-door="office">Office</button>
+      <button type="button" data-door="settings">Settings</button>
+      <button type="button" data-door="sync">Save</button>
+      <button type="button" data-screen-mode="dual">▦ Dual</button>
+    </nav>
+    <p class="span-motto">Be a light. Be saved.</p>
+   </div>
+   <div id="span-game" aria-label="3D game on the one continuous screen"></div>
+  </section>
+  <button type="button" id="pad-showcase" hidden aria-label="Inserted cartridge — tap for Pause menu"></button>
+  <div id="seat-showcase" hidden aria-hidden="true"></div>
+<script type="module" src="./dist/app.js?v=460"></script>
 </body>
 </html>

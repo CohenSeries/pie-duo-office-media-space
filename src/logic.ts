@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.6 — separate project. Clear Screen build 2026-12-30 (Cohen phone verdict: Shalom Town has a black screen on top of it so I can't see the game; larger and better ergonomics; gaming pad mode intuitively for cartridges; clean up the Pie Duo, clean up the code fix errors; correct games and cartridges functional 3D, build each cartridge; fix Pie Duo OS, gestures options behaviours appearance; theme this thing for Cohen Series). Audit found the black screen: the fixed game overlay lived inside the 3D-transformed Duo so it never reached the viewport and its dark background painted over both screens, the game canvas was opaque black until first render with no context-restored or tick-error recovery, the Duel cartridge got a dark fallback card by construction, letterbox bars were pure black, and overlays gaming-pad never hid. Now the game layer lives on the body outside the transformed Duo, first visible frame is the world (sky clear colour, transparent span, no letterbox, small title pill hides after first frame with timeout), tick errors and context loss show Retry/Exit and stop, Duel opens its arena first, gaming pad hides all chrome, larger 48px+ pad targets with no overlaps, HUD objective+Pause only, twist-to-handheld fixed. Save version 46, v45 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=460. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.5 — separate project. Cartridge Showcase + Cinematic Sound + Colour Library build 2026-12-30 (Cohen: cartridges displayed and seen better when in the Pie Duo; sound effects like a premium phone, cinematic for cartridges; make sure cartridges work; better graphics; better Library colour coded Bible Learn Game Museum Storehouse; Bible, Shalom Town, Journey 1 and 2, Gold Alone perfect). Inserted cartridges show as a crystal portion in the slim slot rail and side slots — themed colour, Hebrew letter, title, gold contacts, light-pipe seat glow, Inserted/Running state — and stay seen in gaming-pad play as a top-edge showcase pill that opens Pause, without eating screen space. Original synthesized cinematic sound (no copied sounds or branding): seat click and chime, eject pop, select tick, activate swell, verse light, bot home, level clear, UI tap; on after Cohen asked, only after a user gesture, volume and mute in Customize, haptics paired where supported with honest iOS label. Library is colour-coded by family — chosen scheme reconciled from Gemini/GPT/Claude crew: Bible ivory cross, Learn sapphire letter tile, Game coral gem, Museum amethyst arch, Storehouse teal jar — gold stays the device, green stays the bots, glyph plus hue so colour is never the only signal — every one of 22 cartridges in exactly one family, filter chips and shelf bands in family colour, Space previews honestly in Museum, Storehouse enquiries only. Flagships: Bible world full screen with study dual in Pause, Shalom Town 10 place quests, Journey 1 Alef-Bet 23 levels to Cluster Pie Piece Card, Journey 2 Grammar 12 levels (count Cohen-confirmable), Gold Alone 10 nights. v4.4 same-tap full-screen chain kept and re-verified for all 22, never blank Retry/Exit. Save version 45, v44 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; old shelf filters migrate to families. Cache-bust ?v=450. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.4 — separate project. Game Is There build 2026-12-30: Cohen tried v4.3 on his phone and said the game was not there. Agents audited the insert chain and found a normal phone tap could be eaten as a drag, insert-activate waited then could be silently cancelled with no visible Play, environment-shelf drag in hold view could never insert, Bible/Book worlds never spanned, stale alt-modes hijacked re-taps, and a WebGL failure could leave nothing. Now tap or drag seats the cartridge and its 3D free-roam game opens full screen in the same tap — forgiving 24px tap, drop anywhere above the shelf, launch resets alt-mode/Customize/flip/closed hinge/handheld/small tilted pose, all 22 worlds span full screen (Bible/book study stays dual in Pause), inserted-not-open always shows a big Play button, and if 3D cannot start an in-stage Retry / Exit to Pie OS card shows — never blank, status never claims a game that is not mounted. Save version 44, v43 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; reopening reconciles inserted-not-running to a visible Play, never a running flag with no game. Cache-bust ?v=440; no service worker in this project, so the versioned assets are the update path. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.3 — separate project. Gaming Pad build 2026-12-30 (Cohen P0): insert a cartridge and its 3D free-roam game initiates immediately in Pie OS full screen — Single spanning both screens, stage fills the Duo, dock and slot chrome auto-hide, gaming pad controls at the thumb corners never covering centre play: left stick and D-pad, right buttons and look stick, LB/RB companion gifts, LT boost, RT verse light, pause with levels and exit. All 22 cartridges, Shalom Town flagship. Eject keeps progress, reinsert resumes exact place. Translucent colour-coded shell options dress the 3D Duo and persist. Bible and book study stay dual side by side; their cartridge worlds play full screen, study one tap in pause. " +
@@ -113,7 +114,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 45;
+export const SAVE_VERSION = 46;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
@@ -224,6 +225,8 @@ export interface Prefs {
   game44: boolean;
   /* v4.5 cartridge showcase + cinematic sound + colour Library. */
   showcase45: boolean;
+  /* v4.6 black-screen fix + ergonomics + cleanup. */
+  clear46: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -436,7 +439,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true, showcase45: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true, showcase45: true, clear46: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -3678,14 +3681,36 @@ export function stageVisiblePlan(width: unknown, height: unknown): { visible: bo
     ? { visible: true, plain: "Game stage mounted and measured on the Duo screens" }
     : { visible: false, plain: "Game stage not measurable — show Retry / Exit, never blank" };
 }
+/* v4.6 Clear Screen (Cohen phone: "Shalom Town has a black
+ * screen on top of it so I can't see the game"). Pure plan:
+ * game layer on body outside transformed Duo, transparent
+ * span, sky clear colour, no letterbox, title pill hides
+ * after first frame or timeout, watchdog Retry if no frame. */
+export function blackScreenPlan(): {
+  layer: "body"; spanTransparent: true; clearSky: true; letterboxPx: 0;
+  titleMaxMs: 1200; watchdogMs: 1800; hideChrome: true; plain: string;
+} {
+  return { layer: "body", spanTransparent: true, clearSky: true, letterboxPx: 0,
+    titleMaxMs: 1200, watchdogMs: 1800, hideChrome: true,
+    plain: "First visible frame is the game world — no black screen on top, Retry/Exit if 3D cannot start" };
+}
+export function firstFramePlan(framesDrawn: unknown, elapsedMs: unknown): {
+  titleVisible: boolean; fallback: boolean; plain: string;
+} {
+  const frames = typeof framesDrawn === "number" && Number.isFinite(framesDrawn) ? framesDrawn : 0;
+  const ms = typeof elapsedMs === "number" && Number.isFinite(elapsedMs) ? elapsedMs : 0;
+  if (frames > 0) return { titleVisible: ms < 1200, fallback: false, plain: "World drawn — title pill rests" };
+  return { titleVisible: true, fallback: ms >= 1800,
+    plain: ms >= 1800 ? "No frame drawn — show Retry / Exit, never black" : "Opening the world" };
+}
 /** Pad zones: controls live in the outer thirds, centre
  * play stays clear in portrait and landscape. Pure. */
 export function padLayout(width: unknown, height: unknown): {
-  portrait: boolean; leftZone: number; rightZone: number; centreClear: true; minTarget: 44;
+  portrait: boolean; leftZone: number; rightZone: number; centreClear: true; minTarget: 48;
 } {
   const w = typeof width === "number" && Number.isFinite(width) && width > 0 ? width : 360;
   const h = typeof height === "number" && Number.isFinite(height) && height > 0 ? height : 640;
-  return { portrait: h >= w, leftZone: 0.34, rightZone: 0.66, centreClear: true, minTarget: 44 };
+  return { portrait: h >= w, leftZone: 0.34, rightZone: 0.66, centreClear: true, minTarget: 48 };
 }
 
 /* v4.5 Cartridge Showcase (Cohen: cartridges displayed and
