@@ -11,7 +11,7 @@ import {
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, gameLaunchPlan, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -925,7 +925,7 @@ let rpgAltMode = ""; // "duel" | "traps" | "quiz" session modes
 function stopRpg() {
   if (rpgCleanup) { const fn = rpgCleanup; rpgCleanup = null; fn(); }
   rpgActiveWorld = null;
-  document.body.classList.remove("rpg-on");
+  document.body.classList.remove("rpg-on", "gaming-pad");
 }
 function rpgTextSprite(text: string, color = "#fff3c4", size = 92): THREE.Sprite {
   const c = document.createElement("canvas"); c.width = 256; c.height = 256;
@@ -938,13 +938,13 @@ function rpgTextSprite(text: string, color = "#fff3c4", size = 92): THREE.Sprite
   sp.scale.set(2.4, 2.4, 1);
   return sp;
 }
-function renderRpg(world: RpgWorld, extra: HTMLElement) {
+function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; run: () => void }) {
   stopRpg();
-  document.body.classList.add("rpg-on"); // v3.6 stage fills its screen
+  document.body.classList.add("rpg-on", "gaming-pad"); // v4.3 full-screen gaming pad, chrome auto-hides
   rpgActiveWorld = world.id;
   const single = spanScreen(prefs.displayMode, world.door).span && !handheldOn;
   const stage = document.createElement("div");
-  stage.className = "rpg-stage"; stage.tabIndex = 0;
+  stage.className = "rpg-stage gaming-pad-stage"; stage.tabIndex = 0; stage.dataset.pad = "gaming-pad"; stage.dataset.fullscreen = "single-span";
   stage.setAttribute("role", "application");
   stage.setAttribute("aria-label", `${world.name} 3D free-roam RPG — left thumb joystick to roam, drag to look, verse-light button sends green bots home righteous. Keyboard WASD or arrows, Space for verse light.`);
   const hud = document.createElement("div"); hud.className = "rpg-hud";
@@ -968,7 +968,11 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const guide = document.createElement("span"); guide.className = "rpg-guide";
   guide.setAttribute("aria-label", "Gold guide to the level target");
   guide.innerHTML = `<b class="rpg-guide-arrow">➤</b> <span class="rpg-guide-dist"></span>`;
-  hud.append(objective, guide, levelsBtn, score, loopBtn, modeBtn);
+  const pauseBtn = document.createElement("button"); pauseBtn.type = "button";
+  pauseBtn.className = "rpg-mode rpg-pause"; pauseBtn.textContent = "⏸ Pause";
+  pauseBtn.setAttribute("aria-label", "Pause — levels, companions, study, exit to Pie OS");
+  pauseBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleLevels(true); });
+  hud.append(objective, guide, pauseBtn, levelsBtn, score, loopBtn, modeBtn);
   /* v4.1 cinematic title card over the opening sweep. */
   const introCard = document.createElement("div"); introCard.className = "rpg-intro-card";
   introCard.innerHTML = `<strong>${world.icon} ${world.name}</strong><span>${world.objective}</span>`;
@@ -1007,10 +1011,69 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     const r = rpgPlaceTrap(world, prefs.rpg[world.id]);
     prefs.rpg[world.id] = r.state; teach.textContent = r.message;
     setStatus(`${world.icon} ${r.message}`); save(); paintTraps(); });
+  /* v4.3 gaming pad: D-pad left, right look stick, LB/RB
+   * gifts, LT/RT shoulders — thumb corners, centre clear. */
+  const dpadVec = { x: 0, z: 0 };
+  const lookVec = { x: 0, y: 0 };
+  const dpad = document.createElement("div"); dpad.className = "rpg-dpad";
+  dpad.setAttribute("aria-label", "D-pad — roam step by step");
+  ([["▲", 0, -1, "up"], ["◀", -1, 0, "left"], ["▶", 1, 0, "right"], ["▼", 0, 1, "down"]] as const).forEach(([glyph, dx, dz, name]) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = `rpg-dpad-btn dpad-${name}`; b.textContent = glyph;
+    b.setAttribute("aria-label", `D-pad ${name}`);
+    const on = (e: PointerEvent) => { e.preventDefault(); e.stopPropagation(); dpadVec.x = dx; dpadVec.z = dz; wakePad(); };
+    const off = () => { if (dpadVec.x === dx && dpadVec.z === dz) { dpadVec.x = 0; dpadVec.z = 0; } };
+    b.addEventListener("pointerdown", on);
+    b.addEventListener("pointerup", off); b.addEventListener("pointercancel", off);
+    b.addEventListener("lostpointercapture", off); b.addEventListener("pointerleave", off);
+    dpad.append(b);
+  });
+  const rstick = document.createElement("div"); rstick.className = "rpg-rstick";
+  rstick.setAttribute("aria-label", "Right stick — drag to look around");
+  const rknob = document.createElement("span"); rknob.className = "rpg-knob"; rknob.textContent = "✝";
+  rstick.append(rknob);
+  let rstickId: number | null = null;
+  const rstickMove = (e: PointerEvent) => {
+    const r = rstick.getBoundingClientRect();
+    let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
+    lookVec.x = dx; lookVec.y = dy;
+    rknob.style.transform = `translate(calc(-50% + ${dx * 22}px), calc(-50% + ${dy * 22}px))`;
+  };
+  rstick.addEventListener("pointerdown", (e) => { rstickId = e.pointerId;
+    try { rstick.setPointerCapture(e.pointerId); } catch { /* mouse */ }
+    rstickMove(e); wakePad(); e.preventDefault(); e.stopPropagation(); });
+  rstick.addEventListener("pointermove", (e) => { if (e.pointerId === rstickId) { rstickMove(e); e.preventDefault(); } });
+  const rstickEnd = (e: PointerEvent) => { if (e.pointerId !== rstickId) return;
+    rstickId = null; lookVec.x = 0; lookVec.y = 0; rknob.style.transform = "translate(-50%,-50%)"; };
+  rstick.addEventListener("pointerup", rstickEnd);
+  rstick.addEventListener("pointercancel", rstickEnd);
+  rstick.addEventListener("lostpointercapture", rstickEnd);
+  const shoulder = (label: string, cls: string, aria: string, run: () => void) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = `rpg-shoulder ${cls}`; b.textContent = label;
+    b.setAttribute("aria-label", aria);
+    b.addEventListener("click", (e) => { e.stopPropagation(); wakePad(); run(); });
+    return b;
+  };
+  const lbBtn = shoulder("LB", "pad-lb", "LB companion gift one", () => useGift(0));
+  const rbBtn = shoulder("RB", "pad-rb", "RB companion gift two", () => useGift(1));
+  const ltBtn = shoulder("LT 🛹", "pad-lt", "LT hoverboard boost", () => boostBtn.click());
+  const rtBtn = shoulder("RT ✨", "pad-rt", "RT verse light", () => doAction());
+  /* Idle fade: pad rests translucent, wakes on any touch. */
+  let padIdleTimer = 0;
+  function wakePad() {
+    stage.classList.remove("pad-idle");
+    window.clearTimeout(padIdleTimer);
+    padIdleTimer = window.setTimeout(() => stage.classList.add("pad-idle"), 4200);
+  }
+  stage.addEventListener("pointerdown", wakePad);
+  wakePad();
   const levelsPanel = document.createElement("div");
   levelsPanel.className = "rpg-levels"; levelsPanel.hidden = true;
   levelsPanel.setAttribute("aria-label", `${world.name} levels, quiz, companions, cards`);
-  stage.append(hud, joy, actionBtn, boostBtn, trapBtn, ...giftBtns, levelsPanel);
+  stage.append(hud, joy, dpad, rstick, lbBtn, rbBtn, ltBtn, rtBtn, actionBtn, boostBtn, trapBtn, ...giftBtns, levelsPanel);
   if (single) {
     const host = document.getElementById("span-game");
     if (host) { host.innerHTML = ""; host.append(stage); }
@@ -1068,6 +1131,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     head.innerHTML = `<strong>${world.icon} Level ${lv.n}/${rpgLevels(world).length} — ${lv.name}</strong>`;
     const close = mkBtn("✕ Close", () => toggleLevels(false));
     head.append(close); levelsPanel.append(head);
+    /* v4.3 pause: exit restores Pie OS chrome; cartridge
+     * function/study lives here, never before the game. */
+    levelsPanel.append(appRow(
+      mkBtn("⏸ Exit to Pie OS", () => { save(); openInfo("home"); }),
+      ...(fn ? [mkBtn(fn.label, () => fn.run())] : []),
+      mkBtn(single ? "▦ Dual screens" : "▭ Single full screen", () => applyDisplayMode(single ? "dual" : "unified"))));
     const card = mkP(`Why: ${lv.why} Do: ${lv.doText} Earn: ${lv.earn} Journey: ${lv.journey}`, "teach");
     levelsPanel.append(card);
     if (st.stage === "quiz") {
@@ -1152,10 +1221,21 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     paintLeft(); rpgCleanup = () => { stage.remove(); }; // v3.8 fallback cleanup set
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25)); // v3.8 kinder to phone heat
+  /* v4.3 graphics when needed: quality plan gates shadows,
+   * grass, halos and resolution so premium never heats. */
+  const gfx = graphicsPlan({ cores: navigator.hardwareConcurrency,
+    memoryGb: (navigator as { deviceMemory?: number }).deviceMemory,
+    saveData: (navigator as { connection?: { saveData?: boolean } }).connection?.saveData,
+    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+  let gfxDpr = Math.min(window.devicePixelRatio || 1, gfx.dprCap);
+  renderer.setPixelRatio(gfxDpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; // tone mapping polish
   renderer.toneMappingExposure = 1.12;
+  if (gfx.shadowMap > 0) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+  renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault();
+    teach.textContent = "3D paused — graphics context lost on this device. Pie OS still works; reinsert the cartridge to roam again.";
+    setStatus(`${world.icon} 3D paused — context lost, progress kept.`); });
   renderer.domElement.className = "rpg-canvas";
   stage.prepend(renderer.domElement);
 
@@ -1177,16 +1257,80 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     dome.position.y = 6; scene.add(dome);
   }
   const camera = new THREE.PerspectiveCamera(58, 16 / 10, 0.1, 120);
-  scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(world.ground), world.night ? 0.75 : 1.15));
+  /* v4.3 HDRI lighting when needed: procedural environment
+   * tinted by this world through PMREM — gold and water
+   * finally have something to reflect. One-time cost. */
+  let envTarget: THREE.WebGLRenderTarget | null = null;
+  try {
+    const ec = document.createElement("canvas"); ec.width = 256; ec.height = 128;
+    const eg = ec.getContext("2d")!;
+    const grad = eg.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0, world.sky); grad.addColorStop(0.55, world.accent);
+    grad.addColorStop(0.78, world.water); grad.addColorStop(1, world.ground);
+    eg.fillStyle = grad; eg.fillRect(0, 0, 256, 128);
+    eg.fillStyle = "#ffffff"; eg.fillRect(36, 16, 52, 10); eg.fillRect(172, 12, 58, 10);
+    eg.fillStyle = "rgba(255,233,168,.95)"; eg.fillRect(100, 42, 60, 7);
+    const envTex = new THREE.CanvasTexture(ec);
+    envTex.mapping = THREE.EquirectangularReflectionMapping;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envTarget = pmrem.fromEquirectangular(envTex);
+    scene.environment = envTarget.texture;
+    envTex.dispose(); pmrem.dispose();
+  } catch { /* hemisphere + sun still light the world */ }
+  scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(world.ground), world.night ? 0.65 : 0.95));
   const sun = new THREE.DirectionalLight(world.night ? 0xbfd4ff : 0xfff2cc, world.night ? 1.1 : 2.0);
-  sun.position.set(14, 22, 8); scene.add(sun);
+  sun.position.set(14, 22, 8);
+  if (gfx.shadowMap > 0) { // one crisp caster, tight to the roam
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(gfx.shadowMap, gfx.shadowMap);
+    sun.shadow.camera.left = -20; sun.shadow.camera.right = 20;
+    sun.shadow.camera.top = 20; sun.shadow.camera.bottom = -20;
+    sun.shadow.camera.near = 4; sun.shadow.camera.far = 55;
+    sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  }
+  scene.add(sun);
   const std = (color: string, rough = 0.75) =>
-    new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: rough, metalness: 0.05 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xf2c94c, roughness: 0.3, metalness: 0.65, emissive: 0x6b4e00, emissiveIntensity: 0.35 });
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: rough, metalness: 0.05,
+      envMapIntensity: rough > 0.7 ? 0.45 : 0.9 }); // matte stays matte, gloss answers light
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xf2c94c, roughness: 0.28, metalness: 0.75, emissive: 0x6b4e00, emissiveIntensity: 0.3, envMapIntensity: 1.25 });
   const box = (w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
     m.position.set(x, y, z); return m;
   };
+  /* v4.3 procedural detail when needed: normal + roughness
+   * maps generated once from speckle height — material
+   * detail with no downloads and no extra passes. */
+  const detailTex = (kind: "normal" | "rough" | "water") => {
+    const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+    const g = c.getContext("2d")!;
+    if (kind === "normal") {
+      g.fillStyle = "rgb(128,128,255)"; g.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 500; i++) {
+        const x = (Math.sin(i * 12.9898) * 0.5 + 0.5) * 128, y = (Math.cos(i * 7.233) * 0.5 + 0.5) * 128;
+        g.fillStyle = i % 2 ? "rgb(150,118,255)" : "rgb(106,140,255)";
+        g.fillRect(x, y, 4, 4);
+      }
+    } else if (kind === "rough") {
+      g.fillStyle = "#e8e8e8"; g.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 400; i++) {
+        g.fillStyle = i % 3 ? "rgba(160,160,160,.5)" : "rgba(255,255,255,.6)";
+        g.fillRect((Math.sin(i * 9.7) * 0.5 + 0.5) * 128, (Math.cos(i * 5.3) * 0.5 + 0.5) * 128, 5, 5);
+      }
+    } else {
+      g.fillStyle = "rgb(128,128,255)"; g.fillRect(0, 0, 128, 128);
+      for (let y = 0; y < 128; y += 4) for (let x = 0; x < 128; x += 4) {
+        const v = Math.sin((x + y) * 0.22) * 26 + Math.cos(x * 0.31) * 18;
+        g.fillStyle = `rgb(${128 + v},${128 - v},255)`; g.fillRect(x, y, 4, 4);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  };
+  const groundNormal = detailTex("normal"); groundNormal.repeat.set(9, 9);
+  const groundRough = detailTex("rough"); groundRough.repeat.set(9, 9);
+  const waterNormal = detailTex("water"); waterNormal.repeat.set(6, 2);
+  const fountainNormal = detailTex("water"); fountainNormal.repeat.set(2, 2);
   /* Ground, paths, water — the town you roam. */
   const groundTex = (() => {
     const c = document.createElement("canvas"); c.width = 256; c.height = 256;
@@ -1201,26 +1345,34 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     tex.colorSpace = THREE.SRGBColorSpace; return tex;
   })();
   const ground = new THREE.Mesh(new THREE.CircleGeometry(24, 40),
-    new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95 }));
-  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+    new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95,
+      normalMap: groundNormal, normalScale: new THREE.Vector2(0.35, 0.35),
+      roughnessMap: groundRough, envMapIntensity: 0.35 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = gfx.shadowMap > 0; scene.add(ground);
   const pathMat = std("#e8dcc0", 0.9);
   [[0, 0, 2.4, 36, 0], [0, 0, 36, 2.4, 0]].forEach(([x, z, w, d]) => {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), pathMat);
-    p.rotation.x = -Math.PI / 2; p.position.set(x, 0.02, z); scene.add(p);
+    p.rotation.x = -Math.PI / 2; p.position.set(x, 0.02, z);
+    p.receiveShadow = gfx.shadowMap > 0; scene.add(p);
   });
   const river = new THREE.Mesh(new THREE.PlaneGeometry(48, 4.4),
-    new THREE.MeshStandardMaterial({ color: new THREE.Color(world.water), roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.88 }));
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(world.water), roughness: 0.12, metalness: 0.05,
+      normalMap: waterNormal, normalScale: new THREE.Vector2(0.55, 0.55),
+      envMapIntensity: 1.3, transparent: true, opacity: 0.9 })); // living water, env reflection
   river.rotation.x = -Math.PI / 2; river.position.set(0, 0.03, 19.5); scene.add(river);
   /* Places: stone buildings, roofs, gold cross finials, signs. */
   const placeSigns: { pl: (typeof world.places)[number]; sign: THREE.Sprite }[] = [];
   world.places.forEach((pl) => {
     const grp = new THREE.Group(); grp.position.set(pl.x, 0, pl.z);
     const blob = new THREE.Mesh(new THREE.CircleGeometry(2.9, 20),
-      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18, depthWrite: false }));
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: gfx.shadowMap > 0 ? 0.08 : 0.18, depthWrite: false })); // baked AO contact
     blob.rotation.x = -Math.PI / 2; blob.position.set(0.5, 0.015, 0.5); grp.add(blob);
-    grp.add(box(3.4, pl.h, 3.4, std(pl.color), 0, pl.h / 2, 0));
+    const hall = box(3.4, pl.h, 3.4, std(pl.color, 0.85), 0, pl.h / 2, 0); // limestone matte
+    hall.castShadow = gfx.shadowMap > 0; hall.receiveShadow = gfx.shadowMap > 0; grp.add(hall);
     const roof = new THREE.Mesh(new THREE.ConeGeometry(2.9, 1.5, 4), std(world.night ? "#1d3468" : "#8a5a2b"));
-    roof.position.y = pl.h + 0.75; roof.rotation.y = Math.PI / 4; grp.add(roof);
+    roof.position.y = pl.h + 0.75; roof.rotation.y = Math.PI / 4;
+    roof.castShadow = gfx.shadowMap > 0; grp.add(roof);
     grp.add(box(0.14, 0.9, 0.14, goldMat, 0, pl.h + 1.8, 0), box(0.55, 0.14, 0.14, goldMat, 0, pl.h + 1.95, 0));
     grp.add(box(0.9, 1.5, 0.1, std("#3a2a18"), 0, 0.75, 1.73));
     const winMat = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: world.night ? 1.4 : 0.55 });
@@ -1249,6 +1401,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     dummy.updateMatrix(); trunks.setMatrixAt(i, dummy.matrix);
     dummy.position.y = 1.95; dummy.updateMatrix(); canopies.setMatrixAt(i, dummy.matrix);
   });
+  trunks.castShadow = canopies.castShadow = gfx.shadowMap > 0;
   scene.add(trunks, canopies);
   const lampPosts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 1.7, 6), std("#334155"), 10);
   const lampGlows = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 10, 10),
@@ -1290,6 +1443,57 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     dummy.updateMatrix(); fence.setMatrixAt(i, dummy.matrix);
   }
   scene.add(fence);
+  /* v4.3 grass when needed: one instanced draw of tufts,
+   * tinted per world, clear of paths, places and river.
+   * Static — no wind shader heating the phone. */
+  {
+    const tuft = new THREE.ConeGeometry(0.16, 0.5, 5);
+    const grassMat = new THREE.MeshStandardMaterial({ roughness: 0.9, envMapIntensity: 0.3 });
+    const grass = new THREE.InstancedMesh(tuft, grassMat, gfx.grass);
+    const base = new THREE.Color(world.night ? "#14532d" : world.ground);
+    const tint = new THREE.Color();
+    let placed = 0;
+    for (let i = 0; i < gfx.grass * 3 && placed < gfx.grass; i++) {
+      const a = i * 2.399963 + 0.7, r = 2.8 + ((i * 37) % 145) / 10;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      if (Math.abs(x) < 1.7 || Math.abs(z) < 1.7 || z > 16.4) continue;
+      if (world.places.some((pl) => Math.hypot(pl.x - x, pl.z - z) < 2.6)) continue;
+      dummy.position.set(x, 0.22, z);
+      dummy.rotation.set((i % 5 - 2) * 0.06, i * 1.7, (i % 3 - 1) * 0.08);
+      dummy.scale.set(1, 0.8 + (i % 5) * 0.18, 1);
+      dummy.updateMatrix(); grass.setMatrixAt(placed, dummy.matrix);
+      tint.copy(base).offsetHSL(0.01 * (i % 4), 0.05, (i % 6) * 0.018);
+      grass.setColorAt(placed, tint);
+      placed++;
+    }
+    grass.count = placed;
+    if (grass.instanceColor) grass.instanceColor.needsUpdate = true;
+    scene.add(grass);
+  }
+  /* v4.3 bloom when needed: additive halo sprites on lamps
+   * instead of a full-screen bloom pass. */
+  const haloTex = (() => {
+    const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+    const g = c.getContext("2d")!;
+    const grad = g.createRadialGradient(64, 64, 2, 64, 64, 62);
+    grad.addColorStop(0, "rgba(255,243,196,.85)");
+    grad.addColorStop(0.4, "rgba(242,201,76,.32)");
+    grad.addColorStop(1, "rgba(242,201,76,0)");
+    g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  })();
+  const halo = (x: number, y: number, z: number, scale: number, opacity = 0.8) => {
+    if (!gfx.halos) return null;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, transparent: true,
+      opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+    sp.position.set(x, y, z); sp.scale.set(scale, scale, 1); scene.add(sp);
+    return sp;
+  };
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2;
+    halo(Math.cos(a) * 6.5, 1.75, Math.sin(a) * 6.5, 1.7, world.night ? 0.95 : 0.55);
+  }
+  world.glyphs.forEach((g) => halo(g.x, 1.35, g.z, 2.6, 0.6));
   /* Drifting clouds (day) — soft sprites, slow, honest. */
   const cloudGroup = new THREE.Group();
   if (!world.night) {
@@ -1304,10 +1508,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   scene.add(cloudGroup);
   /* Centre fountain / lamp heart — holy-water sparkle rising. */
   const fountain = new THREE.Group(); fountain.position.set(0, 0, 0);
-  const basin = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 0.5, 22), std("#e7d8b7"));
-  basin.position.y = 0.25; fountain.add(basin);
+  const basin = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 0.5, 22), std("#e7d8b7", 0.85));
+  basin.position.y = 0.25; basin.castShadow = gfx.shadowMap > 0; fountain.add(basin);
   const fWater = new THREE.Mesh(new THREE.CircleGeometry(1.5, 22),
-    new THREE.MeshStandardMaterial({ color: new THREE.Color(world.water), roughness: 0.2, transparent: true, opacity: 0.9 }));
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(world.water), roughness: 0.1,
+      normalMap: fountainNormal, normalScale: new THREE.Vector2(0.5, 0.5),
+      envMapIntensity: 1.35, transparent: true, opacity: 0.92 })); // holy water sparkle
   fWater.rotation.x = -Math.PI / 2; fWater.position.y = 0.52; fountain.add(fWater);
   fountain.add(box(0.12, 1.15, 0.12, goldMat, 0, 1.1, 0), box(0.62, 0.12, 0.12, goldMat, 0, 1.28, 0));
   const dropGeo = new THREE.BufferGeometry();
@@ -1364,6 +1570,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     grp.add(box(0.06, 0.4, 0.06, std("#bbf7d0"), 0, 1.72, 0));
     const tip = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), goldMat);
     tip.position.y = 1.98; grp.add(tip);
+    if (gfx.shadowMap > 0) grp.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = true; });
     scene.add(grp);
     return grp;
   });
@@ -1379,11 +1586,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const hair = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12), std("#2a1a12", 0.9));
   hair.position.set(0, 1.84, -0.05); hair.scale.y = 0.72; player.add(hair);
   player.add(box(0.1, 0.62, 0.1, goldMat, 0.48, 1.55, 0.18), box(0.4, 0.1, 0.1, goldMat, 0.48, 1.66, 0.18));
+  if (gfx.shadowMap > 0) player.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = true; });
   const pLabel = rpgTextSprite(world.letter, "#ffe9a8", 100);
   pLabel.position.y = 2.55; pLabel.scale.set(1.15, 1.15, 1); player.add(pLabel);
   scene.add(player);
   const playerShadow = new THREE.Mesh(new THREE.CircleGeometry(0.62, 18),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: gfx.shadowMap > 0 ? 0.12 : 0.28, depthWrite: false }));
   playerShadow.rotation.x = -Math.PI / 2; playerShadow.position.y = 0.02; scene.add(playerShadow);
   /* v4.1 neighbours — wandering, teaching a Hebrew word
    * when Cohen comes near. Labels near only. */
@@ -1449,6 +1657,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   scene.add(beacon);
   const companionGroup = new THREE.Group(); scene.add(companionGroup);
   paintCompanions = () => {
+    companionGroup.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose?.();
+      const mt = m.material as THREE.Material | undefined; (mt as THREE.MeshStandardMaterial)?.map?.dispose?.(); mt?.dispose?.(); });
     companionGroup.clear();
     prefs.rpg[world.id].chosen.forEach((name, i) => {
       const letter = LETTERS.find((l) => l.name === name);
@@ -1463,6 +1673,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   paintCompanions();
   const trapGroup = new THREE.Group(); scene.add(trapGroup);
   paintTraps = () => {
+    trapGroup.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose?.();
+      const mt = m.material as THREE.Material | undefined; mt?.dispose?.(); });
     trapGroup.clear();
     prefs.rpg[world.id].traps.forEach((t) => {
       const bubbles = new THREE.Mesh(new THREE.SphereGeometry(0.62, 14, 14),
@@ -1539,6 +1751,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   };
   joy.addEventListener("pointerup", joyEnd);
   joy.addEventListener("pointercancel", joyEnd);
+  joy.addEventListener("lostpointercapture", joyEnd); // v4.3 never stuck walking
   /* v4.1 ergonomic look: drag turns AND tilts, two fingers
    * pinch the camera nearer/farther, first tap skips the
    * cinematic sweep. One finger, one owner, still. */
@@ -1581,6 +1794,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   };
   renderer.domElement.addEventListener("pointerup", lookEnd);
   renderer.domElement.addEventListener("pointercancel", lookEnd);
+  renderer.domElement.addEventListener("lostpointercapture", lookEnd); // v4.3 look never sticks
   const keys = new Set<string>();
   stage.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
@@ -1610,11 +1824,21 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   };
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
   ro?.observe(stage); resize();
+  let frameEma = 16, frameCount = 0; // v4.3 FPS governor state
   const tick = (t: number) => {
     if (!alive) return;
     raf = requestAnimationFrame(tick);
-    const dt = Math.min(0.05, Math.max(0.001, (t - last) / 1000)); last = t;
-    let jx = joyVec.x, jz = joyVec.z;
+    const rawMs = t - last;
+    const dt = Math.min(0.05, Math.max(0.001, rawMs / 1000)); last = t;
+    if (rawMs > 0 && rawMs < 250) frameEma = frameEma * 0.92 + rawMs * 0.08;
+    if (++frameCount % 90 === 0) { // step resolution before heat, recover slowly
+      const next = governorDpr(gfxDpr, Math.min(window.devicePixelRatio || 1, gfx.dprCap), frameEma);
+      if (next !== gfxDpr) { gfxDpr = next; renderer!.setPixelRatio(gfxDpr); resize(); }
+    }
+    let jx = joyVec.x + dpadVec.x, jz = joyVec.z + dpadVec.z;
+    if (lookVec.x || lookVec.y) { const st2 = prefs.rpg[world.id];
+      st2.yaw -= lookVec.x * dt * 2.4;
+      camPitch = Math.max(0.28, Math.min(1.15, camPitch + lookVec.y * dt * 1.5)); }
     if (keys.has("a") || keys.has("arrowleft")) jx -= 1;
     if (keys.has("d") || keys.has("arrowright")) jx += 1;
     if (keys.has("w") || keys.has("arrowup")) jz -= 1;
@@ -1736,6 +1960,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
       });
       drops.rotation.y = t / 900;
       fountain.position.y = Math.sin(t / 700) * 0.03;
+      if (gfx.waterScroll) { // living water, still under Reduced Motion
+        waterNormal.offset.x = (t / 9000) % 1; waterNormal.offset.y = (t / 14000) % 1;
+        fountainNormal.offset.x = (t / 5000) % 1; fountainNormal.offset.y = -(t / 7000) % 1;
+      }
     }
     if (beamMesh.visible && t > beamUntil) {
       const m = beamMesh.material as THREE.MeshBasicMaterial;
@@ -1744,7 +1972,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     }
     for (let i = hearts.length - 1; i >= 0; i--) {
       hearts[i].sp.position.y += dt * 0.9;
-      if (t > hearts[i].until) { scene.remove(hearts[i].sp); hearts.splice(i, 1); }
+      if (t > hearts[i].until) { const sp = hearts[i].sp; scene.remove(sp);
+        (sp.material as THREE.SpriteMaterial).map?.dispose(); sp.material.dispose(); hearts.splice(i, 1); }
     }
     const lvNow = rpgLevel(world, cur.level);
     const targetNow = cur.stage === "gate" ? RPG_GATE : lvNow;
@@ -1754,6 +1983,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     if (bKey !== beaconKey) {
       beaconKey = bKey;
       beacon.remove(beaconLabel);
+      (beaconLabel.material as THREE.SpriteMaterial).map?.dispose(); beaconLabel.material.dispose();
       beaconLabel = rpgTextSprite(cur.stage === "gate" ? "✦" : lvNow.glyph, "#ffe9a8", 104);
       beaconLabel.position.y = 3.1; beacon.add(beaconLabel);
     }
@@ -1785,11 +2015,11 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     const height = intro.done ? Math.max(2.6, camDist * Math.tan(camPitch) * 0.72) : intro.height;
     const camTarget = new THREE.Vector3(cur.x - fx * dist, height, cur.z - fz * dist);
     if (reduced || camera.position.lengthSq() === 0) camera.position.copy(camTarget);
-    else camera.position.lerp(camTarget, intro.done ? 0.09 : 0.16);
+    else camera.position.lerp(camTarget, dampFactor(dt, intro.done ? 5.5 : 10)); // same feel 60/120Hz
     camera.lookAt(cur.x + fx * 4, 1.4, cur.z + fz * 4);
     const wantFov = stageFov(stage.clientWidth || 360, stage.clientHeight || 480) + (boost && moving ? 5 : 0);
     if (Math.abs(camera.fov - wantFov) > 0.1) {
-      camera.fov += (wantFov - camera.fov) * 0.08; camera.updateProjectionMatrix();
+      camera.fov += (wantFov - camera.fov) * dampFactor(dt, 5); camera.updateProjectionMatrix();
     }
     renderer!.render(scene, camera);
   };
@@ -1803,9 +2033,11 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
       mesh.geometry?.dispose?.();
       const mat = (mesh as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
       (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((m) => {
-        (m as THREE.MeshStandardMaterial).map?.dispose?.(); m.dispose();
+        const sm = m as THREE.MeshStandardMaterial;
+        sm.map?.dispose?.(); sm.normalMap?.dispose?.(); sm.roughnessMap?.dispose?.(); m.dispose();
       });
     });
+    envTarget?.dispose();
     renderer!.dispose();
     renderer!.forceContextLoss();
     stage.remove();
@@ -1831,12 +2063,14 @@ function syncSpanScreen() {
     x.setAttribute("aria-pressed", String(x.dataset.screenMode === prefs.displayMode)));
   const b = document.getElementById("dock-span");
   if (b) { b.setAttribute("aria-pressed", String(spanScreen(prefs.displayMode).span));
-    b.textContent = spanScreen(prefs.displayMode).span ? "▦ Dual" : "▭ Single"; }
+    b.textContent = spanScreen(prefs.displayMode).span ? "▦ Dual" : "▭ Single";
+    b.setAttribute("aria-label", spanScreen(prefs.displayMode).span
+      ? "Single screen on — tap for Dual" : "Dual screens on — tap for Single"); }
 }
 function renderApp(id: string, cartId?: string) {
   currentApp = id;
   document.getElementById("device")!.dataset.slotStrip = slotStrip(id).mode;
-  document.body.classList.remove("rpg-on");
+  document.body.classList.remove("rpg-on", "gaming-pad");
   syncSpanScreen();
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
   if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
@@ -1850,7 +2084,8 @@ function renderApp(id: string, cartId?: string) {
   /* v3.5 exact cartridge: shared doors never collapse into
    * identical content — the inserted cartridge names itself. */
   const exactCart = cartridge(cartId) ?? cartridge(runningCartId);
-  if (exactCart && exactCart.door === id && !isSystemApp(id)) {
+  const willRoam = Boolean(exactCart && rpgWorld(exactCart.id) && rpgAltMode !== "real");
+  if (exactCart && exactCart.door === id && !isSystemApp(id) && !willRoam) { // v4.3 no banner eating the game stage
     const banner = mkP(`${exactCart.icon} ${exactCart.name} ${exactCart.letter} · ${cartridgeFinish(exactCart.id).theme} · ${cartridgeProgressLine(exactCart.id, prefs)}`, "cart-banner");
     banner.style.setProperty("--cart", exactCart.color);
     extra.append(banner);
@@ -1861,10 +2096,9 @@ function renderApp(id: string, cartId?: string) {
   const exactWorld = exactCart ? rpgWorld(exactCart.id) : null;
   if (exactWorld && exactCart && !["game", "gold", "learn"].includes(id)) {
     if (rpgAltMode !== "real") {
-      renderRpg(exactWorld, extra);
-      extra.append(appRow(mkBtn(exactWorld.functionLabel ?? "Open its function", () => { rpgAltMode = "real"; renderApp(id, exactCart.id); })));
-      extra.append(mkP(exactWorld.previewOnly ? "🧩 Preview world only — open the real Space in Muse. Insert activates; eject keeps progress." : "💎 3D virtual cartridge world — insert activates, eject keeps progress, Remove clears OS data only.", "teach"));
-      syncSpanScreen(); return;
+      renderRpg(exactWorld, extra, { label: exactWorld.functionLabel ?? "Open its function",
+        run: () => { rpgAltMode = "real"; renderApp(id, exactCart.id); } });
+      syncSpanScreen(); return; // game first, full screen; function in Pause
     }
     extra.append(appRow(mkBtn(`💎 ${exactWorld.name} 3D world`, () => { rpgAltMode = ""; renderApp(id, exactCart.id); })));
   }
@@ -2091,9 +2325,8 @@ function renderApp(id: string, cartId?: string) {
   if (id === "learn") {
     const journey = exactCart ? rpgWorld(exactCart.id) : null;
     if (journey && rpgAltMode !== "real") {
-      renderRpg(journey, extra);
-      extra.append(appRow(mkBtn(journey.functionLabel ?? "🎓 Ren quiz", () => { rpgAltMode = "real"; renderApp("learn", exactCart!.id); })));
-      extra.append(mkP("🎓 Ren quiz gate — answer, then roam to the next ally:", "teach"));
+      renderRpg(journey, extra, { label: journey.functionLabel ?? "🎓 Ren quiz",
+        run: () => { rpgAltMode = "real"; renderApp("learn", exactCart!.id); } });
       syncSpanScreen(); return;
     }
     if (journey) extra.append(appRow(mkBtn(`💎 ${journey.name} 3D world`, () => { rpgAltMode = ""; renderApp("learn", exactCart!.id); })));
@@ -2122,11 +2355,8 @@ function renderApp(id: string, cartId?: string) {
   if (id === "game") {
     const duelMode = (exactCart?.id === "duel" && rpgAltMode === "duel") || (rpgAltMode === "duel" && exactCart?.id === "shalom-town"); // v4.2 duel cart opens its arena world first
     if (!duelMode && exactCart?.id !== "duel") {
-      renderRpg((exactCart ? rpgWorld(exactCart.id) : null) ?? rpgWorld("shalom-town")!, extra);
-      extra.append(appRow(
-        mkBtn("✦ Cluster Dual match", () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); }),
-        mkBtn("💎 Gold Alone in Library", () => openInfo("library"))));
-      extra.append(mkP("🕹️ Left thumb roams · drag looks · ✨ verse light. Single spans both screens.", "teach"));
+      renderRpg((exactCart ? rpgWorld(exactCart.id) : null) ?? rpgWorld("shalom-town")!, extra,
+        { label: "✦ Cluster Dual match", run: () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); } });
     } else {
     if (exactCart?.id === "shalom-town") extra.append(appRow(mkBtn("🏰 3D Shalom Town", () => { rpgAltMode = ""; renderApp("game", exactCart.id); }))); // v3.8 duel cart never claims Shalom Town
     extra.append(mkP("⚔️ Alef-Bet Dual Cluster War — quick match. Letters are allies; verse light sends bad bots home righteous.", "teach"));
@@ -2164,11 +2394,8 @@ function renderApp(id: string, cartId?: string) {
       extra.append(appRow(mkBtn("👑 3D Gold Alone roam", () => { rpgAltMode = ""; renderApp("gold", "gold-alone"); })));
       renderGoldAlone(extra);
     } else {
-      renderRpg(rpgWorld("gold-alone")!, extra);
-      extra.append(appRow(
-        mkBtn("🪤 Night traps mode", () => { rpgAltMode = "traps"; renderApp("gold", "gold-alone"); }),
-        mkBtn("💎 Shalom Town in Library", () => openInfo("library"))));
-      extra.append(mkP("🕹️ Roam the glass home · guard the lamp · ✨ sends bots home righteous.", "teach"));
+      renderRpg(rpgWorld("gold-alone")!, extra,
+        { label: "🪤 Night traps mode", run: () => { rpgAltMode = "traps"; renderApp("gold", "gold-alone"); } });
     }
   }
   if (id === "bible") {
@@ -2588,6 +2815,16 @@ function renderApp(id: string, cartId?: string) {
         card.append(h, plain); reviewCards.append(card);
       });
       extra.append(reviewCards);
+      extra.append(mkP("🎨 25-words graphics, when needed — evidenced words only, exact list unverified. Each card says where it is applied and where deliberately not.", "teach"));
+      const gfxCards = document.createElement("div"); gfxCards.className = "ar-specs";
+      GRAPHICS_WORDS.forEach((w) => {
+        const card = document.createElement("article"); card.className = "ar-spec";
+        const h = document.createElement("strong"); h.textContent = `✨ ${w.word}`;
+        const plain = document.createElement("small");
+        plain.textContent = `${w.applied}. Not: ${w.notApplied}. Gate: ${w.gate}.`;
+        card.append(h, plain); gfxCards.append(card);
+      });
+      extra.append(gfxCards);
       const specCards = document.createElement("div"); specCards.className = "ar-specs";
       PIE_DUO_SPECS.forEach((s) => {
         const card = document.createElement("article"); card.className = "ar-spec";
@@ -3533,7 +3770,8 @@ interface ScreenPointer { x: number; y: number; startX: number; startY: number;
   axis: "scroll" | "room" | null; scroller: HTMLElement | null; form: boolean }
 const pointers = new Map<number, ScreenPointer>();
 let pinchDist = 0, pinchAngle = 0, deviceScale = 1, viewScale = 1, twoFinger = false, twistResidual = 0;
-let pinchStartScale = 1, twistStartYaw = 0, twistTotal = 0; // v1.9 twist far = sideways Handheld // v1.7 phone check: net change only, wiggle never proves
+let pinchStartScale = 1, twistStartYaw = 0, twistTotal = 0;
+let twoFingerMode: "pinch" | "twist" | null = null, baseDist = 0, baseAngle = 0; // v4.3 pinch/twist lock // v1.9 twist far = sideways Handheld // v1.7 phone check: net change only, wiggle never proves
 const applyDeviceScale = () => { deviceScale = clampDeviceScale(deviceScale); prefs.deviceScale = deviceScale;
   const eff = effectiveScale(device.dataset.layout, viewScale, deviceScale);
   document.documentElement.style.setProperty("--device-scale", String(eff.scale));
@@ -3542,8 +3780,8 @@ const applyDeviceScale = () => { deviceScale = clampDeviceScale(deviceScale); pr
 const pinchBaseline = () => {
   const [a, b] = [...pointers.values()];
   pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
-  
   pinchAngle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+  baseDist = pinchDist; baseAngle = pinchAngle; twoFingerMode = null;
 };
 window.addEventListener("pointerdown", (e) => {
   const t = e.target as HTMLElement;
@@ -3580,7 +3818,10 @@ window.addEventListener("pointermove", (e) => {
     const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
     if (pinchDist > 0) {
       const pro = prefs.gestureMode === "pro";
-      if (prefs.gestures.twist) {
+      /* v4.3 lock: whichever crosses first owns both fingers. */
+      twoFingerMode = pinchTwistLock(baseDist > 0 ? dist / baseDist : 1,
+        twistDelta(baseAngle, angle), twoFingerMode);
+      if (prefs.gestures.twist && twoFingerMode === "twist") {
         const td = twistDelta(pinchAngle, angle);
         twistTotal += td; // v1.9 far twist turns sideways
         document.documentElement.style.setProperty("--device-roll",
@@ -3592,7 +3833,7 @@ window.addEventListener("pointermove", (e) => {
           showGesture(`⟳ Turning ${Math.round(prefs.deviceYaw)}°`);
         }
       }
-      if (prefs.gestures.pinch && dist > 0) {
+      if (prefs.gestures.pinch && twoFingerMode === "pinch" && dist > 0) {
         deviceScale = pinchScale(deviceScale, dist / pinchDist, typeof lookView !== "undefined" && lookView === "duo3d" ? 1.15 : effectiveScale(device.dataset.layout, viewScale, deviceScale).pinchMax); // v3.2 pinch scales the held Duo; Fill screens never clip dock
         applyDeviceScale();
         showGesture(`🤏 Pie Duo ${Math.round(deviceScale * 100)}%`); // pinch = size only, never folds by accident
@@ -3611,11 +3852,12 @@ window.addEventListener("pointermove", (e) => {
   suppressClickUntil = now + 140; // only the drag-end click, next tap is free
   if (p.axis === "scroll") {
     if (p.scroller) p.scroller.scrollTop -= wasLocked ? stepY : e.clientY - p.startY;
-  } else if (prefs.viewLock) {
-    if (p.scroller) p.scroller.scrollTop -= wasLocked ? stepY : e.clientY - p.startY; // locked: sideways still scrolls Pie OS, room never orbits
-  } else if (prefs.gestures.roomFlick) {
-    orbitRoomBy?.(wasLocked ? stepX : e.clientX - p.startX, 0, 0);
-    showGesture("🧭 Looking around the space");
+  } else {
+    /* v4.3 canon: screens never orbit on touch. A sideways
+     * screen swipe stays Pie OS scroll; drag the space
+     * around the Duo (or Views) to look around the room. */
+    if (p.scroller) p.scroller.scrollTop -= wasLocked ? stepY : e.clientY - p.startY;
+    if (!wasLocked) showGesture("🥧 Screens are Pie OS — drag the space to look around");
   }
 });
 const endPointer = (e: PointerEvent) => {
@@ -3623,9 +3865,9 @@ const endPointer = (e: PointerEvent) => {
   pointers.delete(e.pointerId);
   if (twoFinger && pointers.size === 2) { pinchBaseline(); twistResidual = 0; return; } // third finger lifted
   if (twoFinger && pointers.size < 2) {
-    twoFinger = false; pinchDist = 0; device.classList.remove("gesturing");
+    twoFinger = false; pinchDist = 0; twoFingerMode = null; device.classList.remove("gesturing");
     document.documentElement.style.setProperty("--device-roll", "0deg");
-    const sideways = prefs.gestures.twist ? twistSideways(twistTotal, handheldOn) : "rotate";
+    const sideways = prefs.gestures.twist && twoFingerMode === "twist" ? twistSideways(twistTotal, handheldOn) : "rotate";
     if (sideways === "enter") enterHandheld(twistStartYaw);
     else if (sideways === "exit") exitHandheld();
     suppressClickUntil = performance.now() + 400;
@@ -3640,20 +3882,17 @@ const endPointer = (e: PointerEvent) => {
     return;
   }
   if (p?.axis) suppressClickUntil = performance.now() + 350; // hold-then-release never taps tile
-  if (p?.axis === "room" && prefs.gestures.roomFlick && orbitRoomBy) {
-    const vel = performance.now() - p.lastT > 80 ? 0 : flickVelocity(p.velX * 16, 16, true);
-    if (vel !== 0) { orbitRoomBy?.(0, 0, vel); buzz(); setStatus("Room flick — the space glides. Drag again or use Views any time."); }
-  }
+  /* v4.3 no room flick from screens — space drag glides. */
 };
 window.addEventListener("pointerup", endPointer);
 window.addEventListener("pointercancel", (e) => { // cancel never taps, glides, or proves
   pointers.delete(e.pointerId);
-  if (pointers.size < 2) { twoFinger = false; pinchDist = 0; twistTotal = 0;
+  if (pointers.size < 2) { twoFinger = false; pinchDist = 0; twistTotal = 0; twoFingerMode = null;
     document.documentElement.style.setProperty("--device-roll", "0deg"); device.classList.remove("gesturing"); }
   pointers.forEach((q) => { q.startX = q.x; q.startY = q.y; q.axis = null; });
 });
 const clearGestures = () => {
-  pointers.clear(); twoFinger = false; pinchDist = 0; hingeDrag = null; twistTotal = 0;
+  pointers.clear(); twoFinger = false; pinchDist = 0; hingeDrag = null; twistTotal = 0; twoFingerMode = null;
   document.documentElement.style.setProperty("--device-roll", "0deg");
   document.querySelectorAll(".cart-ghost").forEach((g) => g.remove());
   document.getElementById("inserted-cartridges")?.classList.remove("drag-near", "drag-out");
@@ -4255,9 +4494,14 @@ function openCartridge(slot?: CartSlotId) {
   save(); syncCartridgeUi(); paintLoadedCarts();
   buzz(); chime(); sparkles();
   if (cart.spaceSlug) { prefs.spaceAt = cart.id; save(); }
-  applyView("home"); // v4.2 every cartridge world opens on the Duo screens; room views stay in Space
+  applyView("home"); // every cartridge world opens on the Duo screens; room views stay in Space
+  const plan = gameLaunchPlan(cart.id);
+  if (plan) { // v4.3 insert initiates full-screen gaming pad play
+    prefs.displayMode = plan.displayMode; save();
+    applyDisplayMode(plan.displayMode, false);
+  }
   openInfo(cart.door, cart.id);
-  setStatus(`▶ ${cart.name}`);
+  setStatus(plan ? `▶ ${cart.name} — full screen, gaming pad. ${plan.plain}` : `▶ ${cart.name}`);
 }
 ([1, 2] as CartSlotId[]).forEach((n) => {
   const b = document.createElement("button"); b.type = "button";
@@ -4584,16 +4828,16 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
   btn.addEventListener("pointerdown", (e) => {
     if (drag) return;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastY: e.clientY, moved: 0, ghost: null, scroll: false, holdTimer: 0, grabbed: !inLibrary() };
+    /* v4.3 the finger is ours from the start: capture always,
+     * touch-action none in CSS, manual scroll until hold-grab
+     * — native pan-y used to cancel the grabbed drag. */
+    try { btn.setPointerCapture(e.pointerId); } catch { /* mouse */ }
     if (inLibrary()) {
-      /* v3.8 Library shelf scrolls vertically both ways (native
-       * pan-y); hold still to grab, tap inserts. */
       const d = drag;
       d.holdTimer = window.setTimeout(() => {
-        if (drag === d && d.moved <= 10) { d.grabbed = true; buzzKind("grab");
+        if (drag === d && d.moved <= 10 && !d.scroll) { d.grabbed = true; buzzKind("grab");
           d.ghost ??= cartGhost(cart, d.x, d.y); showGesture("💎 Grabbed — drag onto Pie Duo"); }
       }, 320);
-    } else {
-      try { btn.setPointerCapture(e.pointerId); } catch { /* mouse */ }
     }
   });
   btn.addEventListener("pointermove", (e) => {
@@ -4601,7 +4845,15 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
     if (drag.moved > 10 && drag.holdTimer) { window.clearTimeout(drag.holdTimer); drag.holdTimer = 0; }
-    if (!drag.grabbed) return; // Library: native pan-y scroll owns the finger until hold-grab
+    if (!drag.grabbed) { // Library: manual scroll until hold-grab, tap still inserts
+      if (drag.moved > 10) {
+        drag.scroll = true;
+        const scroller = btn.closest<HTMLElement>(".screen");
+        if (scroller) scroller.scrollTop -= e.clientY - drag.lastY;
+        suppressClickUntil = performance.now() + 300;
+      }
+      drag.lastY = e.clientY; return;
+    }
     // Vertical-first swipe scrolls Pie OS; drag up/sideways carries the case.
     if (!drag.ghost && !drag.scroll && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.4 && dy > 0 && !inLibrary()) drag.scroll = true;
     if (drag.scroll) {
@@ -4622,6 +4874,7 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
   const end = (e: PointerEvent, cancelled: boolean) => {
     if (!drag || e.pointerId !== drag.id) return;
     if (drag.holdTimer) window.clearTimeout(drag.holdTimer);
+    if (cancelled && drag.moved > 10) suppressClickUntil = performance.now() + 350; // scroll never inserts
     const moved = drag.scroll || !drag.grabbed ? 0 : Math.max(drag.moved, drag.ghost ? 11 : 0);
     drag.ghost?.remove(); drag = null;
     markBayDrag(null);
@@ -4721,17 +4974,21 @@ document.querySelectorAll<HTMLButtonElement>("[data-screen-mode]").forEach((b) =
   const handle = document.getElementById("dock-show");
   let startY: number | null = null;
   handle?.addEventListener("pointerdown", (e) => { startY = e.clientY; });
+  handle?.addEventListener("pointercancel", () => { startY = null; }); // v4.3 no stale swipe
   handle?.addEventListener("pointerup", (e) => {
     const dy = startY === null ? 0 : e.clientY - startY; startY = null;
     if (dy < 24) setDockHidden(false); // tap or swipe up shows; swipe down keeps hidden
   });
   const deck = document.getElementById("duo-deck");
   let deckY: number | null = null;
-  deck?.addEventListener("pointerdown", (e) => { deckY = e.clientY; });
+  deck?.addEventListener("pointerdown", (e) => {
+    deckY = (e.target as HTMLElement).closest("button") ? null : e.clientY; // v4.3 button drags never hide
+  });
   deck?.addEventListener("pointerup", (e) => {
     if (deckY !== null && e.clientY - deckY > 56) setDockHidden(true); // swipe deck down hides
     deckY = null;
   });
+  deck?.addEventListener("pointercancel", () => { deckY = null; });
 }
 document.getElementById("dock-duo3d")?.addEventListener("click", () => {
   if (handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld is in your hands — Exit handheld, then hold the 3D Pie Duo."); return; }
@@ -5243,7 +5500,10 @@ function canvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext2D)
 try {
   const stage = $("stage");
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); // sharper edges, capped for heat
+  const roomGfx = graphicsPlan({ cores: navigator.hardwareConcurrency,
+    memoryGb: (navigator as { deviceMemory?: number }).deviceMemory,
+    saveData: (navigator as { connection?: { saveData?: boolean } }).connection?.saveData });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, roomGfx.roomDprCap)); // v4.3 quality-gated, capped for heat
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -5264,28 +5524,44 @@ try {
     envTex.mapping = THREE.EquirectangularReflectionMapping;
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromEquirectangular(envTex).texture;
+    envTex.dispose(); pmrem.dispose();
   } catch { /* metals still lit by room lights */ }
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
-  const ambient = new THREE.AmbientLight(0xdbeafe, 1.7); scene.add(ambient);
+  const ambient = new THREE.AmbientLight(0xdbeafe, 0.95); scene.add(ambient); // v4.3 wash cut: matte stays matte, gloss answers
   const dimMats: THREE.MeshBasicMaterial[] = []; // bright textures Zen Calm dims
-  const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(4, 7, 6); scene.add(key);
+  const key = new THREE.DirectionalLight(0xffffff, 3.6); key.position.set(4, 7, 6); scene.add(key);
   const warm = new THREE.PointLight(0xffc46b, 18, 14); warm.position.set(-3.4, 1.2, 2); scene.add(warm);
   const rim = new THREE.DirectionalLight(0x7dd3fc, 1.5); rim.position.set(-6, 4, -5); scene.add(rim); // blue rim on gold/crystal
   const fill = new THREE.PointLight(0xa855f7, 7, 16); fill.position.set(5.5, -1, 3.5); scene.add(fill); // violet fill, cinema side
   const std = (color: string, rough = 0.5, metal = 0.15, opacity = 1) =>
-    new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, transparent: opacity < 1, opacity, envMapIntensity: 1.45 });
+    new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, transparent: opacity < 1, opacity,
+      envMapIntensity: rough > 0.7 ? 0.5 : rough > 0.35 ? 1.0 : 1.55 }); // v4.3 material contrast
+  /* v4.3 one crystal factory: clearcoat + Fresnel edge + ior,
+   * inner core sells depth. No transmission pass (heat). */
+  const crystal = (color: string, opacity: number, env = 1.85) => {
+    const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.1, metalness: 0.12,
+      transparent: true, opacity, clearcoat: 1, clearcoatRoughness: 0.1,
+      ior: 1.45, specularIntensity: 1, envMapIntensity: env });
+    m.depthWrite = false; return m;
+  };
   const gold = std("#f2c94c", 0.26, 0.9); gold.emissive = new THREE.Color(0x6b4e00); gold.emissiveIntensity = 0.4;
   const room = new THREE.Group(); scene.add(room);
   let dirty = true;
   const add = (m: THREE.Object3D, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); room.add(m); return m; };
-  const box = (w: number, h: number, d: number, mat: THREE.Material) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  const boxGeoCache = new Map<string, THREE.BoxGeometry>(); // v4.3 shared geometry, fewer allocations
+  const box = (w: number, h: number, d: number, mat: THREE.Material) => {
+    const key = `${w}|${h}|${d}`;
+    let geo = boxGeoCache.get(key);
+    if (!geo) { geo = new THREE.BoxGeometry(w, h, d); boxGeoCache.set(key, geo); }
+    return new THREE.Mesh(geo, mat);
+  };
 
   /* v1.0 AR Pie Duo 3D model: true translucent dual-screen Duo
    * for WebXR / space view. Screens show a simple Pie OS picture
    * (canvas texture) — full Pie OS stays live on phone screens. */
   const arDuo = new THREE.Group(); arDuo.visible = false; scene.add(arDuo);
   {
-    const shellM = std(shellColor(prefs.shell).hex, 0.18, 0.25, shellColor(prefs.shell).opacity);
+    const shellM = crystal(shellColor(prefs.shell).hex, shellColor(prefs.shell).opacity, 1.7); // AR shell same crystal
     arShellMatRef = shellM; // colour challenge repaints AR Duo too
     const screenTex = (title: string, lines: string[]) => canvasTexture(512, 640, (g) => {
       const grad = g.createLinearGradient(0, 0, 0, 640);
@@ -5353,7 +5629,7 @@ try {
    * only by duo3dPose (hinge/yaw/pitch/flip), zero idle spin. */
   const duo3d = new THREE.Group(); duo3d.position.set(0, 0.42, 2.35); scene.add(duo3d);
   const duoShellC = shellColor(prefs.shell);
-  const duoShellMat = new THREE.MeshPhysicalMaterial({ color: duoShellC.hex, roughness: 0.1, metalness: 0.15, transparent: true, opacity: duoShellC.opacity, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.8 }); duoShellMat.depthWrite = false; // v4.2 jewelry crystal, Gemini premium lesson
+  const duoShellMat = crystal(duoShellC.hex, duoShellC.opacity, 1.8); // jewelry crystal, one factory
   duoShellMatRef = duoShellMat;
   const duoScreenMeshes: THREE.Object3D[] = [];
   const duoHalves: THREE.Group[] = [];
@@ -5925,7 +6201,7 @@ try {
   // office desk (tap one in the space to load it) + a glowing slot
   // pedestal centre-front where the loaded cartridge rises.
   const shellC = shellColor(prefs.shell);
-  shellMatRef = std(shellC.hex, 0.08, 0.18, shellC.opacity);
+  shellMatRef = crystal(shellC.hex, shellC.opacity, 1.8); // slot cartridge crystal too
   const cartMeshes: THREE.Object3D[] = [];
   const shelfCartGrps: { id: string; grp: THREE.Group; face: THREE.Mesh; canvas: HTMLCanvasElement; tex: THREE.CanvasTexture; backCanvas: HTMLCanvasElement; backTex: THREE.CanvasTexture }[] = [];
   const cartFace = (cart: Cartridge) => canvasTexture(128, 176, (g) => {
@@ -5939,14 +6215,14 @@ try {
   const shelfRail = box(7.7, 0.12, 0.55, gold); // v3.8 rail actually added (was comment-swallowed)
   shelfRail.position.set(0, -3.9, 4.6); shelfGroup.add(shelfRail);
   const spaceRail = box(3.9, 0.12, 0.55, gold); spaceRail.position.set(0, -3.14, 4.12); shelfGroup.add(spaceRail);
+  const pinSpots: [number, number, number][] = []; // v4.3 gold contacts instanced: 132 meshes -> 1 draw
   CARTRIDGES.forEach((cart, i) => {
     const spaceRow = Boolean(cart.spaceSlug);
     const rowI = spaceRow ? SPACE_CARTRIDGES.indexOf(cart) : i;
     const frontN = CARTRIDGES.filter((c) => !c.spaceSlug).length;
     const x = spaceRow ? -1.4 + rowI * 0.56 : -3.6 + i * (7.2 / Math.max(1, frontN - 1)); // v3.0 count-aware: whole front row spaced within the rail
     const grp = new THREE.Group(); grp.position.set(x, spaceRow ? -2.68 : -3.52, spaceRow ? 4.12 : 4.6); grp.rotation.y = 0.04; shelfGroup.add(grp);
-    const finMat = new THREE.MeshPhysicalMaterial({ color: cart.color, roughness: 0.1, metalness: 0.12, transparent: true, opacity: cartridgeFinish(cart.id).finish === "translucent" ? 0.42 : 0.58, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.9 }); // v4.2 premium crystal, not flat alpha
-    finMat.depthWrite = false;
+    const finMat = crystal(cart.color, cartridgeFinish(cart.id).finish === "translucent" ? 0.42 : 0.58, 1.9); // premium crystal, not flat alpha
     const body = box(0.44, 0.8, 0.14, finMat); // v3.8 thick crystal body actually added
     body.userData.cartId = cart.id; grp.add(body);
     const caseSpine = box(0.05, 0.8, 0.11, gold); caseSpine.position.x = -0.22; grp.add(caseSpine);
@@ -5954,7 +6230,7 @@ try {
      * + gold contacts inside the clearcoat crystal shell. */
     const core = box(0.34, 0.62, 0.045, std("#0e3a2e", 0.45, 0.3)); core.position.z = -0.01; grp.add(core);
     const coreChip = box(0.16, 0.16, 0.03, std("#141c38", 0.35, 0.55)); coreChip.position.set(0, 0.12, 0.025); grp.add(coreChip);
-    for (let k = 0; k < 6; k++) { const pin = box(0.035, 0.09, 0.02, gold); pin.position.set(-0.13 + k * 0.052, -0.36, 0.03); grp.add(pin); }
+    for (let k = 0; k < 6; k++) pinSpots.push([x - 0.13 + k * 0.052, (spaceRow ? -2.68 : -3.52) - 0.36, (spaceRow ? 4.12 : 4.6) + 0.03]);
     const grip = box(0.46, 0.07, 0.16, gold); grip.position.y = 0.42; grp.add(grip);
     const faceCanvas = document.createElement("canvas"); faceCanvas.width = 128; faceCanvas.height = 176;
     paintCartFace(faceCanvas.getContext("2d")!, 128, 176, cart, prefs.cartFace);
@@ -5970,17 +6246,30 @@ try {
     backMesh.position.z = -0.078; backMesh.rotation.y = Math.PI; backMesh.userData.cartId = cart.id; grp.add(backMesh);
     // Phone-size invisible hit proxy: a clear cartridge is a small
     // target; fingers need the whole shelf slot to count as a tap.
-    const hitProxy = box(0.48, 0.9, 0.34,
-      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+    hitMat.visible = false; // v4.3 raycast still hits, renderer skips the draw
+    const hitProxy = box(0.48, 0.9, 0.34, hitMat);
     hitProxy.userData.cartId = cart.id; grp.add(hitProxy);
     cartMeshes.push(hitProxy, body, faceMesh);
     shelfCartGrps.push({ id: cart.id, grp, face: faceMesh, canvas: faceCanvas, tex: faceTex, backCanvas, backTex });
   });
+  {
+    const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 0.09, 0.02), gold, pinSpots.length);
+    const pinDummy = new THREE.Object3D();
+    pinSpots.forEach(([px, py, pz], i) => {
+      pinDummy.position.set(px, py, pz); pinDummy.rotation.set(0, 0.04, 0);
+      pinDummy.updateMatrix(); pins.setMatrixAt(i, pinDummy.matrix);
+    });
+    shelfGroup.add(pins);
+  }
   // v0.4 reference: lit circular pedestal under Pie Duo, chrome-gold ring.
   const pedestal = new THREE.Group(); pedestal.position.set(0, -2.1, 2.35); room.add(pedestal); // v4.2 lit gold pedestal, jewelry statue — one Duo on it
   const pedLight = new THREE.PointLight(0xffc46b, 10, 9); pedLight.position.set(0, 0.7, 0.6); pedestal.add(pedLight);
   const pedDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.7, 0.28, 56), std("#141a2a", 0.3, 0.75));
   pedestal.add(pedDisc);
+  const pedAo = new THREE.Mesh(new THREE.CircleGeometry(4.1, 40), // baked-look ambient occlusion
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false }));
+  pedAo.rotation.x = -Math.PI / 2; pedAo.position.y = -0.16; pedestal.add(pedAo);
   const pedRing = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.07, 10, 72),
     new THREE.MeshBasicMaterial({ color: 0xf2c94c, transparent: true, opacity: 0.9 }));
   pedRing.rotation.x = Math.PI / 2; pedRing.position.y = 0.16; pedestal.add(pedRing);
@@ -6070,7 +6359,10 @@ try {
               const mod = await import("three/examples/jsm/loaders/RGBELoader.js" as never) as any;
               const hdr = await new mod.RGBELoader().loadAsync(`./${item.path}`);
               hdr.mapping = THREE.EquirectangularReflectionMapping;
-              scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(hdr).texture;
+              const pm = new THREE.PMREMGenerator(renderer);
+              const oldEnv = scene.environment;
+              scene.environment = pm.fromEquirectangular(hdr).texture;
+              oldEnv?.dispose(); hdr.dispose(); pm.dispose();
               loaded++;
             } else if (item.loader === "glb") {
               const mod = await import("three/examples/jsm/loaders/GLTFLoader.js" as never) as any;
@@ -6111,7 +6403,7 @@ try {
   });
   // Still pond right of the rings, on the deck
   const pond = new THREE.Mesh(new THREE.CircleGeometry(0.78, 36),
-    new THREE.MeshStandardMaterial({ color: 0x2a7fa8, roughness: 0.15, metalness: 0.25, transparent: true, opacity: 0.9 }));
+    new THREE.MeshStandardMaterial({ color: 0x2a7fa8, roughness: 0.08, metalness: 0.05, envMapIntensity: 1.4, transparent: true, opacity: 0.92 })); // still pond, env reflection only — calm by design
   pond.rotation.x = -Math.PI / 2; pond.scale.set(1.25, 0.62, 1); zAdd(pond, 1.35, -3.04, 4.55);
   const pondRim = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.055, 6, 48), std("#8a94a6", 0.9, 0));
   pondRim.rotation.x = Math.PI / 2; pondRim.scale.set(1.25, 0.62, 1); zAdd(pondRim, 1.35, -3.03, 4.55);
@@ -6232,6 +6524,7 @@ try {
     if (!dragging || e.pointerId !== dragId || twoFinger) return;
     const now = performance.now(), dt = Math.max(1, now - lastT);
     velX = (e.clientX - lastX) / dt; lastT = now;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) <= 6) { lastX = e.clientX; lastY = e.clientY; return; } // v4.3 deadzone: tap jitter never turns/folds
     if (lookView === "duo3d" && foldSide && prefs.gestures.hingeSwipe) {
       // v3.0 hold the Duo and open/close it yourself: outer edge
       // inward folds shut, outward opens. Middle drag still turns.
@@ -6320,7 +6613,7 @@ try {
     if (prefs.viewLock) velYaw = 0; // locked room never glides
     if (!dragging && velYaw !== 0) {
       yaw = orbitClamp(yaw + velYaw * dt * 60, -0.65, 0.65);
-      velYaw *= reduced ? 0 : 0.82; if (Math.abs(velYaw) < 0.0004) velYaw = 0; dirty = true;
+      velYaw *= reduced ? 0 : Math.exp(-dt * 11); // same glide 60/120Hz if (Math.abs(velYaw) < 0.0004) velYaw = 0; dirty = true;
     }
     // Ease toward the chosen side: office / cinema / other walls.
     if (Math.abs(targetBaseYaw - baseYaw) > 0.001) {
@@ -6395,4 +6688,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v4.2 — jewelry statue, 22 crystal cartridge worlds. Insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.3 — Gaming Pad full screen. Insert a cartridge, its game initiates — 22 crystal cartridge worlds. 25-words graphics when needed." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

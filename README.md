@@ -1,3 +1,60 @@
+# Pie Duo — Office / Media Space v4.3 (Gaming Pad Full Screen)
+
+**v4.3** — Cohen 2026-12-30 P0: "Gaming pad mode. fix entire
+Pie Duo and translucent color coded options. Fix pie Duo OS.
+Fix cartridges. and fix logic. Something is going wrong. I
+need the cartridges to initiate the 3D free roaming games in
+Pie Duo OS on is full screen so that the games are playable."
+Then: apply the 25-words graphics lessons "when needed", and
+"Gestures behaviors".
+
+- **Insert initiates full-screen play.** Every one of the 22
+  crystal cartridges seats, activates and opens its 3D
+  free-roam world immediately in Pie OS full screen — Single
+  spanning the full length of both screens, stage fills the
+  Duo, dock and slot chrome auto-hide, no menu or explainer
+  first. Shalom Town flagship. Objective/teach layer inside
+  the stage, labels near only.
+- **Gaming pad mode.** Left thumb stick + D-pad, right verse
+  light/boost/trap buttons + right look stick, LB/RB companion
+  gifts, LT boost, RT verse light, pause (levels, Ren quiz,
+  companions, study/function, exit). Controls at thumb
+  corners, centre play clear, 44px+ targets, idle fade,
+  portrait and landscape, gamepad API kept. Dual kept as a
+  choice; Bible/book study stays dual side by side, their
+  cartridge worlds play full screen with study in Pause.
+- **Logic chain fixed and QA-tested for all 22:** shelf
+  grab/tap, slot seat, activate, full-screen game, pause/exit,
+  eject keeps progress, reinsert resumes exact place. No
+  auto-insert, no wrong-world fallthrough, ejecting the other
+  slot never kills the running game, Remove clears OS only.
+- **Translucent colour-coded options:** Crystal Clear, Dawn
+  Desert Gold, Earth Brown, Stone Gray, River Teal, Sky Blue,
+  Ember Red, Crown Amethyst Violet dress the 3D Duo and
+  persist; never opaque silver-white. Cartridge colours
+  themed per content.
+- **25-words graphics, when needed.** Exact 25-word list was
+  not verified from the video page/search/transcript, so only
+  evidenced words are applied and named (light, shadows,
+  materials, grass, water, camera, HDRI environment, normal
+  map, ambient occlusion, bloom, depth of field, instancing,
+  tone mapping) — each where it improves a scene, heavy
+  effects behind quality gates: world PMREM reflections,
+  gated soft shadows, instanced grass, scrolling water
+  normals, procedural ground detail, halo glow instead of a
+  bloom pass, fog depth instead of DOF blur, FPS governor.
+  Design Studio Specs lists applied / deliberately-not / gate
+  per word.
+- **Gestures behave:** screens never orbit on touch, Library
+  hold-grab drag really carries, pinch/twist lock, hinge
+  close resistance, stage deadzone, 44px+ targets.
+- Save version 43; v42 saves keep pose, colour, dock,
+  progress, cartridges, stamps, observance, RPG exact place.
+  Import rejects newer saves. Cache-bust ?v=430.
+- Honest limit: polished browser 3D, not AAA/Unreal/hardware;
+  no true bloom, depth of field, global illumination or
+  transmission. Cohen phone verdict unverified.
+
 # Pie Duo — Office / Media Space v4.2 (Jewelry Statue + 22 Worlds)
 
 **v4.2** — Cohen 2026-12-30, with the crystal-and-gold

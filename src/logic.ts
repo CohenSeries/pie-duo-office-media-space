@@ -16,6 +16,8 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.3 — separate project. Gaming Pad build 2026-12-30 (Cohen P0): insert a cartridge and its 3D free-roam game initiates immediately in Pie OS full screen — Single spanning both screens, stage fills the Duo, dock and slot chrome auto-hide, gaming pad controls at the thumb corners never covering centre play: left stick and D-pad, right buttons and look stick, LB/RB companion gifts, LT boost, RT verse light, pause with levels and exit. All 22 cartridges, Shalom Town flagship. Eject keeps progress, reinsert resumes exact place. Translucent colour-coded shell options dress the 3D Duo and persist. Bible and book study stay dual side by side; their cartridge worlds play full screen, study one tap in pause. " +
+  "25 Words Graphics + Gestures build 2026-12-30: Cohen chose Apply the 25 words next build, then When needed, then Gestures behaviors, from the video 25 Words to Make Your AI Game Look Better. Exact 25-word list was not verified, so only evidenced words are applied and named: light, shadows, materials, grass, water, camera, HDRI environment, normal map, ambient occlusion, bloom, depth of field, instancing, tone mapping polish. When needed means each lesson only where it improves a scene: world PMREM reflections, gated soft shadows in the 3D worlds, instanced grass tufts, scrolling water normals, procedural ground detail, emissive halo glow instead of a heavy bloom pass, fog depth instead of depth-of-field blur, frame-rate-independent camera damping and an FPS governor that steps resolution down before the phone heats. Room keeps PMREM and tone mapping, ambient wash cut so matte stays matte against gloss crystal. Gestures: screens never orbit the room, Library hold-grab drag really carries the cartridge, pinch and twist lock to whichever starts first, hinge release resists accidental close, stage drag deadzone, dock targets stay 44px. Canon kept: one Duo, clean OS, 22 crystal cartridges and 22 worlds, Single spans, Bible dual, slim slots, hideable dock, insert activates, progress kept, cross only, letters allies, bots home righteous. Save version 43, v42 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels, Cohen view kept. Honest limit: polished browser 3D, not AAA, Unreal or hardware; no true bloom, depth of field, global illumination or transmission. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v4.2 — separate project. Jewelry Statue + 22 Worlds build 2026-12-30: Cohen sent the crystal-and-gold reference and said change everything and make me one of these and have shalom town 22 3D type games on actual 3D virtual cartridges for it. Interpretation built, not Cohen-confirmed wording: one thick crystal-and-gold Pie Duo like a jewelry statue on a lit gold pedestal, cosmic deep-blue screens, Earth hero and stone-city hero, gold cross over open Bible, Be a light. Be saved., premium glass and gold — while clean word-light Pie OS only activates cartridges, slim slots, hideable dock, Single spans the full length of both screens, Bible and book stay dual side by side. All 22 crystal cartridges are actual 3D virtual cartridges on the shelf and each opens its own 3D free-roam world on insert, Shalom Town flagship; study, media and Space cartridges keep their real function one tap away, Space worlds labelled preview only. Device lessons applied from video summaries and hands-on text (footage not watched): postures by use, cartridge click ritual, quick resume, controls never over play. Gemini premium lessons applied: not cheap, light response, material contrast, clearcoat crystal with inner core, tone mapping, each world its own palette. Save version 42, v41 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels, one-time landing on the reference hero. Honest limit: polished browser 3D, not AAA, Unreal or hardware. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v4.1 — separate project. 3D RPG Free Roam build 2026-12-30: Cohen said 3D RPG free roaming game Gemini, after asking Grok and Gemini to assist with all the levels and games and what he actually asked for. Gemini consult was still running when this built, so no Gemini answer is claimed; agents audited the RPG against Cohen's own asks instead. The four cartridges — Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone — now roam like a cinematic game: opening camera sweep into the world (tap to skip, still under Reduced Motion), the scholar turns and leans the way Cohen steers, drag looks up and down, pinch zooms, hoverboard boost widens the view, neighbours wander and teach a Hebrew word when near (labels near only), a gold guide arrow and distance point to the level target, verse light beams to the bot it sends home righteous, and trees, lamps, flowers, rocks and the boundary fence are instanced so the phone draws far less. Levels, Ren quiz, companions, replay, insert activates, Single spans both screens, clean OS, slim slots, progress on cartridge and Duo OS all kept. Save version 41, v40 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v4.0 — separate project. Single Spans + Futuristic Cartridges build 2026-12-30: Cohen said Single screen mode should span the length of both screens, and to turn Pie Duo into a futuristic handheld/console/dual-screen/home/computer experience (his long reference list) with cartridges intuitively set up, agents assisting with proper information. References are inspiration only — original Pie design, no copied branding, logos, UI, characters or assets. Agents found Single only truly spanned on Home and in the 3D RPG; every other app kept a 72px left rail, so content never took the full length. Now Single spans the full length of both screens for every app (Bible/book pages and handheld stay dual side by side, canon), hinge seam rests, no rail. Cartridges: tap or drag from the shelf, seat glow + haptics, insert activates, eject keeps progress, dedicated Remove clears Duo OS data only. Grok review applied honestly: small worlds, letters allies, bots home righteous, phone-web proves the loops and is not claimed as the full physical device or AAA. Save version 40, v39 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
@@ -109,7 +111,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 42;
+export const SAVE_VERSION = 43;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean;
@@ -214,6 +216,8 @@ export interface Prefs {
   freeRoam41: boolean;
   /* v4.2 jewelry statue + 22 worlds one-time hero landing. */
   jewel42: boolean;
+  /* v4.3 25-words graphics when needed + gestures behaviours. */
+  graphics43: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -425,7 +429,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -512,10 +516,10 @@ export function orbitClamp(v: number, min: number, max: number): number {
  *  people."). Screen taps always belong to Pie OS; gestures never
  *  steal typing or scrolling, never double click. */
 export const GESTURES = [
-  { id: "pinch", name: "Pinch Pie Duo", plain: "Two fingers anywhere on the Pie Duo or the space around it: spread to make the Pie Duo bigger, pinch together to make it smaller. Open and close with the gold hinge or buttons. You will see the size change as you move." },
-  { id: "twist", name: "Twist rotate", plain: "Two fingers anywhere twist to turn the Pie Duo left or right, up to 42° each way. Twist far sideways and the Duo turns into Handheld — game on one screen, gamepad on the other; twist far again or tap Exit handheld to come back. Pie OS stays live the whole time." },
+  { id: "pinch", name: "Pinch Pie Duo", plain: "Two fingers on the Pie OS screens or the space around the Pie Duo: spread to make the Pie Duo bigger, pinch together to make it smaller. Open and close with the gold hinge or buttons. You will see the size change as you move." },
+  { id: "twist", name: "Twist rotate", plain: "Two fingers on the screens twist to turn the Pie Duo left or right, up to 42° each way. Twist far sideways and the Duo turns into Handheld — game on one screen, gamepad on the other; twist far again or tap Exit handheld to come back. Pie OS stays live the whole time." },
   { id: "hingeSwipe", name: "Drag Pie Duo", plain: "In hold mode drag the Pie Duo itself sideways to turn it, and drag either visible gold edge handle inward to close it yourself or outward to open. On the screens, hold the gold ✋ Drag handle to turn and tilt, swipe the gold hinge up to open and down to close. Tapping an edge never closes it by accident." },
-  { id: "roomFlick", name: "Room flick", plain: "Drag the space around the Pie Duo — or swipe clearly sideways on the screens — to look left or right, and flick to let it glide. Views turn you to the office, cinema and other walls." },
+  { id: "roomFlick", name: "Room flick", plain: "Drag the space around the Pie Duo to look left or right, and flick to let it glide. Screens never orbit on touch — screen swipes belong to Pie OS. Views turn you to the office, cinema and other walls." },
   { id: "tapCart3d", name: "Tap 3D cartridges", plain: "The cartridge shelf sits under the held Pie Duo: swipe it sideways to see more, tap a clear cartridge to insert it, or drag it up onto the Duo and let go — left half Slot 1, right half Slot 2. Tap again to play; eject slides it back to the shelf, progress stays on the cartridge. Physical cartridges are a concept only, not made or sold." },
 ] as const;
 export type GestureId = (typeof GESTURES)[number]["id"];
@@ -533,7 +537,7 @@ export const GESTURE_MODES = [
 export const GESTURE_GUIDE = {
   title: "✝️ Pie Duo Gestures — plain words",
   motto: "Be a light. Be saved.",
-  intro: "Pick up the Pie Duo and use Pie OS at the same time. Gold dock: Lock view freezes fold, turn and room while taps stay Pie OS; Pad turns sideways into Handheld; Dock sets the Duo on its desk dock, Pick up lifts it back into your hands. One fun unity — no button outside the Duo, no double click. Easiest: the gold dock at the bottom of the Duo — ◐ Open/Close, ✋ Drag, ⟳ Turn, ↻ Flip — always there. Flip shows the clear back with the cross emblem; tap ↻ Flip again for the screens. When untouched, Pie Duo idles gently — float or glow, your colour — and stops the moment you touch; still under Reduced Motion. Or hold the gold ✋ Drag Pie Duo handle and move. Taps and typing belong to Pie OS. One finger up or down scrolls; clearly sideways looks around the room.",
+  intro: "Pick up the Pie Duo and use Pie OS at the same time. Gold dock: Lock view freezes fold, turn and room while taps stay Pie OS; Pad turns sideways into Handheld; Dock sets the Duo on its desk dock, Pick up lifts it back into your hands. One fun unity — no button outside the Duo, no double click. Easiest: the gold dock at the bottom of the Duo — ◐ Open/Close, ✋ Drag, ⟳ Turn, ↻ Flip — always there. Flip shows the clear back with the cross emblem; tap ↻ Flip again for the screens. When untouched, Pie Duo idles gently — float or glow, your colour — and stops the moment you touch; still under Reduced Motion. Or hold the gold ✋ Drag Pie Duo handle and move. Taps and typing belong to Pie OS. One finger on a screen scrolls Pie OS; screens never orbit. Drag the space around the Duo to look around the room.",
   gesturesTitle: "The five gestures",
   modesTitle: "Choose your hands — right here in Customize",
   closing: "Each gesture can also be switched on or off by itself below. Choosing a mode resets those switches to that mode. Screen size, idle style and shell and glass colours are in Customize too. Open, close, rotate, flip — your way, for everybody.",
@@ -1220,10 +1224,12 @@ export const FUNCTIONALITY_REVIEW = [
   { area: "Gestures + ergonomics", verdict: "Reviewed — gold edges fold, stage drag turns, shelf swipe scrolls and drag-up inserts, dock hides to a handle. Real-finger feel unverified." },
   { area: "3D free-roam RPG cartridges", verdict: "Reviewed — Shalom Town, both journeys and Gold Alone roam in 3D with joystick, look, verse-light; progress kept. Phone heat/fps unverified." },
   { area: "Pie OS cleanliness", verdict: "Reviewed — system-only Home (Library, Office, Settings, Save); cartridge content lives on cartridges, not housed on the OS." },
-  { area: "Save + progress", verdict: "Reviewed — save version 40, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
+  { area: "Save + progress", verdict: "Reviewed — save version 43, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
   { area: "Agent fix v3.8", verdict: "Two audit agents: painted hero OS matched to clean OS, five visible dock buttons, hide survives reload, no auto-insert, independent ejection, env shelf bodies restored. Phone verdict still Cohen\u2019s." },
   { area: "Single spans + futuristic v4.0", verdict: "Reviewed — Single spans full length of both screens for every app (books/handheld dual), no 72px rail; cartridge tap/drag seat glow + haptics, insert activates. Inspiration lessons original only. Phone fit unverified." },
   { area: "Levels and games v3.9", verdict: "Reviewed — Alef-Bet Journey 23 levels to Cluster Pie Piece Card, Shalom/Grammar/Gold chapter levels, Ren quiz gate, companions up to two, replay never resets. Grok answer not captured; agents audited against Cohen asks. Phone fit unverified." },
+  { area: "Graphics when needed v4.3", verdict: "Reviewed — evidenced 25-words lessons only, exact list unverified: world reflections, gated shadows, grass, living water, material detail, halo glow, fog depth, instancing, FPS governor. No true bloom/DOF/GI claimed. Phone heat/fps unverified." },
+  { area: "Gestures behaviours v4.3", verdict: "Reviewed — screens never orbit, Library hold-grab carries, pinch/twist lock, hinge close resistance, stage deadzone, 44px targets. Real-finger feel unverified until Cohen tries it." },
 ] as const;
 /** v3.6 each screen reacts: shape from the Duo body's real
  * size, FOV from the stage aspect (narrow portrait sees more,
@@ -1379,9 +1385,13 @@ export function snapHinge(deg: number, velocity = 0): number {
   const v = Number.isFinite(velocity) ? velocity : 0; // px/ms, + opens
   if (v > 0.45) return detents.find((x) => x > d + 4) ?? 180;
   if (v < -0.45) return [...detents].reverse().find((x) => x < d - 4) ?? 0;
-  // v1.7 nearest detent across the whole range: Book 135 and
-  // Laptop 105 are reachable by hand, never spring to 174/0.
-  return detents.reduce((a, b) => Math.abs(b - d) <= Math.abs(a - d) ? b : a); // ties open; release never sticks half-open
+  // v4.3 close resistance: release only snaps fully closed
+  // below 20 degrees or on a real closing fling above; a
+  // thumb-travel release in between rests at Laptop 105,
+  // never accidental close; release never sticks half-open. Book/Laptop reachable by hand.
+  if (d < 20) return 0;
+  if (d < 70) return 105;
+  return detents.filter((x) => x >= 105).reduce((a, b) => Math.abs(b - d) <= Math.abs(a - d) ? b : a); // ties open
 }
 
 /** v0.5 larger screens + 3D digital idle with colour options +
@@ -3574,6 +3584,120 @@ export const VIRTUAL_POSTURES = [
 /* Device-video lessons 2026-12-30: researcher accessed video
  * summaries/descriptions and hands-on text, did not watch
  * footage. Inspiration only, original Pie design. */
+
+/* v4.3 Gaming Pad (Cohen 2026-12-30 P0): insert initiates
+ * the 3D free-roam game in Pie OS full screen, playable.
+ * Pure launch plan so QA can test all 22 insert chains. */
+export const GAMING_PAD = [
+  { id: "left-stick", side: "left", plain: "Left thumb stick roams" },
+  { id: "dpad", side: "left", plain: "D-pad roams step by step" },
+  { id: "right-buttons", side: "right", plain: "Verse light, hoverboard boost, kind trap" },
+  { id: "right-stick", side: "right", plain: "Right stick looks around" },
+  { id: "lb-rb", side: "shoulders", plain: "LB and RB companion gifts, up to two earned allies" },
+  { id: "lt-rt", side: "shoulders", plain: "LT hoverboard boost, RT verse light" },
+  { id: "pause", side: "top", plain: "Pause: levels, Ren quiz, companions, study/function, exit to Pie OS" },
+] as const;
+export function gameLaunchPlan(cartId: unknown): {
+  cartId: string; worldId: string; fullScreen: true; displayMode: "unified";
+  chrome: "auto-hide"; pad: "gaming-pad"; studyDual: boolean; plain: string;
+} | null {
+  const cart = cartridge(cartId);
+  const world = cart ? rpgWorld(cart.id) : null;
+  if (!cart || !world) return null;
+  const studyDual = cart.id === "bible" || cart.id === "book";
+  return { cartId: cart.id, worldId: world.id, fullScreen: true, displayMode: "unified",
+    chrome: "auto-hide", pad: "gaming-pad", studyDual,
+    plain: studyDual
+      ? `${world.name} world plays full screen; Bible/book study stays dual side by side in Pause`
+      : `${world.name} initiates full screen with gaming pad controls` };
+}
+/** Pad zones: controls live in the outer thirds, centre
+ * play stays clear in portrait and landscape. Pure. */
+export function padLayout(width: unknown, height: unknown): {
+  portrait: boolean; leftZone: number; rightZone: number; centreClear: true; minTarget: 44;
+} {
+  const w = typeof width === "number" && Number.isFinite(width) && width > 0 ? width : 360;
+  const h = typeof height === "number" && Number.isFinite(height) && height > 0 ? height : 640;
+  return { portrait: h >= w, leftZone: 0.34, rightZone: 0.66, centreClear: true, minTarget: 44 };
+}
+
+/* v4.3 25-words graphics, when needed (Cohen 2026-12-30:
+ * "Apply the 25 words next build" + "When needed"). Exact
+ * 25-word list was NOT verified from the video page, search
+ * or transcript attempts, so this registry names only the
+ * evidenced words/themes and where each is applied — and
+ * where deliberately not — never an invented list. Heavy
+ * effects sit behind graphicsPlan quality gates so premium
+ * look never costs phone heat. */
+export const GRAPHICS_WORDS = [
+  { word: "light", applied: "World PMREM environment tinted by sky/accent/water; room ambient wash cut, key light up", notApplied: "No extra point lights in worlds — lamps stay emissive", gate: "always, one-time env build" },
+  { word: "shadows", applied: "One soft shadow caster (world sun) tight around the roam; buildings, trees, scholar, bots cast; ground receives", notApplied: "No room shadow map — pedestal/shelf use baked-look AO discs", gate: "quality plan; blob shadows stay as contact fallback" },
+  { word: "materials", applied: "PBR roughness contrast: limestone matte, bronze, slate, gold, clearcoat crystal with inner core", notApplied: "No 4K texture sets, no transmission pass", gate: "always" },
+  { word: "grass", applied: "Instanced grass tufts in 3D worlds, tinted per world, clear of paths/places/river", notApplied: "No grass in office/cinema/Zen gravel; no wind shader", gate: "count by quality plan" },
+  { word: "water", applied: "River and fountain holy water: scrolling procedural normals, low roughness, env reflection, sparkle", notApplied: "No planar reflection/refraction pass; Zen pond stays still", gate: "scroll still under Reduced Motion" },
+  { word: "camera", applied: "Telephoto device view, cinematic RPG sweep, frame-rate-independent damping, boost widens FOV", notApplied: "No camera shake, no idle spin", gate: "still under Reduced Motion" },
+  { word: "HDRI lighting", applied: "Procedural equirect environment through PMREM in room and worlds", notApplied: "No HDRI file claimed; asset-pack hook can swap one in", gate: "always, procedural" },
+  { word: "normal map", applied: "Procedural ground/water normal detail generated in code", notApplied: "No normal maps on crystal — clearcoat edge does that work", gate: "always, generated once" },
+  { word: "ambient occlusion", applied: "Baked-look AO: blob/contact discs under buildings, scholar, pedestal, shelf", notApplied: "No SSAO pass, no aoMap without uv2", gate: "always, cheap" },
+  { word: "global illumination", applied: "Approximated: hemisphere fill + PMREM environment + emissive accents", notApplied: "True GI not claimed on phone-web", gate: "approximation only" },
+  { word: "bloom", applied: "Emissive halo sprites on lamps, letter orbs, beacon, pedestal ring", notApplied: "No full-screen bloom pass — heat", gate: "halos by quality plan" },
+  { word: "depth of field", applied: "Depth from fog, sky dome, mountains and scale", notApplied: "No DOF blur pass — heat and readability", gate: "fog only" },
+  { word: "instancing", applied: "Trees, lamps, flowers, rocks, fence, grass and shelf gold pins each draw once", notApplied: "Hero Duo geometry stays individual for fold/flip", gate: "always" },
+  { word: "tone mapping polish", applied: "ACES tone mapping + sRGB in both renderers, exposure per scene", notApplied: "No colour grading LUT pass", gate: "always" },
+] as const;
+export interface GraphicsPlan {
+  tier: "premium" | "balanced" | "calm";
+  dprCap: number; roomDprCap: number; shadowMap: number;
+  grass: number; halos: boolean; waterScroll: boolean; plain: string;
+}
+/** Quality gate from device hints only — junk-safe, session
+ * only, never saved. Save-data or few cores = calm; strong
+ * device = premium; everything else balanced. Reduced
+ * Motion stills animation, never dims the premium look. */
+export function graphicsPlan(input: unknown): GraphicsPlan {
+  const o = (input && typeof input === "object") ? input as Record<string, unknown> : {};
+  const cores = typeof o.cores === "number" && Number.isFinite(o.cores) ? o.cores : 4;
+  const mem = typeof o.memoryGb === "number" && Number.isFinite(o.memoryGb) ? o.memoryGb : 4;
+  const saveData = o.saveData === true;
+  const reduced = o.reducedMotion === true;
+  if (saveData || cores <= 2 || mem <= 2)
+    return { tier: "calm", dprCap: 1, roomDprCap: 1.15, shadowMap: 0, grass: 260, halos: false,
+      waterScroll: !reduced, plain: "Calm graphics — blob shadows, light grass, cool phone" };
+  if (cores >= 8 && mem >= 6)
+    return { tier: "premium", dprCap: 1.35, roomDprCap: 1.5, shadowMap: 1024, grass: 900, halos: true,
+      waterScroll: !reduced, plain: "Premium graphics — soft shadows, full grass, halo glow" };
+  return { tier: "balanced", dprCap: 1.25, roomDprCap: 1.35, shadowMap: 1024, grass: 620, halos: true,
+    waterScroll: !reduced, plain: "Balanced premium graphics — soft shadows, grass, halo glow, heat guarded" };
+}
+/** FPS governor: step resolution down before heat, recover
+ * slowly. Pure and junk-safe; session only, no save. */
+export function governorDpr(current: unknown, cap: unknown, emaMs: unknown): number {
+  const capN = typeof cap === "number" && Number.isFinite(cap) && cap > 0 ? cap : 1.25;
+  const cur = typeof current === "number" && Number.isFinite(current) && current > 0 ? Math.min(current, capN) : capN;
+  const ema = typeof emaMs === "number" && Number.isFinite(emaMs) ? emaMs : 16;
+  if (ema > 26) return Math.max(0.8, Math.round((cur - 0.15) * 100) / 100);
+  if (ema < 13 && cur < capN) return Math.min(capN, Math.round((cur + 0.05) * 100) / 100);
+  return cur;
+}
+/** Frame-rate-independent damping factor for camera/room
+ * easing — same feel at 60Hz and 120Hz. */
+export function dampFactor(dtSec: unknown, rate: unknown): number {
+  const dt = typeof dtSec === "number" && Number.isFinite(dtSec) ? Math.max(0, Math.min(0.1, dtSec)) : 0.016;
+  const k = typeof rate === "number" && Number.isFinite(rate) && rate > 0 ? rate : 6;
+  return Math.round((1 - Math.exp(-dt * k)) * 10000) / 10000;
+}
+/** v4.3 pinch/twist lock: whichever threshold crosses first
+ * owns the two fingers — zooming never rotates by drift,
+ * twisting never zooms, far-twist Handheld only on twist. */
+export function pinchTwistLock(distRatio: unknown, angleDeg: unknown, current: unknown): "pinch" | "twist" | null {
+  if (current === "pinch" || current === "twist") return current;
+  const r = typeof distRatio === "number" && Number.isFinite(distRatio) && distRatio > 0 ? distRatio : 1;
+  const a = typeof angleDeg === "number" && Number.isFinite(angleDeg) ? Math.abs(angleDeg) : 0;
+  const pinchHit = Math.abs(Math.log(r)) > 0.07;
+  const twistHit = a > 7;
+  if (pinchHit && twistHit) return Math.abs(Math.log(r)) * 100 > a ? "pinch" : "twist";
+  return pinchHit ? "pinch" : twistHit ? "twist" : null;
+}
 
 export type RpgWorldId = string;
 export function rpgWorld(id: unknown): RpgWorld | null {
