@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.5 — separate project. Cartridge Showcase + Cinematic Sound + Colour Library build 2026-12-30 (Cohen: cartridges displayed and seen better when in the Pie Duo; sound effects like a premium phone, cinematic for cartridges; make sure cartridges work; better graphics; better Library colour coded Bible Learn Game Museum Storehouse; Bible, Shalom Town, Journey 1 and 2, Gold Alone perfect). Inserted cartridges show as a crystal portion in the slim slot rail and side slots — themed colour, Hebrew letter, title, gold contacts, light-pipe seat glow, Inserted/Running state — and stay seen in gaming-pad play as a top-edge showcase pill that opens Pause, without eating screen space. Original synthesized cinematic sound (no copied sounds or branding): seat click and chime, eject pop, select tick, activate swell, verse light, bot home, level clear, UI tap; on after Cohen asked, only after a user gesture, volume and mute in Customize, haptics paired where supported with honest iOS label. Library is colour-coded by family — chosen scheme reconciled from Gemini/GPT/Claude crew: Bible ivory cross, Learn sapphire letter tile, Game coral gem, Museum amethyst arch, Storehouse teal jar — gold stays the device, green stays the bots, glyph plus hue so colour is never the only signal — every one of 22 cartridges in exactly one family, filter chips and shelf bands in family colour, Space previews honestly in Museum, Storehouse enquiries only. Flagships: Bible world full screen with study dual in Pause, Shalom Town 10 place quests, Journey 1 Alef-Bet 23 levels to Cluster Pie Piece Card, Journey 2 Grammar 12 levels (count Cohen-confirmable), Gold Alone 10 nights. v4.4 same-tap full-screen chain kept and re-verified for all 22, never blank Retry/Exit. Save version 45, v44 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; old shelf filters migrate to families. Cache-bust ?v=450. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.4 — separate project. Game Is There build 2026-12-30: Cohen tried v4.3 on his phone and said the game was not there. Agents audited the insert chain and found a normal phone tap could be eaten as a drag, insert-activate waited then could be silently cancelled with no visible Play, environment-shelf drag in hold view could never insert, Bible/Book worlds never spanned, stale alt-modes hijacked re-taps, and a WebGL failure could leave nothing. Now tap or drag seats the cartridge and its 3D free-roam game opens full screen in the same tap — forgiving 24px tap, drop anywhere above the shelf, launch resets alt-mode/Customize/flip/closed hinge/handheld/small tilted pose, all 22 worlds span full screen (Bible/book study stays dual in Pause), inserted-not-open always shows a big Play button, and if 3D cannot start an in-stage Retry / Exit to Pie OS card shows — never blank, status never claims a game that is not mounted. Save version 44, v43 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; reopening reconciles inserted-not-running to a visible Play, never a running flag with no game. Cache-bust ?v=440; no service worker in this project, so the versioned assets are the update path. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.3 — separate project. Gaming Pad build 2026-12-30 (Cohen P0): insert a cartridge and its 3D free-roam game initiates immediately in Pie OS full screen — Single spanning both screens, stage fills the Duo, dock and slot chrome auto-hide, gaming pad controls at the thumb corners never covering centre play: left stick and D-pad, right buttons and look stick, LB/RB companion gifts, LT boost, RT verse light, pause with levels and exit. All 22 cartridges, Shalom Town flagship. Eject keeps progress, reinsert resumes exact place. Translucent colour-coded shell options dress the 3D Duo and persist. Bible and book study stay dual side by side; their cartridge worlds play full screen, study one tap in pause. " +
   "25 Words Graphics + Gestures build 2026-12-30: Cohen chose Apply the 25 words next build, then When needed, then Gestures behaviors, from the video 25 Words to Make Your AI Game Look Better. Exact 25-word list was not verified, so only evidenced words are applied and named: light, shadows, materials, grass, water, camera, HDRI environment, normal map, ambient occlusion, bloom, depth of field, instancing, tone mapping polish. When needed means each lesson only where it improves a scene: world PMREM reflections, gated soft shadows in the 3D worlds, instanced grass tufts, scrolling water normals, procedural ground detail, emissive halo glow instead of a heavy bloom pass, fog depth instead of depth-of-field blur, frame-rate-independent camera damping and an FPS governor that steps resolution down before the phone heats. Room keeps PMREM and tone mapping, ambient wash cut so matte stays matte against gloss crystal. Gestures: screens never orbit the room, Library hold-grab drag really carries the cartridge, pinch and twist lock to whichever starts first, hinge release resists accidental close, stage drag deadzone, dock targets stay 44px. Canon kept: one Duo, clean OS, 22 crystal cartridges and 22 worlds, Single spans, Bible dual, slim slots, hideable dock, insert activates, progress kept, cross only, letters allies, bots home righteous. Save version 43, v42 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels, Cohen view kept. Honest limit: polished browser 3D, not AAA, Unreal or hardware; no true bloom, depth of field, global illumination or transmission. Cohen phone verdict unverified. " +
@@ -112,10 +113,10 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 44;
+export const SAVE_VERSION = 45;
 export interface Prefs {
   saveVersion: number;
-  glass: string; shell: string; labels: boolean; sound: boolean;
+  glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
   starfield: boolean; hingeDeg: number; wallNorth: string; wallEntry: string;
   zenCalm: boolean;
   gestureMode: GestureModeId; gestures: Record<GestureId, boolean>;
@@ -221,6 +222,8 @@ export interface Prefs {
   graphics43: boolean;
   /* v4.4 game-is-there fix (Cohen phone: "The game was not there"). */
   game44: boolean;
+  /* v4.5 cartridge showcase + cinematic sound + colour Library. */
+  showcase45: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -293,7 +296,8 @@ export function sanitizePrefs(raw: unknown): Prefs {
     glass: glassTheme(o.glass).id,
     shell: shellColor(o.shell).id,
     labels: o.labels !== false,
-    sound: o.sound === true,
+    sound: prevVersion < 45 ? true : o.sound === true, // v4.5 Cohen asked for sound: on once, mute persists after
+    soundVolume: soundVolume(o.soundVolume),
     starfield: o.starfield !== false,
     hingeDeg: rescued || cohesive || oneDuo || holdFix || thickPc || (upright && clampHinge(o.hingeDeg) < 90) ? 174 : clampHinge(o.hingeDeg),
     wallNorth: WALL_OPTIONS.some((w) => w.id === o.wallNorth) ? String(o.wallNorth) : "library",
@@ -432,7 +436,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true, showcase45: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -1227,11 +1231,12 @@ export const FUNCTIONALITY_REVIEW = [
   { area: "Gestures + ergonomics", verdict: "Reviewed — gold edges fold, stage drag turns, shelf swipe scrolls and drag-up inserts, dock hides to a handle. Real-finger feel unverified." },
   { area: "3D free-roam RPG cartridges", verdict: "Reviewed — Shalom Town, both journeys and Gold Alone roam in 3D with joystick, look, verse-light; progress kept. Phone heat/fps unverified." },
   { area: "Pie OS cleanliness", verdict: "Reviewed — system-only Home (Library, Office, Settings, Save); cartridge content lives on cartridges, not housed on the OS." },
-  { area: "Save + progress", verdict: "Reviewed — save version 43, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
+  { area: "Save + progress", verdict: "Reviewed — save version 45, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
   { area: "Agent fix v3.8", verdict: "Two audit agents: painted hero OS matched to clean OS, five visible dock buttons, hide survives reload, no auto-insert, independent ejection, env shelf bodies restored. Phone verdict still Cohen\u2019s." },
   { area: "Single spans + futuristic v4.0", verdict: "Reviewed — Single spans full length of both screens for every app (books/handheld dual), no 72px rail; cartridge tap/drag seat glow + haptics, insert activates. Inspiration lessons original only. Phone fit unverified." },
   { area: "Levels and games v3.9", verdict: "Reviewed — Alef-Bet Journey 23 levels to Cluster Pie Piece Card, Shalom/Grammar/Gold chapter levels, Ren quiz gate, companions up to two, replay never resets. Grok answer not captured; agents audited against Cohen asks. Phone fit unverified." },
   { area: "Graphics when needed v4.3", verdict: "Reviewed — evidenced 25-words lessons only, exact list unverified: world reflections, gated shadows, grass, living water, material detail, halo glow, fog depth, instancing, FPS governor. No true bloom/DOF/GI claimed. Phone heat/fps unverified." },
+  { area: "Showcase + sound + colour Library v4.5", verdict: "Reviewed — inserted crystal cartridge seen in slim rail, side slots and gaming-pad pill; original cinematic sound cues gesture-gated with volume/mute; Library colour-coded Bible/Learn/Game/Museum/Storehouse, 22 cartridges one family each; flagships Bible/Shalom/Journey1/Journey2/Gold counts read from level builders. Phone sight/sound unverified." },
   { area: "Gestures behaviours v4.3", verdict: "Reviewed — screens never orbit, Library hold-grab carries, pinch/twist lock, hinge close resistance, stage deadzone, 44px targets. Real-finger feel unverified until Cohen tries it." },
 ] as const;
 /** v3.6 each screen reacts: shape from the Duo body's real
@@ -1338,7 +1343,7 @@ export function activationStillValid(token: unknown, current: unknown,
 }
 export function librarySearch(query: unknown): boolean {
   const q = typeof query === "string" ? query.trim().toLowerCase() : "";
-  return /\b(library|remove cartridge|remove data|clear os data|slot showcase)\b/.test(q);
+  return /\b(library|remove cartridge|remove data|clear os data|slot showcase|bible family|learn family|game family|museum|storehouse family|colour coded library|color coded library|cartridge sound|sound effects)\b/.test(q);
 }
 /** Side slot showcase: Slot 1 portion out the left side,
  * Slot 2 portion out the right side (Cohen v2.4). */
@@ -2774,27 +2779,56 @@ export function displayModeStatus(id: unknown): string {
  * Cohen cartridges). Every cartridge is in exactly one shelf
  * besides All; the loaded cartridge always stays visible. */
 export const SHELF_FILTERS = [
-  { id: "all", name: "All", icon: "💎", plain: "Every clear cartridge on the Digital Shelf" },
-  { id: "worlds", name: "Worlds", icon: "🌍", plain: "Universe, duel, community and Zen worlds" },
-  { id: "study", name: "Study", icon: "📖", plain: "Book, Bible and Hebrew study" },
-  { id: "media", name: "Media", icon: "🎬", plain: "Movies, music, gallery and Storehouse" },
-  { id: "spaces", name: "Spaces", icon: "🧩", plain: "Meta Muse Space cartridges — preview here" },
+  { id: "all", name: "All", icon: "💎", color: "#f2c94c", plain: "Every crystal cartridge in the Library" },
+  { id: "bible", name: "Bible", icon: "📖", color: "#f8f3e3", plain: "Bible ivory cross — translucent Bible, opened and studied, never a weapon" },
+  { id: "learn", name: "Learn", icon: "🎓", color: "#2563eb", plain: "Learn sapphire letter tile — Alef-Bet Journey, Grammar Journey, Hebrew with Ren" },
+  { id: "game", name: "Game", icon: "🎮", color: "#fb7185", plain: "Game coral gem — Shalom Town, Gold Alone, Universe, Duel worlds" },
+  { id: "museum", name: "Museum", icon: "🖼️", color: "#a855f7", plain: "Museum amethyst arch — Gallery, movies, music, Zen, community, Space previews honestly labelled" },
+  { id: "storehouse", name: "Storehouse", icon: "🛒", color: "#14b8a6", plain: "Storehouse teal jar — Marketplace and Storehouse, enquiries only, no fake checkout" },
 ] as const;
 export type ShelfFilterId = (typeof SHELF_FILTERS)[number]["id"];
-export function shelfFilter(id: unknown): (typeof SHELF_FILTERS)[number] {
+/* v4.5 Library families (Cohen: colour coded Bible learn
+ * game museum storehouse). Every cartridge in exactly one
+ * family; old v4.4 shelf filters migrate to the nearest
+ * family so Cohen's saved choice is kept in spirit. */
+export const LIBRARY_FAMILIES = SHELF_FILTERS.slice(1);
+const FAMILY_BY_CART: Record<string, ShelfFilterId> = {
+  "bible": "bible",
+  "book": "learn", "alef-bet-journey": "learn", "hebrew-grammar": "learn", "hebrew": "learn",
+  "space-biblical-hebrew": "learn",
+  "shalom-town": "game", "gold-alone": "game", "game": "game", "duel": "game", "community": "game",
+  "space-biblical-hearts-rpg": "game", "space-shalom-town-3d": "game",
+  "gallery": "museum", "movie": "museum", "music": "museum", "zen": "museum",
+  "space-cohenseries": "museum",
+  "space-cohenimlabanim-youtube-study": "museum",
+  "marketplace": "storehouse", "store": "storehouse",
+  "space-cohen-series-manufacturing-study": "storehouse",
+};
+export function libraryFamily(cartId: unknown): (typeof SHELF_FILTERS)[number] {
+  const c = cartridge(cartId);
+  const id = c ? FAMILY_BY_CART[c.id] ?? "museum" : "all";
   return SHELF_FILTERS.find((f) => f.id === id) ?? SHELF_FILTERS[0];
 }
-/* v2.7 one taxonomy: shelf filter derives from the spec
- * category, never a second hand-kept table. */
-const SHELF_BY_CATEGORY: Record<string, ShelfFilterId> = {
-  Gaming: "worlds", Community: "worlds", Zen: "worlds",
-  Learning: "study", Media: "media", Gallery: "media",
-  Storehouse: "media", Spaces: "spaces",
+const OLD_SHELF: Record<string, ShelfFilterId> = {
+  worlds: "game", study: "learn", media: "museum", spaces: "museum",
 };
+export function shelfFilter(id: unknown): (typeof SHELF_FILTERS)[number] {
+  if (typeof id === "string" && OLD_SHELF[id])
+    return SHELF_FILTERS.find((f) => f.id === OLD_SHELF[id]) ?? SHELF_FILTERS[0];
+  return SHELF_FILTERS.find((f) => f.id === id) ?? SHELF_FILTERS[0];
+}
 export function shelfOf(cartId: unknown): ShelfFilterId {
-  const c = cartridge(cartId);
-  if (!c) return "all";
-  return SHELF_BY_CATEGORY[c.category] ?? "media";
+  return libraryFamily(cartId).id;
+}
+/** v4.5 in-Library search: name, letter, family, finish.
+ * Inserted cartridges always stay visible. Junk-safe. */
+export function libraryFilter(query: unknown, filter: unknown, loaded: unknown, shelved?: unknown): Cartridge[] {
+  const q = typeof query === "string" ? query.trim().toLowerCase() : "";
+  const base = shelfCartridges(filter, loaded, shelved);
+  if (!q) return base;
+  const inside = new Set(Array.isArray(loaded) ? sanitizeCartIds(loaded) : sanitizeCartIds([loaded]));
+  return base.filter((c) => inside.has(c.id)
+    || `${c.name} ${c.letter} ${libraryFamily(c.id).name} ${c.category} ${cartridgeFinish(c.id).theme}`.toLowerCase().includes(q));
 }
 export function shelfCartridges(filter: unknown, loaded: unknown, shelved?: unknown): Cartridge[] {
   const f = shelfFilter(filter).id;
@@ -3654,6 +3688,62 @@ export function padLayout(width: unknown, height: unknown): {
   return { portrait: h >= w, leftZone: 0.34, rightZone: 0.66, centreClear: true, minTarget: 44 };
 }
 
+/* v4.5 Cartridge Showcase (Cohen: cartridges displayed and
+ * seen better when in the Pie Duo). Pure visibility plan:
+ * crystal portion in slim rail + side slots + gaming-pad
+ * top-edge pill, screens still take all the space. */
+export function insertedShowcasePlan(state: CartBayState, runningId: unknown, gamingPad: unknown): {
+  slots: { slot: CartSlotId; cartId: string | null; letter: string; title: string;
+    color: string; family: ShelfFilterId; status: string; portion: number;
+    contacts: true; lightPipe: true; tapAction: "pause" | "play" | "library" }[];
+  railPx: 48; padPill: boolean; screensAllSpace: true; plain: string;
+} {
+  const clean = cartBayState(state?.slot1, state?.slot2, state?.target);
+  const pad = gamingPad === true;
+  const slots = ([1, 2] as CartSlotId[]).map((slot) => {
+    const cart = cartridge(cartInSlot(clean, slot));
+    const status = cart ? cartStatus(clean, runningId, cart.id) : "empty";
+    return { slot, cartId: cart?.id ?? null, letter: cart?.letter ?? "◇",
+      title: cart ? cart.name.replace(" Pie", "") : "Insert",
+      color: cart?.color ?? "#f2c94c", family: libraryFamily(cart?.id).id,
+      status, portion: cart ? 0.62 : 0, contacts: true as const, lightPipe: true as const,
+      tapAction: !cart ? "library" as const : status === "running" ? "pause" as const : "play" as const };
+  });
+  return { slots, railPx: 48, padPill: pad && slots.some((x) => x.cartId),
+    screensAllSpace: true,
+    plain: "Inserted crystal cartridge seen in the slim rail and side slot — letter, title, colour, gold contacts, light-pipe glow; in play a top-edge pill opens Pause" };
+}
+/* v4.5 Cinematic sound (Cohen: sound effects like a premium
+ * phone, cinematic for the cartridges). Original synthesized
+ * cues only — no copied sounds or branding. Gesture-gated in
+ * main.ts, volume/mute in Customize, haptics paired. */
+export const SOUND_CUES = [
+  { id: "seat", plain: "Cartridge seats — soft crystal click and gold chime", notes: [[1318.5, 0, 0.16], [1975.5, 0.05, 0.22]], click: true, haptic: "insert" },
+  { id: "eject", plain: "Cartridge pops out — gentle release pop", notes: [[880, 0, 0.12], [587.3, 0.06, 0.18]], click: true, haptic: "eject" },
+  { id: "select", plain: "Cartridge or family select tick", notes: [[1568, 0, 0.07]], click: false, haptic: "tap" },
+  { id: "activate", plain: "Cartridge activates — cinematic swell into the world", notes: [[523.25, 0, 0.3], [783.99, 0.09, 0.34], [1046.5, 0.18, 0.42]], click: false, haptic: "insert" },
+  { id: "verse", plain: "Verse light — bright shimmer", notes: [[1760, 0, 0.18], [2637, 0.04, 0.2]], click: false, haptic: "collect" },
+  { id: "bot-home", plain: "Bot home righteous — warm resolve", notes: [[659.25, 0, 0.2], [987.77, 0.08, 0.28]], click: false, haptic: "collect" },
+  { id: "level-clear", plain: "Level clear — small cinematic fanfare", notes: [[523.25, 0, 0.22], [659.25, 0.1, 0.22], [783.99, 0.2, 0.26], [1046.5, 0.3, 0.4]], click: false, haptic: "collect" },
+  { id: "ui", plain: "UI tap — quiet glass tick", notes: [[1174.7, 0, 0.06]], click: false, haptic: "tap" },
+  { id: "letter", plain: "Letter ally greeting — soft harp rise", notes: [[783.99, 0, 0.24], [987.77, 0.07, 0.26], [1318.5, 0.14, 0.3]], click: false, haptic: "collect" },
+  { id: "page", plain: "Bible page turn — soft paper-glass sweep", notes: [[587.33, 0, 0.16], [880, 0.06, 0.18]], click: true, haptic: "tap" },
+] as const;
+export type SoundCueId = (typeof SOUND_CUES)[number]["id"];
+export function soundVolume(v: unknown): number {
+  const n = typeof v === "number" && Number.isFinite(v) ? v : 70;
+  return Math.max(0, Math.min(100, Math.round(n)));
+}
+export function soundPlan(cue: unknown, enabled: unknown, volume: unknown, userGesture: unknown): {
+  play: boolean; cue: SoundCueId; gain: number; plain: string;
+} {
+  const found = SOUND_CUES.find((c) => c.id === cue) ?? SOUND_CUES[7];
+  const vol = soundVolume(volume);
+  const play = enabled === true && vol > 0 && userGesture === true;
+  return { play, cue: found.id, gain: Math.round(vol / 100 * 0.22 * 1000) / 1000,
+    plain: play ? found.plain : "Silent — sound off, volume zero, or no user gesture yet" };
+}
+
 /* v4.3 25-words graphics, when needed (Cohen 2026-12-30:
  * "Apply the 25 words next build" + "When needed"). Exact
  * 25-word list was NOT verified from the video page, search
@@ -3920,7 +4010,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
       return {
         n: i + 1, id: `letter-${l.name.toLowerCase()}`, name: `Free ${l.name}`, icon: l.glyph, glyph: l.glyph,
         why: `${l.name} is a living ally waiting on the letter road.`,
-        doText: `Roam to the gold beacon, meet ${l.glyph} ${l.name}, answer Ren, then send ${i < 7 ? 1 : i < 15 ? 2 : 3} green bot${i < 7 ? "" : "s"} home righteous and return to the gate.`,
+        doText: `Roam to the gold beacon, meet ${l.glyph} ${l.name}, answer Ren, then send ${Math.min(world.bots, i < 7 ? 1 : i < 15 ? 2 : 3)} green bot${i < 7 ? "" : "s"} home righteous and return to the gate.`,
         earn: `${l.name} card · ${l.name} companion option · Pure Shekels`,
         journey: i + 1 < 22 ? `Next: Level ${i + 2} — free ${LETTERS[i + 1].name}.` : "Next: Level 23 — Journey with Tav.",
         teach: `${l.glyph} ${l.name} — sound ${l.sound}, meaning ${l.meaning}, number ${l.value}, word ${l.word} ${l.translit} (${l.gloss}).`,
@@ -3963,7 +4053,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
       const order = [...choices.slice(rot), ...choices.slice(0, rot)];
       return {
         n: i + 1, id: `grammar-${i + 1}`, name, icon: glyph, glyph,
-        why, doText: `Roam to the gold beacon, learn it with Ren, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate.`,
+        why, doText: `Roam to the gold beacon, learn it with Ren, send ${Math.min(world.bots, bots)} green bot${Math.min(world.bots, bots) > 1 ? "s" : ""} home righteous, return to the gate.`,
         earn: `${name} card · ${companion} companion option · Pure Shekels`,
         journey: i + 1 < rows.length ? `Next: Level ${i + 2} — ${rows[i + 1][0]}.` : "Grammar Journey complete — replay any level.",
         teach, x, z, bots: Math.min(world.bots, bots), companion, card: `grammar-card-${i + 1}`, reward: 15,
@@ -4038,6 +4128,25 @@ export function rpgLevel(world: RpgWorld, n: unknown): RpgLevel {
   const levels = rpgLevels(world);
   const i = typeof n === "number" && Number.isFinite(n) ? Math.floor(n) : 1;
   return levels[Math.max(0, Math.min(levels.length - 1, i - 1))];
+}
+/* v4.5 Flagships perfect pass (Cohen: Bible, Shalom Town,
+ * Journey 1 and 2, Gold Alone have to be perfect). Counts
+ * read from the real level builders, never hand-claimed. */
+export const FLAGSHIP_CARTS = ["bible", "shalom-town", "alef-bet-journey", "hebrew-grammar", "gold-alone"] as const;
+export function flagshipCartridges(): { cartId: string; name: string; family: ShelfFilterId;
+  levels: number; plain: string }[] {
+  const plain: Record<string, string> = {
+    "bible": "Bible world full screen; study dual side by side in Pause; opened and studied, never a weapon, no generated scripture",
+    "shalom-town": "Shalom Town 10 place quests, neighbours teach near-only, free-roam any time",
+    "alef-bet-journey": "Journey 1 — 23 levels Alef to Journey with Tav, Cluster Pie Piece Card — Level 1",
+    "hebrew-grammar": "Journey 2 — 12 grammar levels, roots and patterns; count Cohen-confirmable",
+    "gold-alone": "Gold Alone 10 nights, kind traps, golden lamp 3 lights, hoverboard, bots home righteous",
+  };
+  return FLAGSHIP_CARTS.map((id) => {
+    const cart = cartridge(id)!; const world = rpgWorld(id)!;
+    return { cartId: id, name: cart.name.replace(" Pie", ""),
+      family: libraryFamily(id).id, levels: rpgLevels(world).length, plain: plain[id] };
+  });
 }
 export const RPG_GATE = { x: 0, z: 15 } as const;
 export function rpgSelectLevel(world: RpgWorld, st: RpgProgress, n: unknown):

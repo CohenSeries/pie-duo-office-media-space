@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
-<meta name="description" content="v4.4 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
+<meta name="description" content="v4.5 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=440">
+<link rel="stylesheet" href="./styles.css?v=450">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -41,6 +41,8 @@
     </div>
     <span class="bay-label" id="bay-label">💎 Slots</span>
   </div>
+  <button type="button" id="pad-showcase" hidden aria-label="Inserted cartridge — tap for Pause menu"></button>
+  <div id="seat-showcase" hidden aria-hidden="true"></div>
   <div id="side-slots" role="group" aria-label="Side cartridge slots — Slot 1 left, Slot 2 right, a portion of each cartridge showcased out the side">
     <button type="button" class="side-slot side-left" data-side-slot="1" aria-label="Slot 1 side slot empty"><span class="side-cart" id="side-cart-1"></span><span class="side-label" id="side-label-1">S1</span></button>
     <button type="button" class="side-slot side-right" data-side-slot="2" aria-label="Slot 2 side slot empty"><span class="side-cart" id="side-cart-2"></span><span class="side-label" id="side-label-2">S2</span></button>
@@ -153,7 +155,9 @@
     <div class="panel cart-panel">
       <h2>💎 Library</h2><p class="cart-drawer">Grab a cartridge. Insert it above.</p>
       <div class="slot-target" id="slot-target" role="group" aria-label="Cartridge Bay target slot — next cartridge goes to Slot 1 or Slot 2"></div>
-      <div class="shelf-filters" id="shelf-filters" role="group" aria-label="Digital Shelf filters — All, Worlds, Study, Media, Spaces"></div>
+      <label class="library-search"><span>Search Library</span><input id="library-search" type="search" placeholder="Name, letter, family…" autocomplete="off" aria-label="Search Library cartridges by name, Hebrew letter or colour family"></label>
+      <p class="library-empty" id="library-empty" hidden>No cartridge matches — clear search or tap All. Inserted cartridges always stay.</p>
+      <div class="shelf-filters" id="shelf-filters" role="group" aria-label="Library colour families — All, Bible ivory, Learn sapphire, Game coral, Museum amethyst, Storehouse teal"></div>
       <div class="cart-slot" id="cart-slot" aria-live="polite"></div>
       <div class="cart-shelf" id="cartridge-shelf" role="group" aria-label="Library — tap or drag a cartridge into Slot 1 or Slot 2"></div>
       <div class="cart-actions" id="slot-actions" role="group" aria-label="Open or eject Slot 1 and Slot 2 independently"></div>
@@ -322,7 +326,8 @@
     <div class="cust-group" role="group" aria-label="Options">
       <span>Options</span><div>
         <button type="button" id="opt-labels" aria-pressed="true">Labels</button>
-        <button type="button" id="opt-sound" aria-pressed="false">Sound</button>
+        <button type="button" id="opt-sound" aria-pressed="true">🔊 Sound on</button>
+        <button type="button" id="opt-volume" aria-label="Cinematic sound volume — tap to change">🔉 Volume 70%</button>
         <button type="button" id="opt-starfield" aria-pressed="true">Starfield</button>
         <button type="button" id="opt-zen" aria-pressed="false">🌿 Zen Calm</button>
         <button type="button" id="opt-glitter" aria-pressed="true">✨ Holographic glitter</button>
@@ -339,6 +344,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=440"></script>
+<script type="module" src="./dist/app.js?v=450"></script>
 </body>
 </html>

@@ -1,4 +1,62 @@
-# Pie Duo — Office / Media Space v4.4 (Game Is There)
+# Pie Duo — Office / Media Space v4.5 (Cartridge Showcase)
+
+**v4.5** — Cohen 2026-12-30 18:23 EST: "Cartridges should be
+able to displayed and seen better when in the Pie Duo. Sound
+effects like LG Prada Phone. Cinematic sound effects for the
+cartridges. Make sure cartridges work. Better graphics. Better
+library color coded Bible learn game museum storehouse. Bible
+cartridge, shalom Town 22 3D journey 1 and 2 cartridges, and
+Gold Alone cartridge have to be perfect."
+
+- **Inserted cartridges seen.** Slim 48px rail now shows a real
+  crystal portion — icon, Hebrew letter, title, gold contacts,
+  light-pipe glow — with Slot 1/2 · Inserted / ▶ Running plain.
+  Seat moment: cartridge large with READY plate (~950ms,
+  pointer-events none, never delays the game). In play, an
+  edge-bezel crystal pill at the top edge keeps the running
+  cartridge seen; tap it for Pause. Hold view 3D cartridge
+  face sharpened (256×320) and glows in its colour, brighter
+  when running. Screens still take all space.
+- **Cinematic sound, original synthesized** (premium-phone
+  inspiration only, no copied sounds/branding): seat click +
+  gold chime, eject pop, select glass tick, activate swell,
+  verse-light, bot-home chord, level-clear fanfare, letter
+  harp greeting, Bible page turn, UI tick. Gesture-gated,
+  never autoplay; volume + mute in Customize. Sound turns on
+  once at v4.5 because Cohen asked for it; a mute chosen after
+  v4.5 is kept. Haptics paired where supported (iOS Safari
+  vibration limited — honest label kept).
+- **Colour Library.** Bible / Learn / Game / Museum /
+  Storehouse chips, card spines and family bands, in-Library
+  search by name/letter/family, inserted always visible,
+  clear cases, stamps/favourite kept. Museum = Gallery /
+  Encyclopedia / Space previews honestly labelled; Storehouse
+  enquiries only. **Chosen family scheme** (crew disagreed —
+  Gemini amber/teal/emerald/amethyst/bronze, GPT sapphire/
+  emerald/amethyst/champagne/silver, Claude ivory/sapphire/
+  coral/amethyst/teal): Claude-leaning **Bible ivory cross,
+  Learn sapphire letter tile, Game coral gem, Museum
+  amethyst arch, Storehouse teal jar** — gold stays the
+  device, green stays the bots, glyph + hue so colour is
+  never the only signal. Gemini/GPT/Claude all understood Pie
+  Duo correctly this round; P0 insert-to-play reliability
+  first (same-tap seat→READY→full-screen pad, fixed 100dvh
+  safe-area overlay for iPhone Safari, Fullscreen API bonus
+  where supported, Retry/Exit never blank).
+- **Flagships.** Bible (world full screen, study dual
+  side-by-side in Pause, never weapon, no generated
+  scripture), Shalom Town 10 place quests, Journey 1
+  Alef-Bet 23 levels to Cluster Pie Piece Card — Level 1,
+  Journey 2 Grammar 12 levels (count Cohen-confirmable,
+  labelled), Gold Alone 10 nights kind traps/lamp/hoverboard.
+  Why/Do/Earn/Journey, Ren quiz, companions up to 2, replay
+  never loses, neighbours near-only, guide arrow, gaming pad
+  full screen, exact-place resume. Bot-count text now matches
+  the real capped count.
+- Save version 45, cache `?v=450`. Phone-unverified until
+  Cohen tries it. Not AAA/Unreal; browser 3D, governor kept.
+
+## Earlier — v4.4 (Game Is There)
 
 **v4.4** — Cohen tried v4.3 on his phone: "Wasn't there" /
 "The game was not there." Agents audited the insert chain and
