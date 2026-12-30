@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
-<meta name="description" content="v4.3 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
+<meta name="description" content="v4.4 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=430">
+<link rel="stylesheet" href="./styles.css?v=440">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -212,6 +212,7 @@
   <button type="button" class="hold-edge hold-edge-right" data-hold-edge="right" aria-label="Gold right edge — drag inward to close Pie Duo yourself, outward to open"><span>close</span>▶</button>
   <section id="hold-shelf" aria-label="Cartridge shelf — grab a clear cartridge and drag it up onto Pie Duo to insert, or tap to insert. Swipe sideways to see more cartridges.">
     <p class="hold-shelf-head" id="hold-shelf-head">💎 Library — grab a cartridge · Next → Slot 1</p>
+    <button type="button" id="hold-play" hidden>▶ Play inserted</button>
     <div id="hold-shelf-row"></div>
   </section>
   <div id="duo-deck">
@@ -338,6 +339,6 @@
     <p class="credit" id="credit"></p>
   </section>
 </main>
-<script type="module" src="./dist/app.js?v=430"></script>
+<script type="module" src="./dist/app.js?v=440"></script>
 </body>
 </html>

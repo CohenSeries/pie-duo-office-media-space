@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.4 — separate project. Game Is There build 2026-12-30: Cohen tried v4.3 on his phone and said the game was not there. Agents audited the insert chain and found a normal phone tap could be eaten as a drag, insert-activate waited then could be silently cancelled with no visible Play, environment-shelf drag in hold view could never insert, Bible/Book worlds never spanned, stale alt-modes hijacked re-taps, and a WebGL failure could leave nothing. Now tap or drag seats the cartridge and its 3D free-roam game opens full screen in the same tap — forgiving 24px tap, drop anywhere above the shelf, launch resets alt-mode/Customize/flip/closed hinge/handheld/small tilted pose, all 22 worlds span full screen (Bible/book study stays dual in Pause), inserted-not-open always shows a big Play button, and if 3D cannot start an in-stage Retry / Exit to Pie OS card shows — never blank, status never claims a game that is not mounted. Save version 44, v43 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; reopening reconciles inserted-not-running to a visible Play, never a running flag with no game. Cache-bust ?v=440; no service worker in this project, so the versioned assets are the update path. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.3 — separate project. Gaming Pad build 2026-12-30 (Cohen P0): insert a cartridge and its 3D free-roam game initiates immediately in Pie OS full screen — Single spanning both screens, stage fills the Duo, dock and slot chrome auto-hide, gaming pad controls at the thumb corners never covering centre play: left stick and D-pad, right buttons and look stick, LB/RB companion gifts, LT boost, RT verse light, pause with levels and exit. All 22 cartridges, Shalom Town flagship. Eject keeps progress, reinsert resumes exact place. Translucent colour-coded shell options dress the 3D Duo and persist. Bible and book study stay dual side by side; their cartridge worlds play full screen, study one tap in pause. " +
   "25 Words Graphics + Gestures build 2026-12-30: Cohen chose Apply the 25 words next build, then When needed, then Gestures behaviors, from the video 25 Words to Make Your AI Game Look Better. Exact 25-word list was not verified, so only evidenced words are applied and named: light, shadows, materials, grass, water, camera, HDRI environment, normal map, ambient occlusion, bloom, depth of field, instancing, tone mapping polish. When needed means each lesson only where it improves a scene: world PMREM reflections, gated soft shadows in the 3D worlds, instanced grass tufts, scrolling water normals, procedural ground detail, emissive halo glow instead of a heavy bloom pass, fog depth instead of depth-of-field blur, frame-rate-independent camera damping and an FPS governor that steps resolution down before the phone heats. Room keeps PMREM and tone mapping, ambient wash cut so matte stays matte against gloss crystal. Gestures: screens never orbit the room, Library hold-grab drag really carries the cartridge, pinch and twist lock to whichever starts first, hinge release resists accidental close, stage drag deadzone, dock targets stay 44px. Canon kept: one Duo, clean OS, 22 crystal cartridges and 22 worlds, Single spans, Bible dual, slim slots, hideable dock, insert activates, progress kept, cross only, letters allies, bots home righteous. Save version 43, v42 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels, Cohen view kept. Honest limit: polished browser 3D, not AAA, Unreal or hardware; no true bloom, depth of field, global illumination or transmission. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v4.2 — separate project. Jewelry Statue + 22 Worlds build 2026-12-30: Cohen sent the crystal-and-gold reference and said change everything and make me one of these and have shalom town 22 3D type games on actual 3D virtual cartridges for it. Interpretation built, not Cohen-confirmed wording: one thick crystal-and-gold Pie Duo like a jewelry statue on a lit gold pedestal, cosmic deep-blue screens, Earth hero and stone-city hero, gold cross over open Bible, Be a light. Be saved., premium glass and gold — while clean word-light Pie OS only activates cartridges, slim slots, hideable dock, Single spans the full length of both screens, Bible and book stay dual side by side. All 22 crystal cartridges are actual 3D virtual cartridges on the shelf and each opens its own 3D free-roam world on insert, Shalom Town flagship; study, media and Space cartridges keep their real function one tap away, Space worlds labelled preview only. Device lessons applied from video summaries and hands-on text (footage not watched): postures by use, cartridge click ritual, quick resume, controls never over play. Gemini premium lessons applied: not cheap, light response, material contrast, clearcoat crystal with inner core, tone mapping, each world its own palette. Save version 42, v41 saves keep pose, dock, progress, cartridges, stamps, observance and RPG levels, one-time landing on the reference hero. Honest limit: polished browser 3D, not AAA, Unreal or hardware. Cohen phone verdict unverified. " +
@@ -111,7 +112,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 43;
+export const SAVE_VERSION = 44;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean;
@@ -218,6 +219,8 @@ export interface Prefs {
   jewel42: boolean;
   /* v4.3 25-words graphics when needed + gestures behaviours. */
   graphics43: boolean;
+  /* v4.4 game-is-there fix (Cohen phone: "The game was not there"). */
+  game44: boolean;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -429,7 +432,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true,
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -1076,7 +1079,7 @@ export function individualCartridges(): Cartridge[] {
 export function holdShelfDrop(x: unknown, y: unknown, w: unknown, h: unknown): CartSlotId | null {
   const nums = [x, y, w, h].map((v) => typeof v === "number" && Number.isFinite(v) ? v : NaN);
   if (nums.some(Number.isNaN) || nums[2] <= 0 || nums[3] <= 0) return null;
-  if (nums[1] > nums[3] * 0.60 || nums[1] < 0 || nums[0] < 0 || nums[0] > nums[2]) return null;
+  if (nums[1] > nums[3] * 0.75 || nums[1] < 0 || nums[0] < 0 || nums[0] > nums[2]) return null;
   return nums[0] < nums[2] / 2 ? 1 : 2;
 }
 /** v3.0 hold the Duo and open/close it yourself: drag an outer
@@ -3610,6 +3613,36 @@ export function gameLaunchPlan(cartId: unknown): {
     plain: studyDual
       ? `${world.name} world plays full screen; Bible/book study stays dual side by side in Pause`
       : `${world.name} initiates full screen with gaming pad controls` };
+}
+/** v4.4 game-is-there guard (Cohen phone: "The game was not
+ * there"). Pure decisions so QA pins every insert chain:
+ * forgiving tap, immediate activation, visible Play when
+ * inserted-not-open, world always spans (study dual only). */
+export const CART_TAP_PX = 24;
+export function cartTapOutcome(movedPx: unknown): "tap" | "drag" {
+  const m = typeof movedPx === "number" && Number.isFinite(movedPx) ? Math.abs(movedPx) : 0;
+  return m <= CART_TAP_PX ? "tap" : "drag";
+}
+export function launchReconcile(bay: CartBayState, runningId: unknown, gameOpen: unknown): {
+  playSlot: CartSlotId | null; playCartId: string | null; label: string;
+} {
+  const open = gameOpen === true;
+  const running = typeof runningId === "string" ? runningId : null;
+  if (open && running && cartSlotOf(bay, running)) return { playSlot: null, playCartId: null, label: "" };
+  const slot: CartSlotId | null = bay.slot1 ? 1 : bay.slot2 ? 2 : null;
+  const cart = slot ? cartridge(cartInSlot(bay, slot)) : null;
+  if (!slot || !cart) return { playSlot: null, playCartId: null, label: "" };
+  return { playSlot: slot, playCartId: cart.id, label: `▶ Play ${cart.name.replace(" Pie", "")}` };
+}
+export function worldSpansFullScreen(mode: unknown, handheld?: unknown): boolean {
+  return displayMode(mode).id === "unified" && handheld !== true;
+}
+export function stageVisiblePlan(width: unknown, height: unknown): { visible: boolean; plain: string } {
+  const w = typeof width === "number" && Number.isFinite(width) ? width : 0;
+  const h = typeof height === "number" && Number.isFinite(height) ? height : 0;
+  return w >= 200 && h >= 200
+    ? { visible: true, plain: "Game stage mounted and measured on the Duo screens" }
+    : { visible: false, plain: "Game stage not measurable — show Retry / Exit, never blank" };
 }
 /** Pad zones: controls live in the outer thirds, centre
  * play stays clear in portrait and landscape. Pure. */

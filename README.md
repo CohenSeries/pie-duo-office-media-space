@@ -1,4 +1,30 @@
-# Pie Duo — Office / Media Space v4.3 (Gaming Pad Full Screen)
+# Pie Duo — Office / Media Space v4.4 (Game Is There)
+
+**v4.4** — Cohen tried v4.3 on his phone: "Wasn't there" /
+"The game was not there." Agents audited the insert chain and
+found a normal phone tap could be eaten as a drag, activation
+waited 440ms then could be silently cancelled with no visible
+Play, environment-shelf drag in hold view could never insert,
+Bible/Book worlds never spanned, stale alt-modes hijacked
+re-taps, and WebGL failure could leave nothing.
+
+- **Tap or drag = game there, same tap.** Forgiving 24px tap,
+  hold-shelf drop anywhere above the shelf, env-shelf drag
+  uses the viewport in hold view, second tap always opens.
+- **Launch reset.** Alt-mode, Customize cover, handheld,
+  flipped, closed hinge and tiny/tilted pose clear before the
+  game opens; status claims full screen only after the stage
+  is mounted and measured.
+- **All 22 worlds span full screen** (Bible/book study stays
+  dual side by side in Pause). Inserted-not-open always shows
+  a big ▶ Play on the hold shelf; reopening reconciles to
+  that Play, never a running flag with no game.
+- **Never blank.** 3D failure or context loss shows an
+  in-stage Retry / Exit to Pie OS card, progress kept.
+- Save version 44 (v43 progress/cartridges/pose kept),
+  cache-bust `?v=440`. No service worker in this project;
+  versioned assets are the update path. Phone-unverified —
+  Cohen's phone is the proof.
 
 **v4.3** — Cohen 2026-12-30 P0: "Gaming pad mode. fix entire
 Pie Duo and translucent color coded options. Fix pie Duo OS.

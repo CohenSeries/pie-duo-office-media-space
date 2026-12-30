@@ -11,7 +11,7 @@ import {
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, gameLaunchPlan, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -938,11 +938,23 @@ function rpgTextSprite(text: string, color = "#fff3c4", size = 92): THREE.Sprite
   sp.scale.set(2.4, 2.4, 1);
   return sp;
 }
+/* v4.4 never blank: if 3D cannot start or the context is
+ * lost, the stage itself says so with Retry / Exit. */
+function showRpgFallback(stage: HTMLElement, world: RpgWorld, extra: HTMLElement, fn?: { label: string; run: () => void }) {
+  stage.querySelector(".rpg-fallback")?.remove();
+  const card = document.createElement("div"); card.className = "rpg-fallback"; card.setAttribute("role", "alert");
+  const head = document.createElement("strong"); head.textContent = `${world.icon} ${world.name} couldn't start 3D here`;
+  const plain = mkP("Progress kept. Tap Retry, or exit to Pie OS and insert again.", "teach");
+  const retry = mkBtn("↻ Retry game", () => { card.remove(); renderRpg(world, extra, fn); syncSpanScreen(); });
+  const exit = mkBtn("⏸ Exit to Pie OS", () => { save(); openInfo("home"); });
+  card.append(head, plain, retry, exit);
+  stage.append(card);
+}
 function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; run: () => void }) {
   stopRpg();
   document.body.classList.add("rpg-on", "gaming-pad"); // v4.3 full-screen gaming pad, chrome auto-hides
   rpgActiveWorld = world.id;
-  const single = spanScreen(prefs.displayMode, world.door).span && !handheldOn;
+  const single = worldSpansFullScreen(prefs.displayMode, handheldOn); // v4.4 all 22 worlds span; study dual in Pause
   const stage = document.createElement("div");
   stage.className = "rpg-stage gaming-pad-stage"; stage.tabIndex = 0; stage.dataset.pad = "gaming-pad"; stage.dataset.fullscreen = "single-span";
   stage.setAttribute("role", "application");
@@ -1210,6 +1222,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
   } catch { renderer = null; }
   if (!renderer) {
+    showRpgFallback(stage, world, extra, fn); // v4.4 never blank: Retry / Exit in-stage
     stage.append(mkP("3D paused on this device — Pie OS still works. Roam with the buttons:", "teach"));
     const moveBtn = (label: string, jx: number, jz: number) => mkBtn(label, () => {
       const r = rpgMove(world, prefs.rpg[world.id], jx, jz, 0.05);
@@ -1234,8 +1247,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   renderer.toneMappingExposure = 1.12;
   if (gfx.shadowMap > 0) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
   renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault();
-    teach.textContent = "3D paused — graphics context lost on this device. Pie OS still works; reinsert the cartridge to roam again.";
-    setStatus(`${world.icon} 3D paused — context lost, progress kept.`); });
+    teach.textContent = "3D paused — graphics context lost on this device. Pie OS still works; tap Retry to roam again.";
+    setStatus(`${world.icon} 3D paused — context lost, progress kept.`);
+    showRpgFallback(stage, world, extra, fn); // v4.4 visible in-stage, teach pill is hidden in Single
+  });
   renderer.domElement.className = "rpg-canvas";
   stage.prepend(renderer.domElement);
 
@@ -2054,8 +2069,9 @@ function syncSpanScreen() {
   if (!el) return;
   const rpgOn = Boolean(rpgActiveWorld); // v4.2 all 22 worlds span in Single (Bible/book dual via spanLayout)
   const layout = spanLayout(prefs.displayMode, currentApp, handheldOn);
-  device.dataset.span = layout.span ? "full" : "dual";
-  const on = layout.span && (currentApp === "home" || rpgOn);
+  const worldSpan = rpgOn && worldSpansFullScreen(prefs.displayMode, handheldOn); // v4.4 Bible/Book worlds span too
+  device.dataset.span = layout.span || worldSpan ? "full" : "dual";
+  const on = worldSpan || (layout.span && (currentApp === "home" || rpgOn));
   el.classList.toggle("span-game-on", on && rpgOn);
   el.hidden = !on;
   device.classList.toggle("span-one", on);
@@ -4380,6 +4396,10 @@ function syncCartridgeUi() {
     const tag = b.querySelector(".cart-slot-tag");
     if (tag) tag.textContent = cartStatusLabel(bay, runningCartId, fc.id);
   });
+  const hp = document.getElementById("hold-play") as HTMLButtonElement | null;
+  if (hp) { const rec = launchReconcile(bay, runningCartId, Boolean(rpgActiveWorld));
+    hp.hidden = !rec.playSlot; hp.textContent = rec.label || "▶ Play inserted";
+    hp.dataset.slot = rec.playSlot ? String(rec.playSlot) : ""; }
   const sp = document.getElementById("span-play") as HTMLButtonElement | null;
   if (sp) { const c = cartridge(cartInSlot(bay, bay.target)) ?? cartridge(bay.slot1) ?? cartridge(bay.slot2);
     sp.textContent = c ? `▶ Play ${c.name}` : "▶ Play inserted"; sp.disabled = !c; }
@@ -4388,12 +4408,12 @@ function loadCartridge(id: string, announce = true, target?: CartSlotId) {
   const plan = cartLoadPlan(bayState(), id, target ?? prefs.cartTargetSlot);
   const cart = cartridge(id);
   if (!cart || plan.action === "refuse") { setStatus("That cartridge is not in this space yet — nothing loaded, nothing lost."); return; }
-  if (announce && cartBusy(plan.slot)) { setStatus(`Slot ${plan.slot} cartridge sliding — one moment, the other slot is free.`); return; }
-  if (plan.action === "already") {
+  if (plan.action === "already") { // v4.4 second tap always opens, never swallowed by busy
     setBayState(plan.next); save(); syncCartridgeUi(); paintLoadedCarts();
     if (announce) openCartridge(plan.slot);
     return;
   }
+  if (announce && cartBusy(plan.slot)) { setStatus(`Slot ${plan.slot} cartridge sliding — one moment, the other slot is free.`); return; }
   if (plan.ejected && runningCartId === plan.ejected) suspendRunning(); // swap suspends first, then ejects
   if (plan.ejected === "music") stopMusic(); // music stops only when it leaves its slot
   setBayState(plan.next);
@@ -4421,15 +4441,10 @@ function loadCartridge(id: string, announce = true, target?: CartSlotId) {
     prefs.cartProgress = mirrored.cartProgress; prefs.cartOsSave = mirrored.cartOsSave; save();
     setStatus(`💎 ${cart.name} seated in Slot ${plan.slot} — activating on Pie OS…`);
     showGesture(`💎 Slot ${plan.slot} seated — activating`);
-    /* v3.5 Cohen: inserting a cartridge activates its game on
-     * Pie Duo OS. Seat haptics first, then it opens itself.
+    /* v4.4 Cohen phone: "The game was not there." Seat and
+     * open in the SAME tap — no delayed, cancellable timer.
      * Silent/internal loads and boot/import never auto-open. */
-    const activateSlot = plan.slot, activateId = cart.id;
-    const token = ++activationToken;
-    window.setTimeout(() => {
-      if (activationStillValid(token, activationToken, cartInSlot(bayState(), activateSlot), activateId))
-        openCartridge(activateSlot);
-    }, plan.action === "swap" ? 680 : 440);
+    openCartridge(plan.slot);
   }
 }
 function unloadCartridge(slot?: CartSlotId) {
@@ -4490,18 +4505,70 @@ function openCartridge(slot?: CartSlotId) {
   const s = cartSlotId(slot ?? bay.target);
   const cart = cartridge(cartInSlot(bay, s));
   if (!cart) { setStatus(`Slot ${s} empty — choose Slot ${s}, tap a clear case on the shelf and it slides inside.`); openInfo("cartridges"); return; }
+  /* v4.4 launch reset: nothing from before may hide the game —
+   * stale alt-mode, Customize cover, handheld refusal, flipped
+   * mirror, closed hinge, tiny/tilted pose all clear first. */
+  rpgAltMode = "";
+  try { setCustomize(false); } catch { /* not built yet at boot */ }
+  if (handheldOn) exitHandheld(false);
+  if (flipped) setFlipped(false, false);
+  if (hingeDeg < 90) applyHinge(174, false);
+  deviceScale = 1; viewScale = 1; applyDeviceScale();
+  applyRotate(0, 0, false);
   prefs.cartTargetSlot = s; // launch: inserted -> running (opens counted once in the gate)
   save(); syncCartridgeUi(); paintLoadedCarts();
   buzz(); chime(); sparkles();
   if (cart.spaceSlug) { prefs.spaceAt = cart.id; save(); }
   applyView("home"); // every cartridge world opens on the Duo screens; room views stay in Space
   const plan = gameLaunchPlan(cart.id);
-  if (plan) { // v4.3 insert initiates full-screen gaming pad play
+  if (plan) { // insert initiates full-screen gaming pad play
     prefs.displayMode = plan.displayMode; save();
     applyDisplayMode(plan.displayMode, false);
   }
-  openInfo(cart.door, cart.id);
-  setStatus(plan ? `▶ ${cart.name} — full screen, gaming pad. ${plan.plain}` : `▶ ${cart.name}`);
+  try {
+    openInfo(cart.door, cart.id);
+  } catch {
+    showLaunchFallback(cart); // never blank, never a lying status
+    return;
+  }
+  /* Status only claims the game after the stage is mounted
+   * and measured; otherwise Retry / Exit shows in-stage. */
+  const stage = document.querySelector<HTMLElement>(".rpg-stage");
+  const rect = stage?.getBoundingClientRect();
+  if (plan && (!stage || !stageVisiblePlan(rect?.width, rect?.height).visible)) {
+    window.requestAnimationFrame(() => {
+      const st2 = document.querySelector<HTMLElement>(".rpg-stage");
+      const r2 = st2?.getBoundingClientRect();
+      if (!st2 || !stageVisiblePlan(r2?.width, r2?.height).visible) showLaunchFallback(cart);
+      else setStatus(`▶ ${cart.name} — full screen, gaming pad. ${plan.plain}`);
+    });
+    setStatus(`▶ ${cart.name} — opening full screen…`);
+  } else {
+    setStatus(plan ? `▶ ${cart.name} — full screen, gaming pad. ${plan.plain}` : `▶ ${cart.name}`);
+  }
+  syncCartridgeUi();
+}
+/* v4.4 launch failure card in the span stage: Retry / Exit. */
+function showLaunchFallback(cart: Cartridge) {
+  const host = document.getElementById("span-game");
+  const span = document.getElementById("span-screen");
+  if (span) { span.hidden = false; span.classList.add("span-game-on"); }
+  if (host) {
+    host.innerHTML = "";
+    const stage = document.createElement("div"); stage.className = "rpg-stage gaming-pad-stage";
+    const world = rpgWorld(cart.id);
+    if (world) showRpgFallback(stage, world, host);
+    else {
+      const card = document.createElement("div"); card.className = "rpg-fallback"; card.setAttribute("role", "alert");
+      card.append(mkP(`${cart.icon} ${cart.name} couldn't open — progress kept.`, "teach"),
+        mkBtn("↻ Retry game", () => openCartridge(cartInside(cart.id) ?? undefined)),
+        mkBtn("⏸ Exit to Pie OS", () => openInfo("home")));
+      stage.append(card);
+    }
+    host.append(stage);
+  }
+  setStatus(`${cart.icon} ${cart.name} couldn't start — tap Retry, progress kept.`);
+  showGesture("↻ Retry game");
 }
 ([1, 2] as CartSlotId[]).forEach((n) => {
   const b = document.createElement("button"); b.type = "button";
@@ -4557,6 +4624,10 @@ document.querySelectorAll<HTMLButtonElement>("[data-bay-main]").forEach((btn) =>
   });
 });
 document.getElementById("span-play")?.addEventListener("click", () => { const bay = bayState(); openCartridge(cartInSlot(bay, bay.target) ? bay.target : bay.slot1 ? 1 : 2); });
+document.getElementById("hold-play")?.addEventListener("click", (e) => {
+  const slot = cartSlotId(Number((e.currentTarget as HTMLElement).dataset.slot));
+  openCartridge(slot); // v4.4 inserted-not-open always has a big Play
+});
 document.querySelectorAll<HTMLButtonElement>("[data-bay-play]").forEach((btn) =>
   btn.addEventListener("click", () => openCartridge(cartSlotId(Number(btn.dataset.bayPlay)))));
 document.querySelectorAll<HTMLButtonElement>("[data-bay-eject]").forEach((btn) =>
@@ -4835,7 +4906,7 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
     if (inLibrary()) {
       const d = drag;
       d.holdTimer = window.setTimeout(() => {
-        if (drag === d && d.moved <= 10 && !d.scroll) { d.grabbed = true; buzzKind("grab");
+        if (drag === d && d.moved <= CART_TAP_PX && !d.scroll) { d.grabbed = true; buzzKind("grab");
           d.ghost ??= cartGhost(cart, d.x, d.y); showGesture("💎 Grabbed — drag onto Pie Duo"); }
       }, 320);
     }
@@ -4844,9 +4915,9 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
-    if (drag.moved > 10 && drag.holdTimer) { window.clearTimeout(drag.holdTimer); drag.holdTimer = 0; }
+    if (drag.moved > CART_TAP_PX && drag.holdTimer) { window.clearTimeout(drag.holdTimer); drag.holdTimer = 0; }
     if (!drag.grabbed) { // Library: manual scroll until hold-grab, tap still inserts
-      if (drag.moved > 10) {
+      if (drag.moved > CART_TAP_PX) {
         drag.scroll = true;
         const scroller = btn.closest<HTMLElement>(".screen");
         if (scroller) scroller.scrollTop -= e.clientY - drag.lastY;
@@ -4862,7 +4933,7 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
       drag.lastY = e.clientY; suppressClickUntil = performance.now() + 300; return;
     }
     drag.lastY = e.clientY;
-    if (drag.moved <= 10) return;
+    if (drag.moved <= CART_TAP_PX) return; // v4.4 sloppy tap still inserts
     suppressClickUntil = performance.now() + 400;
     if (!drag.ghost) buzzKind("grab");
     drag.ghost ??= cartGhost(cart, e.clientX, e.clientY);
@@ -4874,11 +4945,11 @@ function attachCartDrag(btn: HTMLButtonElement, cart: Cartridge) {
   const end = (e: PointerEvent, cancelled: boolean) => {
     if (!drag || e.pointerId !== drag.id) return;
     if (drag.holdTimer) window.clearTimeout(drag.holdTimer);
-    if (cancelled && drag.moved > 10) suppressClickUntil = performance.now() + 350; // scroll never inserts
-    const moved = drag.scroll || !drag.grabbed ? 0 : Math.max(drag.moved, drag.ghost ? 11 : 0);
+    if (cancelled && drag.moved > CART_TAP_PX) suppressClickUntil = performance.now() + 350; // scroll never inserts
+    const moved = drag.scroll || !drag.grabbed ? 0 : Math.max(drag.moved, drag.ghost ? CART_TAP_PX + 1 : 0);
     drag.ghost?.remove(); drag = null;
     markBayDrag(null);
-    if (cancelled || moved <= 10) return;
+    if (cancelled || moved <= CART_TAP_PX) return;
     suppressClickUntil = performance.now() + 400;
     const slot = nearestBaySlot(e.clientX, e.clientY);
     const inside = cartInside(cart.id);
@@ -6514,8 +6585,9 @@ try {
       if (envDrag.moved > 10) {
         envDrag.ghost ??= cartGhost(envDrag.cart, e.clientX, e.clientY);
         envDrag.ghost.style.left = `${e.clientX}px`; envDrag.ghost.style.top = `${e.clientY}px`;
-        const rect = document.getElementById("duo-body")?.getBoundingClientRect();
-        const slot = rect ? envDropSlot(e.clientX, e.clientY, rect) : null;
+        const slot = lookView === "duo3d"
+          ? holdShelfDrop(e.clientX, e.clientY, window.innerWidth, window.innerHeight) // v4.4 duo-body hidden in hold view
+          : envDropSlot(e.clientX, e.clientY, document.getElementById("duo-body")?.getBoundingClientRect());
         markBayDrag(slot);
         showGesture(slot ? `💎 Let go — ${envDrag.cart.name} into Slot ${slot}` : `💎 Drag ${envDrag.cart.name} onto Pie Duo — left Slot 1, right Slot 2`);
       }
@@ -6544,9 +6616,10 @@ try {
     if (envDrag && e.pointerId === envDrag.id) {
       const { cart, moved } = envDrag; envDrag.ghost?.remove(); envDrag = null;
       dragging = false; dragId = -1; markBayDrag(null);
-      if (moved <= 14) { loadCartridge(cart.id); return; } // tap the shelf cartridge: insert chosen slot
-      const rect = document.getElementById("duo-body")?.getBoundingClientRect();
-      const slot = rect ? envDropSlot(e.clientX, e.clientY, rect) : null;
+      if (moved <= CART_TAP_PX) { loadCartridge(cart.id); return; } // tap the shelf cartridge: insert chosen slot
+      const slot = lookView === "duo3d"
+        ? holdShelfDrop(e.clientX, e.clientY, window.innerWidth, window.innerHeight)
+        : envDropSlot(e.clientX, e.clientY, document.getElementById("duo-body")?.getBoundingClientRect());
       if (slot) loadCartridge(cart.id, true, slot);
       else { buzzKind("tap"); showGesture("💎 Back on the shelf");
         setStatus(`${cart.name} back on the ${envShelfPose(lookView).label.toLowerCase()} — drag it onto Pie Duo and let go, left half Slot 1, right half Slot 2, or tap it.`); }
@@ -6688,4 +6761,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v4.3 — Gaming Pad full screen. Insert a cartridge, its game initiates — 22 crystal cartridge worlds. 25-words graphics when needed." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.4 — Game Is There. Tap a cartridge, its game opens full screen in the same tap — 22 crystal cartridge worlds." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
