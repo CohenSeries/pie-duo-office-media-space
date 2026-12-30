@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'pie-duo-office-media-space-v410.zip'
+      - '*.zip'
 permissions:
   contents: write
 jobs:
@@ -14,23 +14,28 @@ jobs:
       - name: Extract zip contents to repo root
         run: |
           python3 - <<'PY'
-          import zipfile, os, shutil, pathlib
-          z='pie-duo-office-media-space-v410.zip'
+          import zipfile, os, shutil, pathlib, sys
+          zips=sorted(p for p in pathlib.Path('.').glob('*.zip') if p.is_file())
+          print('Root zips:', [str(p) for p in zips])
+          if len(zips)!=1:
+              sys.exit(f'Expected exactly one root zip, found {len(zips)}')
+          z=str(zips[0])
+          print('Unpacking:', z)
           tmp=pathlib.Path('_unpack_tmp')
           if tmp.exists(): shutil.rmtree(tmp)
           tmp.mkdir()
           with zipfile.ZipFile(z) as f:
-            for n in f.namelist(): print(n)
-            f.extractall(tmp)
+              for n in f.namelist(): print(n)
+              f.extractall(tmp)
           for p in list(tmp.rglob('__MACOSX')): shutil.rmtree(p, ignore_errors=True)
           for p in list(tmp.rglob('.DS_Store')): p.unlink(missing_ok=True)
           entries=[p for p in tmp.iterdir()]
           src=entries[0] if len(entries)==1 and entries[0].is_dir() else tmp
           for p in list(src.iterdir()):
-            dest=pathlib.Path(p.name)
-            if dest.exists():
-              shutil.rmtree(dest) if dest.is_dir() else dest.unlink()
-            shutil.move(str(p), str(dest))
+              dest=pathlib.Path(p.name)
+              if dest.exists():
+                  shutil.rmtree(dest) if dest.is_dir() else dest.unlink()
+              shutil.move(str(p), str(dest))
           shutil.rmtree(tmp, ignore_errors=True)
           pathlib.Path('.nojekyll').touch(exist_ok=True)
           os.remove(z)
@@ -38,8 +43,8 @@ jobs:
       - name: Commit unpacked files
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Unpack v4.1 project files"
+          git commit -m "Unpack project zip"
           git push
