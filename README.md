@@ -1,4 +1,42 @@
-# Pie Duo — Office / Media Space v4.6 (Clear Screen)
+# Pie Duo — Office / Media Space v4.7 (Clear Game · Desk · Pen · Notebook)
+
+**v4.7** — Cohen phone screenshot 18:45 EST proved the game
+rendering in a right sliver while the dark Duo rectangle
+covered ~95%: in play the Duo is now hidden, span/stage align
+exactly to the viewport above every panel, no dark overlay;
+if WebGL still fails, a playable 2.5D version of the same
+world starts automatically — never black, never only Retry.
+Cohen 2026-12-30 18:40–18:43 EST: interactive
+Library/Office/Media Space, a desk and pen for the Pie Duo,
+Notebook on Pie Duo OS, fix and upgrade all + Pie OS, scan
+code and logic for cohesiveness, OS better as ambition
+(inspiration only, original Pie OS, never claimed achieved).
+
+- **Interactive desk** in the Office: crystal pen, Notebook,
+  cartridge tray, books, media wall, lamp — every object
+  does a real thing. Postures by use named on the desk.
+- **Crystal pen:** pick it up, it follows your finger with a
+  hover glow, write/draw in the Notebook, tap targets
+  precisely, put it back on the desk. Auto-returns when a
+  cartridge game starts. Body-level, transparent, below the
+  gaming pad — v4.6 clear-screen rules kept frozen.
+- **Notebook on Pie OS:** translucent colour-coded notebooks,
+  sections, pages; pen inks/widths, highlighter, eraser,
+  typed text, 22 Hebrew letter stamps, checklists, search
+  across pages, undo/redo, autosave, copy/download export.
+  Dual index+tools beside the page; Single spans full length.
+  Kept on this device only — no sync claimed. Old document,
+  whiteboard, Bible journal and projects copied in on
+  migration, originals kept.
+- **Pie OS upgrade:** Continue first on Home, Notebook/pen/
+  desk one tap, fast search routing, control centre in
+  Customize (sound/mute, haptics, colour, Single/Dual, dock
+  hide), honest local Save Backup, minimal toasts, word-light.
+- **Cohesion scan:** one Duo parent, clean OS only activates
+  cartridges, one launch chain, one save truth, one registry
+  and family colours, no duplicate nav/dock, no competing
+  overlays, honest doors, consistent naming — QA-pinned.
+- Save version 47, cache-bust ?v=470. Phone-unverified.
 
 **v4.6** — Cohen 2026-12-30 18:36 EST: "Shalom Town has a
 black screen on top of it so I can't see the game" + larger

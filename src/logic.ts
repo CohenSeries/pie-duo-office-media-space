@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v4.7 — separate project. Clear Game Desk Pen Notebook build 2026-12-30 (Cohen: Library office media space and Pie Duo interactive, a desk and pen for the Pie Duo, Notebook on Pie Duo OS, fix and upgrade all, fix and upgrade Pie Duo OS; then scan code and logic for cohesiveness). Interactive desk in the Office: pick up the crystal-and-gold pen, it follows your finger with a hover glow, write and draw in the Notebook and on the screens, put it back on the desk; pen auto-returns when a cartridge game starts. Notebook is a Pie OS system tool reached from the desk, Office and Library — translucent colour-coded notebooks, sections and pages, pen ink colours and widths, highlighter, eraser, typed text, Hebrew letter stamps, checklists, search across pages, page thumbnails, undo and redo, autosave on this device only, copy or download export; Dual shows index and tools beside the page, Single spans the full length. Your old document, whiteboard, Bible journal and projects are copied into the first Notebook on migration and the originals stay where they were. Cohesion scan: one Duo parent, clean Pie OS only activates cartridges, one launch chain, one save truth, one cartridge registry and family colours, no duplicate nav, every door real or honestly planned. v4.6 clear-screen fix kept frozen: game layer on the body, first frame visible, no black screen, watchdog Retry. Save version 47, v46 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=470. Honest limit: polished browser 3D, local-only Notebook, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.6 — separate project. Clear Screen build 2026-12-30 (Cohen phone verdict: Shalom Town has a black screen on top of it so I can't see the game; larger and better ergonomics; gaming pad mode intuitively for cartridges; clean up the Pie Duo, clean up the code fix errors; correct games and cartridges functional 3D, build each cartridge; fix Pie Duo OS, gestures options behaviours appearance; theme this thing for Cohen Series). Audit found the black screen: the fixed game overlay lived inside the 3D-transformed Duo so it never reached the viewport and its dark background painted over both screens, the game canvas was opaque black until first render with no context-restored or tick-error recovery, the Duel cartridge got a dark fallback card by construction, letterbox bars were pure black, and overlays gaming-pad never hid. Now the game layer lives on the body outside the transformed Duo, first visible frame is the world (sky clear colour, transparent span, no letterbox, small title pill hides after first frame with timeout), tick errors and context loss show Retry/Exit and stop, Duel opens its arena first, gaming pad hides all chrome, larger 48px+ pad targets with no overlaps, HUD objective+Pause only, twist-to-handheld fixed. Save version 46, v45 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=460. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.5 — separate project. Cartridge Showcase + Cinematic Sound + Colour Library build 2026-12-30 (Cohen: cartridges displayed and seen better when in the Pie Duo; sound effects like a premium phone, cinematic for cartridges; make sure cartridges work; better graphics; better Library colour coded Bible Learn Game Museum Storehouse; Bible, Shalom Town, Journey 1 and 2, Gold Alone perfect). Inserted cartridges show as a crystal portion in the slim slot rail and side slots — themed colour, Hebrew letter, title, gold contacts, light-pipe seat glow, Inserted/Running state — and stay seen in gaming-pad play as a top-edge showcase pill that opens Pause, without eating screen space. Original synthesized cinematic sound (no copied sounds or branding): seat click and chime, eject pop, select tick, activate swell, verse light, bot home, level clear, UI tap; on after Cohen asked, only after a user gesture, volume and mute in Customize, haptics paired where supported with honest iOS label. Library is colour-coded by family — chosen scheme reconciled from Gemini/GPT/Claude crew: Bible ivory cross, Learn sapphire letter tile, Game coral gem, Museum amethyst arch, Storehouse teal jar — gold stays the device, green stays the bots, glyph plus hue so colour is never the only signal — every one of 22 cartridges in exactly one family, filter chips and shelf bands in family colour, Space previews honestly in Museum, Storehouse enquiries only. Flagships: Bible world full screen with study dual in Pause, Shalom Town 10 place quests, Journey 1 Alef-Bet 23 levels to Cluster Pie Piece Card, Journey 2 Grammar 12 levels (count Cohen-confirmable), Gold Alone 10 nights. v4.4 same-tap full-screen chain kept and re-verified for all 22, never blank Retry/Exit. Save version 45, v44 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; old shelf filters migrate to families. Cache-bust ?v=450. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.4 — separate project. Game Is There build 2026-12-30: Cohen tried v4.3 on his phone and said the game was not there. Agents audited the insert chain and found a normal phone tap could be eaten as a drag, insert-activate waited then could be silently cancelled with no visible Play, environment-shelf drag in hold view could never insert, Bible/Book worlds never spanned, stale alt-modes hijacked re-taps, and a WebGL failure could leave nothing. Now tap or drag seats the cartridge and its 3D free-roam game opens full screen in the same tap — forgiving 24px tap, drop anywhere above the shelf, launch resets alt-mode/Customize/flip/closed hinge/handheld/small tilted pose, all 22 worlds span full screen (Bible/book study stays dual in Pause), inserted-not-open always shows a big Play button, and if 3D cannot start an in-stage Retry / Exit to Pie OS card shows — never blank, status never claims a game that is not mounted. Save version 44, v43 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; reopening reconciles inserted-not-running to a visible Play, never a running flag with no game. Cache-bust ?v=440; no service worker in this project, so the versioned assets are the update path. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
@@ -114,7 +115,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 46;
+export const SAVE_VERSION = 47;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
@@ -227,6 +228,9 @@ export interface Prefs {
   showcase45: boolean;
   /* v4.6 black-screen fix + ergonomics + cleanup. */
   clear46: boolean;
+  /* v4.7 desk + pen + Notebook + cohesion scan. */
+  notebook47: boolean; penMode: boolean; penColor: string; penWidth: number;
+  notebook: NotebookState;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
   roomPieces: string[]; roomStepsDone: string[]; designLetter: number; levelTiles: string; levelTool: string;
@@ -439,7 +443,9 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true, showcase45: true, clear46: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true, showcase45: true, clear46: true, notebook47: true,
+    penMode: o.penMode === true, penColor: NOTEBOOK_INKS.some((c) => c.id === o.penColor) ? String(o.penColor) : "sapphire", penWidth: [2,4,7,12].includes(o.penWidth as number) ? (o.penWidth as number) : 4,
+    notebook: sanitizeNotebook(o.notebook, { doc: typeof o.officeDoc === "string" ? o.officeDoc : "", board: typeof o.officeBoard === "string" ? o.officeBoard : "", journal: typeof o.bibleNote === "string" ? o.bibleNote : "", projects: sanitizeOfficeProjects(o.officeProjects) }),
     rpg: sanitizeRpg(o.rpg),
     officeDoc: typeof o.officeDoc === "string" ? o.officeDoc.slice(0, 2000) : "",
     officeProjects: sanitizeOfficeProjects(o.officeProjects),
@@ -502,7 +508,7 @@ export const SPACE = {
 /** Strict input separation: screen touches go to Pie OS, hinge
  *  drag folds, desk/frame drag orbits. Never double click. */
 export type InputZone = "screen" | "hinge" | "edge" | "desk" | "device" | "handle" | "dock" | "bench"
-  | "customize" | "universe" | "cartBay" | "cartShelf" | "stage" | "form" | "closed" | "back" | "handheldPad";
+  | "customize" | "universe" | "cartBay" | "cartShelf" | "stage" | "form" | "closed" | "back" | "handheldPad" | "notebook" | "pen";
 export type InputOwner = "pie-os" | "fold" | "orbit" | "device-drag" | "scroll" | "cartridge" | "bench" | "none";
 /** Declared routing table (v1.4): UI zones never orbit the
  * camera; hinge only folds; desk/stage only orbit. */
@@ -513,7 +519,7 @@ export function inputAction(zone: InputZone): InputOwner {
   if (zone === "customize") return "scroll";
   if (zone === "cartBay" || zone === "cartShelf") return "cartridge";
   if (zone === "bench") return "bench"; // v1.8 mini Duo owns its drag — never room orbit/pinch
-  if (zone === "handheldPad") return "none"; // v1.9 pad owns both thumbs — never pinch/twist/orbit
+  if (zone === "handheldPad" || zone === "notebook" || zone === "pen") return "none"; // pad / notebook canvas / pen own their pointers — never pinch/twist/orbit/scroll
   return "orbit"; // desk | stage
 }
 export function orbitClamp(v: number, min: number, max: number): number {
@@ -844,7 +850,7 @@ export function cartStatusLabel(state: CartBayState, runningId: unknown, id: unk
  * labelled Pie OS. Every other app is a cartridge application
  * and launches only while its cartridge is inserted. */
 export const SYSTEM_APPS = ["home", "settings", "cartridges", "library", "encyclopedia",
-  "achievements", "sync", "design", "ar", "walls", "charity", "office"] as const;
+  "achievements", "sync", "design", "ar", "walls", "charity", "office", "notebook"] as const;
 export function isSystemApp(id: unknown): boolean {
   return typeof id === "string" && (SYSTEM_APPS as readonly string[]).includes(id);
 }
@@ -1603,6 +1609,7 @@ export const APPS = [
   { id: "gallery", label: "Gallery", icon: "🖼️", plain: "Journey panels viewer — Christian art scenes" },
   { id: "achievements", label: "Achievements", icon: "🏆", plain: "Collection — observance cards, Christmas Eve Nun ner lamp card Psalm 119:105, stamps, trophies and progress" },
   { id: "library", label: "Library", icon: "💎", plain: "Digital cartridges, observance card shelf, added apps and quick resume" },
+  { id: "notebook", label: "Notebook", icon: "✒️", plain: "Notebook pen journal notes write draw desk — translucent colour-coded notebooks sections pages, pen ink highlighter eraser Hebrew stamps checklist search, kept on this device only" },
   { id: "books", label: "3D Books", icon: "📚", plain: "Book cartridge — digital 3D book games learning community gallery psalms quest, two glass pages side by side" },
   { id: "encyclopedia", label: "Encyclopedia", icon: "📚", plain: "Cohen Series Encyclopedia — letters cartridges books Pie OS Bible study shell colours design entries, search and bookmark on this device" },
   { id: "ar", label: "AR Glasses", icon: "🥽", plain: "AR glasses concept targets and AR Pie Duo 3D — Anchor Follow Cinema Study, camera only with permission, WebXR where supported" },
@@ -3088,7 +3095,7 @@ export function encyclopediaToggleBookmark(list: unknown, id: unknown): string[]
  * says so. No fake meetings, video editing, presentations or
  * AI chat. Pie Duo stays parent, 3D visible at all times. */
 export type OfficeZoneId = "executive" | "media" | "creation" | "theater" | "library" | "meeting";
-export type OfficeToolId = "documents" | "calendar" | "projects" | "whiteboard";
+export type OfficeToolId = "documents" | "calendar" | "projects" | "whiteboard" | "desk" | "notebook";
 export interface OfficeZoneApp {
   name: string; icon: string; status: "here" | "live" | "planned";
   door: string; tool?: OfficeToolId; tab?: string; plain: string;
@@ -3104,6 +3111,8 @@ export const OFFICE_ZONES: OfficeZone[] = [
       { name: "Documents", icon: "📄", status: "here", door: "office", tool: "documents", plain: "Write a document here — kept on this device only, nothing uploaded" },
       { name: "Calendar", icon: "🗓️", status: "here", door: "office", tool: "calendar", plain: "Real month calendar here — today marked, Shabbat Saturdays gold" },
       { name: "Projects", icon: "✅", status: "here", door: "office", tool: "projects", plain: "Project checklist here — add, tick and remove, kept on this device" },
+      { name: "Desk & Pen", icon: "✒️", status: "here", door: "office", tool: "desk", plain: "Interactive desk here — pick up the crystal pen, open the Notebook, grab cartridges from the tray" },
+      { name: "Notebook", icon: "📓", status: "live", door: "notebook", plain: "Translucent colour-coded Notebook on Pie OS — pen, pages, Hebrew stamps, search, kept on this device" },
     ] },
   { id: "media", name: "Media Studio", icon: "🎥", view: "cinema",
     plain: "Cinema side studio — sound and camera live here, video editing planned honestly.",
@@ -3132,6 +3141,7 @@ export const OFFICE_ZONES: OfficeZone[] = [
       { name: "Bible", icon: "📖", status: "live", door: "bible", plain: "Opened and studied, never a weapon — references, themes and your journal" },
       { name: "Books", icon: "📚", status: "live", door: "books", plain: "Digital 3D book — two glass pages side by side, place kept" },
       { name: "Research", icon: "🔎", status: "live", door: "encyclopedia", plain: "Cohen Series Encyclopedia — search letters, cartridges, books, Pie OS" },
+      { name: "Notebook", icon: "📓", status: "live", door: "notebook", plain: "Study Notebook — sections, pages, pen ink and Hebrew stamps, kept on this device" },
     ] },
   { id: "meeting", name: "Collaboration Room", icon: "🤝", view: "desk",
     plain: "Together on this device — whiteboard live here, meetings planned, Ren tutors.",
@@ -3145,7 +3155,7 @@ export function officeZone(id: unknown): OfficeZone {
   return OFFICE_ZONES.find((z) => z.id === id) ?? OFFICE_ZONES[0];
 }
 export function officeTool(id: unknown): OfficeToolId {
-  return id === "calendar" || id === "projects" || id === "whiteboard" ? id : "documents";
+  return id === "calendar" || id === "projects" || id === "whiteboard" || id === "desk" || id === "notebook" ? id : "documents";
 }
 /** enterZone plan (Cohen PieOffice.enterZone, compressed):
  *  one plan drives room view + screens + saved workspace. */
@@ -3159,7 +3169,7 @@ export function enterZonePlan(id: unknown): { zone: OfficeZone; view: OfficeView
 export function officeSearch(query: unknown): OfficeZoneId | null {
   const q = typeof query === "string" ? query.trim().toLowerCase() : "";
   if (!q) return null;
-  if (/\b(executive office|documents|calendar|projects)\b/.test(q)) return "executive";
+  if (/\b(executive office|documents|calendar|projects|desk|pen|notebook|journal|notes)\b/.test(q)) return "executive";
   if (/\b(media studio|video editor|audio studio)\b/.test(q)) return "media";
   if (/\b(creation lab|3d studio)\b/.test(q)) return "creation";
   if (/\b(media theater|media theatre|presentations)\b/.test(q)) return "theater";
@@ -4465,3 +4475,196 @@ export function rpgCameraIntro(progress: unknown):
   return { dist: 27 + (11 - 27) * e, height: 17 + (7.2 - 17) * e,
     yawOff: (1 - e) * 0.9, done: p >= 1 };
 }
+
+/* ===== v4.7 Desk + Pen + Notebook + Cohesion (Cohen
+ * 2026-12-30: interactive Library/Office/Media, desk and pen
+ * for Pie Duo, Notebook on Pie OS, fix/upgrade all + OS,
+ * then scan code and logic for cohesiveness). Original Pie
+ * design; notebook apps are inspiration only, never named
+ * or copied in UI. Notebook is user content on this device
+ * only — no sync claimed. Ink is capped so the one save
+ * truth can never bloat past export/import. ===== */
+export const NOTEBOOK_INKS = [
+  { id: "sapphire", name: "Sapphire", hex: "#2563eb" },
+  { id: "gold", name: "Gold", hex: "#b8860b" },
+  { id: "coral", name: "Coral", hex: "#e11d48" },
+  { id: "teal", name: "Teal", hex: "#0f766e" },
+  { id: "amethyst", name: "Amethyst", hex: "#7c3aed" },
+  { id: "ink", name: "Ink", hex: "#1e293b" },
+] as const;
+export const NOTEBOOK_BOOK_COLORS = ["ivory", "sapphire", "coral", "amethyst", "teal", "gold"] as const;
+export interface NotebookCheck { text: string; done: boolean }
+export interface NotebookPage { id: string; title: string; text: string; ink: string; stamps: string[]; checks: NotebookCheck[] }
+export interface NotebookSection { id: string; title: string; pages: NotebookPage[] }
+export interface NotebookBook { id: string; title: string; color: string; sections: NotebookSection[] }
+export interface NotebookState { books: NotebookBook[]; bookId: string; sectionId: string; pageId: string }
+const nbId = (v: unknown, fb: string) => typeof v === "string" && /^[a-z0-9-]{1,40}$/.test(v) ? v : fb;
+const nbTitle = (v: unknown, fb: string) => typeof v === "string" && v.trim() ? v.trim().slice(0, 60) : fb;
+/** Ink encoding: strokes joined |, each tool,color,width:x,y;…
+ *  coords 0..1000 logical page units. Hard caps: 120 strokes,
+ *  300 pts/stroke, 120k chars per page. */
+export function sanitizeNotebookInk(raw: unknown): string {
+  if (typeof raw !== "string" || !raw) return "";
+  const out: string[] = []; let total = 0;
+  for (const stroke of raw.split("|").slice(0, 120)) {
+    const m = stroke.match(/^(ink|highlight|erase),([a-z]+),(\d{1,2}):([\d,;]+)$/);
+    if (!m) continue;
+    const color = NOTEBOOK_INKS.some((c) => c.id === m[2]) ? m[2] : "sapphire";
+    const width = [2, 4, 7, 12, 20].includes(Number(m[3])) ? m[3] : "4";
+    const pts = m[4].split(";").filter((pt) => /^\d{1,4},\d{1,4}$/.test(pt)).slice(0, 300)
+      .map((pt) => pt.split(",").map((n) => Math.max(0, Math.min(1000, Number(n)))).join(","));
+    if (pts.length < 2) continue;
+    const enc = `${m[1]},${color},${width}:${pts.join(";")}`;
+    if (total + enc.length > 120000) break;
+    total += enc.length; out.push(enc);
+  }
+  return out.join("|");
+}
+export function notebookStrokes(ink: string): { tool: string; color: string; width: number; pts: { x: number; y: number }[] }[] {
+  return sanitizeNotebookInk(ink).split("|").filter(Boolean).map((s) => {
+    const [head, body] = s.split(":");
+    const [tool, color, width] = head.split(",");
+    return { tool, color, width: Number(width), pts: body.split(";").map((pt) => { const [x, y] = pt.split(","); return { x: Number(x), y: Number(y) }; }) };
+  });
+}
+function nbPage(raw: unknown, i: number): NotebookPage {
+  const o = (raw && typeof raw === "object") ? raw as Record<string, unknown> : {};
+  return {
+    id: nbId(o.id, `page-${i + 1}`), title: nbTitle(o.title, `Page ${i + 1}`),
+    text: typeof o.text === "string" ? o.text.slice(0, 8000) : "",
+    ink: sanitizeNotebookInk(o.ink),
+    stamps: Array.isArray(o.stamps) ? o.stamps.filter((x): x is string => typeof x === "string" && LETTERS.some((l) => l.glyph === x)).slice(0, 44) : [],
+    checks: Array.isArray(o.checks) ? o.checks.filter((x) => x && typeof x === "object" && typeof (x as NotebookCheck).text === "string")
+      .map((x) => ({ text: (x as NotebookCheck).text.trim().slice(0, 120), done: (x as NotebookCheck).done === true })).filter((x) => x.text).slice(0, 60) : [],
+  };
+}
+export function seedNotebook(seed?: { doc?: string; board?: string; journal?: string; projects?: OfficeProject[] }): NotebookState {
+  const boardInk = seed?.board ? seed.board.split("|").filter(Boolean).map((s) => `ink,sapphire,4:${s}`).join("|") : "";
+  const books: NotebookBook[] = [{
+    id: "cohen-series", title: "Cohen Series", color: "gold",
+    sections: [
+      { id: "study", title: "Study", pages: [{ id: "page-1", title: "Be a light", text: (seed?.doc ?? "").slice(0, 8000), ink: sanitizeNotebookInk(boardInk), stamps: [], checks: [] }] },
+      { id: "bible-journal", title: "Bible journal", pages: [{ id: "page-journal", title: "Bible journal", text: (seed?.journal ?? "").slice(0, 8000), ink: "", stamps: [], checks: [] }] },
+      { id: "projects", title: "Projects", pages: [{ id: "page-projects", title: "Projects", text: "", ink: "", stamps: [], checks: (seed?.projects ?? []).slice(0, 60).map((p) => ({ text: p.text.slice(0, 120), done: p.done })) }] },
+    ],
+  }];
+  return { books, bookId: "cohen-series", sectionId: "study", pageId: "page-1" };
+}
+export function sanitizeNotebook(raw: unknown, seed?: { doc?: string; board?: string; journal?: string; projects?: OfficeProject[] }): NotebookState {
+  const o = (raw && typeof raw === "object") ? raw as Record<string, unknown> : null;
+  if (!o || !Array.isArray(o.books) || !o.books.length) return seedNotebook(seed);
+  let pageBudget = 240;
+  const books: NotebookBook[] = o.books.slice(0, 12).map((b, bi) => {
+    const bo = (b && typeof b === "object") ? b as Record<string, unknown> : {};
+    const sections = (Array.isArray(bo.sections) ? bo.sections : []).slice(0, 16).map((s, si) => {
+      const so = (s && typeof s === "object") ? s as Record<string, unknown> : {};
+      const pages = (Array.isArray(so.pages) ? so.pages : []).slice(0, 60).map((p, pi) => nbPage(p, pi)).filter(() => pageBudget-- > 0);
+      return { id: nbId(so.id, `section-${si + 1}`), title: nbTitle(so.title, `Section ${si + 1}`), pages: pages.length ? pages : [nbPage(null, 0)] };
+    });
+    return { id: nbId(bo.id, `book-${bi + 1}`), title: nbTitle(bo.title, `Notebook ${bi + 1}`),
+      color: (NOTEBOOK_BOOK_COLORS as readonly string[]).includes(String(bo.color)) ? String(bo.color) : "gold",
+      sections: sections.length ? sections : seedNotebook().books[0].sections };
+  });
+  const seenIds = new Set<string>();
+  for (const b of books) { if (seenIds.has(b.id)) b.id = `${b.id}-${seenIds.size}`.slice(0, 40); seenIds.add(b.id);
+    for (const sec of b.sections) { if (seenIds.has(sec.id)) sec.id = `${sec.id}-${seenIds.size}`.slice(0, 40); seenIds.add(sec.id);
+      for (const pg of sec.pages) { if (seenIds.has(pg.id)) pg.id = `${pg.id}-${seenIds.size}`.slice(0, 40); seenIds.add(pg.id); } } }
+  const book = books.find((b) => b.id === o.bookId) ?? books[0];
+  const section = book.sections.find((s) => s.id === o.sectionId) ?? book.sections[0];
+  const page = section.pages.find((p) => p.id === o.pageId) ?? section.pages[0];
+  return { books, bookId: book.id, sectionId: section.id, pageId: page.id };
+}
+export function notebookActive(st: NotebookState): { book: NotebookBook; section: NotebookSection; page: NotebookPage } {
+  /* Cohesion P0: write the sanitized state back INTO st and return
+   * live references — callers mutate page.title/text/ink/stamps/
+   * checks then save(); returning a detached copy silently lost
+   * every Notebook edit. */
+  const s = sanitizeNotebook(st);
+  st.books = s.books; st.bookId = s.bookId; st.sectionId = s.sectionId; st.pageId = s.pageId;
+  const book = st.books.find((b) => b.id === st.bookId) ?? st.books[0];
+  const section = book.sections.find((x) => x.id === st.sectionId) ?? book.sections[0];
+  const page = section.pages.find((x) => x.id === st.pageId) ?? section.pages[0];
+  return { book, section, page };
+}
+export function notebookSearch(st: NotebookState, query: unknown): { bookId: string; sectionId: string; pageId: string; title: string; where: string }[] {
+  const q = typeof query === "string" ? query.trim().toLowerCase() : "";
+  if (!q) return [];
+  const out: { bookId: string; sectionId: string; pageId: string; title: string; where: string }[] = [];
+  for (const book of sanitizeNotebook(st).books) for (const section of book.sections) for (const page of section.pages) {
+    const stampNames = page.stamps.map((g) => LETTERS.find((l) => l.glyph === g)?.name ?? g).join(" ");
+    const hay = `${book.title} ${section.title} ${page.title} ${page.text} ${page.checks.map((c) => c.text).join(" ")} ${page.stamps.join(" ")} ${stampNames}`.toLowerCase();
+    if (hay.includes(q)) out.push({ bookId: book.id, sectionId: section.id, pageId: page.id, title: page.title, where: `${book.title} · ${section.title}` });
+  }
+  return out.slice(0, 40);
+}
+let nbSeq = 0;
+const nbNewId = (kind: string) => `${kind}-${Date.now().toString(36)}-${(++nbSeq).toString(36)}`.slice(0, 40);
+export function notebookAdd(st: NotebookState, kind: "book" | "section" | "page"): NotebookState {
+  const s = sanitizeNotebook(JSON.parse(JSON.stringify(st)) as unknown);
+  const { book, section } = notebookActive(s);
+  if (kind === "book" && s.books.length < 12) {
+    const b: NotebookBook = { id: nbNewId("book"), title: `Notebook ${s.books.length + 1}`, color: NOTEBOOK_BOOK_COLORS[s.books.length % NOTEBOOK_BOOK_COLORS.length],
+      sections: [{ id: nbNewId("section"), title: "Section 1", pages: [{ id: nbNewId("page"), title: "Page 1", text: "", ink: "", stamps: [], checks: [] }] }] };
+    s.books.push(b); s.bookId = b.id; s.sectionId = b.sections[0].id; s.pageId = b.sections[0].pages[0].id;
+  } else if (kind === "section" && book.sections.length < 16) {
+    const sec: NotebookSection = { id: nbNewId("section"), title: `Section ${book.sections.length + 1}`, pages: [{ id: nbNewId("page"), title: "Page 1", text: "", ink: "", stamps: [], checks: [] }] };
+    book.sections.push(sec); s.sectionId = sec.id; s.pageId = sec.pages[0].id;
+  } else if (kind === "page" && section.pages.length < 60) {
+    const pg: NotebookPage = { id: nbNewId("page"), title: `Page ${section.pages.length + 1}`, text: "", ink: "", stamps: [], checks: [] };
+    section.pages.push(pg); s.pageId = pg.id;
+  }
+  return sanitizeNotebook(s);
+}
+export function notebookExportText(st: NotebookState): string {
+  const { book, section, page } = notebookActive(st);
+  const checks = page.checks.map((c) => `- [${c.done ? "x" : " "}] ${c.text}`).join("\n");
+  return `# ${page.title}\n${book.title} · ${section.title} · Pie Duo Notebook\nBe a light. Be saved.\n\n${page.text}${checks ? `\n\n${checks}` : ""}${page.stamps.length ? `\n\nLetters: ${page.stamps.join(" ")}` : ""}\n`;
+}
+/** Desk objects: one registry, every object does a real thing. */
+export const DESK_OBJECTS = [
+  { id: "pen", icon: "✒️", name: "Crystal Pen", plain: "Pick up the pen — it follows your finger and writes in the Notebook. Tap again to put it back on the desk." },
+  { id: "notebook", icon: "📓", name: "Notebook", plain: "Open the Notebook — colour-coded notebooks, sections, pages, Hebrew stamps." },
+  { id: "tray", icon: "💎", name: "Cartridge Tray", plain: "Open the Library shelf — grab a crystal cartridge and insert it yourself." },
+  { id: "books", icon: "📚", name: "Books", plain: "Open the 3D book — two glass pages side by side." },
+  { id: "media", icon: "🎬", name: "Media Wall", plain: "Turn to the Giant Pie Cinema Wall — original, not IMAX." },
+  { id: "lamp", icon: "🪔", name: "Desk Lamp", plain: "Toggle desk props and warm light on the office desk." },
+] as const;
+/** Pen plan: body layer, transparent, below gaming pad,
+ *  auto-return triggers — the v4.6 black-screen rules. */
+export function penPlan(): { layer: string; transparent: boolean; belowGamingPad: boolean; pointerNone: boolean; autoReturn: string[] } {
+  return { layer: "body", transparent: true, belowGamingPad: true, pointerNone: true,
+    autoReturn: ["insert", "game", "customize", "flip", "close", "handheld", "escape", "dock-tap"] };
+}
+/** Cohesion invariants (Cohen: scan code and logic for
+ *  cohesiveness). One registry the QA pins and Design
+ *  Studio can show; breaks are named, never hidden. */
+export function cohesionPlan(): { id: string; plain: string }[] {
+  return [
+    { id: "one-duo", plain: "One Pie Duo parent — never two Duos, OS on its screens, no outside button" },
+    { id: "clean-os", plain: "Clean Pie OS only activates cartridges — Home doors Library Office Settings Save, content on cartridges" },
+    { id: "one-launch", plain: "One launch chain — grab, seat, same-tap full-screen game, pause, eject, resume exact place" },
+    { id: "one-save", plain: "One save truth — one local save, sanitized whitelist, progress never lost, Remove clears OS slice only" },
+    { id: "one-registry", plain: "One cartridge registry, one family colour scheme — Bible ivory, Learn sapphire, Game coral, Museum amethyst, Storehouse teal" },
+    { id: "no-duplicates", plain: "No duplicate systems, nav or dock — one dock, one shelf, one Notebook, one pen" },
+    { id: "no-black", plain: "No competing overlays — game layer on body, pen below gaming pad, never a black screen on top" },
+    { id: "honest-doors", plain: "Every door leads somewhere real or carries an honest planned label" },
+    { id: "naming", plain: "Naming consistent — Journey 1 Alef-Bet, Journey 2 Grammar, Library families, Slot 1 and Slot 2" },
+  ];
+}
+/** v4.7 black-screen P0 (Cohen phone v4.6: "Still have a
+ * black screen. Might be pie duo OS full screen."): the game
+ * must be VISIBLE even if WebGL fails — automatic playable
+ * 2.5D fallback of the same world, never black, never only
+ * Retry. One active WebGL context while a game runs. */
+export function fallbackPlan(reason: unknown): { mode: string; auto: boolean; playable: boolean; label: string; diagnostic: string } {
+  const r = typeof reason === "string" && reason ? reason : "3D could not start";
+  return { mode: "2.5d-canvas", auto: true, playable: true,
+    label: "2.5D fallback — same cartridge world, honest label, progress kept",
+    diagnostic: `${r} — playing the 2.5D version instead. Retry 3D any time.` };
+}
+export function contextPlan(inGame: boolean): { activeContexts: number; room: string; game: string } {
+  return inGame
+    ? { activeContexts: 1, room: "suspended — context released while game runs", game: "one active game context" }
+    : { activeContexts: 1, room: "room context restored on exit", game: "game context disposed on exit" };
+}
+

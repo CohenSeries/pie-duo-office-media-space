@@ -10,6 +10,7 @@ import {
   appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
+  NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
   RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
@@ -358,14 +359,27 @@ function paintCartFace(g: CanvasRenderingContext2D, w: number, h: number, cart: 
   const fin = cartridgeFinish(cart.id).finish;
   const label = cartridgeLabel(cart.id, side)!;
   g.clearRect(0, 0, w, h);
-  g.globalAlpha = 0.42; g.fillStyle = cart.color; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
-  // Glitter flecks through the shell — every cartridge, like the photo.
+  // Thick translucent crystal shell: colour depth + glass light.
+  const shell = g.createLinearGradient(0, 0, w, h);
+  shell.addColorStop(0, "rgba(255,255,255,.5)"); shell.addColorStop(0.35, cart.color);
+  shell.addColorStop(1, "rgba(7,16,51,.55)");
+  g.globalAlpha = 0.62; g.fillStyle = shell; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
+  // Inner board hinted through the clear top of the shell.
+  g.fillStyle = "rgba(8,32,44,.5)"; g.fillRect(w * 0.12, h * 0.1, w * 0.76, h * 0.16);
+  g.strokeStyle = "rgba(242,201,76,.65)"; g.lineWidth = 1.4;
+  for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(w * 0.16, h * (0.14 + k * 0.045)); g.lineTo(w * (0.6 + (k % 2) * 0.18), h * (0.14 + k * 0.045)); g.stroke(); }
+  // Glitter flecks through the shell — dense, every cartridge.
   let seed = 0; for (const ch of cart.id) seed = (seed * 31 + ch.charCodeAt(0)) % 997; // each cart its own flecks
-  for (let k = 0; k < 90; k++) {
-    g.fillStyle = k % 5 ? "rgba(255,255,255,.9)" : "rgba(255,233,168,.95)";
-    const r = 1 + (k % 3) * 0.7;
+  for (let k = 0; k < 190; k++) {
+    g.fillStyle = k % 5 ? `rgba(255,255,255,${0.45 + (k % 4) * 0.14})` : "rgba(255,233,168,.95)";
+    const r = 0.7 + (k % 3) * 0.7;
     g.beginPath(); g.arc((k * 37 + 11 + seed) % w, (k * 53 + 7 + seed * 3) % h, r, 0, Math.PI * 2); g.fill();
   }
+  // Holographic sheen sweep across the crystal.
+  const sheen = g.createLinearGradient(0, 0, w, h * 0.7);
+  sheen.addColorStop(0.28, "rgba(255,255,255,0)"); sheen.addColorStop(0.46, "rgba(255,255,255,.34)");
+  sheen.addColorStop(0.56, "rgba(168,216,255,.26)"); sheen.addColorStop(0.72, "rgba(255,255,255,0)");
+  g.fillStyle = sheen; g.fillRect(0, 0, w, h);
   if (side === "back") {
     // Inner board seen through the clear shell.
     g.fillStyle = "rgba(8,32,44,.82)"; g.fillRect(w * 0.1, h * 0.12, w * 0.8, h * 0.62);
@@ -401,8 +415,12 @@ function paintCartFace(g: CanvasRenderingContext2D, w: number, h: number, cart: 
       g.closePath(); g.fill();
     }
     g.globalAlpha = 1;
-    g.fillStyle = "rgba(6,18,44,.55)"; g.fillRect(w * 0.07, h * 0.3, w * 0.86, h * 0.44);
-    g.strokeStyle = "#f2c94c"; g.lineWidth = 3; g.strokeRect(w * 0.07, h * 0.3, w * 0.86, h * 0.44);
+    // Inset original label: silver side strips, family band, gold frame.
+    g.fillStyle = "rgba(6,18,44,.78)"; g.fillRect(w * 0.09, h * 0.3, w * 0.82, h * 0.46);
+    g.fillStyle = "rgba(226,232,240,.92)"; g.fillRect(w * 0.09, h * 0.3, w * 0.055, h * 0.46); g.fillRect(w * 0.855, h * 0.3, w * 0.055, h * 0.46);
+    g.fillStyle = libraryFamily(cart.id).color; g.fillRect(w * 0.145, h * 0.3, w * 0.71, h * 0.045);
+    g.strokeStyle = "#f2c94c"; g.lineWidth = 3; g.strokeRect(w * 0.09, h * 0.3, w * 0.82, h * 0.46);
+    g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1.4; g.strokeRect(w * 0.115, h * 0.325, w * 0.77, h * 0.41);
     g.textAlign = "center"; g.fillStyle = "#f2c94c";
     g.font = `900 ${Math.round(h * 0.3)}px system-ui,sans-serif`;
     g.fillText(cart.letter, w / 2, h * 0.58);
@@ -416,15 +434,26 @@ function paintCartFace(g: CanvasRenderingContext2D, w: number, h: number, cart: 
   // v3.3 crystal cartridge you want to pick up: grip ridges
   // across the top like a handheld cartridge, content scene
   // icon large behind the letter, gold contacts at the foot.
-  g.fillStyle = "rgba(255,255,255,.55)";
-  for (let k = 0; k < 7; k++) g.fillRect(w * (0.1 + k * 0.12), h * 0.025, w * 0.055, h * 0.07);
+  // Top grip ridge: raised crystal ribs with shadow, like a real cart.
+  g.fillStyle = "rgba(7,16,51,.35)"; g.fillRect(w * 0.06, h * 0.018, w * 0.88, h * 0.085);
+  for (let k = 0; k < 9; k++) {
+    g.fillStyle = "rgba(255,255,255,.72)"; g.fillRect(w * (0.08 + k * 0.095), h * 0.024, w * 0.05, h * 0.072);
+    g.fillStyle = "rgba(7,16,51,.4)"; g.fillRect(w * (0.08 + k * 0.095) + w * 0.05, h * 0.024, w * 0.014, h * 0.072);
+  }
+  // One gold screw through the shell, top corner.
+  g.fillStyle = "#f2c94c"; g.beginPath(); g.arc(w * 0.9, h * 0.14, Math.max(4, w * 0.038), 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#7a5b12"; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(w * 0.9 - w * 0.026, h * 0.14); g.lineTo(w * 0.9 + w * 0.026, h * 0.14); g.stroke();
   if (side === "front") {
     g.globalAlpha = 0.34; g.font = `${Math.round(h * 0.34)}px system-ui,sans-serif`;
     g.textAlign = "center"; g.fillText(cart.icon, w / 2, h * 0.34); g.globalAlpha = 1;
     g.fillStyle = "#f2c94c";
     for (let k = 0; k < 8; k++) g.fillRect(w * (0.14 + k * 0.09), h * 0.955, w * 0.05, h * 0.035);
   }
+  // Thick shell edge: gold rim + inner glass highlight.
   g.strokeStyle = "#f2c94c"; g.lineWidth = Math.max(3, w * 0.03); g.strokeRect(3, 3, w - 6, h - 6);
+  g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = Math.max(1.4, w * 0.012);
+  g.strokeRect(w * 0.035, h * 0.025, w * 0.93, h * 0.95);
 }
 let repaintCartFaces3D: (() => void) | null = null; // v2.5 flip front/back repaints 3D shelf + slot
 const mkBtn = (label: string, fn: () => void, cls = "") => {
@@ -957,10 +986,24 @@ async function startWebXrAr() {
  * one verse-light action. Progress on the cartridge + Duo OS.
  * Polished browser 3D — honest, not AAA/Unreal/a film. */
 let rpgCleanup: (() => void) | null = null;
+/* v4.7 one active WebGL context: room context is released
+ * while a cartridge game runs, restored on exit. */
+let roomGlExt: { loseContext: () => void; restoreContext: () => void } | null = null;
+let roomGlSuspended = false;
+function suspendRoomGl() {
+  if (roomGlSuspended || !roomGlExt) return;
+  try { roomGlExt.loseContext(); roomGlSuspended = true; } catch { /* room rests hidden */ }
+}
+function resumeRoomGl() {
+  if (!roomGlSuspended || !roomGlExt) return;
+  try { roomGlExt.restoreContext(); } catch { /* room repaints on next dirty tick */ }
+  roomGlSuspended = false;
+}
 let rpgActiveWorld: string | null = null;
 let rpgAltMode = ""; // "duel" | "traps" | "quiz" session modes
 function stopRpg() {
   if (rpgCleanup) { const fn = rpgCleanup; rpgCleanup = null; fn(); }
+  resumeRoomGl(); // v4.7 room context back after game
   rpgActiveWorld = null;
   document.body.classList.remove("rpg-on", "gaming-pad");
 }
@@ -1255,21 +1298,120 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   let paintTraps: () => void = () => {};
   let paintCompanions: () => void = () => {};
 
+
+  /* v4.7 P0 black screen still on Cohen's phone: automatic
+   * playable 2.5D fallback of the SAME world — roam,
+   * neighbours teach, objective, pad — never black, never
+   * only Retry. Diagnostic line names what failed. */
+  let fallbackStarted = false;
+  function startFallback2D(reason: string) {
+    if (fallbackStarted) return; fallbackStarted = true;
+    const plan = fallbackPlan(reason);
+    stage.querySelector(".rpg-canvas")?.remove();
+    stage.querySelector(".rpg-fallback")?.remove();
+    introCard.style.opacity = "0"; stage.classList.remove("rpg-intro");
+    const cv = document.createElement("canvas");
+    cv.className = "rpg-fallback-canvas"; cv.setAttribute("role", "img");
+    cv.setAttribute("aria-label", `${world.name} 2.5D fallback — roam with joystick or D-pad, verse light sends green bots home righteous`);
+    stage.prepend(cv);
+    const diag = document.createElement("div"); diag.className = "rpg-diagnostic"; diag.setAttribute("role", "status");
+    const dText = mkP(`${world.icon} ${plan.diagnostic} ${plan.label}.`, "teach");
+    diag.append(dText, appRow(
+      mkBtn("↻ Retry 3D", () => { fallbackStarted = false; renderRpg(world, extra, fn); syncSpanScreen(); }),
+      mkBtn("⏸ Exit to Pie OS", () => { save(); openInfo("home"); })));
+    stage.append(diag);
+    setStatus(`${world.icon} ${world.name} — 2.5D fallback playing, progress kept. No black screen.`);
+    const sent = new Set<number>(prefs.rpg[world.id].botsHome);
+    const joyVec2 = { x: 0, z: 0 }; const keys2 = new Set<string>();
+    let joyId2: number | null = null;
+    joy.addEventListener("pointerdown", (e) => { joyId2 = e.pointerId; joy.setPointerCapture(e.pointerId); e.preventDefault(); });
+    joy.addEventListener("pointermove", (e) => {
+      if (joyId2 !== e.pointerId) return;
+      const r = joy.getBoundingClientRect();
+      joyVec2.x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
+      joyVec2.z = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+    });
+    const joyEnd = () => { joyId2 = null; joyVec2.x = 0; joyVec2.z = 0; };
+    joy.addEventListener("pointerup", joyEnd); joy.addEventListener("pointercancel", joyEnd);
+    actionBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sent]);
+      if (r.sent !== null) { sent.add(r.sent); prefs.rpg[world.id].botsHome = [...sent]; prefs.rpg[world.id].home = sent.size; playCue("bot-home"); }
+      teach.textContent = r.message; setStatus(`${world.icon} ${r.message}`); save(); paintHud(); checkLevel();
+    });
+    stage.addEventListener("keydown", (e) => keys2.add(e.key.toLowerCase()));
+    stage.addEventListener("keyup", (e) => keys2.delete(e.key.toLowerCase()));
+    let alive2 = true, last2 = performance.now(), raf2 = 0;
+    const paint2 = (t: number) => {
+      if (!alive2) return;
+      raf2 = requestAnimationFrame(paint2);
+      const dt = Math.min(0.05, (t - last2) / 1000); last2 = t;
+      let jx = joyVec2.x + dpadVec.x, jz = joyVec2.z + dpadVec.z;
+      if (keys2.has("a") || keys2.has("arrowleft")) jx -= 1;
+      if (keys2.has("d") || keys2.has("arrowright")) jx += 1;
+      if (keys2.has("w") || keys2.has("arrowup")) jz -= 1;
+      if (keys2.has("s") || keys2.has("arrowdown")) jz += 1;
+      if (jx || jz) {
+        const r = rpgMove(world, prefs.rpg[world.id], jx, jz, dt, 1.6);
+        prefs.rpg[world.id] = r.state;
+        if (r.found) { teach.textContent = `✨ ${r.found.teach}`; teachPill.hidden = false; teachPill.textContent = teach.textContent; }
+        checkLevel(); paintHud();
+      }
+      const st = prefs.rpg[world.id];
+      const w = cv.clientWidth || 360, h = cv.clientHeight || 480;
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      const g = cv.getContext("2d"); if (!g) return;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sky = g.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, world.sky); sky.addColorStop(0.55, world.sky); sky.addColorStop(0.56, world.ground); sky.addColorStop(1, world.ground);
+      g.fillStyle = sky; g.fillRect(0, 0, w, h);
+      const px = (x: number) => w / 2 + (x - st.x) * 14;
+      const pz = (z: number) => h * 0.62 + (z - st.z) * 10;
+      g.fillStyle = world.water; g.fillRect(0, pz(24), w, 26);
+      world.places.forEach((pl) => {
+        const x = px(pl.x), y = pz(pl.z); if (x < -60 || x > w + 60 || y < 0 || y > h) return;
+        g.fillStyle = "#fff7e0"; g.fillRect(x - 22, y - 34, 44, 34);
+        g.fillStyle = world.accent; g.beginPath(); g.moveTo(x - 26, y - 34); g.lineTo(x, y - 52); g.lineTo(x + 26, y - 34); g.fill();
+        g.fillStyle = "#1e293b"; g.font = "700 11px system-ui"; g.textAlign = "center";
+        if (Math.hypot(pl.x - st.x, pl.z - st.z) < 14) g.fillText(pl.name, x, y + 14);
+      });
+      world.glyphs.forEach((gl) => {
+        if (st.found.includes(gl.id)) return;
+        g.font = "900 30px Georgia, serif"; g.textAlign = "center"; g.fillStyle = "#ffe9a8";
+        g.fillText(gl.glyph, px(gl.x), pz(gl.z));
+      });
+      (RPG_NEIGHBOURS[world.id] ?? []).forEach((n, ni) => {
+        const pos = rpgNeighbourPos(world, ni, t);
+        const x = px(pos.x), y = pz(pos.z); if (x < -30 || x > w + 30) return;
+        g.font = "24px serif"; g.textAlign = "center"; g.fillText("🧑", x, y);
+        if (Math.hypot(pos.x - st.x, pos.z - st.z) < 5) {
+          g.fillStyle = "#1e293b"; g.font = "700 12px system-ui";
+          g.fillText(`${n.name}: ${n.word}`, x, y - 26);
+          teachPill.hidden = false; teachPill.textContent = `💬 ${n.name} — ${n.teach}`;
+        }
+      });
+      for (let i = 0; i < world.bots; i++) {
+        const b = rpgBotPos(world, i, t, [...sent]); if (b.home) continue;
+        g.font = "26px serif"; g.textAlign = "center"; g.fillText("🤖", px(b.x), pz(b.z));
+      }
+      g.font = "34px serif"; g.textAlign = "center"; g.fillText("🧑‍🎓", w / 2, h * 0.62);
+      g.fillStyle = "#b8860b"; g.font = "900 20px Georgia, serif";
+      g.fillText(st.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join(" "), w / 2, h * 0.62 - 40);
+    };
+    raf2 = requestAnimationFrame(paint2);
+    paintHud(); paintLeft();
+    rpgCleanup = () => { alive2 = false; cancelAnimationFrame(raf2); save(); stage.remove();
+      const host = document.getElementById("span-game"); if (host) host.innerHTML = ""; };
+  }
+
+  suspendRoomGl(); // v4.7 one active context — room released first
   let renderer: THREE.WebGLRenderer | null = null;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); // v4.6 alpha + sky clear: never opaque black
+    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, failIfMajorPerformanceCaveat: false }); // v4.7 lighter context for Cohen phone
   } catch { renderer = null; }
   if (!renderer) {
-    showRpgFallback(stage, world, extra, fn); // v4.4 never blank: Retry / Exit in-stage
-    stage.append(mkP("3D paused on this device — Pie OS still works. Roam with the buttons:", "teach"));
-    const moveBtn = (label: string, jx: number, jz: number) => mkBtn(label, () => {
-      const r = rpgMove(world, prefs.rpg[world.id], jx, jz, 0.05);
-      prefs.rpg[world.id] = r.state; save();
-      teach.textContent = r.found ? `✨ ${r.found.teach}` : `Near ${r.place}.`;
-      checkLevel(); paintLeft(); paintHud();
-    });
-    stage.append(appRow(moveBtn("⬆", 0, -1), moveBtn("⬅", -1, 0), moveBtn("➡", 1, 0), moveBtn("⬇", 0, 1)));
-    paintLeft(); rpgCleanup = () => { stage.remove(); }; // v3.8 fallback cleanup set
+    startFallback2D("3D could not start on this device"); // v4.7 auto playable fallback, never black
     return;
   }
   /* v4.3 graphics when needed: quality plan gates shadows,
@@ -1288,9 +1430,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   let contextRetried = false;
   renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault();
     alive = false; cancelAnimationFrame(raf); // v4.6 stop rendering into a dead context
-    teach.textContent = "3D paused — graphics context lost on this device. Pie OS still works; tap Retry to roam again.";
-    setStatus(`${world.icon} 3D paused — context lost, progress kept.`);
-    showRpgFallback(stage, world, extra, fn); // visible in-stage, teach pill is hidden in Single
+    teach.textContent = "3D context lost — 2.5D fallback playing, progress kept.";
+    startFallback2D("Graphics context lost on this device"); // v4.7 auto fallback
   });
   renderer.domElement.addEventListener("webglcontextrestored", () => {
     if (contextRetried) return; contextRetried = true; // v4.6 restored context rebuilds once, never stays black
@@ -1876,8 +2017,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   window.setTimeout(() => { // v4.6 watchdog: no frame = Retry/Exit, never black
     if (alive && firstFramePlan(framesDrawn, performance.now() - launchAt).fallback) {
       alive = false; cancelAnimationFrame(raf);
-      showRpgFallback(stage, world, extra, fn);
-      setStatus(`${world.icon} 3D could not start — tap Retry, progress kept.`);
+      startFallback2D("No 3D frame drew in time"); // v4.7 auto fallback, no tap needed
     }
   }, blackScreenPlan().watchdogMs);
   let levelCheckAt = 0; const lampTouched = new Set<number>();
@@ -2092,11 +2232,18 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     try {
       renderer!.render(scene, camera);
       framesDrawn++;
+      if (framesDrawn === 2) { // v4.7 first-frame proof: black pixels = auto fallback
+        try {
+          const gl = renderer!.getContext();
+          const px = new Uint8Array(4);
+          gl.readPixels(Math.floor(gl.drawingBufferWidth / 2), Math.floor(gl.drawingBufferHeight / 2), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          if (px[0] + px[1] + px[2] === 0) { alive = false; cancelAnimationFrame(raf); startFallback2D("3D frame drew black on this device"); return; }
+        } catch { /* sampling is proof only, never a new failure */ }
+      }
       if (framesDrawn === 1) { introCard.style.opacity = "0"; stage.classList.remove("rpg-intro"); } // v4.6 title hides after first frame
     } catch {
-      alive = false; cancelAnimationFrame(raf); // v4.6 tick error: fallback once, no black loop
-      showRpgFallback(stage, world, extra, fn);
-      setStatus(`${world.icon} 3D paused — tap Retry, progress kept.`);
+      alive = false; cancelAnimationFrame(raf); // tick error: auto 2.5D fallback, no black loop
+      startFallback2D("3D drawing stopped on this device");
     }
   };
   paintHud(); paintLeft(); stage.focus({ preventScroll: true }); // WASD works without a tap hunt
@@ -2144,6 +2291,228 @@ function syncSpanScreen() {
     b.setAttribute("aria-label", spanScreen(prefs.displayMode).span
       ? "Single screen on — tap for Dual" : "Dual screens on — tap for Single"); }
 }
+
+/* v4.7 Desk Pen + Notebook (Cohen 2026-12-30). Pen overlay
+ * is body-level, transparent, pointer-none, below the gaming
+ * pad — v4.6 black-screen rules. Auto-returns on insert. */
+let penTool: "ink" | "highlight" | "erase" = "ink";
+let nbUndo: string[] = []; let nbRedo: string[] = [];
+let nbQuery = "";
+let notebookRO: ResizeObserver | null = null;
+function stopNotebook() { notebookRO?.disconnect(); notebookRO = null; }
+function syncPen() {
+  const pen = document.getElementById("pie-pen");
+  if (pen) { pen.hidden = !prefs.penMode; pen.dataset.color = prefs.penColor;
+    if (prefs.penMode && !pen.style.transform) pen.style.transform = `translate(${Math.max(24, window.innerWidth - 90)}px, ${Math.max(24, window.innerHeight - 120)}px) rotate(-32deg)`; }
+  document.body.classList.toggle("pen-on", prefs.penMode);
+  document.querySelectorAll<HTMLButtonElement>("[data-pen-toggle]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(prefs.penMode));
+    b.textContent = prefs.penMode ? "✒️ Pen in hand — tap to put back" : "✒️ Pick up pen";
+  });
+}
+function setPen(on: boolean, why = "") {
+  prefs.penMode = on; save(); syncPen();
+  if (on) { playCue("select"); buzz(10); setStatus("✒️ Crystal pen in hand — it follows your finger. Write in the Notebook; tap Pen again to put it back on the desk."); }
+  else if (why) setStatus(`✒️ Pen back on the desk${why}.`);
+}
+function penReturn(why: string) { if (prefs.penMode) setPen(false, why); }
+document.getElementById("control-dock")?.addEventListener("click", () => penReturn(" — dock"));
+window.addEventListener("pointermove", (e) => {
+  if (!prefs.penMode) return;
+  const pen = document.getElementById("pie-pen");
+  if (pen) pen.style.transform = `translate(${e.clientX}px, ${e.clientY}px) rotate(-32deg)`;
+}, { passive: true });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape" && prefs.penMode) setPen(false, " — Escape"); });
+
+function nbSnapshot() { nbUndo.push(JSON.stringify(prefs.notebook)); if (nbUndo.length > 40) nbUndo.shift(); nbRedo = []; }
+function nbRestore(json: string) { try { prefs.notebook = sanitizeNotebook(JSON.parse(json)); } catch { /* keep */ } save(); renderApp("notebook"); }
+
+function renderNotebook(extra: HTMLElement) {
+  const st = prefs.notebook;
+  const { book, section, page } = notebookActive(st);
+  const wrap = document.createElement("div"); wrap.className = "notebook-wrap"; wrap.dataset.bookColor = book.color;
+  /* Index + tools: side by side with the page in Dual,
+   * compact drawer above the page in Single span. */
+  const side = document.createElement("div"); side.className = "notebook-side";
+  const search = document.createElement("input");
+  search.type = "search"; search.value = nbQuery; search.placeholder = "Search pages…";
+  search.setAttribute("aria-label", "Search Notebook pages");
+  search.addEventListener("input", () => { nbQuery = search.value.slice(0, 80);
+    const hitsEl = side.querySelector(".nb-hits"); if (!hitsEl) return; hitsEl.innerHTML = "";
+    notebookSearch(prefs.notebook, nbQuery).forEach((h) => hitsEl.append(mkBtn(`🔎 ${h.title} · ${h.where}`, () => {
+      prefs.notebook.bookId = h.bookId; prefs.notebook.sectionId = h.sectionId; prefs.notebook.pageId = h.pageId;
+      save(); renderApp("notebook"); }))); });
+  side.append(search);
+  const hits = document.createElement("div"); hits.className = "nb-hits"; side.append(hits);
+  st.books.forEach((b) => {
+    const bb = mkBtn(`${b.id === book.id ? "✓ " : ""}📓 ${b.title}`, () => {
+      prefs.notebook.bookId = b.id; prefs.notebook.sectionId = b.sections[0].id; prefs.notebook.pageId = b.sections[0].pages[0].id;
+      save(); renderApp("notebook"); });
+    bb.className = "nb-book"; bb.dataset.color = b.color; side.append(bb);
+    if (b.id === book.id) b.sections.forEach((sec) => {
+      const sb = mkBtn(`${sec.id === section.id ? "✓ " : ""}${sec.title}`, () => {
+        prefs.notebook.sectionId = sec.id; prefs.notebook.pageId = sec.pages[0].id; save(); renderApp("notebook"); });
+      sb.className = "nb-section"; side.append(sb);
+      if (sec.id === section.id) sec.pages.forEach((pg) => {
+        const pb = mkBtn(`${pg.id === page.id ? "✓ " : ""}${pg.title}`, () => {
+          prefs.notebook.pageId = pg.id; save(); renderApp("notebook"); });
+        pb.className = "nb-page"; pb.setAttribute("aria-label", `Page ${pg.title} — ${pg.text.slice(0, 60) || "ink page"}`);
+        side.append(pb);
+      });
+    });
+  });
+  side.append(appRow(
+    mkBtn("＋ Notebook", () => { nbSnapshot(); prefs.notebook = notebookAdd(prefs.notebook, "book"); save(); renderApp("notebook"); }),
+    mkBtn("＋ Section", () => { nbSnapshot(); prefs.notebook = notebookAdd(prefs.notebook, "section"); save(); renderApp("notebook"); }),
+    mkBtn("＋ Page", () => { nbSnapshot(); prefs.notebook = notebookAdd(prefs.notebook, "page"); save(); renderApp("notebook"); })));
+  side.append(mkP("Kept on this device only — no sync claimed. Save Backup exports it.", "teach"));
+
+  const main = document.createElement("div"); main.className = "notebook-main";
+  const title = document.createElement("input");
+  title.type = "text"; title.value = page.title; title.maxLength = 60;
+  title.setAttribute("aria-label", "Page title");
+  title.addEventListener("input", () => { page.title = title.value.slice(0, 60) || "Page"; save(); });
+  main.append(title);
+  const penBtn = mkBtn("", () => setPen(!prefs.penMode)); penBtn.dataset.penToggle = "1";
+  main.append(appRow(penBtn,
+    mkBtn("↩ Undo", () => { const prev = nbUndo.pop(); if (!prev) { setStatus("Nothing to undo."); return; } nbRedo.push(JSON.stringify(prefs.notebook)); nbRestore(prev); }),
+    mkBtn("↪ Redo", () => { const next = nbRedo.pop(); if (!next) { setStatus("Nothing to redo."); return; } nbUndo.push(JSON.stringify(prefs.notebook)); nbRestore(next); })));
+  main.append(appRow(...NOTEBOOK_INKS.map((c) => {
+    const b = mkBtn(c.name, () => { prefs.penColor = c.id; penTool = "ink"; save(); renderApp("notebook"); });
+    b.className = "nb-ink"; b.style.setProperty("--ink", c.hex);
+    b.setAttribute("aria-pressed", String(prefs.penColor === c.id && penTool === "ink")); return b;
+  })));
+  main.append(appRow(
+    ...([2, 4, 7, 12] as const).map((w) => {
+      const b = mkBtn(`${w}px`, () => { prefs.penWidth = w; save(); renderApp("notebook"); });
+      b.setAttribute("aria-pressed", String(prefs.penWidth === w)); return b;
+    }),
+    mkBtn("🖍 Highlighter", () => { penTool = "highlight"; renderApp("notebook"); }),
+    mkBtn("🧽 Eraser", () => { penTool = "erase"; renderApp("notebook"); })));
+  const canvas = document.createElement("canvas");
+  canvas.className = "notebook-page"; canvas.dataset.zone = "notebook";
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", `Notebook page ${page.title} — draw with pen or finger. Ink kept on this device.`);
+  const paint = () => {
+    const ctx = canvas.getContext("2d"); if (!ctx) return;
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = "#fffdf4"; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(37,99,235,.14)"; ctx.lineWidth = 1;
+    for (let y = h / 14; y < h; y += h / 14) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    notebookStrokes(page.ink).forEach((s) => {
+      const hex = NOTEBOOK_INKS.find((c) => c.id === s.color)?.hex ?? "#2563eb";
+      ctx.globalAlpha = s.tool === "highlight" ? 0.35 : 1;
+      ctx.strokeStyle = hex; ctx.lineWidth = Math.max(1, s.width * w / 720);
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath();
+      s.pts.forEach((pt, i) => { const x = pt.x / 1000 * w, y = pt.y / 1000 * h; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke(); ctx.globalAlpha = 1;
+    });
+    ctx.font = `${Math.round(w / 14)}px serif`; ctx.fillStyle = "#b8860b";
+    page.stamps.forEach((g, i) => ctx.fillText(g, 12 + (i % 10) * w / 11, 44 + Math.floor(i / 10) * 52));
+  };
+  const fit = () => {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.max(280, Math.round(r.width * dpr));
+    canvas.height = Math.max(200, Math.round(r.width * 0.72 * dpr));
+    paint();
+  };
+  requestAnimationFrame(fit);
+  notebookRO = new ResizeObserver(() => fit()); notebookRO.observe(canvas);
+  let drawing: string[] | null = null;
+  const ptOf = (e: PointerEvent) => {
+    const r = canvas.getBoundingClientRect();
+    return `${Math.max(0, Math.min(1000, Math.round((e.clientX - r.left) / Math.max(1, r.width) * 1000)))},${Math.max(0, Math.min(1000, Math.round((e.clientY - r.top) / Math.max(1, r.height) * 1000)))}`;
+  };
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" && prefs.penMode && penTool === "ink" && e.isPrimary === false) return; // palm guard
+    nbSnapshot(); drawing = [ptOf(e)]; canvas.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const pt = ptOf(e);
+    if (drawing[drawing.length - 1] !== pt) {
+      drawing.push(pt);
+      const keep = page.ink;
+      if (penTool === "erase") {
+        const [ex, ey] = pt.split(",").map(Number);
+        page.ink = notebookStrokes(page.ink).filter((s) => !s.pts.some((q) => Math.hypot(q.x - ex, q.y - ey) < 60))
+          .map((s) => `${s.tool},${s.color},${s.width}:${s.pts.map((q) => `${q.x},${q.y}`).join(";")}`).join("|");
+      } else {
+        page.ink = sanitizeNotebookInk([keep, `${penTool},${prefs.penColor},${penTool === "highlight" ? 20 : prefs.penWidth}:${drawing.join(";")}`].filter(Boolean).join("|"));
+      }
+      paint(); if (penTool !== "erase") page.ink = keep;
+    }
+    e.preventDefault();
+  });
+  const endInk = () => {
+    if (!drawing) return;
+    if (penTool !== "erase" && drawing.length > 1)
+      page.ink = sanitizeNotebookInk([page.ink, `${penTool},${prefs.penColor},${penTool === "highlight" ? 20 : prefs.penWidth}:${drawing.join(";")}`].filter(Boolean).join("|"));
+    drawing = null; save(); paint();
+    setStatus("✒️ Ink kept on this device — autosaved in your Notebook.");
+  };
+  canvas.addEventListener("pointerup", endInk);
+  canvas.addEventListener("pointercancel", endInk);
+  main.append(canvas);
+  const text = document.createElement("textarea");
+  text.className = "office-doc"; text.rows = 4; text.maxLength = 8000; text.value = page.text;
+  text.placeholder = "Type here — kept on this device only.";
+  text.setAttribute("aria-label", "Notebook page text");
+  text.addEventListener("input", () => { page.text = text.value.slice(0, 8000); save(); });
+  main.append(text);
+  main.append(mkP("Hebrew letter stamps — allies who teach:", "teach"));
+  main.append(appRow(...LETTERS.map((l) => mkBtn(l.glyph, () => {
+    nbSnapshot(); if (page.stamps.length < 44) page.stamps.push(l.glyph);
+    save(); renderApp("notebook"); setStatus(`${l.glyph} ${l.name} — ${l.sound}, ${l.meaning}. Stamp kept on the page.`);
+  }))));
+  const checkInput = document.createElement("input");
+  checkInput.type = "text"; checkInput.maxLength = 120; checkInput.placeholder = "Checklist item…";
+  checkInput.setAttribute("aria-label", "New checklist item");
+  main.append(appRow(checkInput, mkBtn("＋ Check", () => {
+    const t = checkInput.value.trim().slice(0, 120); if (!t) return;
+    nbSnapshot(); page.checks.push({ text: t, done: false }); save(); renderApp("notebook");
+  })));
+  page.checks.forEach((c, i) => main.append(appRow(
+    mkBtn(`${c.done ? "☑" : "☐"} ${c.text}`, () => { page.checks[i].done = !page.checks[i].done; save(); renderApp("notebook"); }),
+    mkBtn("✕", () => { nbSnapshot(); page.checks.splice(i, 1); save(); renderApp("notebook"); }))));
+  main.append(appRow(
+    mkBtn("⧉ Copy page", () => { void navigator.clipboard?.writeText(notebookExportText(prefs.notebook)).then(() => setStatus("📓 Page copied — paste it anywhere."), () => setStatus("Copy was blocked by the browser — use Download page.")); }),
+    mkBtn("⬇ Download page", () => {
+      const blob = new Blob([notebookExportText(prefs.notebook)], { type: "text/markdown" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `${page.title.replace(/[^\w-]+/g, "-") || "notebook-page"}.md`; a.click();
+      window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      setStatus("📓 Page downloaded from this device.");
+    })));
+  wrap.append(side, main);
+  extra.append(wrap);
+  syncPen();
+}
+
+function renderDesk(extra: HTMLElement) {
+  extra.append(mkP("🖥️ The desk — Pie Duo centre, everything here does a real thing.", "teach"));
+  const desk = document.createElement("div"); desk.className = "pie-desk";
+  DESK_OBJECTS.forEach((o) => {
+    const b = mkBtn(`${o.icon} ${o.name}`, () => {
+      if (o.id === "pen") setPen(!prefs.penMode);
+      else if (o.id === "notebook") openInfo("notebook");
+      else if (o.id === "tray") openInfo("library");
+      else if (o.id === "books") openInfo("books");
+      else if (o.id === "media") { applyView("cinema"); setStatus("🎬 Giant Pie Cinema Wall — original, not IMAX. Pie OS still live on both screens."); }
+      else if (o.id === "lamp") { prefs.deskProps = !prefs.deskProps; save(); syncDeskProps(); setStatus(prefs.deskProps ? "🪔 Desk lamp on — props on the deck." : "🪔 Desk lamp off — clean desk."); }
+      renderApp("office");
+    });
+    b.className = "desk-object"; b.setAttribute("aria-label", `${o.name} — ${o.plain}`);
+    if (o.id === "pen") b.dataset.penToggle = "1";
+    desk.append(b);
+  });
+  extra.append(desk);
+  extra.append(mkP("Postures by use: Hold inspect · Book read dual · Single span · Play gaming pad · Compose keyboard · Watch cinema · Dock pedestal. One Duo, Pie OS on its screens.", "teach"));
+  syncPen();
+}
+
 function renderApp(id: string, cartId?: string) {
   currentApp = id;
   document.getElementById("device")!.dataset.slotStrip = slotStrip(id).mode;
@@ -2153,7 +2522,7 @@ function renderApp(id: string, cartId?: string) {
   if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
   if (id !== "game" && id !== "gold" && id !== "learn") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } stopUniverseAnim(); }
   if (id !== "gold") stopGoldAnim();
-  stopRpg(); syncSpanScreen();
+  stopRpg(); stopNotebook(); syncSpanScreen();
   const extra = infoExtra;
   const focusLabel = extra.contains(document.activeElement) ? (document.activeElement as HTMLElement).textContent : null;
   extra.innerHTML = "";
@@ -2189,7 +2558,17 @@ function renderApp(id: string, cartId?: string) {
         mkBtn(`▶ Play ${cart!.icon} ${cart!.name.replace(" Pie", "")}`, () => openCartridge(slot)))));
     } else {
       extra.append(mkP("Insert a cartridge. Play.", "teach"));
-    } // v3.8 clean OS doors on the left screen only — no duplicates
+    }
+    /* v4.7 OS: Continue first, Notebook + pen one tap —
+     * Home stays word-light, cartridge content stays on
+     * cartridges. */
+    const nb = notebookActive(prefs.notebook);
+    const penBtn = mkBtn("", () => setPen(!prefs.penMode)); penBtn.dataset.penToggle = "1";
+    extra.append(appRow(
+      mkBtn(`📓 Continue — ${nb.page.title}`, () => openInfo("notebook")),
+      penBtn,
+      mkBtn("🖥️ Desk", () => { prefs.officeTool = "desk"; save(); openInfo("office"); })));
+    syncPen();
   }
   if (id === "office") {
     /* v2.8 Office Zones: one compressed OFFICE_ZONES registry
@@ -2222,10 +2601,12 @@ function renderApp(id: string, cartId?: string) {
     /* Small real local tools (kept on this device only). */
     const tool = prefs.officeTool;
     extra.append(appRow(
-      ...([["documents", "📄 Documents"], ["calendar", "🗓️ Calendar"], ["projects", "✅ Projects"], ["whiteboard", "✏️ Whiteboard"]] as const).map(([t, label]) => {
+      ...([["desk", "🖥️ Desk"], ["notebook", "📓 Notebook"], ["documents", "📄 Documents"], ["calendar", "🗓️ Calendar"], ["projects", "✅ Projects"], ["whiteboard", "✏️ Whiteboard"]] as const).map(([t, label]) => {
         const b = mkBtn(label, () => { prefs.officeTool = t; save(); renderApp("office"); });
         b.setAttribute("aria-pressed", String(tool === t)); return b;
       })));
+    if (tool === "desk") renderDesk(extra);
+    if (tool === "notebook") renderNotebook(extra);
     if (tool === "documents") {
       const doc = document.createElement("textarea");
       doc.className = "office-doc"; doc.rows = 6; doc.maxLength = 2000; doc.value = prefs.officeDoc;
@@ -2340,6 +2721,7 @@ function renderApp(id: string, cartId?: string) {
       })), mkP("Draw with finger or mouse — strokes compressed and kept on this device only."));
     }
   }
+  if (id === "notebook") renderNotebook(extra);
   if (id === "encyclopedia") {
     const all = encyclopediaEntries();
     const hits = encyclopediaSearch(encyQuery, prefs.encyCat);
@@ -2557,6 +2939,12 @@ function renderApp(id: string, cartId?: string) {
         : "✝️ Nun card — add to Collection",
       () => openInfo("achievements"))));
     const bay = bayState();
+    if (id === "library") {
+      const penBtn = mkBtn("", () => setPen(!prefs.penMode)); penBtn.dataset.penToggle = "1";
+      extra.append(appRow(mkBtn("📓 Notebook", () => openInfo("notebook")), penBtn,
+        mkBtn("🖥️ Desk", () => { prefs.officeTool = "desk"; save(); openInfo("office"); })));
+      syncPen();
+    }
     extra.append(mkP("✝ Flagships — " + flagshipCartridges().map((f) => `${f.name} ${f.levels}`).join(" · ")
       + ". Bible study dual in Pause; Grammar 12 Cohen-confirmable.", "teach"));
     extra.append(appRow(
@@ -2798,7 +3186,7 @@ function renderApp(id: string, cartId?: string) {
     input.setAttribute("aria-label", "Import a Pie Duo save file");
     input.addEventListener("change", () => {
       const f = input.files?.[0]; if (!f) return;
-      if (f.size > 262144) { setStatus("That save file is too big — nothing changed."); return; }
+      if (f.size > 4194304) { setStatus("That save file is too big — nothing changed."); return; }
       void f.text().then((text) => {
         try {
           const parsed = JSON.parse(text) as Record<string, unknown>;
@@ -2816,7 +3204,7 @@ function renderApp(id: string, cartId?: string) {
     });
     label.append(input); extra.append(label);
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
-      if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
+      if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         prefs = sanitizePrefs(null); applyAllPrefs(); openInfo("home");
       }
     }));
@@ -3478,7 +3866,7 @@ $("search").addEventListener("input", (e) => { syncLaptopMirror();
   if (!q) setStatus("Pie OS home — tap a tile, or type to search.");
   if (q) {
     const hits = searchApps(q);
-    setStatus(hits.length ? `Found ${hits.map((a) => a.label).join(", ")} — press Enter to open ${hits[0].label}.` : `No Pie OS place matches “${q}” — try bible, games, music, settings.`);
+    setStatus(hits.length ? `Found ${hits.map((a) => a.label).join(", ")} — press Enter to open the best match.` : `No Pie OS place matches “${q}” — try bible, games, music, settings.`);
   }
 });
 $("search").addEventListener("keydown", (e) => {
@@ -3507,6 +3895,7 @@ $("search").addEventListener("keydown", (e) => {
   else if (/multiplayer|pass and play/.test(query.toLowerCase())) { openInfo("community"); setStatus("👥 Multiplayer Services — pass and play and Cluster Dual here; no online account or chat claimed."); }
   else if (/holy water/.test(query.toLowerCase())) { openInfo("gallery"); setStatus("💧 Holy water — Shores of Sharon and Jordan, in every capsule. Be a light. Be saved."); }
   else if (/\b(claude|copilot|gemini|gpt|crew)\b/.test(query.toLowerCase())) { prefs.designTab = "crew"; save(); openInfo("design"); setStatus("🫡 Crew bench — gang persistent, honest crew state."); }
+  else if (/\b(notebook|pen|journal|notes|write|draw|desk)\b/i.test(query)) { openInfo("notebook"); setStatus("📓 Notebook — pen, pages, Hebrew stamps, search. Kept on this device only."); }
   else if (officeSearch(query)) { enterOfficeZone(officeSearch(query)!); }
   else if (goldSearch(query)) { openInfo("gold"); setStatus("👑 Gold Alone ט — cinematic futuristic home game. Prep traps, ride the hoverboard, send green bad bots home righteous."); }
   else if (librarySearch(query)) { openInfo("library"); setStatus("💎 Library — grab a cartridge."); }
@@ -3654,7 +4043,7 @@ function applyHinge(deg: number, announce = true) {
     .forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.deg) === hingeDeg)));
   const state = hingeState(hingeDeg);
   const open = state !== "closed";
-  closedEl.hidden = open; if (!open) { setFlipped(false, false); $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false"); } syncOverlayInert();
+  closedEl.hidden = open; if (!open) { penReturn(" — closed"); setFlipped(false, false); $("customize").hidden = true; $("btn-customize").setAttribute("aria-expanded", "false"); } syncOverlayInert();
   $("btn-fold").textContent = open ? "Close" : "◐ Open";
   $("dock-fold").textContent = hingeDeg >= 70 ? "● Close" : "◐ Open"; // label = next action (ajar opens)
   $("dock-fold").setAttribute("aria-expanded", String(open));
@@ -3685,6 +4074,7 @@ function setFlipped(on: boolean, announce = true) {
   if (announce && handheldOn && on !== flipped) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then flip Pie Duo to its clear back."); return; }
   if (announce && on !== flipped && poseBlocked("flip")) return;
   if (on && hingeState(hingeDeg) === "closed") { setStatus("Pie Duo is closed — open it first, then flip."); return; }
+  if (on) penReturn(" — flipped");
   // v0.5.1 flip clean smooth: back always rendered pre-rotated,
   // backface-hidden — no hidden swap, no blank gap, no mirrored
   // screens, one no-overshoot easing in CSS. Session-only.
@@ -3867,6 +4257,7 @@ window.addEventListener("pointerdown", (e) => {
   const zone = t.closest(".edge-fold") ? "edge" : t === hingeEl ? "hinge" : t.closest("#closed") ? "closed" : t.closest("#back") ? "back"
     : t.closest("#grab-handle") ? "handle" : t.closest("#control-dock") ? "dock"
     : t.closest("#inserted-cartridges") ? "cartBay" : t.closest("#cartridge-shelf, #hold-shelf") ? "cartShelf" : t.closest(".hold-edge") ? "edge"
+    : t.closest(".notebook-page, .notebook-wrap") ? "notebook" : t.closest("#pie-pen") ? "pen"
     : t.closest(".rpg-stage") ? "handheldPad" : t.closest(".first-duo-stage") ? "bench" : t.closest("#handheld-pad") ? "handheldPad" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
     : isFormControl(t) ? "form" : "screen";
   if (inputAction(zone) !== "pie-os" && inputAction(zone) !== "scroll") return; // strict UI vs camera separation
@@ -4340,8 +4731,8 @@ function cartShelfHtml(c: Cartridge): string {
   const label = cartridgeLabel(c.id, prefs.cartFace)!;
   const fam = libraryFamily(c.id);
   return prefs.cartFace === "back"
-    ? `<span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="cart-screw" aria-hidden="true">⊕</span><span class="cart-board" aria-hidden="true"><i></i><i></i><i></i></span><small>${label.title}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small>`
-    : `<span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="cart-scene" aria-hidden="true">${c.icon}</span><span class="cart-letter" lang="he">${c.letter}</span><small>${label.title}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small>`;
+    ? `<span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="cart-screw" aria-hidden="true">⊕</span><span class="cart-board" aria-hidden="true"><i></i><i></i><i></i></span><small>${label.title}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small><span class="cart-contacts-row" aria-hidden="true"></span>`
+    : `<span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="cart-screw" aria-hidden="true">⊕</span><span class="cart-scene" aria-hidden="true">${c.icon}</span><span class="cart-letter" lang="he">${c.letter}</span><span class="cart-seal" aria-hidden="true">✝</span><small>${label.title}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small><span class="cart-contacts-row" aria-hidden="true"></span>`;
 }
 function syncCartridgeUi() {
   paintDuo3DScreens?.(); syncDuo3D?.();
@@ -4486,7 +4877,7 @@ function syncCartridgeUi() {
       padShow.style.setProperty("--cart", shown.color);
       padShow.style.setProperty("--family", libraryFamily(shown.cartId).color); // seam tinted library hue
       padShow.dataset.slot = String(shown.slot);
-      padShow.innerHTML = `<span class="pad-cart" aria-hidden="true"><span lang="he">${shown.letter}</span><span class="cart-contacts">▦▦▦</span><span class="light-pipe"></span></span><strong>${shown.title}</strong><small>Slot ${shown.slot} · ${shown.status === "running" ? "▶ Running — tap Pause" : "Inserted — tap Play"}</small>`;
+      padShow.innerHTML = `<span class="pad-cart" aria-hidden="true"><span lang="he">${shown.letter}</span><span class="cart-contacts">▦▦▦</span><span class="light-pipe"></span></span><strong>${shown.title}</strong><small>Slot ${shown.slot} · ${shown.status === "running" ? "▶ Running — tap Pause" : "Inserted — tap Play"}</small><span class="pill-contacts" aria-hidden="true"></span>`;
       padShow.setAttribute("aria-label", `${shown.title} in Slot ${shown.slot}, ${shown.status} — tap for Pause menu`);
     }
   }
@@ -4604,6 +4995,7 @@ function removeCartridge(slot: CartSlotId) {
   if (["home", "library", "cartridges"].includes(currentApp)) renderApp(currentApp);
 }
 function openCartridge(slot?: CartSlotId) {
+  if (prefs.penMode) setPen(false, " — game time");
   const bay = bayState();
   const s = cartSlotId(slot ?? bay.target);
   const cart = cartridge(cartInSlot(bay, s));
@@ -4807,7 +5199,7 @@ function setPickedUp(on: boolean) {
 document.getElementById("dock-pickup")?.addEventListener("click", () => setPickedUp(!prefs.pickedUp));
 document.getElementById("dock-lock")?.addEventListener("click", () => setViewLock(!prefs.viewLock));
 document.getElementById("dock-handheld")?.addEventListener("click", () => toggleHandheld());
-function toggleHandheld() { if (handheldOn) exitHandheld(); else enterHandheld(); }
+function toggleHandheld() { if (handheldOn) exitHandheld(); else { penReturn(" — handheld"); enterHandheld(); } }
 function syncHandheldUi() {
   device.classList.toggle("handheld", handheldOn);
   device.dataset.handheld = String(handheldOn);
@@ -5265,6 +5657,7 @@ document.getElementById("btn-office-style")?.addEventListener("click", () => {
 const customizeEl = $("customize");
 let preCustomizeYaw = 0, preCustomizePitch = 0; // audit: Customize must not destroy saved rotate
 const setCustomize = (open: boolean, targetId?: string) => {
+  if (open) penReturn(" — Customize");
   if (open && handheldOn) { showGesture("🎮 Exit handheld first"); setStatus("Handheld sideways — Exit handheld, then Customize."); return; }
   if (open && (flipped || hingeState(hingeDeg) === "closed")) {
     showGesture(flipped ? "↻ Flip back first — gold dock" : "◐ Open Pie Duo first — gold dock");
@@ -5694,6 +6087,7 @@ function canvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext2D)
 try {
   const stage = $("stage");
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  roomGlExt = renderer.getContext().getExtension("WEBGL_lose_context") as typeof roomGlExt; // v4.7 released while game runs
   const roomGfx = graphicsPlan({ cores: navigator.hardwareConcurrency,
     memoryGb: (navigator as { deviceMemory?: number }).deviceMemory,
     saveData: (navigator as { connection?: { saveData?: boolean } }).connection?.saveData });
