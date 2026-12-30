@@ -1614,3 +1614,32 @@ body.rpg-on .kicker,body.rpg-on #info-title,body.rpg-on #info-body{display:none}
 #hinge::after{content:"";position:absolute;inset:0 -19px} /* 44px hit, 6px visual */
 .edge-fold{min-width:44px}
 @media (prefers-reduced-transparency:reduce){#control-dock button{background:#0a265c}}
+
+/* v3.9 Levels and Games — level map / Ren quiz / companions
+ * panel over the stage, companion gift + kind-trap buttons.
+ * Hidden until tapped; screen stays clean, targets 44px. */
+.rpg-levels{position:absolute;inset:44px 10px 118px;z-index:8;overflow:auto;
+  border-radius:18px;padding:12px;color:#fff7dd;
+  background:rgba(8,18,44,.92);border:1px solid rgba(242,201,76,.65);
+  box-shadow:0 18px 44px rgba(0,0,0,.5);touch-action:pan-y;overscroll-behavior:contain}
+.rpg-levels[hidden]{display:none}
+.rpg-levels-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rpg-levels-head button,.rpg-levels button{min-height:44px}
+.rpg-level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:10px 0}
+.rpg-level-grid button{border-radius:12px;font-weight:900}
+.rpg-level-grid button.current{outline:3px solid #f2c94c}
+.rpg-gift{position:absolute;right:20px;z-index:5;width:52px;height:52px;border-radius:50%;
+  font-size:1.25rem;font-weight:900;color:#3a2403;background:linear-gradient(180deg,#ffe9a8,#f2c94c);
+  border:2px solid rgba(255,255,255,.75);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.rpg-gift-0{bottom:142px}.rpg-gift-1{bottom:202px}
+.rpg-gift[hidden]{display:none}
+.rpg-trap{position:absolute;right:108px;bottom:112px;z-index:5;width:52px;height:52px;border-radius:50%;
+  font-size:1.2rem;background:rgba(14,116,144,.9);border:2px solid rgba(186,230,253,.8)}
+.rpg-trap[hidden]{display:none}
+.rpg-map-target{color:#f2c94c;font-weight:900;text-shadow:0 2px 8px #000}
+@media (max-width:520px){
+  .rpg-levels{inset:40px 6px 104px;padding:10px}
+  .rpg-gift{width:48px;height:48px;right:14px}
+  .rpg-gift-0{bottom:128px}.rpg-gift-1{bottom:184px}
+  .rpg-trap{right:84px;bottom:100px;width:48px;height:48px}
+}

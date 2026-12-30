@@ -11,7 +11,7 @@ import {
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, type RpgWorld,
+  RPG_WORLDS, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -954,13 +954,18 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   modeBtn.className = "rpg-mode"; modeBtn.textContent = single ? "▦ Dual" : "▭ Single";
   modeBtn.setAttribute("aria-label", single ? "Dual — two screens" : "Single — one continuous screen");
   modeBtn.addEventListener("click", (e) => { e.stopPropagation(); applyDisplayMode(single ? "dual" : "unified"); });
+  const levelsBtn = document.createElement("button"); levelsBtn.type = "button";
+  levelsBtn.className = "rpg-mode"; levelsBtn.textContent = "☰ Levels";
+  levelsBtn.setAttribute("aria-label", "Levels, Ren quiz, companions and cards");
+  levelsBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleLevels(); });
   const loopBtn = document.createElement("button"); loopBtn.type = "button";
-  loopBtn.className = "rpg-mode"; loopBtn.textContent = "↻ Loop";
-  loopBtn.setAttribute("aria-label", "New loop — allies waiting again");
+  loopBtn.className = "rpg-mode"; loopBtn.textContent = "↻ Replay";
+  loopBtn.setAttribute("aria-label", "Replay this level — progress and companions kept");
   loopBtn.addEventListener("click", (e) => { e.stopPropagation();
-    prefs.rpg[world.id] = { ...prefs.rpg[world.id], found: [], botsHome: [], x: 0, z: 15, yaw: Math.PI };
-    save(); renderApp(currentApp); setStatus(`${world.icon} ${world.name} — new loop.`); });
-  hud.append(objective, score, loopBtn, modeBtn);
+    const r = rpgSelectLevel(world, prefs.rpg[world.id], prefs.rpg[world.id].level);
+    prefs.rpg[world.id] = r.state; save(); paintHud(); paintLeft(); paintLevels();
+    setStatus(`${world.icon} Level ${r.level.n} replay — progress and companions kept.`); });
+  hud.append(objective, levelsBtn, score, loopBtn, modeBtn);
   const joy = document.createElement("div"); joy.className = "rpg-joy";
   joy.setAttribute("aria-label", "Joystick — drag to roam");
   const knob = document.createElement("span"); knob.className = "rpg-knob"; knob.textContent = "✝";
@@ -972,7 +977,25 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   boostBtn.className = "rpg-boost"; boostBtn.textContent = "🛹";
   boostBtn.setAttribute("aria-label", "Hoverboard boost — faster roam");
   boostBtn.setAttribute("aria-pressed", "false");
-  stage.append(hud, joy, actionBtn, boostBtn);
+  const giftBtns = [0, 1].map((i) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = `rpg-gift rpg-gift-${i}`; b.textContent = "✝";
+    b.setAttribute("aria-label", `Companion ${i + 1} gift`);
+    b.addEventListener("click", (e) => { e.stopPropagation(); useGift(i); });
+    return b;
+  });
+  const trapBtn = document.createElement("button"); trapBtn.type = "button";
+  trapBtn.className = "rpg-trap"; trapBtn.textContent = "🪤";
+  trapBtn.setAttribute("aria-label", "Place a kind holy-water trap here");
+  trapBtn.hidden = world.id !== "gold-alone";
+  trapBtn.addEventListener("click", (e) => { e.stopPropagation();
+    const r = rpgPlaceTrap(world, prefs.rpg[world.id]);
+    prefs.rpg[world.id] = r.state; teach.textContent = r.message;
+    setStatus(`${world.icon} ${r.message}`); save(); paintTraps(); });
+  const levelsPanel = document.createElement("div");
+  levelsPanel.className = "rpg-levels"; levelsPanel.hidden = true;
+  levelsPanel.setAttribute("aria-label", `${world.name} levels, quiz, companions, cards`);
+  stage.append(hud, joy, actionBtn, boostBtn, trapBtn, ...giftBtns, levelsPanel);
   if (single) {
     const host = document.getElementById("span-game");
     if (host) { host.innerHTML = ""; host.append(stage); }
@@ -985,22 +1008,118 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const paintLeft = () => {
     if (!left || single) return;
     const st = prefs.rpg[world.id];
+    const lv = rpgLevel(world, st.level);
+    const target = st.stage === "gate" ? RPG_GATE : lv;
     left.hidden = false; left.innerHTML = "";
     const box = document.createElement("div"); box.className = "universe-hud rpg-left";
     box.innerHTML = `<h2>${world.icon} ${world.name} ${world.letter}</h2>
-      <p><strong>Allies</strong> ${st.found.length}/${world.glyphs.length} · <strong>Score</strong> ${st.score} · <strong>Bots home</strong> ${st.home} · <strong>Clears</strong> ${st.clears}</p>
+      <p><strong>${rpgLevelLine(world, st)}</strong></p>
+      <p><strong>Why</strong> ${lv.why}<br><strong>Do</strong> ${lv.doText}<br><strong>Earn</strong> ${lv.earn}<br><strong>Journey</strong> ${lv.journey}</p>
+      <p><strong>Companions</strong> ${st.chosen.length ? st.chosen.join(" + ") : "none chosen"} · <strong>Cards</strong> ${st.cards.length}/${rpgLevels(world).length} · <strong>Bots home</strong> ${st.home}</p>
       <p class="rpg-map" aria-label="${world.name} map">${world.places.map((pl) =>
-        `<span style="left:${(pl.x + 18) / 36 * 100}%;top:${(pl.z + 18) / 36 * 100}%" title="${pl.name}">${pl.icon}</span>`).join("")}<b style="left:${(st.x + 18) / 36 * 100}%;top:${(st.z + 18) / 36 * 100}%">✝</b></p>`;
+        `<span style="left:${(pl.x + 18) / 36 * 100}%;top:${(pl.z + 18) / 36 * 100}%" title="${pl.name}">${pl.icon}</span>`).join("")}<span class="rpg-map-target" style="left:${(target.x + 18) / 36 * 100}%;top:${(target.z + 18) / 36 * 100}%">✦</span><b style="left:${(st.x + 18) / 36 * 100}%;top:${(st.z + 18) / 36 * 100}%">✝</b></p>`;
     box.append(teach, appRow(
       mkBtn("✨ Verse light", () => doAction()),
-      mkBtn(single ? "▦ Dual" : "▭ Single", () => applyDisplayMode(single ? "dual" : "unified")),
-      mkBtn("↻ New loop", () => {
-        prefs.rpg[world.id] = { ...prefs.rpg[world.id], found: [], x: 0, z: 15, yaw: Math.PI };
-        sentHome.clear(); prefs.rpg[world.id].botsHome = []; save(); renderApp(currentApp);
-        setStatus(`${world.icon} ${world.name} — new loop, allies waiting.`);
-      })));
+      mkBtn("☰ Levels", () => toggleLevels(true)),
+      mkBtn(single ? "▦ Dual" : "▭ Single", () => applyDisplayMode(single ? "dual" : "unified"))));
     left.append(box);
   };
+
+  /* v3.9 levels: one panel for level map, Ren quiz gate,
+   * companion choice (up to two earned) and cards. Hidden
+   * until tapped or Ren asks — screen stays clean. */
+  function paintHud() {
+    const st = prefs.rpg[world.id];
+    objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}`;
+    const chosenGlyphs = st.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join("");
+    score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
+    giftBtns.forEach((b, i) => {
+      const name = st.chosen[i];
+      const letter = LETTERS.find((l) => l.name === name);
+      b.hidden = !name;
+      if (name) { b.textContent = letter?.glyph ?? "✝";
+        b.setAttribute("aria-label", `${name} companion gift`); }
+    });
+  }
+  function toggleLevels(force?: boolean) {
+    levelsPanel.hidden = force !== undefined ? !force : !levelsPanel.hidden;
+    if (!levelsPanel.hidden) paintLevels();
+  }
+  function paintLevels() {
+    const st = prefs.rpg[world.id];
+    const lv = rpgLevel(world, st.level);
+    levelsPanel.innerHTML = "";
+    const head = document.createElement("div"); head.className = "rpg-levels-head";
+    head.innerHTML = `<strong>${world.icon} Level ${lv.n}/${rpgLevels(world).length} — ${lv.name}</strong>`;
+    const close = mkBtn("✕ Close", () => toggleLevels(false));
+    head.append(close); levelsPanel.append(head);
+    const card = mkP(`Why: ${lv.why} Do: ${lv.doText} Earn: ${lv.earn} Journey: ${lv.journey}`, "teach");
+    levelsPanel.append(card);
+    if (st.stage === "quiz") {
+      levelsPanel.append(mkP(lv.quiz.prompt, "teach"));
+      levelsPanel.append(appRow(...lv.quiz.choices.map((c, i) => mkBtn(c, () => {
+        const r = rpgAnswer(world, prefs.rpg[world.id], i);
+        prefs.rpg[world.id] = r.state; teach.textContent = r.message;
+        setStatus(`${world.icon} ${r.message}`);
+        if (r.correct) { chime(); buzzKind("collect"); levelsPanel.hidden = true; }
+        else buzz();
+        save(); paintHud(); paintLeft(); if (!levelsPanel.hidden) paintLevels();
+      }))));
+    }
+    const grid = document.createElement("div"); grid.className = "rpg-level-grid";
+    rpgLevels(world).forEach((l) => {
+      const done = st.completed.includes(l.n);
+      const locked = l.n > st.unlocked;
+      const b = mkBtn(`${done ? "✓" : locked ? "🔒" : "▶"} ${l.n} ${l.icon}`, () => {
+        const r = rpgSelectLevel(world, prefs.rpg[world.id], l.n);
+        if (r.locked) { setStatus(`🔒 Level ${l.n} locked — clear Level ${st.unlocked} first.`); buzz(); return; }
+        prefs.rpg[world.id] = r.state; teach.textContent = `${l.icon} Level ${l.n} — ${l.doText}`;
+        levelsPanel.hidden = true; save(); paintHud(); paintLeft(); paintTraps();
+        setStatus(`${world.icon} Level ${l.n} ${l.name} — progress and companions kept.`);
+      });
+      b.classList.toggle("current", l.n === st.level);
+      b.setAttribute("aria-label", `Level ${l.n} ${l.name}${done ? ", clear, replay" : locked ? ", locked" : ""}`);
+      grid.append(b);
+    });
+    levelsPanel.append(grid);
+    levelsPanel.append(mkP(st.companions.length
+      ? `Companions — choose up to two earned letters (chosen: ${st.chosen.join(" + ") || "none"}):`
+      : "Companions — beat a level to earn your first letter companion.", "teach"));
+    if (st.companions.length) levelsPanel.append(appRow(...st.companions.map((name) => {
+      const letter = LETTERS.find((l) => l.name === name);
+      const b = mkBtn(`${st.chosen.includes(name) ? "✓ " : ""}${letter?.glyph ?? ""} ${name}`, () => {
+        const r = rpgToggleCompanion(world, prefs.rpg[world.id], name);
+        prefs.rpg[world.id] = r.state; teach.textContent = r.message;
+        setStatus(`${world.icon} ${r.message}`); save(); paintHud(); paintLeft(); paintLevels(); paintCompanions();
+      });
+      return b;
+    })));
+    levelsPanel.append(mkP(`Cards ${st.cards.length}/${rpgLevels(world).length}${st.cards.includes("cluster-pie-piece-1") ? " · 🏆 Cluster Pie Piece Card — Level 1" : ""} · Replay pays Pure Shekels, progress never resets.`, "teach"));
+  }
+  function checkLevel() {
+    const r = rpgLevelStep(world, prefs.rpg[world.id]);
+    if (!r.event) return;
+    prefs.rpg[world.id] = r.state;
+    teach.textContent = r.message;
+    setStatus(`${world.icon} ${r.message}`);
+    if (r.event === "meet") { chime(); toggleLevels(true); }
+    if (r.event === "complete") {
+      prefs.shekels += r.shekels;
+      notice(`🏆 ${world.name} Level ${r.level.n} clear — Be a light. Be saved.`);
+      snapshotCartSlice(world.cartId); // v3.9 card/companion on the cartridge now
+      chime(); buzzKind("collect"); sparkles(); syncProfile();
+    }
+    save(); paintHud(); paintLeft(); if (!levelsPanel.hidden) paintLevels();
+  }
+  function useGift(i: number) {
+    const r = rpgUseCompanion(world, prefs.rpg[world.id], i, performance.now(), [...sentHome]);
+    prefs.rpg[world.id] = r.state;
+    teach.textContent = r.message; setStatus(`${world.icon} ${r.message}`);
+    if (r.sent !== null) sendBotHome(r.sent);
+    save(); paintHud(); paintLeft();
+  }
+  let paintTraps: () => void = () => {};
+  let paintCompanions: () => void = () => {};
 
   let renderer: THREE.WebGLRenderer | null = null;
   try {
@@ -1012,7 +1131,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
       const r = rpgMove(world, prefs.rpg[world.id], jx, jz, 0.05);
       prefs.rpg[world.id] = r.state; save();
       teach.textContent = r.found ? `✨ ${r.found.teach}` : `Near ${r.place}.`;
-      paintLeft(); objective.textContent = `${world.icon} ${world.name}`; // v3.8 no TDZ paintHud in fallback
+      checkLevel(); paintLeft(); paintHud();
     });
     stage.append(appRow(moveBtn("⬆", 0, -1), moveBtn("⬅", -1, 0), moveBtn("➡", 1, 0), moveBtn("⬇", 0, 1)));
     paintLeft(); rpgCleanup = () => { stage.remove(); }; // v3.8 fallback cleanup set
@@ -1051,6 +1170,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     new THREE.MeshStandardMaterial({ color: new THREE.Color(world.water), roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.88 }));
   river.rotation.x = -Math.PI / 2; river.position.set(0, 0.03, 19.5); scene.add(river);
   /* Places: stone buildings, roofs, gold cross finials, signs. */
+  const placeSigns: { pl: (typeof world.places)[number]; sign: THREE.Sprite }[] = [];
   world.places.forEach((pl) => {
     const grp = new THREE.Group(); grp.position.set(pl.x, 0, pl.z);
     grp.add(box(3.4, pl.h, 3.4, std(pl.color), 0, pl.h / 2, 0));
@@ -1062,6 +1182,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
     [-1, 1].forEach((sx) => grp.add(box(0.55, 0.7, 0.08, winMat, sx, pl.h * 0.58, 1.73)));
     const sign = rpgTextSprite(pl.icon, "#ffffff", 110);
     sign.position.set(0, pl.h + 2.9, 0); sign.scale.set(1.7, 1.7, 1); grp.add(sign);
+    placeSigns.push({ pl, sign });
     scene.add(grp);
   });
   /* Trees, lamps, mountains, stars/clouds. */
@@ -1142,32 +1263,72 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const pLabel = rpgTextSprite(world.letter, "#ffe9a8", 100);
   pLabel.position.y = 2.55; pLabel.scale.set(1.15, 1.15, 1); player.add(pLabel);
   scene.add(player);
+  /* v3.9 gold target beacon — one reusable marker repositions
+   * per level/stage (meet ally, then gold gate). Labels near
+   * only: place signs fade beyond 9 units in the tick. */
+  const beacon = new THREE.Group();
+  const beaconRing = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.12, 10, 36), goldMat);
+  beaconRing.rotation.x = Math.PI / 2; beaconRing.position.y = 0.16; beacon.add(beaconRing);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.95, 9, 18, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xf2c94c, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }));
+  beam.position.y = 4.5; beacon.add(beam);
+  let beaconLabel = rpgTextSprite("✦", "#ffe9a8", 110);
+  beaconLabel.position.y = 3.1; beacon.add(beaconLabel);
+  let beaconKey = "";
+  scene.add(beacon);
+  const companionGroup = new THREE.Group(); scene.add(companionGroup);
+  paintCompanions = () => {
+    companionGroup.clear();
+    prefs.rpg[world.id].chosen.forEach((name, i) => {
+      const letter = LETTERS.find((l) => l.name === name);
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 14),
+        new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: new THREE.Color(letter?.color ?? "#f2c94c"), emissiveIntensity: 0.9, transparent: true, opacity: 0.95 }));
+      orb.position.set(i === 0 ? -1.1 : 1.1, 1.5, -0.7);
+      const label = rpgTextSprite(letter?.glyph ?? "✝", "#7c2d12", 104);
+      label.scale.set(1.05, 1.05, 1); label.position.copy(orb.position);
+      companionGroup.add(orb, label);
+    });
+  };
+  paintCompanions();
+  const trapGroup = new THREE.Group(); scene.add(trapGroup);
+  paintTraps = () => {
+    trapGroup.clear();
+    prefs.rpg[world.id].traps.forEach((t) => {
+      const bubbles = new THREE.Mesh(new THREE.SphereGeometry(0.62, 14, 14),
+        new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45, emissive: 0x0e7490, emissiveIntensity: 0.5 }));
+      bubbles.position.set(t.x, 0.55, t.z);
+      const label = rpgTextSprite("💧", "#ffffff", 92);
+      label.scale.set(1, 1, 1); label.position.set(t.x, 1.5, t.z);
+      trapGroup.add(bubbles, label);
+    });
+  };
+  paintTraps();
 
   const sentHome = new Set<number>(prefs.rpg[world.id].botsHome ?? []); // v3.8 bots home persist, no farming
   let boost = false;
-  const paintHud = () => {
+  /* v3.9 one bot-home path for verse light, companion gifts
+   * and kind traps. Shekels pay on level clear only — no
+   * farming loop. */
+  function sendBotHome(idx: number) {
+    if (sentHome.has(idx)) return;
+    sentHome.add(idx);
     const st = prefs.rpg[world.id];
-    objective.textContent = `${world.icon} ${world.name} · Allies ${st.found.length}/${world.glyphs.length}`;
-    score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}`;
-  };
+    st.home += 1; st.score += 15;
+    if (world.id === "gold-alone") prefs.goldHome += 1;
+    chime(); buzzKind("collect"); sparkles();
+    prefs.rpg[world.id].botsHome = [...sentHome];
+    if (sentHome.size >= world.bots) {
+      teach.textContent = world.night
+        ? "🌅 Dawn wave clear — every bot home righteous. A new wave drifts in; lamp still shining."
+        : "✨ Every green bot home righteous — a new wave wanders in.";
+      sentHome.clear(); prefs.rpg[world.id].botsHome = [];
+    }
+    save(); syncProfile(); checkLevel();
+  }
   function doAction() {
     const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sentHome]);
     teach.textContent = r.message;
-    if (r.sent !== null) {
-      sentHome.add(r.sent);
-      const st = prefs.rpg[world.id];
-      st.home += 1; st.score += 15; prefs.shekels += 2;
-      if (world.id === "gold-alone") prefs.goldHome += 1;
-      chime(); buzzKind("collect"); sparkles();
-      prefs.rpg[world.id].botsHome = [...sentHome];
-      if (sentHome.size >= world.bots) {
-        teach.textContent = world.night
-          ? "🌅 Dawn wave clear — every bot home righteous. A new wave drifts in; lamp still shining."
-          : "✨ Every green bot home righteous — a new wave wanders in.";
-        prefs.shekels += 8; sentHome.clear(); prefs.rpg[world.id].botsHome = [];
-      }
-      save(); syncProfile();
-    } else buzz();
+    if (r.sent !== null) sendBotHome(r.sent); else buzz();
     setStatus(`${world.icon} ${teach.textContent}`);
     paintHud(); paintLeft();
   }
@@ -1222,9 +1383,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
   const keys = new Set<string>();
   stage.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
-    if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", " "].includes(k)) {
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", " ", "q", "e"].includes(k)) {
       e.preventDefault(); e.stopPropagation();
       if (k === " ") { if (!e.repeat) doAction(); return; }
+      if (k === "q" || k === "e") { if (!e.repeat) useGift(k === "q" ? 0 : 1); return; }
       keys.add(k);
     }
   });
@@ -1232,6 +1394,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let raf = 0, last = performance.now(), saveAt = 0, alive = true;
+  let levelCheckAt = 0; const lampTouched = new Set<number>();
+  let padPrev = [false, false];
   const resize = () => {
     /* v3.6 exact stage size — no 280px floor squeezing the
      * canvas into a narrow Dual screen; FOV reacts to aspect. */
@@ -1256,21 +1420,80 @@ function renderRpg(world: RpgWorld, extra: HTMLElement) {
       const r = rpgMove(world, st, jx, jz, dt * (boost ? 1.7 : 1));
       prefs.rpg[world.id] = r.state;
       if (r.found) {
-        teach.textContent = `✨ ${r.found.glyph} ${r.found.name} ally — ${r.found.teach}. +5 Pure Shekels.`;
-        prefs.shekels += 5; chime(); buzzKind("collect"); sparkles();
+        teach.textContent = `✨ ${r.found.glyph} ${r.found.name} ally — ${r.found.teach}.`;
+        chime(); buzzKind("collect"); sparkles();
         if (r.cleared) {
-          teach.textContent = `🏆 ${world.clearLine} +20 Pure Shekels. New loop when ready.`;
-          prefs.shekels += 20; notice(`🏆 ${world.name} clear — Be a light. Be saved.`);
+          teach.textContent = `🏆 ${world.clearLine}`;
+          notice(`🏆 ${world.name} allies met — Be a light. Be saved.`);
         }
         setStatus(`${world.icon} ${teach.textContent}`);
         save(); syncProfile(); paintHud(); paintLeft();
       }
       if (t - saveAt > 1200) { saveAt = t; save(); }
     }
+    /* v3.9 level thread + Gold traps/lamp + gamepad LB/RB
+     * companion gifts, checked a few times a second. */
+    if (t - levelCheckAt > 280) {
+      levelCheckAt = t;
+      checkLevel();
+      const trapR = rpgTrapStep(world, prefs.rpg[world.id], t, [...sentHome]);
+      if (trapR.sent.length) {
+        prefs.rpg[world.id] = trapR.state;
+        trapR.sent.forEach((idx) => sendBotHome(idx));
+        teach.textContent = "💧 Kind trap — holy-water bubbles send a green bot home righteous.";
+        setStatus(`${world.icon} ${teach.textContent}`); paintTraps(); paintHud(); paintLeft();
+      }
+      if (world.id === "gold-alone") {
+        const lamp = world.places[0];
+        for (let i = 0; i < world.bots; i++) {
+          const b = rpgBotPos(world, i, t, [...sentHome]);
+          if (b.home || lampTouched.has(i)) continue;
+          if (Math.hypot(b.x - lamp.x, b.z - lamp.z) <= 1.35) {
+            lampTouched.add(i);
+            const st2 = prefs.rpg[world.id];
+            st2.lamp = Math.max(0, st2.lamp - 1);
+            sendBotHome(i);
+            teach.textContent = st2.lamp > 0
+              ? `🪔 A bot reached the lamp — ${st2.lamp} light${st2.lamp > 1 ? "s" : ""} left. Verse-light them home sooner.`
+              : "🪔 Lamp dimmed — dawn retry, no progress lost. Level restarts, companions kept.";
+            setStatus(`${world.icon} ${teach.textContent}`);
+            if (st2.lamp === 0) {
+              const r = rpgSelectLevel(world, st2, st2.level);
+              prefs.rpg[world.id] = r.state; lampTouched.clear(); paintTraps();
+            }
+            save(); paintHud(); paintLeft();
+          }
+        }
+      }
+      const pad = navigator.getGamepads?.().find(Boolean);
+      if (pad) {
+        const lb = Boolean(pad.buttons[4]?.pressed), rb = Boolean(pad.buttons[5]?.pressed);
+        if (lb && !padPrev[0]) useGift(0);
+        if (rb && !padPrev[1]) useGift(1);
+        padPrev = [lb, rb];
+      }
+    }
     const cur = prefs.rpg[world.id];
     const bob = reduced ? 0 : Math.sin(t / 300) * 0.07;
     player.position.set(cur.x, bob, cur.z);
     player.rotation.y = Math.atan2(Math.sin(cur.yaw), Math.cos(cur.yaw));
+    companionGroup.position.set(cur.x, bob, cur.z);
+    companionGroup.rotation.y = player.rotation.y;
+    const lvNow = rpgLevel(world, cur.level);
+    const targetNow = cur.stage === "gate" ? RPG_GATE : lvNow;
+    beacon.position.set(targetNow.x, 0, targetNow.z);
+    beacon.visible = cur.stage !== "quiz" && cur.stage !== "trial";
+    const bKey = `${cur.level}-${cur.stage}`;
+    if (bKey !== beaconKey) {
+      beaconKey = bKey;
+      beacon.remove(beaconLabel);
+      beaconLabel = rpgTextSprite(cur.stage === "gate" ? "✦" : lvNow.glyph, "#ffe9a8", 104);
+      beaconLabel.position.y = 3.1; beacon.add(beaconLabel);
+    }
+    beaconRing.scale.setScalar(reduced ? 1 : 1 + Math.sin(t / 380) * 0.08);
+    placeSigns.forEach(({ pl, sign }) => {
+      sign.visible = Math.hypot(pl.x - cur.x, pl.z - cur.z) <= 10; // labels near only
+    });
     glyphMeshes.forEach(({ g, grp, orb }, i) => {
       const got = cur.found.includes(g.id);
       grp.position.y = reduced ? 0 : Math.sin(t / 420 + i * 1.7) * 0.16;
@@ -5842,4 +6065,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v3.8 — insert a cartridge, it activates." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v3.9 — insert a cartridge, it activates. Levels inside." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

@@ -1,4 +1,43 @@
-# Pie Duo — Office / Media Space v3.8 (Agent Fix)
+# Pie Duo — Office / Media Space v3.9 (Levels and Games)
+
+**v3.9** — Cohen 2026-12-30: "Grok assist you with all the
+levels and games and what I actually have asked for". Grok
+sign-in was still pending when this built, so no Grok answer
+is claimed; agents audited the games against Cohen's own
+asks and found no levels at all — one collect loop. Fixed:
+
+- Every 3D free-roam RPG cartridge has real levels.
+  Alef-Bet Journey is the full 23 levels: Alef to Tav, each
+  letter freed and taught sound, meaning, number and one
+  word, then Level 23 "Journey with Tav" earning the
+  Cluster Pie Piece Card — Level 1. Shalom Town 10 place
+  quests, Hebrew Grammar Journey 12 levels (Piece 2),
+  Gold Alone 10 nights in the futuristic glass home.
+- Every level: Why / Do / Earn / Journey on screen. Meet
+  the ally at the gold beacon in free roam, Ren quiz gate
+  (retrieval first, wrong answer teaches, no penalty),
+  trial sends green bots home righteous, return to the
+  gold gate for the achievement card and next unlock.
+- ☰ Levels panel: level map, quiz, cards, companions.
+  Beating a level earns that letter as a companion option;
+  Cohen chooses up to two, they follow in the 3D world and
+  their gift (from the letter's meaning) is on a button,
+  Q/E keys and gamepad LB/RB. Verse light reaches further.
+- Replay any passed level for more Pure Shekels. Progress
+  never resets, replay never loses a companion. Shekels
+  pay on level clear only — farming loop removed.
+- Gold Alone 3D: kind holy-water traps 🪤 placed where
+  Cohen stands (max three), lamp has 3 lights, dimmed lamp
+  is a dawn retry with no progress lost. Night traps mode
+  and hoverboard kept. Labels near only.
+- Save version 39; v38 saves keep pose, dock choice,
+  progress, cartridges, stamps, observance and RPG state;
+  allies already met become companion options, a cleared
+  loop unlocks replay. Insert activates, progress on
+  cartridge + Duo OS, clean OS, slim slots, screens max.
+- Honest limit: polished browser 3D, not AAA/Unreal/a
+  film. Phone unverified; Cohen verdict final.
+
 
 **v3.8** — Cohen 2026-12-30: "Can you fix the pie Duo get
 agents to assist you and tell you what's wrong with it and

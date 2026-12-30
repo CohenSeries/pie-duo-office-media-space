@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // This project does not change Pie Duo v4.8 live.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v3.9 — separate project. Levels and Games build 2026-12-30: Cohen said Grok assist you with all the levels and games and what I actually have asked for. Grok sign-in was still pending when this built, so no Grok answer is claimed; agents audited the games against Cohen's own asks instead. Now every 3D free-roam RPG cartridge has real levels: Alef-Bet Journey is the full 23 levels — Alef to Tav, each letter freed and taught sound, meaning, number and one word, then Level 23 Journey with Tav earning the Cluster Pie Piece Card Level 1. Shalom Town, Hebrew Grammar Journey and Gold Alone each have chapter levels with Why, Do, Earn and Journey-next on screen, a gold target beacon in the 3D world, and a level map to replay any passed level for more Pure Shekels. Progress never resets and replay never loses a companion: beating a level earns that letter as a companion option, Cohen chooses up to two, they follow in the world and widen verse light. Letters are allies never attacked, green bots go home righteous, Bible studied never a weapon, insert activates, progress on cartridge and Duo OS, clean OS, slim slots, screens take all the space. Save version 39, v38 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.8 — separate project. Agent Fix build 2026-12-30: Cohen said can you fix the Pie Duo, get agents to assist and tell you what is wrong and what I am looking for. Two audit agents found the painted hero screens were a second pretend OS, Single and Hide were scrolled off a 13-button dock, hiding buttons did not survive reload, landscape hold mode was mostly shelf, a loaded slot hid its own name, the OS auto-inserted cartridges Cohen never grabbed, ejecting the other slot could kill the running game, and the environment shelf cartridge bodies were commented out. v3.8 fixes those: one clean OS everywhere (Library Office Settings Save), five visible dock buttons with the rest in Customize, dock-hidden restored at boot, slim landscape shelf, icon slot actions so the name survives, no auto-insert anywhere — Cohen grabs it himself, independent ejection, activation cancelled by navigation, cartridge progress slice snapshot and restore so Remove truly clears Duo OS data while the cartridge keeps progress, thick env-shelf bodies back, Library shelf scrolls and hold-to-grab. Save version 38, v37 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state — no rescue reset. Honest limit: polished browser 3D, not AAA, Unreal or a film. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.7 — separate project. All-Space Screens build 2026-12-29: Cohen said slots are too big, redo the Pie Duo 3D digital PC so its screens take up all the space they can, fix better fitting orientations, and get reviews on its functionality. Now the slots are one slim 48px rail in every view (crystal thumb, letter, name, Play Eject Remove still 44px), the device frame is a thin gold edge, hinge and screen padding are trimmed, and both screens take all remaining space in portrait and landscape. Orientations fit the real viewport: portrait keeps both screens side by side full height, landscape-short shrinks chrome so screens keep the height, Single spans one continuous screen, books stay dual side by side. A functionality review is built into Design Studio Specs — each area reviewed honestly, phone verdict still Cohen\u2019s. Insert activates, progress on cartridge and Duo OS, Library shelved in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 37, v36 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Cohen phone verdict unverified. " +
   "Pie Duo Office / Media Space v3.6 — separate project. Max Screens build 2026-12-29: Cohen said the slots are entirely too large now, the Pie Duo screens need to optimize the max to showcase the full content on the cartridges, and each screen needs to react properly. Audit found the v3.5 showcase stacked to about 214px in portrait, taking screens 1:1, and dock-hide reserved its space back. Now slots are a compact crystal strip (about 100px on Home and Library, a 56px mini-strip while a cartridge app runs, Play Eject and dedicated Remove still 44px), dock-hide truly returns its space, and both screens get the max remaining room. Each screen reacts properly: container queries per screen, Duo shape from its real size, orientation and viewport changes re-fit, Single gives the app screen the max with a slim system rail (books and handheld stay dual, side by side), and the 3D RPG stage fills its screen in Dual and Single with exact canvas size and aspect-aware field of view — no squeezed sliver, no distorted canvas. Insert still activates, progress stays on cartridge and Duo OS, Library stays shelved in the office media space. Honest limit: polished browser 3D, not AAA, Unreal or a film. Save version 36, v35 saves keep pose, dock choice, progress, cartridges, stamps, observance and RPG state. Cohen phone verdict unverified. " +
@@ -105,7 +106,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 38;
+export const SAVE_VERSION = 39;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean;
@@ -1188,8 +1189,9 @@ export const FUNCTIONALITY_REVIEW = [
   { area: "Gestures + ergonomics", verdict: "Reviewed — gold edges fold, stage drag turns, shelf swipe scrolls and drag-up inserts, dock hides to a handle. Real-finger feel unverified." },
   { area: "3D free-roam RPG cartridges", verdict: "Reviewed — Shalom Town, both journeys and Gold Alone roam in 3D with joystick, look, verse-light; progress kept. Phone heat/fps unverified." },
   { area: "Pie OS cleanliness", verdict: "Reviewed — system-only Home (Library, Office, Settings, Save); cartridge content lives on cartridges, not housed on the OS." },
-  { area: "Save + progress", verdict: "Reviewed — save version 38, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
+  { area: "Save + progress", verdict: "Reviewed — save version 39, older saves migrate with progress, cartridges, stamps and observance kept; import rejects newer saves. Remove clears the Duo OS slice; the cartridge slice restores on reinsert." },
   { area: "Agent fix v3.8", verdict: "Two audit agents: painted hero OS matched to clean OS, five visible dock buttons, hide survives reload, no auto-insert, independent ejection, env shelf bodies restored. Phone verdict still Cohen\u2019s." },
+  { area: "Levels and games v3.9", verdict: "Reviewed — Alef-Bet Journey 23 levels to Cluster Pie Piece Card, Shalom/Grammar/Gold chapter levels, Ren quiz gate, companions up to two, replay never resets. Grok answer not captured; agents audited against Cohen asks. Phone fit unverified." },
 ] as const;
 /** v3.6 each screen reacts: shape from the Duo body's real
  * size, FOV from the stage aspect (narrow portrait sees more,
@@ -2185,7 +2187,7 @@ export const BUILD_MODULES = [
   { id: "cartridgeManager", name: "cartridgeManager", plain: "Cartridge Manager — office shelf, side slots showcasing a portion, insert eject swap, progress on the cartridge", owns: ["cartLoaded", "cartSlot2", "cartProgress"] },
   { id: "pieOS", name: "pieOS", plain: "Left rail menu and right viewport tiles, apps on both screens", owns: ["lastApp", "recents", "favourites"] },
   { id: "universeEngine", name: "universeEngine", plain: "Shalom Town RPG hoverboard slice, glyph allies, objectives", owns: ["universeX", "universeY", "universeGlyphs", "universeScore"] },
-  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 38, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
+  { id: "persistenceStore", name: "persistenceStore", plain: "Save Manager — localStorage save version 39, sanitized import, progress on the cartridge kept", owns: ["saveVersion", "cartProgress", "cartFace", "officeZone"] },
   { id: "assetPipeline", name: "assetPipeline", plain: "KTX2 GLB HDRI image manifest hooks, procedural fallback always", owns: ["renderMode", "assetQuality"] },
   { id: "pieOffice", name: "pieOffice", plain: "Office Zones — one compressed OFFICE_ZONES registry: Executive Media Creation Theater Library Collaboration, documents calendar projects whiteboard local tools", owns: ["officeZone", "officeTool", "officeDoc", "officeProjects", "officeBoard"] },
 ] as const;
@@ -3473,9 +3475,13 @@ export type RpgWorldId = (typeof RPG_WORLDS)[number]["id"];
 export function rpgWorld(id: unknown): RpgWorld | null {
   return RPG_WORLDS.find((w) => w.id === id || w.cartId === id) ?? null;
 }
-export interface RpgProgress { x: number; z: number; yaw: number; found: string[]; score: number; clears: number; home: number; botsHome: number[] }
+export interface RpgProgress { x: number; z: number; yaw: number; found: string[]; score: number; clears: number; home: number; botsHome: number[];
+  level: number; unlocked: number; completed: number[]; companions: string[]; chosen: string[]; levelHomeStart: number; levelArmed: boolean;
+  stage: RpgStage; attempts: number; cards: string[]; traps: { x: number; z: number }[]; lamp: number }
 export function rpgStart(world: RpgWorld): RpgProgress {
-  return { x: 0, z: 15, yaw: Math.PI, found: [], score: 0, clears: 0, home: 0, botsHome: [] };
+  return { x: 0, z: 15, yaw: Math.PI, found: [], score: 0, clears: 0, home: 0, botsHome: [],
+    level: 1, unlocked: 1, completed: [], companions: [], chosen: [], levelHomeStart: 0, levelArmed: true,
+    stage: "meet", attempts: 0, cards: [], traps: [], lamp: 3 };
 }
 const rpgNum = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === "number" && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
@@ -3485,15 +3491,46 @@ export function sanitizeRpg(raw: unknown): Record<string, RpgProgress> {
   RPG_WORLDS.forEach((w) => {
     const r = (o[w.id] && typeof o[w.id] === "object") ? o[w.id] as Record<string, unknown> : {};
     const start = rpgStart(w);
+    const total = rpgLevels(w).length;
+    const found = sanitizeIds(r.found, w.glyphs.map((g) => g.id));
+    const completed = [...new Set((Array.isArray(r.completed) ? r.completed : [])
+      .filter((n): n is number => typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= total))]
+      .sort((a, b) => a - b);
+    const clears = clampCount(r.clears, 9999);
+    /* v3.9 migration: a cleared loop unlocks every level for
+     * replay; allies already met are companion options. Nothing
+     * Cohen earned is ever taken away. */
+    const companionIds = rpgLevels(w).map((l) => l.companion);
+    const metLetters = w.glyphs.filter((g) => found.includes(g.id))
+      .map((g) => LETTERS.find((l) => l.name.toLowerCase() === g.id)?.name)
+      .filter((n): n is string => Boolean(n));
+    const companions = [...new Set([...sanitizeIds(r.companions, companionIds), ...metLetters])];
+    const unlockedRaw = typeof r.unlocked === "number" && Number.isFinite(r.unlocked)
+      ? Math.floor(r.unlocked) : 1;
+    const unlocked = Math.max(1, Math.min(total,
+      Math.max(unlockedRaw, completed.length ? Math.min(total, Math.max(...completed) + 1) : 1,
+        clears > 0 ? total : 1)));
+    const levelRaw = typeof r.level === "number" && Number.isFinite(r.level) ? Math.floor(r.level) : 1;
     out[w.id] = {
       x: rpgNum(r.x, start.x, -17, 17), z: rpgNum(r.z, start.z, -17, 17),
       yaw: rpgNum(r.yaw, start.yaw, -Math.PI * 4, Math.PI * 4),
-      found: sanitizeIds(r.found, w.glyphs.map((g) => g.id)),
-      score: clampCount(r.score, 999999), clears: clampCount(r.clears, 9999),
+      found,
+      score: clampCount(r.score, 999999), clears,
       home: clampCount(r.home, 999999),
       botsHome: Array.isArray(r.botsHome)
         ? [...new Set(r.botsHome.filter((n): n is number =>
             typeof n === "number" && Number.isInteger(n) && n >= 0 && n < w.bots))] : [],
+      level: Math.max(1, Math.min(unlocked, levelRaw)), unlocked, completed, companions,
+      chosen: sanitizeIds(r.chosen, companions).slice(0, 2),
+      levelHomeStart: clampCount(r.levelHomeStart, 999999),
+      levelArmed: r.levelArmed !== false,
+      stage: (["meet", "quiz", "trial", "gate"].includes(r.stage as string) ? r.stage : "meet") as RpgStage,
+      attempts: clampCount(r.attempts, 999),
+      cards: sanitizeIds(r.cards, rpgLevels(w).map((l) => l.card)),
+      traps: (Array.isArray(r.traps) ? r.traps : []).slice(0, 3)
+        .filter((t): t is { x: number; z: number } => Boolean(t) && typeof t === "object")
+        .map((t) => ({ x: rpgNum(t.x, 0, -17, 17), z: rpgNum(t.z, 0, -17, 17) })),
+      lamp: Math.max(0, Math.min(3, typeof r.lamp === "number" && Number.isFinite(r.lamp) ? Math.floor(r.lamp) : 3)),
     };
   });
   return out;
@@ -3548,7 +3585,9 @@ export function rpgBotPos(world: RpgWorld, i: number, tMs: unknown, sentHome: re
 export function rpgAction(world: RpgWorld, st: RpgProgress, tMs: unknown, sentHome: readonly number[]):
   { sent: number | null; message: string } {
   const clean = sanitizeRpg({ [world.id]: st })[world.id];
-  let best: number | null = null, bestD = 4.6;
+  /* Chosen companions widen verse light — their gift, from
+   * their meaning, while they walk with Cohen. */
+  let best: number | null = null, bestD = 4.6 + clean.chosen.length * 0.7;
   for (let i = 0; i < world.bots; i++) {
     const b = rpgBotPos(world, i, tMs, sentHome);
     if (b.home) continue;
@@ -3562,4 +3601,316 @@ export function rpgAction(world: RpgWorld, st: RpgProgress, tMs: unknown, sentHo
 export function rpgSearch(query: unknown): boolean {
   const q = typeof query === "string" ? query.trim().toLowerCase() : "";
   return /\b(3d free roam|free roaming|free-roam|rpg|shalom town game|journey game|grammar game)\b/.test(q);
+}
+
+/* v3.9 Levels and Games (Cohen 2026-12-30: "Grok assist you
+ * with all the levels and games and what I actually have asked
+ * for" — Grok sign-in pending, no Grok answer claimed; agents
+ * audited against Cohen's asks). One level engine, four
+ * campaigns. Every level: Meet the ally/station in free roam,
+ * Ren quiz gate (retrieval first, wrong answer teaches, no
+ * penalty), Trial (verse light sends green bots home
+ * righteous), Gate (return, achievement card, next unlocks).
+ * Why / Do / Earn / Journey on every level. Replay any passed
+ * level for more Pure Shekels; progress never resets and
+ * replay never loses a companion. Beating a level earns that
+ * letter as a companion option; Cohen chooses up to two.
+ * Letters are allies, never attacked. Original Pie design. */
+export type RpgStage = "meet" | "quiz" | "trial" | "gate";
+export interface RpgLevel {
+  n: number; id: string; name: string; icon: string; glyph: string;
+  why: string; doText: string; earn: string; journey: string; teach: string;
+  x: number; z: number; bots: number; companion: string; card: string; reward: number;
+  quiz: { prompt: string; choices: string[]; answer: number; teach: string };
+}
+const rpgRoad: [number, number][] = [
+  [0, 9], [-7, 5], [7, 2], [-11, -2], [11, -5], [-4, -8], [5, -10], [0, -13],
+  [-13, 8], [13, 8], [-8, 12], [8, 12], [0, 3], [-6, -13], [12, -12], [-14, -8],
+  [14, 1], [-2, 13], [3, -6], [-10, 11], [10, -1], [-5, 0], [8, -11],
+];
+function letterQuiz(i: number): RpgLevel["quiz"] {
+  const q = makeQuiz(i, i);
+  return {
+    prompt: `Ren asks: which letter is ${q.letter.name} — ${q.letter.sound}, ${q.letter.meaning}, ${q.letter.value}?`,
+    choices: q.choices.map((c) => `${c.glyph} ${c.name}`),
+    answer: q.answer,
+    teach: `${q.letter.glyph} ${q.letter.name} — ${q.letter.sound}, ${q.letter.meaning}, number ${q.letter.value}, ${q.letter.word} ${q.letter.translit}, ${q.letter.gloss}.`,
+  };
+}
+export function rpgLevels(world: RpgWorld): RpgLevel[] {
+  if (world.id === "alef-bet-journey") {
+    const levels = LETTERS.map((l, i): RpgLevel => {
+      const [x, z] = rpgRoad[i % rpgRoad.length];
+      return {
+        n: i + 1, id: `letter-${l.name.toLowerCase()}`, name: `Free ${l.name}`, icon: l.glyph, glyph: l.glyph,
+        why: `${l.name} is a living ally waiting on the letter road.`,
+        doText: `Roam to the gold beacon, meet ${l.glyph} ${l.name}, answer Ren, then send ${i < 7 ? 1 : i < 15 ? 2 : 3} green bot${i < 7 ? "" : "s"} home righteous and return to the gate.`,
+        earn: `${l.name} card · ${l.name} companion option · Pure Shekels`,
+        journey: i + 1 < 22 ? `Next: Level ${i + 2} — free ${LETTERS[i + 1].name}.` : "Next: Level 23 — Journey with Tav.",
+        teach: `${l.glyph} ${l.name} — sound ${l.sound}, meaning ${l.meaning}, number ${l.value}, word ${l.word} ${l.translit} (${l.gloss}).`,
+        x, z, bots: i < 7 ? 1 : i < 15 ? 2 : 3, companion: l.name,
+        card: `card-${l.name.toLowerCase()}`, reward: 15, quiz: letterQuiz(i),
+      };
+    });
+    levels.push({
+      n: 23, id: "journey-with-tav", name: "Journey with Tav", icon: "ת", glyph: "ת",
+      why: "The full alphabet walks with you to the Final Gate.",
+      doText: "Meet Tav at the Final Gate, answer Ren, send 3 green bots home righteous with your companions, return to the gate.",
+      earn: "Cluster Pie Piece Card — Level 1 · Tav companion · Pure Shekels",
+      journey: "Piece 2 next: Hebrew Grammar Journey. Replay any level any time.",
+      teach: "ת Tav — T, mark, final gate, number 400, תּוֹרָה Torah, teaching. Alef to Tav, complete.",
+      x: 8, z: -11, bots: 3, companion: "Tav", card: "cluster-pie-piece-1", reward: 50,
+      quiz: letterQuiz(21),
+    });
+    return levels;
+  }
+  if (world.id === "hebrew-grammar") {
+    const rows: [string, string, string, string, string, number][] = [
+      ["Root Garden — למד", "למד", "Roots carry the core meaning.", "ל-מ-ד lamad — learn, teach. לָמַד he learned.", "Lamed", 1],
+      ["Root Road — כתב", "כתב", "Three letters, one family of words.", "כ-ת-ב katav — write. כָּתַב he wrote.", "Kaf", 1],
+      ["Root Guard — שמר", "שמר", "Guard the root, keep the word.", "ש-מ-ר shamar — guard, keep. שָׁמַר he kept.", "Shin", 1],
+      ["Pattern Hall", "🧩", "Patterns shape what a root does.", "Same root, new pattern, new job in the sentence.", "Bet", 2],
+      ["Vav Bridge — ו", "ו", "One small letter joins two thoughts.", "ו vav in front — and. וְשָׁלוֹם and peace.", "Vav", 1],
+      ["He Window — ה", "ה", "The pointing letter: the one.", "ה ha- in front — the. הַבַּיִת the house.", "He", 2],
+      ["Bet House — ב", "ב", "In, with, by — one letter, many doors.", "ב be- in front — in. בְּשָׁלוֹם in peace.", "Bet", 2],
+      ["Lamed Path — ל", "ל", "To and for — direction in one letter.", "ל le- in front — to, for. לְשָׁלוֹם for peace.", "Lamed", 2],
+      ["Im Ending — ים", "ים", "Endings tell how many.", "ים -im ending — many. סְפָרִים books.", "Mem", 2],
+      ["Ot Ending — ות", "ות", "Another many-ending to know.", "ות -ot ending — many. תּוֹרוֹת teachings.", "Tav", 2],
+      ["Verb Forge", "🔥", "Action words are forged from roots.", "Root + pattern = a verb that acts.", "Zayin", 3],
+      ["Grammar Gate", "ע", "Piece 2 complete — roots and patterns held.", "Read a word in pieces: prefix, root, pattern, ending.", "Ayin", 3],
+    ];
+    return rows.map(([name, glyph, why, teach, companion, bots], i): RpgLevel => {
+      const [x, z] = rpgRoad[(i * 2 + 1) % rpgRoad.length];
+      const others = rows.filter((_, j) => j !== i).slice(i % 5, i % 5 + 3).map((r) => r[1]);
+      const choices = [glyph, ...others].slice(0, 4);
+      const rot = i % choices.length;
+      const order = [...choices.slice(rot), ...choices.slice(0, rot)];
+      return {
+        n: i + 1, id: `grammar-${i + 1}`, name, icon: glyph, glyph,
+        why, doText: `Roam to the gold beacon, learn it with Ren, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate.`,
+        earn: `${name} card · ${companion} companion option · Pure Shekels`,
+        journey: i + 1 < rows.length ? `Next: Level ${i + 2} — ${rows[i + 1][0]}.` : "Grammar Journey complete — replay any level.",
+        teach, x, z, bots, companion, card: `grammar-card-${i + 1}`, reward: 15,
+        quiz: { prompt: `Ren asks: which piece is this level about — ${name}?`, choices: order, answer: order.indexOf(glyph), teach },
+      };
+    });
+  }
+  if (world.id === "gold-alone") {
+    const rooms = ["Entry", "Garden", "Balcony", "Kitchen", "Study", "Living Room · Lamp"];
+    return Array.from({ length: 10 }, (_, i): RpgLevel => {
+      const place = world.places[i % world.places.length];
+      const bots = Math.min(5, 2 + Math.floor(i / 2));
+      const letter = LETTERS[(8 + i) % LETTERS.length];
+      return {
+        n: i + 1, id: `gold-night-${i + 1}`, name: `Night ${i + 1} — ${rooms[i % rooms.length]}`, icon: "👑", glyph: letter.glyph,
+        why: "The golden lamp shines; green bots drift in from the future city.",
+        doText: `Roam the glass home, meet the beacon at ${place.name}, answer Ren, place kind traps 🪤 or verse-light ${bots} bots home righteous, return to the gate before dawn. Lamp has 3 lights.`,
+        earn: `Night ${i + 1} card · ${letter.name} companion option · Pure Shekels${i === 1 ? " · Turbo Glide in Night traps mode" : ""}`,
+        journey: i + 1 < 10 ? `Next: Night ${i + 2}. Hoverboard 🛹 any time.` : "Ten nights held — replay any night.",
+        teach: `${letter.glyph} ${letter.name} — ${letter.sound}, ${letter.meaning}, ${letter.value}, ${letter.word} ${letter.translit}, ${letter.gloss}. Kind traps only; bots go home righteous.`,
+        x: place.x + (place.x > 0 ? -3 : 3), z: place.z + 2, bots, companion: letter.name,
+        card: `gold-card-${i + 1}`, reward: 20, quiz: letterQuiz((8 + i) % LETTERS.length),
+      };
+    });
+  }
+  /* Shalom Town — place quests, optional free-roam extra. */
+  const rows: [string, string, string, string, string, number][] = [
+    ["Shalom Plaza Fountain", "✝️", "The town gathers at the healing fountain.", "שָׁלוֹם shalom — peace, wholeness.", "Shin", 1],
+    ["Bethel Chapel", "⛪", "Worship and study — the Bible opened, never a weapon.", "בֵּית־אֵל Bethel — house of God.", "Bet", 1],
+    ["Lamed Letter School", "🎓", "Neighbours learn the letters together.", "ל Lamed — L, 30, staff, learn.", "Lamed", 1],
+    ["Manna Café", "☕", "Words shared over bread.", "מָן manna — bread from heaven.", "Mem", 2],
+    ["Storehouse", "🛒", "Honest labels, enquiries only.", "אוֹצָר otsar — storehouse, treasure.", "Tsadi", 2],
+    ["Dalet Hangar", "🚪", "Hoverboards and the sky door.", "ד Dalet — D, 4, door.", "Dalet", 2],
+    ["Riverfront", "💧", "Mem water along the town edge.", "מַיִם mayim — water.", "Mem", 2],
+    ["Neighbour Round", "🏘️", "Fourteen neighbours, each teaching a word.", "שָׁכֵן shakhen — neighbour.", "Nun", 3],
+    ["Sky Drive Gate", "🛹", "The sky road opens above the town.", "שָׁמַיִם shamayim — heavens, sky.", "Shin", 3],
+    ["Town at Peace", "🏰", "Every place visited, every bot home righteous.", "שָׁלוֹם shalom — Be a light. Be saved.", "Tav", 3],
+  ];
+  return rows.map(([name, icon, why, teach, companion, bots], i): RpgLevel => {
+    const place = world.places[i % world.places.length];
+    const letter = LETTERS.find((l) => l.name === companion) ?? LETTERS[0];
+    return {
+      n: i + 1, id: `shalom-${i + 1}`, name, icon, glyph: letter.glyph,
+      why, doText: `Roam to the gold beacon near ${place.name}, answer Ren, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate.`,
+      earn: `${name} card · ${companion} companion option · Pure Shekels`,
+      journey: i + 1 < rows.length ? `Next: Level ${i + 2} — ${rows[i + 1][0]}.` : "Shalom Town quests complete — free-roam any time.",
+      teach, x: place.x + (place.x > 0 ? -3.2 : 3.2), z: place.z + 2.4, bots, companion,
+      card: `shalom-card-${i + 1}`, reward: 15, quiz: letterQuiz(LETTERS.indexOf(letter)),
+    };
+  });
+}
+export function rpgLevel(world: RpgWorld, n: unknown): RpgLevel {
+  const levels = rpgLevels(world);
+  const i = typeof n === "number" && Number.isFinite(n) ? Math.floor(n) : 1;
+  return levels[Math.max(0, Math.min(levels.length - 1, i - 1))];
+}
+export const RPG_GATE = { x: 0, z: 15 } as const;
+export function rpgSelectLevel(world: RpgWorld, st: RpgProgress, n: unknown):
+  { state: RpgProgress; level: RpgLevel; locked: boolean } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const level = rpgLevel(world, n);
+  if (level.n > clean.unlocked) return { state: clean, level, locked: true };
+  return {
+    locked: false, level,
+    state: { ...clean, level: level.n, stage: "meet", attempts: 0, levelArmed: true,
+      levelHomeStart: clean.home, x: RPG_GATE.x, z: RPG_GATE.z,
+      yaw: Math.atan2(level.x - RPG_GATE.x, level.z - RPG_GATE.z), lamp: 3, traps: [] },
+  };
+}
+export function rpgToggleCompanion(world: RpgWorld, st: RpgProgress, id: unknown):
+  { state: RpgProgress; message: string } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const name = typeof id === "string" ? id : "";
+  if (!clean.companions.includes(name))
+    return { state: clean, message: `${name || "That letter"} is not earned yet — beat its level first.` };
+  if (clean.chosen.includes(name))
+    return { state: { ...clean, chosen: clean.chosen.filter((c) => c !== name) },
+      message: `${name} rests — choose another companion any time.` };
+  if (clean.chosen.length >= 2)
+    return { state: clean, message: "Two companions walk with you — rest one to choose another." };
+  const letter = LETTERS.find((l) => l.name === name);
+  return { state: { ...clean, chosen: [...clean.chosen, name] },
+    message: `${letter?.glyph ?? ""} ${name} walks with you — ${letter?.meaning ?? "ally"}. Verse light reaches further.` };
+}
+export type RpgAbilityKind = "light" | "dash" | "reveal";
+export function rpgAbilityKind(companion: unknown): RpgAbilityKind {
+  if (["Dalet", "Gimel", "Vav", "Yod"].includes(companion as string)) return "dash";
+  if (["Alef", "He", "Ayin", "Qof"].includes(companion as string)) return "reveal";
+  return "light";
+}
+/** Companion gift, from the letter's meaning. Light sends the
+ * nearest green bot home righteous at long reach; dash glides
+ * toward the beacon; reveal names direction and distance. */
+export function rpgUseCompanion(world: RpgWorld, st: RpgProgress, slot: unknown,
+  tMs: unknown, sentHome: readonly number[]):
+  { state: RpgProgress; sent: number | null; message: string } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const i = typeof slot === "number" && Number.isInteger(slot) ? slot : 0;
+  const name = clean.chosen[i];
+  if (!name) return { state: clean, sent: null, message: "Choose a companion first — beat a level to earn one." };
+  const letter = LETTERS.find((l) => l.name === name);
+  const kind = rpgAbilityKind(name);
+  const level = rpgLevel(world, clean.level);
+  if (kind === "dash") {
+    const x = clean.x + (level.x - clean.x) * 0.55;
+    const z = clean.z + (level.z - clean.z) * 0.55;
+    return { sent: null, state: { ...clean, x: Math.round(x * 100) / 100, z: Math.round(z * 100) / 100 },
+      message: `${letter?.glyph} ${name} gift — glide toward the beacon.` };
+  }
+  if (kind === "reveal") {
+    const d = Math.hypot(level.x - clean.x, level.z - clean.z);
+    const dir = Math.abs(level.x - clean.x) > Math.abs(level.z - clean.z)
+      ? (level.x > clean.x ? "east" : "west") : (level.z > clean.z ? "south" : "north");
+    return { state: clean, sent: null,
+      message: `${letter?.glyph} ${name} gift — beacon ${Math.round(d)} steps ${dir}.` };
+  }
+  let best: number | null = null, bestD = 8.5;
+  for (let b = 0; b < world.bots; b++) {
+    const pos = rpgBotPos(world, b, tMs, sentHome);
+    if (pos.home) continue;
+    const d = Math.hypot(pos.x - clean.x, pos.z - clean.z);
+    if (d < bestD) { bestD = d; best = b; }
+  }
+  return best === null
+    ? { state: clean, sent: null, message: `${letter?.glyph} ${name} gift shines — no green bot in reach.` }
+    : { state: clean, sent: best, message: `${letter?.glyph} ${name} gift — verse light sends a green bot home righteous.` };
+}
+/** Ren quiz gate: retrieval first, wrong answer teaches and
+ * stays, no penalty, progress never lost. */
+export function rpgAnswer(world: RpgWorld, st: RpgProgress, choice: unknown):
+  { state: RpgProgress; correct: boolean; message: string } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const level = rpgLevel(world, clean.level);
+  if (clean.stage !== "quiz")
+    return { state: clean, correct: false, message: level.teach };
+  const pick = typeof choice === "number" && Number.isInteger(choice) ? choice : -1;
+  if (pick !== level.quiz.answer)
+    return { state: { ...clean, attempts: clean.attempts + 1 }, correct: false,
+      message: `Ren teaches: ${level.quiz.teach} Try again.` };
+  const stage: RpgStage = level.bots > 0 ? "trial" : "gate";
+  return { correct: true,
+    state: { ...clean, stage, levelHomeStart: clean.home, score: clean.score + 10 },
+    message: `Ken — ${level.quiz.teach} ${stage === "trial"
+      ? `Trial: send ${level.bots} green bot${level.bots > 1 ? "s" : ""} home righteous ✨`
+      : "Return to the gold gate."}` };
+}
+/** One level step, called as Cohen roams: Meet -> Quiz,
+ * Trial counts bots home, Gate completes and unlocks next.
+ * Completion pays once per arrival; replay pays less and
+ * never touches completed, cards or companions. */
+export function rpgLevelStep(world: RpgWorld, st: RpgProgress):
+  { state: RpgProgress; event: "meet" | "trial-done" | "complete" | null;
+    level: RpgLevel; first: boolean; shekels: number; message: string } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const level = rpgLevel(world, clean.level);
+  const none = { state: clean, event: null, level, first: false, shekels: 0, message: "" } as const;
+  if (clean.stage === "meet") {
+    if (Math.hypot(level.x - clean.x, level.z - clean.z) > 2.3) return { ...none };
+    return { state: { ...clean, stage: "quiz", attempts: 0 }, event: "meet", level,
+      first: false, shekels: 0, message: `${level.icon} ${level.name} — ${level.teach}` };
+  }
+  if (clean.stage === "trial") {
+    if (clean.home - clean.levelHomeStart < level.bots) return { ...none };
+    return { state: { ...clean, stage: "gate" }, event: "trial-done", level,
+      first: false, shekels: 0, message: "✨ Trial clear — every bot home righteous. Return to the gold gate." };
+  }
+  if (clean.stage === "gate") {
+    if (Math.hypot(RPG_GATE.x - clean.x, RPG_GATE.z - clean.z) > 2.6) return { ...none };
+    const first = !clean.completed.includes(level.n);
+    const completed = first ? [...clean.completed, level.n].sort((a, b) => a - b) : clean.completed;
+    const cards = clean.cards.includes(level.card) ? clean.cards : [...clean.cards, level.card];
+    const companions = clean.companions.includes(level.companion)
+      ? clean.companions : [...clean.companions, level.companion];
+    const total = rpgLevels(world).length;
+    const unlocked = Math.max(clean.unlocked, Math.min(total, level.n + 1));
+    const next = Math.min(total, level.n + 1);
+    const shekels = first ? level.reward : Math.max(3, Math.round(level.reward / 5));
+    return {
+      event: "complete", level, first, shekels,
+      message: first
+        ? `🏆 Level ${level.n} clear — ${level.name}. Card earned, ${level.companion} companion option, +${shekels} Pure Shekels. ${level.journey}`
+        : `🏆 Level ${level.n} replay clear — +${shekels} Pure Shekels. Progress and companions kept.`,
+      state: { ...clean, completed, cards, companions, unlocked,
+        level: next, stage: "meet", attempts: 0, levelHomeStart: clean.home,
+        score: clean.score + (first ? 50 : 10), lamp: 3, traps: [] },
+    };
+  }
+  return { ...none };
+}
+/** Gold Alone kind trap in the 3D home: holy-water bubbles
+ * placed where Cohen stands, max three. A bot drifting into
+ * one is sent home righteous — never harmed. */
+export function rpgPlaceTrap(world: RpgWorld, st: RpgProgress):
+  { state: RpgProgress; message: string } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  if (world.id !== "gold-alone")
+    return { state: clean, message: "Kind traps belong to Gold Alone's glass home." };
+  if (clean.traps.length >= 3)
+    return { state: clean, message: "Three kind traps placed — that is the house rule." };
+  return { state: { ...clean, traps: [...clean.traps, { x: clean.x, z: clean.z }] },
+    message: "🪤 Holy-water bubbles placed — kind trap ready." };
+}
+export function rpgTrapStep(world: RpgWorld, st: RpgProgress, tMs: unknown,
+  sentHome: readonly number[]): { state: RpgProgress; sent: number[] } {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  if (!clean.traps.length) return { state: clean, sent: [] };
+  const sent: number[] = [];
+  const traps = [...clean.traps];
+  for (let b = 0; b < world.bots; b++) {
+    const pos = rpgBotPos(world, b, tMs, sentHome);
+    if (pos.home) continue;
+    const ti = traps.findIndex((t) => Math.hypot(t.x - pos.x, t.z - pos.z) <= 1.7);
+    if (ti >= 0) { sent.push(b); traps.splice(ti, 1); }
+  }
+  return { state: { ...clean, traps }, sent };
+}
+export function rpgLevelLine(world: RpgWorld, st: RpgProgress): string {
+  const clean = sanitizeRpg({ [world.id]: st })[world.id];
+  const level = rpgLevel(world, clean.level);
+  const stageText = clean.stage === "meet" ? `meet ${level.icon} at the gold beacon`
+    : clean.stage === "quiz" ? "answer Ren"
+    : clean.stage === "trial"
+      ? `send ${Math.max(0, level.bots - (clean.home - clean.levelHomeStart))} more bot(s) home ✨`
+      : "return to the gold gate";
+  return `Level ${level.n}/${rpgLevels(world).length} ${level.name} · Do: ${stageText}`;
 }

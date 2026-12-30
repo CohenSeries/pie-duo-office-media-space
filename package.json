@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v3.8 \u2014 Agent Fix: painted hero screens match clean OS, five visible dock buttons, hide survives reload, no auto-insert, exact-cartridge gate, independent ejection, cartridge progress slice, env shelf bodies restored, landscape hold slim. Save version 38. Original Pie design. Does not change Pie Duo v4.8 live.",
+  "description": "Separate project: Pie Duo Office / Media Space v3.9 \u2014 Levels and Games: every 3D free-roam RPG cartridge has real levels (Alef-Bet Journey full 23 levels Alef-Tav + Journey with Tav earning Cluster Pie Piece Card Level 1; Shalom Town, Hebrew Grammar Journey, Gold Alone chapter levels), Why/Do/Earn/Journey, Ren quiz gate, trial bots home righteous, gold gate, cards, up to two earned companions following with gifts, replay for Pure Shekels, progress never resets, Gold kind traps + lamp in 3D. Save version 39. Original Pie design. Does not change Pie Duo v4.8 live.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "3.8.0"
+  "version": "3.9.0"
 }
