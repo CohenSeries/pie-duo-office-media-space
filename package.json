@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v6.4 \u2014 Liquid Glass Gold code parts, neon shells hardware pill bar perspective fold shell system-font performance. Pill OS pad raised distinct Journey Shalom shoot jump cards aurora Gold Bible flying cars preserved. Save version 64.",
+  "description": "Separate project: Pie Duo Office / Media Space v6.6 \u2014 Gold Mine Mode + Fix Bugs. Underground Lamp Facility mine collect20 hearts3 timer90 exit, 24 spawn bug fixed, bots home righteous. Tour liquid pill pad distinct Journey aurora Gold Bible flying cars preserved. Save version 66.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "6.5.0"
+  "version": "6.6.0"
 }

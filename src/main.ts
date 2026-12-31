@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, GOLD_COLLECT60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, AURORA_PANELS61, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, DISTINCT62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_ROOMS65, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, GOLD_COLLECT60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, AURORA_PANELS61, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, DISTINCT62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_ROOMS65, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1005,8 +1005,10 @@ function resumeRoomGl() {
   roomGlSuspended = false;
 }
 let rpgActiveWorld: string | null = null;
+let mineTimer66 = 0; // v6.6 Gold mine clock, cleared on stop
 let rpgAltMode = ""; // "duel" | "traps" | "quiz" session modes
 function stopRpg() {
+  window.clearInterval(mineTimer66); mineTimer66 = 0;
   if (rpgCleanup) { const fn = rpgCleanup; rpgCleanup = null; fn(); }
   resumeRoomGl(); // v4.7 room context back after game
   rpgActiveWorld = null;
@@ -1104,11 +1106,47 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   let jump62At = 0; const jump62Run = () => { jump62At = performance.now(); teach.textContent = "🦘 Jump! Y again to jump, near people Y talks. A shoots Verse Light."; setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); buzzKind("jump"); sparkles(); }; // v6.2 visible jump
   const visitedProps = new Set<string>();
   let interactAt53 = 0; // v5.3 accidental interact guard + cooldown
+  const mineState66 = () => sanitizeMine66({ status: prefs.mineStatus66, gold: prefs.mineGold66,
+    hearts: prefs.mineHearts66, time: prefs.mineTime66, collected: prefs.mineCollected66,
+    invincible: prefs.mineInvincible66, best: prefs.mineBest66, wins: prefs.mineWins66, runs: prefs.mineRuns66 });
+  const applyMine66 = (st66: ReturnType<typeof sanitizeMine66>) => {
+    prefs.mineStatus66 = st66.status; prefs.mineGold66 = st66.gold; prefs.mineHearts66 = st66.hearts;
+    prefs.mineTime66 = st66.time; prefs.mineCollected66 = st66.collected;
+    prefs.mineInvincible66 = st66.invincible; prefs.mineBest66 = st66.best;
+    prefs.mineWins66 = st66.wins; prefs.mineRuns66 = st66.runs;
+    stage.dataset.mine66 = minePlan66(st66).plain; };
+  const mineStunned66 = new Set<string>();
+  const mineVerseRun66 = (): boolean => {
+    if (world.id !== "gold-alone" || !prefs.mineMode66) return false;
+    const cur66 = prefs.rpg[world.id];
+    const v66 = mineVerse66(prefs.mineTime66, cur66.x, cur66.z);
+    if (v66.botId) { mineStunned66.add(v66.botId);
+      window.setTimeout(() => mineStunned66.delete(v66.botId), 4000); }
+    teach.textContent = v66.message; setStatus(`${world.icon} ${teach.textContent}`);
+    playCue("verse"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return true; };
   const interactRun51 = () => {
     const now53 = performance.now();
     if (now53 - interactAt53 < 350) return;
     interactAt53 = now53;
     const cur0 = prefs.rpg[world.id];
+    if (world.id === "gold-alone" && prefs.mineMode66) { // v6.6 Y collect/exit first in mine mode
+      if (prefs.mineStatus66 !== "running") {
+        teach.textContent = `⛏️ Gold Mine ${prefs.mineStatus66} — B Pause ▶ Start Gold Mine. ${minePlan66(mineState66()).hud} best ${prefs.mineBest66}/20.`;
+        setStatus(`${world.icon} ${teach.textContent}`); paintHud(); paintLeft(); return; }
+      const exit66 = mineExit66(mineState66(), cur0.x, cur0.z);
+      if (exit66.near) { applyMine66(exit66.state);
+        if (exit66.won) { if (exit66.state.wins === 1) { prefs.shekels += 50; prefs.goldScore += 500; } } // first-win reward, no farming
+        teach.textContent = exit66.message; setStatus(`${world.icon} ${teach.textContent}`);
+        playCue(exit66.won ? "level-clear" : "select"); buzzKind("collect"); sparkles();
+        save(); paintHud(); paintLeft(); return; }
+      const nug66 = mineSpot66(prefs.mineCollected66, cur0.x, cur0.z);
+      if (nug66) { const c66 = mineCollect66(mineState66(), nug66.id); applyMine66(c66.state);
+        const mesh66 = mineNuggetMeshes66.get(nug66.id); if (mesh66) mesh66.visible = false;
+        const halo66 = mineNuggetHalos66.get(nug66.id); if (halo66) halo66.visible = false;
+        teach.textContent = c66.message; setStatus(`${world.icon} ${teach.textContent}`);
+        playCue("collect"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
+      teach.textContent = `⛏️ ${minePlan66(mineState66()).hud} — Y gold nuggets, exit gate Garden light, A Verse, X trap, LT glide.`;
+      setStatus(`${world.icon} ${teach.textContent}`); save(); paintHud(); paintLeft(); return; }
     if (prefs.tourMode65) { // v6.5 opt-in Tour mode: Y props/easter eggs/barks first
       const prop65 = tourSpot65(world.id, cur0.x, cur0.z);
       if (prop65) { const step65 = tourStep65(prefs.tourVisited65, prop65.id);
@@ -1171,38 +1209,6 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         setStatus(`${world.icon} ${teach.textContent}`);
         playCue("holo-sign"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
     }
-    if (world.id === "gold-alone") { // v6.0 Future City: snowy holiday districts, snowfall, reflections
-    const snowGlass60 = new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true,
-      opacity: 0.5, roughness: 0.08, metalness: 0.15, envMapIntensity: 1.5 });
-    const snowMat60 = std("#f8fafc", 0.35);
-    GOLD_CITY60.forEach((sp, si) => {
-      const done60 = prefs.goldCity60.includes(sp.id);
-      const ring60 = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.08, 8, 40),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(sp.color), transparent: true, opacity: done60 ? 0.35 : 0.75 }));
-      ring60.rotation.x = Math.PI / 2; ring60.position.set(sp.x, 0.14, sp.z); scene.add(ring60);
-      const tower60 = box(1.5, 3.2 + (si % 3), 1.5, snowGlass60, sp.x - 1.8, (3.2 + (si % 3)) / 2, sp.z - 1.4);
-      tower60.castShadow = gfx.shadowMap > 0; scene.add(tower60);
-      const roof60 = new THREE.Mesh(new THREE.ConeGeometry(1.35, 1.1, 4), snowMat60);
-      roof60.position.set(sp.x - 1.8, 3.2 + (si % 3) + 0.55, sp.z - 1.4); roof60.rotation.y = Math.PI / 4; scene.add(roof60);
-      const win60 = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: done60 ? 1.9 : 1.2 });
-      scene.add(box(0.7, 0.9, 0.1, win60, sp.x - 1.8, 1.7, sp.z - 0.62));
-      if (sp.kind === "secret" || sp.id === "snow-lane") for (let ti = 0; ti < 3; ti++) {
-        const pine60 = new THREE.Mesh(new THREE.ConeGeometry(0.75, 2.6, 8), std("#166534", 0.8));
-        pine60.position.set(sp.x + 1.6 + ti * 0.9, 1.3, sp.z - 1.2 + ti * 0.7); scene.add(pine60);
-        const cap60 = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.8, 8), snowMat60);
-        cap60.position.set(sp.x + 1.6 + ti * 0.9, 2.45, sp.z - 1.2 + ti * 0.7); scene.add(cap60); }
-      if (sp.kind === "underground") { const hatch60 = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 0.28, 24), goldMat);
-        hatch60.position.set(sp.x, 0.16, sp.z); scene.add(hatch60); }
-      if (sp.kind === "traversal") { const glideRing60 = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.1, 8, 36), goldMat);
-        glideRing60.position.set(sp.x, 3.4, sp.z); scene.add(glideRing60); }
-      const icon60 = rpgTextSprite(sp.icon, "#ffe9a8", 88);
-      icon60.position.set(sp.x, 3.1, sp.z); icon60.scale.set(1.35, 1.35, 1); scene.add(icon60);
-      halo(sp.x, 2.0, sp.z, done60 ? 1.6 : 2.6, done60 ? 0.4 : 0.85); });
-    const snowGeo60 = new THREE.BufferGeometry(); const snowPts60: number[] = [];
-    for (let i = 0; i < 320; i++) snowPts60.push(Math.sin(i * 12.9898) * 22, (i % 18) + 1, Math.cos(i * 7.233) * 22);
-    snowGeo60.setAttribute("position", new THREE.Float32BufferAttribute(snowPts60, 3));
-    snow60 = new THREE.Points(snowGeo60, new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.9 }));
-    scene.add(snow60); }
   if (town62) { // v5.8 22 letter residents + Captain Erie (after proven v5.6 spots/signs, before v5.7)
       const letter58 = letterSpot58(cur0.x, cur0.z);
       if (letter58) { const shared58 = prefs.rpg["shalom-town"]?.letters58 ?? cur0.letters58;
@@ -1402,6 +1408,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   let boost = false; let boostSpeed54 = 1; // v5.4 hoverboard momentum state
   let sceneAction51: (() => void) | null = null;
   const fallbackAction51 = () => {
+    if (mineVerseRun66()) return; // v6.6 A Verse stuns mine bots home righteous
     if (sceneAction51) { sceneAction51(); return; }
     if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — place kind traps, tap Start Night when ready.";
       setStatus(`${world.icon} ${teach.textContent}`); return; }
@@ -1455,6 +1462,18 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   stage.dataset.perf64 = perfPlan64(16, 1.25, 1.25).plain;
   stage.dataset.gold64 = goldTactical64(prefs.goldNight, {}, prefs.goldScore, 10, prefs.shekels).plain; // v6.4 Gold tactical deck originalized
   stage.dataset.tour65 = tourPlan65(world.id, prefs.tourVisited65, prefs.tourNext65, prefs.tourMode65).plain; // v6.5 apartment tour
+  stage.dataset.mine66 = minePlan66(mineState66()).plain; // v6.6 Gold mine mode
+  window.clearInterval(mineTimer66);
+  mineTimer66 = window.setInterval(() => { // v6.6 timer/hearts/bots, Pause freezes
+    if (world.id !== "gold-alone" || !prefs.mineMode66 || prefs.mineStatus66 !== "running" || paused53) return;
+    const cur66 = prefs.rpg[world.id];
+    const step66 = mineStep66(mineState66(), 0.25, cur66.x, cur66.z, [...mineStunned66]);
+    applyMine66(step66.state);
+    if (step66.event) { teach.textContent = step66.message; setStatus(`${world.icon} ${teach.textContent}`);
+      playCue(step66.event === "lost" ? "gold-dawn" : "hit"); buzzKind("collect"); }
+    if (step66.event || Math.ceil(step66.state.time) !== Math.ceil(step66.state.time + 0.25)) save(); // save on second/event, not every tick
+    paintHud();
+  }, 250);
   if (town62) stage.dataset.future56 =
     shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain; // v5.6 futuristic flagship
   const futureCars56: { grp: THREE.Group; lane: string; i: number }[] = [];
@@ -1529,9 +1548,13 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
    * until tapped or Ren asks — screen stays clean. */
   function paintHud() {
     const st = prefs.rpg[world.id];
-    objective.textContent = `${world.icon} ${distinct62Plan.objective} · ${rpgLevelLine(world, st)}${town62 ? ` · Letters ${(prefs.rpg["shalom-town"]?.letters58 ?? st.letters58 ?? []).length}/22` : world.id === "gold-alone" ? ` · City ${prefs.goldCity60.length}/8` : ` · ${distinct62Plan.mechanic} ${prefs.distinct62[world.cartId] ?? 0}/3`}`; // v6.2 HUD reason first, one line
+    objective.textContent = world.id === "gold-alone" && prefs.mineMode66
+      ? `⛏️ Gold Mine · ${minePlan66(mineState66()).hud} · Y collect/exit · A Verse · X trap · LT glide`
+      : `${world.icon} ${distinct62Plan.objective} · ${rpgLevelLine(world, st)}${town62 ? ` · Letters ${(prefs.rpg["shalom-town"]?.letters58 ?? st.letters58 ?? []).length}/22` : world.id === "gold-alone" ? ` · City ${prefs.goldCity60.length}/8` : ` · ${distinct62Plan.mechanic} ${prefs.distinct62[world.cartId] ?? 0}/3`}`; // v6.6 mine HUD gold/hearts/time, else v6.2 reason first
     const chosenGlyphs = st.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join("");
-    score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
+    score.textContent = world.id === "gold-alone" && prefs.mineMode66
+      ? `${minePlan66(mineState66()).hud} · best ${prefs.mineBest66}/20 · wins ${prefs.mineWins66}`
+      : `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
     lbBtn.textContent = st.chosen[0] ? `LB ${LETTERS.find((l) => l.name === st.chosen[0])?.glyph ?? ""}` : "LB";
     rbBtn.textContent = st.chosen[1] ? `RB ${LETTERS.find((l) => l.name === st.chosen[1])?.glyph ?? ""}` : "RB";
   }
@@ -1761,7 +1784,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       t65.append(mkP(`🎬 ${titleCard65(world.cartId).plain} Controls: left stick move · right stick camera · A action/shoot · B Pause · X cartridge verb/trap · Y interact/tour prop · LT glide. Options: deadzone/sensitivity above, Dual/Single, sound in Settings.`, "teach"));
       t65.append(appRow(
         mkBtn(prefs.tourMode65 ? "⏹ End Tour mode" : "▶ Start Tour", () => {
-          prefs.tourMode65 = !prefs.tourMode65;
+          prefs.tourMode65 = !prefs.tourMode65; if (prefs.tourMode65) prefs.mineMode66 = false;
           const rooms65 = tourRooms65(world.id);
           if (prefs.tourMode65 && rooms65[0]) { prefs.rpg[world.id].x = rooms65[0].x; prefs.rpg[world.id].z = rooms65[0].z; }
           teach.textContent = prefs.tourMode65
@@ -1775,13 +1798,39 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           teach.textContent = `🎥 Camera — ${m === "explore" ? "Third person" : m}: ${cameraPlan54(m).plain}`;
           setStatus(`${world.icon} ${teach.textContent}`); }))));
       if (plan65.rooms.length) t65.append(appRow(...plan65.rooms.map((r) => mkBtn(`${r.icon} ${r.name.replace(/^(Gold|Shalom Home) /, "")}`, () => {
-        prefs.tourMode65 = true; prefs.rpg[world.id].x = r.x; prefs.rpg[world.id].z = r.z;
+        prefs.tourMode65 = true; prefs.mineMode66 = false; // v6.6 one Y mode at a time
+        prefs.rpg[world.id].x = r.x; prefs.rpg[world.id].z = r.z;
         teach.textContent = `${r.icon} ${r.name} — ${r.plain}. ${r.dialogue} Y props here.`;
         setStatus(`${world.icon} ${teach.textContent}`); toggleLevels(false); save(); paintHud(); paintLeft(); }))));
       t65.append(mkP(`🗳️ ${communityNext65(prefs.tourNext65).plain}`, "teach"));
       t65.append(appRow(...TOUR_NEXT65.map((n) => mkBtn(`${prefs.tourNext65 === n.id ? "✓ " : ""}${n.icon} ${n.name}`, () => {
         prefs.tourNext65 = n.id; teach.textContent = communityNext65(n.id).plain;
         setStatus(`${world.icon} ${teach.textContent}`); playCue("select"); save(); paintLevels(); }))));
+    }
+    if (world.id === "gold-alone") { // v6.6 Gold mine mode, collapsed so Close/Exit stay reachable
+      const m66 = document.createElement("details"); m66.className = "rpg-open57 rpg-mine66";
+      const m66Sum = document.createElement("summary");
+      const plan66 = minePlan66(mineState66());
+      m66Sum.textContent = `⛏️ Gold Mine — ${plan66.hud} · ${plan66.status} · best ${plan66.best}/20`;
+      m66.append(m66Sum); levelsPanel.append(m66);
+      m66.append(mkP(`⛏️ ${plan66.plain} Touch hold joystick raised clear of bottom; pill navigates back to Pie OS, progress saved.`, "teach"));
+      m66.append(appRow(
+        mkBtn(prefs.mineStatus66 === "running" ? "↻ Restart Gold Mine" : "▶ Start Gold Mine", () => {
+          prefs.mineMode66 = true; prefs.tourMode65 = false;
+          applyMine66(mineStart66(mineState66())); mineStunned66.clear();
+          mineNuggetMeshes66.forEach((m66) => { m66.visible = true; });
+          mineNuggetHalos66.forEach((h66) => { h66.visible = true; });
+          goldNightStarted = true; nightBtn.hidden = true;
+          prefs.rpg[world.id].x = GOLD_MINE66.entrance.x; prefs.rpg[world.id].z = GOLD_MINE66.entrance.z;
+          teach.textContent = "⛏️ Gold Mine start — Underground Lamp Facility. Collect 20 gold (24 spawn), ♥3, ⏱90s. Y collect/exit · A Verse · X trap · LT glide.";
+          setStatus(`${world.icon} ${teach.textContent}`); playCue("activate"); buzzKind("insert");
+          toggleLevels(false); save(); paintHud(); paintLeft(); }),
+        mkBtn(prefs.mineMode66 ? "⏹ End Mine mode" : "⛏️ Mine mode", () => {
+          prefs.mineMode66 = !prefs.mineMode66;
+          teach.textContent = prefs.mineMode66
+            ? `⛏️ Mine mode ON — ${minePlan66(mineState66()).hud}. Start/restart here in Pause.`
+            : "⛏️ Mine mode off — Gold Alone city/tour Y order back, mine progress saved.";
+          setStatus(`${world.icon} ${teach.textContent}`); save(); paintLevels(); paintHud(); })));
     }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
@@ -1901,9 +1950,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       if (keys2.has("d") || keys2.has("arrowright")) jx += 1;
       if (keys2.has("w") || keys2.has("arrowup")) jz -= 1;
       if (keys2.has("s") || keys2.has("arrowdown")) jz += 1;
-      if (jx || jz) {
+      if ((jx || jz) && !paused53) { // v6.6 fix: Pause freezes fallback too
         const r = rpgMove(world, prefs.rpg[world.id], jx, jz, dt, boost ? 2.6 : 1.6);
         prefs.rpg[world.id] = r.state;
+        if (prefs.mineMode66 && world.id === "gold-alone") { const b66 = GOLD_MINE66.bounds;
+          r.state.x = Math.max(b66.minX, Math.min(b66.maxX, r.state.x));
+          r.state.z = Math.max(b66.minZ, Math.min(b66.maxZ, r.state.z)); }
         if (r.found) { teach.textContent = `✨ ${r.found.teach}`; teachPill.hidden = false; teachPill.textContent = teach.textContent; }
         checkLevel(); paintHud();
       }
@@ -2006,6 +2058,16 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           g.globalAlpha = prefs.tourVisited65.includes(pr65.id) ? 0.5 : 1;
           g.font = "18px serif"; g.textAlign = "center"; g.fillText(pr65.icon, px(pr65.x), pz(pr65.z));
           g.globalAlpha = 1; }); }
+      if (world.id === "gold-alone" && prefs.mineMode66) { // v6.6 fallback mine parity
+        GOLD_MINE66.nuggets.forEach((n66) => { if (prefs.mineCollected66.includes(n66.id)) return;
+          g.font = "20px serif"; g.textAlign = "center"; g.fillText("💎", px(n66.x), pz(n66.z)); });
+        g.font = "30px serif"; g.textAlign = "center";
+        g.fillText("🚪", px(GOLD_MINE66.exit.x), pz(GOLD_MINE66.exit.z) - 18);
+        g.fillStyle = "#14532d"; g.font = "700 11px system-ui";
+        g.fillText(`EXIT ${prefs.mineGold66}/20`, px(GOLD_MINE66.exit.x), pz(GOLD_MINE66.exit.z) + 14);
+        mineBots66(prefs.mineTime66, [...mineStunned66]).forEach((b66) => {
+          g.globalAlpha = b66.stunned ? 0.45 : 1; g.font = "24px serif"; g.textAlign = "center";
+          g.fillText("🤖", px(b66.x), pz(b66.z)); g.globalAlpha = 1; }); }
       world.places.forEach((pl) => {
         const x = px(pl.x), y = pz(pl.z); if (x < -60 || x > w + 60 || y < 0 || y > h) return;
         g.fillStyle = town62 ? "rgba(186,230,253,.92)" : "#fff7e0"; g.fillRect(x - 22, y - 34, 44, 34);
@@ -2477,6 +2539,63 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const pIcon65 = rpgTextSprite(pr65.icon, "#fff3c4", 80);
       pIcon65.position.set(pr65.x, 1.55, pr65.z); pIcon65.scale.set(1.05, 1.05, 1); scene.add(pIcon65);
       halo(pr65.x, 1.1, pr65.z, 1.25, found65 ? 0.25 : 0.6); }); }
+  if (world.id === "gold-alone") { // v6.6 fix: Future City built once in scene (was Y handler: duplication + fallback crash)
+    const snowGlass60 = new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true,
+      opacity: 0.5, roughness: 0.08, metalness: 0.15, envMapIntensity: 1.5 });
+    const snowMat60 = std("#f8fafc", 0.35);
+    GOLD_CITY60.forEach((sp, si) => {
+      const done60 = prefs.goldCity60.includes(sp.id);
+      const ring60 = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.08, 8, 40),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(sp.color), transparent: true, opacity: done60 ? 0.35 : 0.75 }));
+      ring60.rotation.x = Math.PI / 2; ring60.position.set(sp.x, 0.14, sp.z); scene.add(ring60);
+      const tower60 = box(1.5, 3.2 + (si % 3), 1.5, snowGlass60, sp.x - 1.8, (3.2 + (si % 3)) / 2, sp.z - 1.4);
+      tower60.castShadow = gfx.shadowMap > 0; scene.add(tower60);
+      const roof60 = new THREE.Mesh(new THREE.ConeGeometry(1.35, 1.1, 4), snowMat60);
+      roof60.position.set(sp.x - 1.8, 3.2 + (si % 3) + 0.55, sp.z - 1.4); roof60.rotation.y = Math.PI / 4; scene.add(roof60);
+      const win60 = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: done60 ? 1.9 : 1.2 });
+      scene.add(box(0.7, 0.9, 0.1, win60, sp.x - 1.8, 1.7, sp.z - 0.62));
+      if (sp.kind === "secret" || sp.id === "snow-lane") for (let ti = 0; ti < 3; ti++) {
+        const pine60 = new THREE.Mesh(new THREE.ConeGeometry(0.75, 2.6, 8), std("#166534", 0.8));
+        pine60.position.set(sp.x + 1.6 + ti * 0.9, 1.3, sp.z - 1.2 + ti * 0.7); scene.add(pine60);
+        const cap60 = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.8, 8), snowMat60);
+        cap60.position.set(sp.x + 1.6 + ti * 0.9, 2.45, sp.z - 1.2 + ti * 0.7); scene.add(cap60); }
+      if (sp.kind === "underground") { const hatch60 = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 0.28, 24), goldMat);
+        hatch60.position.set(sp.x, 0.16, sp.z); scene.add(hatch60); }
+      if (sp.kind === "traversal") { const glideRing60 = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.1, 8, 36), goldMat);
+        glideRing60.position.set(sp.x, 3.4, sp.z); scene.add(glideRing60); }
+      const icon60 = rpgTextSprite(sp.icon, "#ffe9a8", 88);
+      icon60.position.set(sp.x, 3.1, sp.z); icon60.scale.set(1.35, 1.35, 1); scene.add(icon60);
+      halo(sp.x, 2.0, sp.z, done60 ? 1.6 : 2.6, done60 ? 0.4 : 0.85); });
+    const snowGeo60 = new THREE.BufferGeometry(); const snowPts60: number[] = [];
+    for (let i = 0; i < 320; i++) snowPts60.push(Math.sin(i * 12.9898) * 22, (i % 18) + 1, Math.cos(i * 7.233) * 22);
+    snowGeo60.setAttribute("position", new THREE.Float32BufferAttribute(snowPts60, 3));
+    snow60 = new THREE.Points(snowGeo60, new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.9 }));
+    scene.add(snow60); }
+  const mineBotMeshes66: THREE.Group[] = [];
+  const mineNuggetMeshes66 = new Map<string, THREE.Mesh>();
+  const mineNuggetHalos66 = new Map<string, THREE.Sprite>();
+  if (world.id === "gold-alone") { // v6.6 mine nuggets/exit/bots in 3D
+    GOLD_MINE66.nuggets.forEach((n66) => {
+      const nug = new THREE.Mesh(new THREE.OctahedronGeometry(0.42),
+        new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xf59e0b, emissiveIntensity: 1.4, metalness: 0.7, roughness: 0.2 }));
+      nug.position.set(n66.x, 0.75, n66.z); nug.rotation.y = Math.PI / 4; scene.add(nug);
+      nug.visible = !prefs.mineCollected66.includes(n66.id);
+      mineNuggetMeshes66.set(n66.id, nug);
+      const nugHalo66 = halo(n66.x, 0.9, n66.z, 1.1, 0.65);
+      if (nugHalo66) { nugHalo66.visible = nug.visible; mineNuggetHalos66.set(n66.id, nugHalo66); } });
+    const exitRing66 = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.12, 10, 40),
+      new THREE.MeshStandardMaterial({ color: 0x06d6a0, emissive: 0x059669, emissiveIntensity: 1.2 }));
+    exitRing66.position.set(GOLD_MINE66.exit.x, 1.9, GOLD_MINE66.exit.z); scene.add(exitRing66);
+    const exitIcon66 = rpgTextSprite("🚪", "#a7f3d0", 88);
+    exitIcon66.position.set(GOLD_MINE66.exit.x, 3.6, GOLD_MINE66.exit.z); exitIcon66.scale.set(1.5, 1.5, 1); scene.add(exitIcon66);
+    halo(GOLD_MINE66.exit.x, 1.9, GOLD_MINE66.exit.z, 2.6, 0.8);
+    mineBots66(prefs.mineTime66).forEach((b66) => {
+      const grp66 = new THREE.Group();
+      grp66.add(box(0.85, 1.0, 0.65, std("#22c55e", 0.5), 0, 0.65, 0));
+      const head66 = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 12), std("#bbf7d0", 0.45));
+      head66.position.y = 1.45; grp66.add(head66);
+      const icon66 = rpgTextSprite("🤖", "#bbf7d0", 80); icon66.position.y = 2.25; icon66.scale.set(1.1, 1.1, 1); grp66.add(icon66);
+      grp66.position.set(b66.x, 0, b66.z); scene.add(grp66); mineBotMeshes66.push(grp66); }); }
   if (town62) {
     /* v5.6 Futuristic Shalom Town flagship (Cohen: "Futureristic
      * shalom town") — crystal/gold glass town, flying-car sky
@@ -2893,6 +3012,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     save(); syncProfile(); checkLevel();
   }
   function doAction() {
+    if (mineVerseRun66()) return; // v6.6 A Verse in mine mode
     if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — place kind traps, tap Start Night when ready.";
       setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); return; } // v4.9 prep gates verse too
     const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sentHome]);
@@ -3064,6 +3184,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const hb54 = hoverboardStep54(boostSpeed54, boost, jx, dt, HOVER_RAMPS54.some((rp) => Math.hypot(rp.x - st.x, rp.z - st.z) < 2.2));
       boostSpeed54 = hb54.speed; stage.dataset.hover54 = hb54.plain + (hb54.air ? " Air!" : "") + (hb54.trail ? " Light trail on." : "");
       const r = rpgMove(world, st, jx, jz, dt, hb54.speed); // v5.4 LT momentum, not instant toggle
+      if (prefs.mineMode66 && world.id === "gold-alone") { const b66 = GOLD_MINE66.bounds; // v6.6 mine walls
+        r.state.x = Math.max(b66.minX, Math.min(b66.maxX, r.state.x));
+        r.state.z = Math.max(b66.minZ, Math.min(b66.maxZ, r.state.z)); }
       prefs.rpg[world.id] = r.state;
       if (r.found) {
         teach.textContent = `✨ ${r.found.glyph} ${r.found.name} ally — ${r.found.teach}.`;
@@ -3136,6 +3259,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       trailGeo.attributes.position.needsUpdate = true;
     }
     /* Neighbours wander; near one teaches, label near only. */
+    if (mineBotMeshes66.length) mineBots66(prefs.mineTime66, [...mineStunned66], { x: cur.x, z: cur.z }).forEach((b66, i) => {
+      const grp66 = mineBotMeshes66[i]; if (!grp66) return;
+      grp66.position.set(b66.x, b66.stunned ? 0.15 : 0, b66.z);
+      grp66.rotation.y = b66.stunned ? t / 180 : Math.atan2(cur.x - b66.x, cur.z - b66.z); }); // v6.6 bots bounce/seek, stunned spin
     neighbourMeshes.forEach(({ grp, label }, i) => {
       const np = rpgNeighbourPos(world, i, gt53);
       grp.position.set(np.x, reduced ? 0 : Math.abs(Math.sin(t / 340 + i * 2)) * 0.06, np.z);
@@ -3165,7 +3292,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const letter58P = town62 && !monument58 && !shalomFutureSpot56(cur.x, cur.z) && !sign58 ? letterSpot58(cur.x, cur.z) : null;
       const trapNear60 = world.id === "gold-alone" && cur.traps.some((t) => Math.hypot(t.x - cur.x, t.z - cur.z) <= 2.4);
       const tourProp65 = prefs.tourMode65 ? tourSpot65(world.id, cur.x, cur.z) : null;
-      const prompt57 = tourProp65 ? { id: `tour65-${tourProp65.id}`, icon: tourProp65.icon, action: `Y — Tour prop ${tourProp65.name}: dialogue bark + easter egg` }
+      const mineNug66 = world.id === "gold-alone" && prefs.mineMode66 ? mineSpot66(prefs.mineCollected66, cur.x, cur.z) : null;
+      const mineExitNear66 = world.id === "gold-alone" && prefs.mineMode66
+        && Math.hypot(GOLD_MINE66.exit.x - cur.x, GOLD_MINE66.exit.z - cur.z) <= 2.6;
+      const prompt57 = world.id === "gold-alone" && prefs.mineMode66 && !mineExitNear66 && !mineNug66
+        ? { id: "mine66", icon: "⛏️", action: `Y — Gold Mine ${prefs.mineGold66}/20` }
+        : mineExitNear66 ? { id: "mine66-exit", icon: "🚪", action: `Y — Exit gate Gold ${prefs.mineGold66}/20` }
+        : mineNug66 ? { id: `mine66-${mineNug66.id}`, icon: "💎", action: `Y — collect gold nugget ${prefs.mineGold66}/20` }
+        : tourProp65 ? { id: `tour65-${tourProp65.id}`, icon: tourProp65.icon, action: `Y — Tour prop ${tourProp65.name}: dialogue bark + easter egg` }
         : trapNear60 ? { id: "gold-trap-test60", icon: "🧪", action: "Y — test near contraption, chain reaction" }
         : letter58P ? { id: `letter58-${letter58P.id}`, icon: letter58P.glyph, action: `Y — ${letter58P.glyph} ${letter58P.name} dialogue + ability trial` }
         : town62 && !monument58 && !shalomFutureSpot56(cur.x, cur.z) && !sign58 && erieAt58(cur.x, cur.z)
@@ -4301,7 +4435,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup65 = backupBefore54; // v6.4 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup66 = backupBefore54; // v6.6 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4312,7 +4446,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup65 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup66 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -4779,6 +4913,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkP(`⬡ Aurora Crystal Pie Duo — ${spec61.plain}`, "teach"));
     extra.append(mkP(`💎 ${liquidGlassPlan64(prefs.glass, prefs.hingeDeg, window.matchMedia("(prefers-reduced-motion: reduce)").matches).plain} ⚡ ${perfPlan64(16, 1.25, 1.25).plain}`, "teach"));
     extra.append(mkP(`🏠 ${tourPlan65("gold-alone", prefs.tourVisited65, prefs.tourNext65, prefs.tourMode65).plain}`, "teach")); // v6.5 apartment tour
+      extra.append(mkP(`⛏️ ${minePlan66(sanitizeMine66({ status: prefs.mineStatus66, gold: prefs.mineGold66, hearts: prefs.mineHearts66, time: prefs.mineTime66, collected: prefs.mineCollected66, invincible: prefs.mineInvincible66, best: prefs.mineBest66, wins: prefs.mineWins66, runs: prefs.mineRuns66 })).plain}`, "teach")); // v6.6 Gold mine
     extra.append(mkP(`◈ ${activityFeed61(prefs.notices, prefs.recents).plain} ${progressChart61(prefs.rpg["shalom-town"]?.letters58, prefs.goldCity60, prefs.goldMissions60, prefs.goldCollect60, prefs.restoredDistricts).plain} ${spec61.honest}`, "teach"));
     extra.append(appRow(mkBtn(prefs.glass === "aurora-crystal" ? "✓ ⬡ Aurora Crystal glass" : "⬡ Aurora Crystal glass", () => { applyGlass("aurora-crystal"); renderApp("settings"); }),
       mkBtn("📐 Full specs — Design Studio", () => openInfo("design"))));
@@ -6105,7 +6240,10 @@ function removeCartridge(slot: CartSlotId) {
   const cleared = removeCartridgeData(prefs, c.id);
   const removedWorld = rpgWorld(c.id);
   if (removedWorld) prefs.rpg[removedWorld.id] = rpgStart(removedWorld); // Duo OS slice cleared
-  if (c.id === "gold-alone") { prefs.goldNight = 1; prefs.goldBest = 0; prefs.goldHome = 0; prefs.goldScore = 0; }
+  if (c.id === "gold-alone") { prefs.goldNight = 1; prefs.goldBest = 0; prefs.goldHome = 0; prefs.goldScore = 0;
+    prefs.mineMode66 = false; prefs.mineStatus66 = "ready"; prefs.mineGold66 = 0; prefs.mineHearts66 = 3;
+    prefs.mineTime66 = 90; prefs.mineCollected66 = []; prefs.mineBest66 = 0; prefs.mineWins66 = 0; prefs.mineRuns66 = 0;
+    prefs.tourMode65 = false; prefs.tourVisited65 = []; } // v6.6 Remove clears mine/tour OS data
   prefs.cartOsSave = cleared.cartOsSave; prefs.cartAdded = cleared.cartAdded;
   prefs.recents = cleared.recents; prefs.favourites = cleared.favourites;
   if (prefs.lastApp === c.door) prefs.lastApp = "home";
