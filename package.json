@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v7.4 \u2014 Make This Game Journey 1. Screenshot game in play doors objective hearts shield music time Interact Fountain VR Jump Shoot Verse Shield Run cross joystick controls. Save version 74.",
+  "description": "Separate project: Pie Duo Office / Media Space v7.5 \u2014 Look Through Each And Fix The Pie Duo. Every cartridge/screen Duo hinge screens slots shelf pill pad title Pause save progress, missing parts restored. Save version 75.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -11,10 +11,10 @@
   "private": true,
   "scripts": {
     "build": "bun ./build.mjs",
-    "qa": "bun qa/test-office-media.ts",
+    "qa": "bun ./build.mjs && bun qa/test-office-media.ts",
     "serve": "python3 -m http.server 8091",
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --noUnusedLocals --noUnusedParameters src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "7.4.0"
+  "version": "7.5.0"
 }
