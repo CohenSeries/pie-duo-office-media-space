@@ -2242,3 +2242,31 @@ body[data-aurora61="on"] .panel,body[data-aurora61="on"] .clean-os button,body[d
 .rpg-aurora61 summary{cursor:pointer;font-weight:700}
 @media (prefers-reduced-transparency:reduce){.aurora-card61{background:#082f49;backdrop-filter:none}.aurora61 button{background:#155e75}}
 @media (prefers-reduced-motion:reduce){.aurora61 button{transition:none}}
+
+/* v6.2 Pad Raised (Cohen phone: joystick too close to bottom,
+ * can't move it). Whole clusters lift together with safe-area;
+ * hit halo expands thumb target; Dual lifted too. Geometry
+ * executed padLayout62: portrait clearance 72, landscape 48. */
+.rpg-stage .rpg-joy{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.rpg-stage .rpg-rstick{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.rpg-stage .rpg-action{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+.rpg-stage .rpg-interact{bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+.rpg-stage .rpg-boost,.rpg-stage .rpg-trap{bottom:calc(244px + env(safe-area-inset-bottom,0px))}
+.rpg-stage .rpg-dpad{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.rpg-stage .rpg-joy::before{content:"";position:absolute;inset:-20px;border-radius:50%}
+.rpg-stage .rpg-rstick::before{content:"";position:absolute;inset:-14px;border-radius:50%}
+.rpg-stage .pad-grip{height:300px}
+@media (orientation:landscape){
+ .rpg-stage .rpg-joy{bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+ .rpg-stage .rpg-rstick{bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+ .rpg-stage .rpg-action{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+ .rpg-stage .rpg-interact{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+ .rpg-stage .rpg-boost,.rpg-stage .rpg-trap{bottom:calc(212px + env(safe-area-inset-bottom,0px))}
+ .rpg-stage .rpg-dpad{bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+ .rpg-stage .pad-grip{height:270px}
+}
+.rpg-stage.rpg-dual .rpg-joy{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.rpg-stage.rpg-dual .rpg-action{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.rpg-stage.rpg-dual .rpg-boost{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+@media (orientation:portrait){.rpg-stage .rpg-teach-pill{bottom:372px!important}}
+.rpg-distinct62 summary{cursor:pointer;font-weight:700}
