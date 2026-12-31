@@ -1,20 +1,23 @@
-# Pie Duo — Office / Media Space v5.4 (GPT Games + Action + OS Roadmap)
+# Pie Duo — Office / Media Space v5.5 (Gold Alone Flagship + Every Cartridge Spec)
 
-**v5.4** — Cohen chose Apply GPT games + action + OS roadmap
-(GPT advice attributed, original code). Audit-first P0 fixes:
-companions preserved through every move, Pause cannot trap
-(level pick / physical pad / Escape unpause, sliders stable),
-save backup + migration validation + export envelope.
-Living Shalom Town: residents/day rhythm, fountain set piece,
-encounters, main/neighbour/discovery missions, restoration
-choices visibly relighting districts. 22 distinct letter
-abilities/personalities, up to two LB/RB. Grammar bridge
-pieces. Hoverboard LT momentum/light trail/ramps. Cinematic
-camera explore/action/story. Cluster Dual Four-Card Reserve
-with earned cards. OS Home/Library/Office/Settings/Saves/
-Updates, cartridge manifest in Pause, world-engine registry,
-honest local updates, never-break checklist in QA.
-Save 54, cache ?v=540, v53 backup kept. Phone-unverified.
+**v5.5** — Cohen: graphics for Gold Alone, CAD design, graphic
+designer specifications, storyline, characters, dialogue,
+sound effects, behaviours, visuals, fun adventures, cinematic
+movie-like guided experience, highest quality adventure,
+companions, transportation, buildings, interactive, complex,
+fun at all times — then for all cartridges. Gold Alone full
+flagship treatment: CAD registry (dimensions/materials),
+design palette/type/iconography, prep/night/dawn storyline,
+cast Cohen/Ren/neighbours/Scout/Heavy/Hacker/Golden Intruder
+with dialogue and behaviour states, original WebAudio sfx,
+glass mansion facade + neighbourhood, build-test-master
+contraptions, hoverboard routes, no dead time. Same spec
+template for all 22 cartridges, family-distinct; Pause shows
+the spec honestly; a spec monument stands visible and
+Y-interactive in every world. Original only; dialogue text
+not voice acting; CAD registry not a manufactured mesh; no
+true physics or online. Save 55, cache ?v=550, v54 backup
+kept. Phone-unverified.
 
 
 **v5.3** — Cohen chose Apply GPT review in v5.3

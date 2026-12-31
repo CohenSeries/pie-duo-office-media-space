@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v5.4 — GPT Games + Action + OS Roadmap: living town, encounters, missions, restoration, 22 letter abilities, grammar bridge, hoverboard momentum, Cluster Dual Four-Card Reserve, manifest/updates/save backup. Save version 54.",
+  "description": "Separate project: Pie Duo Office / Media Space v5.5 \u2014 Gold Alone Flagship + Every Cartridge Spec: CAD registry, graphic design, storyline, characters, dialogue, sfx, behaviours, visuals, cinematic guided adventure, companions, transport, interactive buildings, spec monument in every world. Save version 55.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "5.4.0"
+  "version": "5.5.0"
 }
