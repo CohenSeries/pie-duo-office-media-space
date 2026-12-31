@@ -1,3 +1,7 @@
+# v7.0 — 22 Cartridge Look
+
+All 22 translucent colour cartridges: letter top, icon centre, name/title bottom, blue pie-slice corner, rounded notch — shelf, Library, inserted, seat showcase, pill, 3D face. Pie Duo dual screens 0–180 hinge, translucent colour editions, Play · Learn · Discover · Create, Bible/Games/Academy/Store, Shalom card, gold cross lamp ✝ 🌍🧩. Ayin eye fine for letter meaning, no one-eye button elsewhere; never menorah, never Jerusalem sand, holy water only. Save 70, cache ?v=700. Phone-unverified.
+
 # Pie Duo Office / Media Space v6.9 — Best Futuristic Rendering Ever
 
 Cohen 2026-12-31: "Best futuristic rendering ever". Aurora liquid glass neon crystal/gold all cartridges: ACES exposure lift, aurora cyan/violet/gold lights + rim every 3D world, sky dome/fog, PMREM reflections, CSS bloom-feel glow/vignette/sheen, performance governor DPR, reduced motion/transparency honoured, honest phone-web. Shalom futuristic flying cars/holo/Sky Drive preserved; companions follow/jump/shared town carts (audit fixes). Save 69, cache ?v=690, phone-unverified.

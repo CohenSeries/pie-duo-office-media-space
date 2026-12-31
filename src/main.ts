@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, 
   NOTEBOOK_INKS, DESK_OBJECTS, fallbackPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, type RpgWorld,
+  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, type RpgWorld,
   MULTIPLAYER_SERVICES, DISPLAY_MODES, SHELF_FILTERS, displayMode, shelfFilter, cartStatusLabel, cartLaunchGate, isSystemApp, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, librarySearch, REFERENCE_HOME, referenceHomeSearch, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -449,6 +449,18 @@ function paintCartFace(g: CanvasRenderingContext2D, w: number, h: number, cart: 
   g.strokeStyle = "#7a5b12"; g.lineWidth = 2;
   g.beginPath(); g.moveTo(w * 0.9 - w * 0.026, h * 0.14); g.lineTo(w * 0.9 + w * 0.026, h * 0.14); g.stroke();
   if (side === "front") {
+    /* v7.0 reference face: blue pie-slice corner, letter top,
+     * icon centre, name + title bottom, rounded notch shell. */
+    const look70 = cartLook70(cart.id);
+    g.fillStyle = "#2563eb"; g.beginPath();
+    g.moveTo(w, 0); g.lineTo(w * 0.62, 0); g.arc(w, 0, w * 0.38, Math.PI, Math.PI / 2, true); g.closePath(); g.fill();
+    g.strokeStyle = "rgba(255,255,255,.8)"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#fff3c4"; g.textAlign = "left";
+    g.font = `900 ${Math.round(h * 0.16)}px system-ui,sans-serif`;
+    g.fillText(cart.letter, w * 0.07, h * 0.2);
+    if (look70) { g.textAlign = "center"; g.fillStyle = "#fff";
+      fitFont(g, look70.title, w * 0.86, 800, Math.round(h * 0.07));
+      g.fillText(look70.title, w / 2, h * 0.9); }
     g.globalAlpha = 0.34; g.font = `${Math.round(h * 0.34)}px system-ui,sans-serif`;
     g.textAlign = "center"; g.fillText(cart.icon, w / 2, h * 0.34); g.globalAlpha = 1;
     g.fillStyle = "#f2c94c";
@@ -1794,6 +1806,13 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       r69Sum.textContent = "✨ Futuristic rendering — aurora liquid glass neon crystal/gold";
       r69.append(r69Sum, mkP(`✨ ${renderPlan69(16, window.devicePixelRatio || 1, window.matchMedia("(prefers-reduced-motion: reduce)").matches).plain}`, "teach"));
       levelsPanel.append(r69); }
+    { const c70 = document.createElement("details"); c70.className = "rpg-open57 rpg-carts70";
+      const c70Sum = document.createElement("summary");
+      const look70 = cartLook70(world.cartId);
+      c70Sum.textContent = `💎 22 cartridge look — ${look70 ? `${look70.letter} ${look70.icon} ${look70.name}` : "letter top · icon centre"}`;
+      c70.append(c70Sum, mkP(`💎 ${cartLookPlan70().plain}`, "teach"),
+        mkP(`✝ ${duoReference70(prefs.hingeDeg).plain}`, "teach"));
+      levelsPanel.append(c70); stage.dataset.carts70 = cartLookPlan70().plain; }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
       const done = st.completed.includes(l.n);
@@ -3746,6 +3765,9 @@ function renderApp(id: string, cartId?: string) {
     { const j1Slot = cartInside("alef-bet-journey");
       extra.append(appRow(mkBtn(j1Slot ? "🏰 Play Shalom Town Journey 1 — companions, shoot, jump, cards" : "🏰 Shalom Town Journey 1 — grab the cartridge in Library, insert, companions follow",
         () => { if (j1Slot) openCartridge(j1Slot); else { openInfo("library"); setStatus("🏰 Journey 1 is first on the shelf — grab Alef-Bet Journey and insert it yourself, Shalom Town 3D opens with companions."); } }))); } // v6.8 front centre, grab yourself
+    { const ref70 = duoReference70(prefs.hingeDeg);
+      extra.append(mkP(`✝ Pie Duo — Play · Learn · Discover · Create · Dual screens ${ref70.hingeRange} · ${PIE_EDITIONS70.map((e) => e.name).join(" · ")} · Bible · Games · Academy · Store · שלום Shalom 🌍🧩`, "teach cart-look70-home"));
+      document.body.dataset.carts70 = cartLookPlan70().plain; document.body.dataset.duo70 = ref70.plain; }
     /* v4.7 OS: Continue first, Notebook + pen one tap —
      * Home stays word-light, cartridge content stays on
      * cartridges. */
@@ -4414,7 +4436,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup69 = backupBefore54; // v6.7 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup70 = backupBefore54; // v7.0 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4425,7 +4447,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup69 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup70 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -5961,9 +5983,10 @@ function chooseSlot(slot: CartSlotId, announce = true) {
 function cartShelfHtml(c: Cartridge): string {
   const label = cartridgeLabel(c.id, prefs.cartFace)!;
   const fam = libraryFamily(c.id);
+  const look70 = cartLook70(c.id)!; // v7.0 letter top icon centre name title bottom blue pie-slice rounded notch
   return prefs.cartFace === "back"
-    ? `<span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="cart-screw" aria-hidden="true">⊕</span><span class="cart-board" aria-hidden="true"><i></i><i></i><i></i></span><small>${label.title}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small><span class="cart-contacts-row" aria-hidden="true"></span>`
-    : `<span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="cart-screw" aria-hidden="true">⊕</span><span class="cart-scene" aria-hidden="true">${c.icon}</span><span class="cart-letter" lang="he">${c.letter}</span><span class="cart-seal" aria-hidden="true">✝</span><small>${label.title}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small><span class="cart-contacts-row" aria-hidden="true"></span>`;
+    ? `<span class="cart-pie-slice70" aria-hidden="true"></span><span class="cart-letter cart-letter70" lang="he">${look70.letter}</span><span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-board" aria-hidden="true"><i></i><i></i><i></i></span><small class="cart-name70">${look70.name}</small><small class="cart-title70">${look70.title}</small><small class="cart-slot-tag">${cartridgeFinish(c.id).label}</small><span class="cart-contacts-row" aria-hidden="true"></span>`
+    : `<span class="cart-pie-slice70" aria-hidden="true"></span><span class="cart-letter cart-letter70" lang="he">${look70.letter}</span><span class="cart-family" aria-hidden="true">${fam.icon} ${fam.name}</span><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="cart-scene cart-icon70" aria-hidden="true">${look70.icon}</span><span class="cart-seal" aria-hidden="true">✝</span><small class="cart-name70">${look70.name}</small><small class="cart-title70">${look70.title}</small><small class="cart-slot-tag">${label.title === look70.name ? cartridgeFinish(c.id).label : label.title}</small><span class="cart-contacts-row" aria-hidden="true"></span>`;
 }
 function syncCartridgeUi() {
   paintDuo3DScreens?.(); syncDuo3D?.();
@@ -6039,7 +6062,7 @@ function syncCartridgeUi() {
       if (cartEl) { cartEl.hidden = false;
         cartEl.classList.toggle("bay-cart-empty", !c);
         if (c) { cartEl.style.setProperty("--cart", c.color);
-          cartEl.innerHTML = `<span class="bay-cart-scene" aria-hidden="true">${c.icon}</span><span class="bay-cart-letter" lang="he">${c.letter}</span><small>${c.name.replace(" Pie", "")}</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦</span><span class="light-pipe" aria-hidden="true"></span>`; }
+          cartEl.innerHTML = `<span class="cart-pie-slice70" aria-hidden="true"></span><span class="bay-cart-scene" aria-hidden="true">${c.icon}</span><span class="bay-cart-letter" lang="he">${c.letter}</span><small>${c.name.replace(" Pie", "")}</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦</span><span class="light-pipe" aria-hidden="true"></span>`; }
         else cartEl.innerHTML = `<span class="bay-cart-ghost" aria-hidden="true">◇</span><small>Insert</small>`; }
       if (slotEl && c) { slotEl.dataset.family = libraryFamily(c.id).id; slotEl.dataset.status = status; }
       if (lbl) lbl.textContent = c ? `Slot ${n} · ${c.name.replace(" Pie", "")} · ${status === "running" ? "▶ Running" : "Inserted"}` : `Slot ${n} — empty`;
@@ -6110,7 +6133,7 @@ function syncCartridgeUi() {
       padShow.dataset.slot = String(shown.slot);
       const pill63 = pillNav63(bay, runningCartId, document.body.classList.contains("gaming-pad"), window.innerWidth, window.innerHeight);
       padShow.dataset.pillAction63 = pill63.action;
-      padShow.innerHTML = `<span class="pad-cart" aria-hidden="true"><span lang="he">${shown.letter}</span><span class="cart-contacts">▦▦▦</span><span class="light-pipe"></span></span><strong>${shown.title}</strong><small>${pill63.label}</small><span class="pill-contacts" aria-hidden="true"></span>`;
+      const look70 = cartLook70(shown.cartId); padShow.innerHTML = `<span class="pad-cart cart70" aria-hidden="true"><span class="cart-pie-slice70"></span><span lang="he">${shown.letter}</span><span class="pad-cart-icon70">${look70?.icon ?? ""}</span><span class="cart-contacts">▦▦▦</span><span class="light-pipe"></span></span><strong>${look70?.name ?? shown.title}</strong><small>${look70?.title ?? ""} · ${pill63.label}</small><span class="pill-contacts" aria-hidden="true"></span>`;
       padShow.setAttribute("aria-label", pill63.aria);
     }
   }
@@ -6125,7 +6148,7 @@ function showSeatShowcase(cart: Cartridge, slot: CartSlotId) {
   const fam = libraryFamily(cart.id);
   el.style.setProperty("--cart", cart.color);
   el.style.setProperty("--family", fam.color);
-  el.innerHTML = `<span class="seat-cart"><span class="cart-grips" aria-hidden="true">▥▥▥▥▥</span><span class="seat-icon" aria-hidden="true">${cart.icon}</span><span class="seat-letter" lang="he">${cart.letter}</span><strong>${cart.name.replace(" Pie", "")}</strong><small>${fam.icon} ${fam.name} · Slot ${slot} · READY</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦▦</span><span class="light-pipe" aria-hidden="true"></span></span>`;
+  const look70 = cartLook70(cart.id)!; el.innerHTML = `<span class="seat-cart cart70"><span class="cart-pie-slice70" aria-hidden="true"></span><span class="seat-letter" lang="he">${look70.letter}</span><span class="seat-icon" aria-hidden="true">${look70.icon}</span><strong>${look70.name}</strong><small class="cart-title70">${look70.title}</small><small>${fam.icon} ${fam.name} · Slot ${slot} · READY</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦▦</span><span class="light-pipe" aria-hidden="true"></span></span>`;
   el.hidden = false; el.classList.add("show");
   window.clearTimeout(seatShowTimer);
   seatShowTimer = window.setTimeout(() => { el.classList.remove("show"); el.hidden = true; }, 650); // v4.6 brief, never over the game
@@ -6621,7 +6644,7 @@ function cartGhost(cart: Cartridge, x: number, y: number): HTMLElement {
   const el = document.createElement("div");
   el.className = "cart-ghost"; el.setAttribute("aria-hidden", "true"); el.style.setProperty("--cart", cart.color);
   el.style.left = `${x}px`; el.style.top = `${y}px`;
-  el.innerHTML = `<span lang="he">${cart.letter}</span><small>${cart.icon} ${cart.name}</small>`;
+  const look70 = cartLook70(cart.id); el.innerHTML = `<span class="cart-pie-slice70"></span><span lang="he">${cart.letter}</span><small>${look70?.icon ?? cart.icon} ${look70?.name ?? cart.name}</small><small class="cart-title70">${look70?.title ?? ""}</small>`;
   document.body.append(el); return el;
 }
 function nearestBaySlot(x: number, y: number): CartSlotId | null {
