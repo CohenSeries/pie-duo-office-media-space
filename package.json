@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v4.9 \u2014 Golden Path Vivid: linear guided town free roam kept, cinematic beats colour script, vivid interactive 3D, boss entity, Gold prep Start Night. Save version 49.",
+  "description": "Separate project: Pie Duo Office / Media Space v5.0 \u2014 Pad Clear Gold Brief: slim grips, stick only D-pad toggle, press-fire buttons, denser vivid graphics, Gold Alone mansion neighbourhood contraptions chapters. Save version 50.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "4.9.0"
+  "version": "5.0.0"
 }

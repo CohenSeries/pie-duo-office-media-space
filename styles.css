@@ -2135,3 +2135,37 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 @media (prefers-reduced-motion:reduce){.rpg-shoulder:active{transform:none}}
 
 .rpg-intro-card{pointer-events:none;transition:opacity .45s ease}
+
+/* v5.0 Pad Clear (Cohen screenshot: crammed, buttons don't
+ * work, Trap in Grammar). Hidden always hides; slim grips
+ * edges only; stick only, D-pad toggle replaces it; right
+ * cluster spaced, no overlaps 390x844 + 844x390 (QA
+ * padLayout50 executed). */
+.rpg-stage [hidden]{display:none!important}
+.rpg-stage .pad-grip{width:118px;height:260px;opacity:.55}
+.rpg-stage .rpg-dpad{pointer-events:none}
+.rpg-stage .rpg-dpad-btn{pointer-events:auto}
+.rpg-stage .rpg-joy{width:112px;height:112px;left:12px;bottom:16px}
+.rpg-stage .rpg-action{width:76px;height:76px;right:14px;bottom:96px}
+.rpg-stage .rpg-boost{width:56px;height:56px;right:22px;bottom:188px}
+.rpg-stage .rpg-trap{width:56px;height:56px;right:90px;bottom:188px}
+.rpg-stage .rpg-gift-0{right:98px!important;bottom:120px!important;width:52px;height:52px}
+.rpg-stage .rpg-gift-1{right:98px!important;bottom:60px!important;width:52px;height:52px}
+.rpg-stage .rpg-shoulder{min-width:52px;min-height:40px;width:52px;height:40px;padding:2px 4px;font-size:.8rem;top:118px}
+.rpg-stage .pad-lt{left:72px}.rpg-stage .pad-rt{right:72px}
+.rpg-stage .rpg-rstick{display:none!important}
+.rpg-stage .rpg-dpad{left:12px;bottom:12px;width:132px;height:132px}
+.rpg-stage .rpg-dpad-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+.rpg-stage .dpad-up{left:44px;top:0}.rpg-stage .dpad-left{left:0;top:44px}
+.rpg-stage .dpad-right{right:0;top:44px}.rpg-stage .dpad-down{left:44px;bottom:0}
+@media (orientation:landscape){
+ .rpg-stage .pad-grip{width:170px;height:240px}
+ .rpg-stage .rpg-joy{width:104px;height:104px;bottom:12px}
+ .rpg-stage .rpg-action{width:72px;height:72px;bottom:84px}
+ .rpg-stage .rpg-boost{width:54px;height:54px;bottom:168px}
+ .rpg-stage .rpg-trap{width:54px;height:54px;right:88px;bottom:168px}
+ .rpg-stage .rpg-gift-0{bottom:96px!important}
+ .rpg-stage .rpg-gift-1{bottom:32px!important}
+ .rpg-stage .rpg-shoulder{top:64px!important}
+ .rpg-stage .rpg-dpad{transform:none}
+}

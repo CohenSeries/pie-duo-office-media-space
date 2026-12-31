@@ -1,3 +1,23 @@
+# Pie Duo — Office / Media Space v5.0 (Pad Clear · Gold Brief · Graphics)
+
+**v5.0** — Cohen 2026-12-30 21:38 EST phone screenshot:
+game visible, pad crammed, buttons don't work; Gold Alone
+master brief; graphics better than Shalom Town.
+
+- **Pad clear:** slim crystal grips edges only (~19% portrait
+  / ~25% landscape of screen, was ~40%), left stick only,
+  D-pad toggle in Pause never both, Verse/Glide/gifts spaced
+  no overlaps 390×844 + 844×390 executed geometry, Trap only
+  Gold Alone, shoulders small, buttons fire on press.
+- **Games better:** neighbourhood houses, lit windows,
+  hedges, no grey pyramid centre, cinematic colour script,
+  governor/DPR/instancing, honest phone-web not AAA.
+- **Gold Alone:** mansion rooms + neighbourhood, 11 chapters
+  + Dawn Finale, four non-lethal contraptions, prep/Start
+  Night, inventory/achievements in Pause, co-op pass-and-play
+  architecture honestly labelled, exactly two displays.
+- Save 50, cache ?v=500. Phone-unverified.
+
 # Pie Duo — Office / Media Space v4.9 (Golden Path · Vivid · Interactive 3D)
 
 **v4.9** — Cohen 2026-12-30 19:30 EST: town a bit more

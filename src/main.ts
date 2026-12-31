@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1146,17 +1146,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const b = document.createElement("button"); b.type = "button";
     b.className = `rpg-gift rpg-gift-${i}`; b.textContent = "✝";
     b.setAttribute("aria-label", `Companion ${i + 1} gift`);
-    b.addEventListener("click", (e) => { e.stopPropagation(); useGift(i); });
+    /* v5.0 wired by padFire below */ void i;
     return b;
   });
   const trapBtn = document.createElement("button"); trapBtn.type = "button";
   trapBtn.className = "rpg-trap"; trapBtn.innerHTML = `<b>🪤</b><small>Trap</small>`;
   trapBtn.setAttribute("aria-label", "Place a kind holy-water trap here");
   trapBtn.hidden = world.id !== "gold-alone";
-  trapBtn.addEventListener("click", (e) => { e.stopPropagation();
-    const r = rpgPlaceTrap(world, prefs.rpg[world.id]);
-    prefs.rpg[world.id] = r.state; teach.textContent = r.message;
-    setStatus(`${world.icon} ${r.message}`); save(); paintTraps(); });
+  let contraptionIx = 0; // v5.0 Gold contraptions cycle, wired by padFire below
   /* v4.3 gaming pad: D-pad left, right look stick, LB/RB
    * gifts, LT/RT shoulders — thumb corners, centre clear. */
   const dpadVec = { x: 0, z: 0 };
@@ -1208,7 +1205,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const b = document.createElement("button"); b.type = "button";
     b.className = `rpg-shoulder ${cls}`; b.textContent = label;
     b.setAttribute("aria-label", aria);
-    b.addEventListener("click", (e) => { e.stopPropagation(); wakePad(); run(); });
+    b.dataset.padRun = label; void run;
     return b;
   };
   const lbBtn = shoulder("LB", "pad-lb", "LB companion gift one", () => useGift(0));
@@ -1224,6 +1221,34 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   }
   stage.addEventListener("pointerdown", wakePad); stage.addEventListener("pointermove", wakePad); stage.addEventListener("contextmenu", (e) => e.preventDefault());
   wakePad();
+  /* v5.0 buttons fire on pointerdown — press, not press+release
+   * on the same element. Click kept for keyboard (detail 0). */
+  const padFire = (b: HTMLButtonElement, run: () => void) => {
+    let firedAt = 0;
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation();
+      firedAt = performance.now(); wakePad(); b.classList.add("on"); run(); });
+    b.addEventListener("pointerup", () => b.classList.remove("on"));
+    b.addEventListener("pointercancel", () => b.classList.remove("on"));
+    b.addEventListener("click", (e) => { e.stopPropagation();
+      if (e.detail === 0 && performance.now() - firedAt > 50) run(); });
+  };
+  let dpadOn = false; dpad.hidden = true; // v5.0 stick only; D-pad toggle in Pause
+  stage.dataset.padLayout = padLayout50(window.innerWidth, window.innerHeight, world.cartId).plain;
+  giftBtns.forEach((b, i) => padFire(b, () => useGift(i)));
+  padFire(trapBtn, () => {
+    const c = goldContraption(contraptionIx);
+    const r = rpgPlaceTrap(world, prefs.rpg[world.id]);
+    prefs.rpg[world.id] = r.state;
+    const placed = r.message.includes("placed");
+    if (placed) contraptionIx++;
+    teach.textContent = placed ? `${c.icon} ${c.name} placed — ${c.plain}. Next: ${goldContraption(contraptionIx).name}.` : r.message;
+    trapBtn.innerHTML = `<b>${goldContraption(contraptionIx).icon}</b><small>Trap</small>`;
+    setStatus(`${world.icon} ${teach.textContent}`); playCue("select"); buzzKind("collect");
+    save(); paintTraps(); });
+  trapBtn.innerHTML = `<b>${goldContraption(0).icon}</b><small>Trap</small>`;
+  padFire(lbBtn, () => useGift(0)); padFire(rbBtn, () => useGift(1));
+  padFire(ltBtn, () => boostBtn.click()); padFire(rtBtn, () => doAction());
+  padFire(pauseBtn, () => toggleLevels(true));
   const levelsPanel = document.createElement("div");
   levelsPanel.className = "rpg-levels"; levelsPanel.hidden = true;
   levelsPanel.setAttribute("aria-label", `${world.name} levels, quiz, companions, cards`);
@@ -1293,6 +1318,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       mkBtn(single ? "▦ Dual screens" : "▭ Single full screen", () => applyDisplayMode(single ? "dual" : "unified"))));
     const card = mkP(`Why: ${lv.why} Do: ${lv.doText} Earn: ${lv.earn} Journey: ${lv.journey}`, "teach");
     levelsPanel.append(card);
+    levelsPanel.append(appRow(mkBtn(dpadOn ? "🕹️ Use left stick" : "✚ Use D-pad instead", () => {
+      dpadOn = !dpadOn; dpad.hidden = !dpadOn; joy.hidden = dpadOn;
+      setStatus(dpadOn ? "✚ D-pad on — stick hidden, never both." : "🕹️ Left stick on — D-pad hidden.");
+      paintLevels(); })));
+    if (world.id === "gold-alone") {
+      const brief = goldBriefPlan();
+      levelsPanel.append(mkP(`👑 Gold Alone chapters: Night ${st.level}/${brief.chapters} · Inventory: ${GOLD_CONTRAPTIONS.map((c) => `${c.icon} ${c.name}`).join(" · ")} · Traps placed ${st.traps.length}/3 · Lamp ${st.lamp} · Cards ${st.cards.length} · Achievements in Collection. ${brief.coop} ${brief.displays}`, "teach"));
+    }
     if (st.stage === "quiz") {
       levelsPanel.append(mkP(lv.quiz.prompt, "teach"));
       levelsPanel.append(appRow(...lv.quiz.choices.map((c, i) => mkBtn(c, () => {
@@ -1396,13 +1429,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     });
     const joyEnd = () => { joyId2 = null; joyVec2.x = 0; joyVec2.z = 0; };
     joy.addEventListener("pointerup", joyEnd); joy.addEventListener("pointercancel", joyEnd);
-    actionBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — place kind traps, tap Start Night when ready."; setStatus(`${world.icon} ${teach.textContent}`); return; }
-      const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sent]);
-      if (r.sent !== null) { sent.add(r.sent); prefs.rpg[world.id].botsHome = [...sent]; prefs.rpg[world.id].home = sent.size; playCue("bot-home"); }
-      teach.textContent = r.message; setStatus(`${world.icon} ${r.message}`); save(); paintHud(); checkLevel();
-    });
+    /* v5.0 verse already wired by padFire before scene build —
+     * fallback Glide/Verse both live, no double registration. */
     stage.addEventListener("keydown", (e) => keys2.add(e.key.toLowerCase()));
     stage.addEventListener("keyup", (e) => keys2.delete(e.key.toLowerCase()));
     let alive2 = true, last2 = performance.now(), raf2 = 0;
@@ -1715,6 +1743,32 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     dummy.updateMatrix(); rocks.setMatrixAt(i, dummy.matrix);
   }
   scene.add(rocks);
+  /* v5.0 graphics step above: neighbourhood depth — ring of
+   * houses with lit windows, hedges, extra lamps; instanced
+   * where repeated, governor/DPR unchanged for phone smooth. */
+  const houseCols = ["#f5e6c8", "#e8d5b5", "#dbeafe", "#fce7f3", "#dcfce7", "#fef3c7"];
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * Math.PI * 2 + 0.22, r = 20.5;
+    const hx = Math.cos(a) * r, hz = Math.sin(a) * r;
+    if (hz > 16) continue; // river side stays open
+    const hg = new THREE.Group(); hg.position.set(hx, 0, hz); hg.rotation.y = -a + Math.PI / 2;
+    const hh = 2.2 + (i % 3) * 0.7;
+    hg.add(box(3.0, hh, 2.6, std(houseCols[i % houseCols.length], 0.85), 0, hh / 2, 0));
+    const hr = new THREE.Mesh(new THREE.ConeGeometry(2.5, 1.3, 4), std(world.night ? "#1d3468" : "#7c4a21"));
+    hr.position.y = hh + 0.65; hr.rotation.y = Math.PI / 4; hg.add(hr);
+    const hw = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: world.night ? 1.8 : 0.7 });
+    [-0.8, 0.8].forEach((wx) => hg.add(box(0.5, 0.65, 0.08, hw, wx, hh * 0.55, 1.34)));
+    hg.add(box(0.7, 1.2, 0.08, std("#3a2a18"), 0, 0.6, 1.34));
+    scene.add(hg);
+  }
+  const hedges = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.7, 0.7), std(world.night ? "#14532d" : "#2f9e6e", 0.95), 36);
+  for (let i = 0; i < 36; i++) {
+    const a = i / 36 * Math.PI * 2, r = 16.5 + (i % 2) * 1.4;
+    dummy.position.set(Math.cos(a) * r, 0.35, Math.sin(a) * r);
+    dummy.rotation.set(0, -a, 0); dummy.scale.setScalar(1); dummy.updateMatrix();
+    hedges.setMatrixAt(i, dummy.matrix);
+  }
+  scene.add(hedges);
   /* Boundary fence at the roam edge — the world reads held,
    * never an invisible wall. Gold posts, one instanced draw. */
   const fence = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.95, 0.12), goldMat, 72);
@@ -1810,10 +1864,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   fountain.add(drops);
   scene.add(fountain);
   for (let i = 0; i < 7; i++) {
-    const a = i / 7 * Math.PI * 2 + 0.4;
-    const mtn = new THREE.Mesh(new THREE.ConeGeometry(7, 9 + (i % 3) * 2.5, 5),
-      std(world.night ? "#24365e" : "#7d94b8", 0.95));
-    mtn.position.set(Math.cos(a) * 34, 3.4, Math.sin(a) * 34); scene.add(mtn);
+    const a = i / 7 * Math.PI * 2 + 0.85; // v5.0 no cone due north — no grey pyramid centre
+    const mtn = new THREE.Mesh(new THREE.ConeGeometry(5, 6 + (i % 3) * 2.5, 5),
+      std(world.night ? "#1e3a5f" : "#5b8a72", 0.95));
+    mtn.position.set(Math.cos(a) * 38, 2.6, Math.sin(a) * 38); scene.add(mtn);
   }
   if (world.night) {
     const starGeo = new THREE.BufferGeometry();
@@ -2057,13 +2111,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     setStatus(`${world.icon} ${teach.textContent}`);
     paintHud(); paintLeft();
   }
-  actionBtn.addEventListener("click", (e) => { e.stopPropagation(); doAction(); });
-  boostBtn.addEventListener("click", (e) => {
-    e.stopPropagation(); boost = !boost;
+  padFire(actionBtn, () => doAction()); // v5.0 press fires
+  const toggleBoost = () => { boost = !boost;
     boostBtn.setAttribute("aria-pressed", String(boost));
     boostBtn.classList.toggle("on", boost); buzz();
-    setStatus(boost ? "🛹 Hoverboard boost on — glide faster." : "🚶 Walk pace.");
-  });
+    setStatus(boost ? "🛹 Hoverboard boost on — glide faster." : "🚶 Walk pace."); };
+  padFire(boostBtn, toggleBoost); // v5.0 press fires, fallback too
 
   /* Ergonomic input: one finger, one owner. Joystick roams,
    * canvas drag looks, buttons act. Nothing scrolls the OS. */
