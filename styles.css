@@ -2169,3 +2169,24 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
  .rpg-stage .rpg-shoulder{top:64px!important}
  .rpg-stage .rpg-dpad{transform:none}
 }
+
+/* v5.2 Action First Controller Platform Declutter */
+.rpg-stage .rpg-rstick{display:flex!important;width:64px;height:64px;right:14px;bottom:16px;z-index:9}
+.rpg-stage .rpg-interact{left:auto;transform:none;right:98px;bottom:120px;width:52px;height:52px;min-height:52px;padding:2px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;z-index:9}
+.rpg-stage .rpg-interact:active{transform:scale(.96)}
+.rpg-stage .rpg-gift{display:none!important}
+.rpg-stage .hud-extra{display:none!important}
+.rpg-stage .rpg-objective{max-width:56vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpg-stage .rpg-score{display:none!important}
+.rpg-levels{max-height:52dvh}
+#side-slots,.screen-left .dock,.ref-apps,.media-panel,.profile-bar{display:none!important}
+.clean-os button{min-height:56px;font-size:1rem}
+.status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (orientation:landscape){
+ .rpg-stage .rpg-rstick{width:62px;height:62px;right:12px;bottom:14px}
+ .rpg-stage .rpg-interact{right:98px;bottom:96px}
+}
+
+.rpg-levels{max-height:42dvh}
+.rpg-stage .rpg-shoulder{min-height:44px;height:44px}
+.rpg-stage .rpg-action small,.rpg-stage .rpg-boost small,.rpg-stage .rpg-trap small,.rpg-stage .rpg-interact small{font-size:11px}

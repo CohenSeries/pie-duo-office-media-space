@@ -1,3 +1,26 @@
+# Pie Duo — Office / Media Space v5.2 (Action First · Controller Platform · Declutter)
+
+**v5.2** — Cohen-supplied analysis direction 2026-12-30,
+built original in this source (no external PR/code claimed):
+Gold Alone quiz-dominated; Pie Duo visually cluttered;
+premium gaming product, not dashboard.
+
+- **Action first:** roam/interact/contraptions/bots main
+  loop. Ren quiz optional learning mission in Pause only,
+  never blocking overlay. Legacy quiz stage migrates to
+  action trial, progress kept.
+- **Controller platform:** Device / Pie OS / Controller /
+  Cartridge / World engine. Left stick move, right stick
+  camera, A Verse, B Pause, X contraption/context,
+  Y Interact, LB/RB companions, LT glide, RT verse alt.
+  Buttons fire on press, overlaps 0 measured.
+- **Declutter:** Device → clean Pie OS → Library.
+  Duplicate nav/panels/tiny labels/floating controls
+  hidden first view; HUD objective/guide/B Pause only.
+- Keep gold cartridge, Shalom identity, exactly two
+  displays, Gold mechanics, achievements, shelf, every
+  v5.1 family. Save 52, cache ?v=520. Phone-unverified.
+
 # Pie Duo — Office / Media Space v5.1 (Every Cartridge Upgraded)
 
 **v5.1** — Cohen 2026-12-30 21:48 EST: "Then fix the other

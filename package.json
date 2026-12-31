@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v5.1 — Every Cartridge Upgraded: Shalom Town, Journey 1 and 2, Gold Alone, Bible, Museum, Storehouse, Learning cartridges each own verb full-screen playable. Save version 51.",
+  "description": "Separate project: Pie Duo Office / Media Space v5.2 — Action First Controller Platform: quiz optional, A B X Y pad, decluttered Pie Duo. Save version 52.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "5.1.0"
+  "version": "5.2.0"
 }

@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1062,7 +1062,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   guide.setAttribute("aria-label", "Gold guide to the level target");
   guide.innerHTML = `<b class="rpg-guide-arrow">➤</b> <span class="rpg-guide-dist"></span>`;
   const pauseBtn = document.createElement("button"); pauseBtn.type = "button";
-  pauseBtn.className = "rpg-mode rpg-pause"; pauseBtn.textContent = "⏸ Pause";
+  pauseBtn.className = "rpg-mode rpg-pause"; pauseBtn.textContent = "B ⏸ Pause";
   pauseBtn.setAttribute("aria-label", "Pause — levels, companions, study, exit to Pie OS");
   pauseBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleLevels(true); });
   hud.append(objective, guide, pauseBtn, levelsBtn, score, loopBtn, modeBtn);
@@ -1089,7 +1089,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
    * Gold Alone prep then Start Night. Centre stays clear —
    * buttons sit above the teach pill, thumb reachable. */
   const interactBtn = document.createElement("button"); interactBtn.type = "button";
-  interactBtn.className = "rpg-interact"; interactBtn.hidden = true;
+  interactBtn.className = "rpg-interact"; interactBtn.hidden = false; interactBtn.innerHTML = "<b>Y</b><small>Interact</small>"; // v5.2 Y in pad cluster
   interactBtn.setAttribute("aria-label", "Interact with the nearest place, fountain or letter ally");
   let nearPropId = "";
   const visitedProps = new Set<string>();
@@ -1136,10 +1136,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const knob = document.createElement("span"); knob.className = "rpg-knob"; knob.textContent = "✝";
   joy.append(knob);
   const actionBtn = document.createElement("button"); actionBtn.type = "button";
-  actionBtn.className = "rpg-action"; actionBtn.innerHTML = `<b>✨</b><small>${padPlan48(world.cartId).labels.verse.replace("✨ ","")}</small>`;
+  actionBtn.className = "rpg-action"; actionBtn.innerHTML = `<b>A ✨</b><small>Verse</small>`;
   actionBtn.setAttribute("aria-label", "Verse light — send the nearest green bot home righteous");
   const boostBtn = document.createElement("button"); boostBtn.type = "button";
-  boostBtn.className = "rpg-boost"; boostBtn.innerHTML = `<b>🛹</b><small>Glide</small>`;
+  boostBtn.className = "rpg-boost"; boostBtn.innerHTML = `<b>LT 🛹</b><small>Glide</small>`;
   boostBtn.setAttribute("aria-label", "Hoverboard boost — faster roam");
   boostBtn.setAttribute("aria-pressed", "false");
   const giftBtns = [0, 1].map((i) => {
@@ -1150,9 +1150,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     return b;
   });
   const trapBtn = document.createElement("button"); trapBtn.type = "button";
-  trapBtn.className = "rpg-trap"; trapBtn.innerHTML = `<b>🪤</b><small>Trap</small>`;
+  trapBtn.className = "rpg-trap"; trapBtn.innerHTML = world.id === "gold-alone" ? `<b>X 🪤</b><small>Trap</small>` : `<b>X ✦</b><small>Context</small>`;
   trapBtn.setAttribute("aria-label", "Place a kind holy-water trap here");
-  trapBtn.hidden = world.id !== "gold-alone";
+  trapBtn.hidden = false; // v5.2 X context always, Trap label Gold only
   let contraptionIx = 0; // v5.0 Gold contraptions cycle, wired by padFire below
   /* v4.3 gaming pad: D-pad left, right look stick, LB/RB
    * gifts, LT/RT shoulders — thumb corners, centre clear. */
@@ -1261,19 +1261,20 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   padFire(interactBtn, interactRun51);
   padFire(nightBtn, nightRun51);
   let dpadOn = false; dpad.hidden = true; // v5.0 stick only; D-pad toggle in Pause
-  stage.dataset.padLayout = padLayout50(window.innerWidth, window.innerHeight, world.cartId).plain;
+  stage.dataset.padLayout = padLayout52(window.innerWidth, window.innerHeight, world.cartId).plain; stage.dataset.controller = controllerPlan52(world.cartId).plain; stage.dataset.actionFirst = actionFirstPlan52(world.cartId).plain;
   giftBtns.forEach((b, i) => padFire(b, () => useGift(i)));
   padFire(trapBtn, () => {
+    if (world.id !== "gold-alone") { interactRun51(); return; } // v5.2 X context action
     const c = goldContraption(contraptionIx);
     const r = rpgPlaceTrap(world, prefs.rpg[world.id]);
     prefs.rpg[world.id] = r.state;
     const placed = r.message.includes("placed");
     if (placed) contraptionIx++;
     teach.textContent = placed ? `${c.icon} ${c.name} placed — ${c.plain}. Next: ${goldContraption(contraptionIx).name}.` : r.message;
-    trapBtn.innerHTML = `<b>${goldContraption(contraptionIx).icon}</b><small>Trap</small>`;
+    trapBtn.innerHTML = `<b>X ${goldContraption(contraptionIx).icon}</b><small>Trap</small>`;
     setStatus(`${world.icon} ${teach.textContent}`); playCue("select"); buzzKind("collect");
     save(); paintTraps(); });
-  trapBtn.innerHTML = `<b>${goldContraption(0).icon}</b><small>Trap</small>`;
+  if (world.id === "gold-alone") trapBtn.innerHTML = `<b>X ${goldContraption(0).icon}</b><small>Trap</small>`;
   padFire(lbBtn, () => useGift(0)); padFire(rbBtn, () => useGift(1));
   padFire(ltBtn, toggleBoost); padFire(rtBtn, fallbackAction51);
   padFire(pauseBtn, () => toggleLevels(true));
@@ -1315,13 +1316,13 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
    * until tapped or Ren asks — screen stays clean. */
   function paintHud() {
     const st = prefs.rpg[world.id];
-    objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}${rpgLevel(world, st.level).mechanic ? ` · ${rpgLevel(world, st.level).mechanic}` : ""}${world.id === "gold-alone" && st.stage === "meet" ? ` · 🪤 Prep: ${goldAlonePlan(st.level).plain}` : ""}${bossPlan(world.id).boss && st.level === bossPlan(world.id).level ? " · 👑 Boss finale" : ""}`;
+    objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}`; // v5.2 one short line, mechanic in Pause
     const chosenGlyphs = st.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join("");
     score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
     giftBtns.forEach((b, i) => {
       const name = st.chosen[i];
       const letter = LETTERS.find((l) => l.name === name);
-      b.hidden = !name;
+      b.hidden = true; // v5.2 LB/RB companions, duplicate gift buttons decluttered
       if (name) { b.textContent = letter?.glyph ?? "✝";
         b.setAttribute("aria-label", `${name} companion gift`); }
     });
@@ -1338,6 +1339,17 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     head.innerHTML = `<strong>${world.icon} Level ${lv.n}/${rpgLevels(world).length} — ${lv.name}</strong>`;
     const close = mkBtn("✕ Close", () => toggleLevels(false));
     head.append(close); levelsPanel.append(head);
+    { // v5.2 Ren optional learning mission — Pause only, never blocks action
+      levelsPanel.append(mkP(`🎓 Ren optional mission: ${lv.quiz.prompt}`, "teach"));
+      levelsPanel.append(appRow(...lv.quiz.choices.map((c, i) => mkBtn(c, () => {
+        const r = rpgAnswer(world, prefs.rpg[world.id], i);
+        prefs.rpg[world.id] = r.state; teach.textContent = r.message;
+        setStatus(`${world.icon} ${r.message}`);
+        if (r.correct) { playCue("bot-home"); buzzKind("collect"); }
+        else buzz();
+        save(); paintHud(); paintLeft(); if (!levelsPanel.hidden) paintLevels();
+      }))));
+    }
     /* v4.3 pause: exit restores Pie OS chrome; cartridge
      * function/study lives here, never before the game. */
     levelsPanel.append(appRow(
@@ -1351,23 +1363,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       setStatus(dpadOn ? "✚ D-pad on — stick hidden, never both." : "🕹️ Left stick on — D-pad hidden.");
       paintLevels(); })));
     if (world.id === "gold-alone") {
-      const brief = goldBriefPlan();
+      const brief = goldBriefPlan(); void goldAlonePlan(st.level); // prep plan in Pause, HUD one line
       levelsPanel.append(mkP(`👑 Gold Alone chapters: Night ${st.level}/${brief.chapters} · Inventory: ${GOLD_CONTRAPTIONS.map((c) => `${c.icon} ${c.name}`).join(" · ")} · Traps placed ${st.traps.length}/3 · Lamp ${st.lamp} · Cards ${st.cards.length} · Achievements in Collection. ${brief.coop} ${brief.displays}`, "teach"));
     }
     /* v5.1 every cartridge upgraded — family verb + mechanic in Pause */
     { const up51 = cartridgeUpgrade51(world.cartId);
       levelsPanel.append(mkP(`${world.icon} ${up51.verb} cartridge — ${up51.mechanic}. Level mechanic: ${lv.mechanic ?? up51.mechanic}.${up51.previewOnly ? " Preview only — open the real Space in Muse." : ""}${up51.dualOnly ? " Study dual side by side here in Pause." : ""}`, "teach")); }
-    if (st.stage === "quiz") {
-      levelsPanel.append(mkP(lv.quiz.prompt, "teach"));
-      levelsPanel.append(appRow(...lv.quiz.choices.map((c, i) => mkBtn(c, () => {
-        const r = rpgAnswer(world, prefs.rpg[world.id], i);
-        prefs.rpg[world.id] = r.state; teach.textContent = r.message;
-        setStatus(`${world.icon} ${r.message}`);
-        if (r.correct) { playCue("bot-home"); buzzKind("collect"); levelsPanel.hidden = true; }
-        else buzz();
-        save(); paintHud(); paintLeft(); if (!levelsPanel.hidden) paintLevels();
-      }))));
-    }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
       const done = st.completed.includes(l.n);
@@ -1404,7 +1405,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     prefs.rpg[world.id] = r.state;
     teach.textContent = r.message;
     setStatus(`${world.icon} ${r.message}`);
-    if (r.event === "meet") { playCue("letter"); toggleLevels(true); }
+    if (r.event === "meet") { playCue("letter"); teachPill.hidden = false; teachPill.textContent = r.message; } // v5.2 action first, no quiz panel
     if (r.event === "complete") {
       prefs.shekels += r.shekels;
       notice(`🏆 ${world.name} Level ${r.level.n} clear — Be a light. Be saved.`);
@@ -2247,7 +2248,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     }
   }, blackScreenPlan().watchdogMs);
   let levelCheckAt = 0; const lampTouched = new Set<number>();
-  let padPrev48 = { verse: false, pause: false, gift1: false, gift2: false, boost: false }; const padMove48 = { x: 0, z: 0 };
+  let padPrev48 = { verse: false, pause: false, gift1: false, gift2: false, boost: false, context: false, interact: false }; const padMove48 = { x: 0, z: 0 };
   const resize = () => {
     /* v3.6 exact stage size — no 280px floor squeezing the
      * canvas into a narrow Dual screen; FOV reacts to aspect. */
@@ -2342,7 +2343,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         if (gp.gift1 && !padPrev48.gift1) useGift(0);
         if (gp.gift2 && !padPrev48.gift2) useGift(1);
         if (gp.boost && !padPrev48.boost) boostBtn.click();
-        padPrev48 = { verse: gp.verse, pause: gp.pause, gift1: gp.gift1, gift2: gp.gift2, boost: gp.boost };
+        if (gp.context && !padPrev48.context) trapBtn.dispatchEvent(new PointerEvent("pointerdown"));
+        if (gp.interact && !padPrev48.interact) interactRun51();
+        padPrev48 = { verse: gp.verse, pause: gp.pause, gift1: gp.gift1, gift2: gp.gift2, boost: gp.boost, context: gp.context, interact: gp.interact };
       } else { padMove48.x = 0; padMove48.z = 0; }
     }
     const cur = prefs.rpg[world.id];
@@ -2393,9 +2396,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       if (prop && prop.id !== nearPropId) {
         nearPropId = prop.id;
         interactBtn.hidden = false;
-        interactBtn.textContent = `${prop.icon} ${prop.action}`;
+        interactBtn.innerHTML = `<b>Y ${prop.icon}</b><small>Interact</small>`; interactBtn.setAttribute("aria-label", `Y Interact — ${prop.action}`);
         interactBtn.setAttribute("aria-label", `${prop.action} — ${prop.outcome}`);
-      } else if (!prop && nearPropId) { nearPropId = ""; interactBtn.hidden = true; }
+      } else if (!prop && nearPropId) { nearPropId = ""; interactBtn.innerHTML = "<b>Y</b><small>Interact</small>"; }
     }
     if (t - guideAt > 150) { // v4.9 guide arrow responsive, cached nodes
       guideAt = t;
@@ -2440,7 +2443,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const lvNow = rpgLevel(world, cur.level);
     const targetNow = cur.stage === "gate" ? RPG_GATE : lvNow;
     beacon.position.set(targetNow.x, 0, targetNow.z);
-    beacon.visible = cur.stage !== "quiz" && cur.stage !== "trial";
+    beacon.visible = cur.stage !== "trial";
     const bKey = `${cur.level}-${cur.stage}`;
     if (bKey !== beaconKey) {
       beaconKey = bKey;

@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // Separate project; main site untouched.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v5.1 — separate project. Every Cartridge Upgraded build 2026-12-30 (Cohen: then fix the other games — Shalom Town gameplay, 1 and 2, Gold Alone and Bible, museum, storehouse and learning to be the cartridges; they should be upgraded). Every family a real Pie Duo cartridge insert to full-screen playable with its own verb: Shalom Town golden-path neighbour quests, Journey 1 Alef-Tav 23 plus boss 24 Sparks and ally traits, Journey 2 grammar continuance Root Forge binyanim market speaking door, Gold Alone mansion contraptions chapters graphics step above, Bible study garden dual study in Pause references journal no generated scripture studied never a weapon, Museum exhibit worlds interactive honest Space preview labels, Storehouse spec and enquiry worlds honest labels enquiries only Pure Shekels in-game only, Learning Ren tutor worlds quiz teach progress saved. Pad clear v5.0 kept: buttons fire on press, Trap Gold only, slim grips, overlaps zero measured. Save version 51, v50 saves keep progress and exact place. Cache-bust ?v=510. Phone-unverified. " + "Pie Duo Office / Media Space v5.0 — separate project. Pad Clear Gold Brief build 2026-12-30 (Cohen phone screenshot: game pad crammed, buttons don't work, feels crammed or too far away; make the games better; Gold Alone master brief; use graphics better than Shalom Town). Pad clear: slim translucent blue crystal grips edges only, left stick only with D-pad toggle in Pause never both, Verse Glide gifts spaced no overlaps at phone portrait and landscape, Trap only Gold Alone, shoulders small top corners, buttons fire on press. Games denser vivid: neighbourhood houses lit windows hedges, no grey pyramid centre, cinematic colour script, governor DPR instancing phone smooth, honest phone-web not AAA. Gold Alone original cinematic cartridge: mansion rooms and neighbourhood, 11 chapters nights plus Dawn Finale, four non-lethal contraptions, prep Start Night stealth puzzle comedy beats, collectibles inventory achievements in Pause, co-op pass-and-play architecture honestly labelled no online claimed, independent cartridge save eject version, exactly two displays Dual Unified rotation. Save version 50, v49 saves keep progress and exact place. Cache-bust ?v=500. Phone-unverified. " + "Pie Duo Office / Media Space v4.9 \u2014 separate project. Golden Path Vivid build 2026-12-30 (Cohen: the town should be a bit more linear as to guide experience excitement and fun but still allow for free roaming; cinematic scenes set up for game play; the games themselves should be vivid and attractive intentionally and intellectually; build everything interactive 3D, expensive games and movies appeal and look). Shalom Town golden path plaza to school to chapel to storehouse to hangar to fountain to Golden Gate with glowing stepping stones, arches and lanterns, side alleys and secrets always open for free roam, guide arrow kept. Cinematic beats set up play: skippable camera sweep to control handoff, colour script dawn golden twilight night per scene, sound swell, no black bars. Vivid intentional palettes, awnings and banners, emissive only where meaningful. Interactive 3D props registry: fountain, doors, places, neighbours and letter allies answer when Cohen walks near and taps; office desk pen notebook cartridges kept interactive. Boss entity stands at the gate on boss levels; Gold Alone prep then Start Night. Gaming pad redesigned: translucent blue crystal grips both sides, inner board battery motor hints, ring sticks, crystal D-pad and shoulders, original verse glide trap pause buttons, centre clear. Appeal lessons only, original design and assets, no copied branding maps characters UI or music. Save version 49, v48 saves keep progress and exact place. Cache-bust ?v=490. Honest limit: polished browser 3D, not AAA or a film; Cohen phone is the proof. " + "Pie Duo Office / Media Space v4.8 — separate project. Gaming Pad Boss Cinematic build 2026-12-30 (Cohen: fix gaming pad mode for Pie Duo OS and its games; make games exciting and realistic; Shalom Town Alef-Tav and an extra boss level to complete the cinematic game; Journey 2 teaches Biblical Hebrew Grammar through a fun RPG free-roaming 3D continuance of the first game; Gold Alone futuristic Home Alone-type cinematic, immersive fun realistic; Gemini GPT might have ideas). Gaming pad fixed: radial deadzone sticks, multi-touch D-pad diagonals, per-cartridge labels, idle fade gentler and later, physical gamepad sticks and buttons in game and OS, centre clear, 52px targets. Shalom Town 11 quests with Town Boss finale; Alef-Bet Journey 23 levels Alef to Journey with Tav plus Level 24 Final Boss to complete the cinematic game, Cluster Pie Piece Card kept at Level 23; Journey 2 Grammar 12 levels continuance — companions earned in Journey 1 carry over; Gold Alone 10 nights plus Night 11 Dawn Finale, prep kind traps then night waves, lamp, hoverboard, bots home righteous. Cinematic title beats per flagship, original only, no copied assets or branding; GPT consult 2026-12-30 attributed ideas applied where fitting (three distinct games shared foundation, Static Architect / Corrupted Central Machine 3-phase boss, grammar as gameplay, Gold prep gadgets/robot types/Golden Intruder finale, cinematic camera beats, sound identities, consistent pad, phone performance) — not canon/code; Gemini consult 2026-12-30 attributed ideas applied where fitting (seat zoom chime, verse-light harmonic beam, Sparks, Static Architect boss phases, Root Forge/binyanim, kind gadgets/robot archetypes/Golden Core, elastic camera, pad arc, 30fps governor) — Cohen canon wins conflicts. v4.7 clear game, fallback, crystal cartridges, Notebook pen desk kept. Save version 48, v47 saves keep progress and exact place. Cache-bust ?v=480. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
+  "Pie Duo Office / Media Space v5.2 — separate project. Action First Controller Platform build 2026-12-30 (Cohen-supplied external analysis as direction, built original in this source, no external PR or code claimed: Gold Alone quiz-dominated, Pie Duo visually cluttered, premium gaming product not dashboard, five layers Device Pie OS Controller Cartridge World engine). Action-first gameplay: roam interact contraptions bots main loop, Ren quiz optional learning mission in Pause only never blocking overlay, small teach pill near only. Controller platform: left stick movement, right stick camera touch and physical gamepad, A Verse Light, B Pause, X place contraption or context, Y Interact, LB RB companions, LT glide, RT verse alt, labels match, buttons fire on press, slim grips overlaps zero measured centre clear. Declutter: Device to clean Pie OS to Library hierarchy, duplicate nav panels tiny labels floating controls hidden first view, word-light screens all space. Keep gold cartridge Shalom identity exactly two displays Dual Unified orientation Gold mechanics achievements shelf and every v5.1 cartridge family. Save version 52, v51 saves keep progress and exact place, legacy quiz stage migrates to action trial. Cache-bust ?v=520. Phone-unverified. " + "Pie Duo Office / Media Space v5.1 — separate project. Every Cartridge Upgraded build 2026-12-30 (Cohen: then fix the other games — Shalom Town gameplay, 1 and 2, Gold Alone and Bible, museum, storehouse and learning to be the cartridges; they should be upgraded). Every family a real Pie Duo cartridge insert to full-screen playable with its own verb: Shalom Town golden-path neighbour quests, Journey 1 Alef-Tav 23 plus boss 24 Sparks and ally traits, Journey 2 grammar continuance Root Forge binyanim market speaking door, Gold Alone mansion contraptions chapters graphics step above, Bible study garden dual study in Pause references journal no generated scripture studied never a weapon, Museum exhibit worlds interactive honest Space preview labels, Storehouse spec and enquiry worlds honest labels enquiries only Pure Shekels in-game only, Learning Ren tutor worlds quiz teach progress saved. Pad clear v5.0 kept: buttons fire on press, Trap Gold only, slim grips, overlaps zero measured. Save version 51, v50 saves keep progress and exact place. Cache-bust ?v=510. Phone-unverified. " + "Pie Duo Office / Media Space v5.0 — separate project. Pad Clear Gold Brief build 2026-12-30 (Cohen phone screenshot: game pad crammed, buttons don't work, feels crammed or too far away; make the games better; Gold Alone master brief; use graphics better than Shalom Town). Pad clear: slim translucent blue crystal grips edges only, left stick only with D-pad toggle in Pause never both, Verse Glide gifts spaced no overlaps at phone portrait and landscape, Trap only Gold Alone, shoulders small top corners, buttons fire on press. Games denser vivid: neighbourhood houses lit windows hedges, no grey pyramid centre, cinematic colour script, governor DPR instancing phone smooth, honest phone-web not AAA. Gold Alone original cinematic cartridge: mansion rooms and neighbourhood, 11 chapters nights plus Dawn Finale, four non-lethal contraptions, prep Start Night stealth puzzle comedy beats, collectibles inventory achievements in Pause, co-op pass-and-play architecture honestly labelled no online claimed, independent cartridge save eject version, exactly two displays Dual Unified rotation. Save version 50, v49 saves keep progress and exact place. Cache-bust ?v=500. Phone-unverified. " + "Pie Duo Office / Media Space v4.9 \u2014 separate project. Golden Path Vivid build 2026-12-30 (Cohen: the town should be a bit more linear as to guide experience excitement and fun but still allow for free roaming; cinematic scenes set up for game play; the games themselves should be vivid and attractive intentionally and intellectually; build everything interactive 3D, expensive games and movies appeal and look). Shalom Town golden path plaza to school to chapel to storehouse to hangar to fountain to Golden Gate with glowing stepping stones, arches and lanterns, side alleys and secrets always open for free roam, guide arrow kept. Cinematic beats set up play: skippable camera sweep to control handoff, colour script dawn golden twilight night per scene, sound swell, no black bars. Vivid intentional palettes, awnings and banners, emissive only where meaningful. Interactive 3D props registry: fountain, doors, places, neighbours and letter allies answer when Cohen walks near and taps; office desk pen notebook cartridges kept interactive. Boss entity stands at the gate on boss levels; Gold Alone prep then Start Night. Gaming pad redesigned: translucent blue crystal grips both sides, inner board battery motor hints, ring sticks, crystal D-pad and shoulders, original verse glide trap pause buttons, centre clear. Appeal lessons only, original design and assets, no copied branding maps characters UI or music. Save version 49, v48 saves keep progress and exact place. Cache-bust ?v=490. Honest limit: polished browser 3D, not AAA or a film; Cohen phone is the proof. " + "Pie Duo Office / Media Space v4.8 — separate project. Gaming Pad Boss Cinematic build 2026-12-30 (Cohen: fix gaming pad mode for Pie Duo OS and its games; make games exciting and realistic; Shalom Town Alef-Tav and an extra boss level to complete the cinematic game; Journey 2 teaches Biblical Hebrew Grammar through a fun RPG free-roaming 3D continuance of the first game; Gold Alone futuristic Home Alone-type cinematic, immersive fun realistic; Gemini GPT might have ideas). Gaming pad fixed: radial deadzone sticks, multi-touch D-pad diagonals, per-cartridge labels, idle fade gentler and later, physical gamepad sticks and buttons in game and OS, centre clear, 52px targets. Shalom Town 11 quests with Town Boss finale; Alef-Bet Journey 23 levels Alef to Journey with Tav plus Level 24 Final Boss to complete the cinematic game, Cluster Pie Piece Card kept at Level 23; Journey 2 Grammar 12 levels continuance — companions earned in Journey 1 carry over; Gold Alone 10 nights plus Night 11 Dawn Finale, prep kind traps then night waves, lamp, hoverboard, bots home righteous. Cinematic title beats per flagship, original only, no copied assets or branding; GPT consult 2026-12-30 attributed ideas applied where fitting (three distinct games shared foundation, Static Architect / Corrupted Central Machine 3-phase boss, grammar as gameplay, Gold prep gadgets/robot types/Golden Intruder finale, cinematic camera beats, sound identities, consistent pad, phone performance) — not canon/code; Gemini consult 2026-12-30 attributed ideas applied where fitting (seat zoom chime, verse-light harmonic beam, Sparks, Static Architect boss phases, Root Forge/binyanim, kind gadgets/robot archetypes/Golden Core, elastic camera, pad arc, 30fps governor) — Cohen canon wins conflicts. v4.7 clear game, fallback, crystal cartridges, Notebook pen desk kept. Save version 48, v47 saves keep progress and exact place. Cache-bust ?v=480. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.7 — separate project. Clear Game Desk Pen Notebook build 2026-12-30 (Cohen: Library office media space and Pie Duo interactive, a desk and pen for the Pie Duo, Notebook on Pie Duo OS, fix and upgrade all, fix and upgrade Pie Duo OS; then scan code and logic for cohesiveness). Interactive desk in the Office: pick up the crystal-and-gold pen, it follows your finger with a hover glow, write and draw in the Notebook and on the screens, put it back on the desk; pen auto-returns when a cartridge game starts. Notebook is a Pie OS system tool reached from the desk, Office and Library — translucent colour-coded notebooks, sections and pages, pen ink colours and widths, highlighter, eraser, typed text, Hebrew letter stamps, checklists, search across pages, page thumbnails, undo and redo, autosave on this device only, copy or download export; Dual shows index and tools beside the page, Single spans the full length. Your old document, whiteboard, Bible journal and projects are copied into the first Notebook on migration and the originals stay where they were. Cohesion scan: one Duo parent, clean Pie OS only activates cartridges, one launch chain, one save truth, one cartridge registry and family colours, no duplicate nav, every door real or honestly planned. v4.6 clear-screen fix kept frozen: game layer on the body, first frame visible, no black screen, watchdog Retry. Save version 47, v46 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=470. Honest limit: polished browser 3D, local-only Notebook, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.6 — separate project. Clear Screen build 2026-12-30 (Cohen phone verdict: Shalom Town has a black screen on top of it so I can't see the game; larger and better ergonomics; gaming pad mode intuitively for cartridges; clean up the Pie Duo, clean up the code fix errors; correct games and cartridges functional 3D, build each cartridge; fix Pie Duo OS, gestures options behaviours appearance; theme this thing for Cohen Series). Audit found the black screen: the fixed game overlay lived inside the 3D-transformed Duo so it never reached the viewport and its dark background painted over both screens, the game canvas was opaque black until first render with no context-restored or tick-error recovery, the Duel cartridge got a dark fallback card by construction, letterbox bars were pure black, and overlays gaming-pad never hid. Now the game layer lives on the body outside the transformed Duo, first visible frame is the world (sky clear colour, transparent span, no letterbox, small title pill hides after first frame with timeout), tick errors and context loss show Retry/Exit and stop, Duel opens its arena first, gaming pad hides all chrome, larger 48px+ pad targets with no overlaps, HUD objective+Pause only, twist-to-handheld fixed. Save version 46, v45 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=460. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.5 — separate project. Cartridge Showcase + Cinematic Sound + Colour Library build 2026-12-30 (Cohen: cartridges displayed and seen better when in the Pie Duo; sound effects like a premium phone, cinematic for cartridges; make sure cartridges work; better graphics; better Library colour coded Bible Learn Game Museum Storehouse; Bible, Shalom Town, Journey 1 and 2, Gold Alone perfect). Inserted cartridges show as a crystal portion in the slim slot rail and side slots — themed colour, Hebrew letter, title, gold contacts, light-pipe seat glow, Inserted/Running state — and stay seen in gaming-pad play as a top-edge showcase pill that opens Pause, without eating screen space. Original synthesized cinematic sound (no copied sounds or branding): seat click and chime, eject pop, select tick, activate swell, verse light, bot home, level clear, UI tap; on after Cohen asked, only after a user gesture, volume and mute in Customize, haptics paired where supported with honest iOS label. Library is colour-coded by family — chosen scheme reconciled from Gemini/GPT/Claude crew: Bible ivory cross, Learn sapphire letter tile, Game coral gem, Museum amethyst arch, Storehouse teal jar — gold stays the device, green stays the bots, glyph plus hue so colour is never the only signal — every one of 22 cartridges in exactly one family, filter chips and shelf bands in family colour, Space previews honestly in Museum, Storehouse enquiries only. Flagships: Bible world full screen with study dual in Pause, Shalom Town 10 place quests, Journey 1 Alef-Bet 23 levels to Cluster Pie Piece Card, Journey 2 Grammar 12 levels (count Cohen-confirmable), Gold Alone 10 nights. v4.4 same-tap full-screen chain kept and re-verified for all 22, never blank Retry/Exit. Save version 45, v44 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; old shelf filters migrate to families. Cache-bust ?v=450. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
@@ -116,7 +116,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 51;
+export const SAVE_VERSION = 52;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
@@ -230,7 +230,7 @@ export interface Prefs {
   /* v4.6 black-screen fix + ergonomics + cleanup. */
   clear46: boolean;
   /* v4.7 desk + pen + Notebook + cohesion scan. */
-  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; penMode: boolean; penColor: string; penWidth: number;
+  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; penMode: boolean; penColor: string; penWidth: number;
   notebook: NotebookState;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
@@ -444,7 +444,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
     goldScore: clampCount(o.goldScore, 999999),
     goldRide: goldRide(o.goldRide).id,
     dockHidden: prevVersion >= 35 && o.dockHidden === true,
-    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true, showcase45: true, clear46: true, notebook47: true, games48: true, vivid49: true, pad50: true, carts51: true,
+    rpg35: true, maxScreens36: true, allSpace37: true, span40: true, freeRoam41: true, jewel42: true, graphics43: true, game44: true, showcase45: true, clear46: true, notebook47: true, games48: true, vivid49: true, pad50: true, carts51: true, action52: true,
     penMode: o.penMode === true, penColor: NOTEBOOK_INKS.some((c) => c.id === o.penColor) ? String(o.penColor) : "sapphire", penWidth: [2,4,7,12].includes(o.penWidth as number) ? (o.penWidth as number) : 4,
     notebook: sanitizeNotebook(o.notebook, { doc: typeof o.officeDoc === "string" ? o.officeDoc : "", board: typeof o.officeBoard === "string" ? o.officeBoard : "", journal: typeof o.bibleNote === "string" ? o.bibleNote : "", projects: sanitizeOfficeProjects(o.officeProjects) }),
     rpg: sanitizeRpg(o.rpg),
@@ -3864,7 +3864,7 @@ export function rpgWorld(id: unknown): RpgWorld | null {
 }
 export interface RpgProgress { x: number; z: number; yaw: number; found: string[]; score: number; clears: number; home: number; botsHome: number[];
   level: number; unlocked: number; completed: number[]; companions: string[]; chosen: string[]; levelHomeStart: number; levelArmed: boolean;
-  stage: RpgStage; attempts: number; cards: string[]; traps: { x: number; z: number }[]; lamp: number }
+  stage: RpgStage; attempts: number; quizDone?: number[]; cards: string[]; traps: { x: number; z: number }[]; lamp: number }
 export function rpgStart(world: RpgWorld): RpgProgress {
   return { x: 0, z: 15, yaw: Math.PI, found: [], score: 0, clears: 0, home: 0, botsHome: [],
     level: 1, unlocked: 1, completed: [], companions: [], chosen: [], levelHomeStart: 0, levelArmed: true,
@@ -3911,8 +3911,8 @@ export function sanitizeRpg(raw: unknown): Record<string, RpgProgress> {
       chosen: sanitizeIds(r.chosen, companions).slice(0, 2),
       levelHomeStart: clampCount(r.levelHomeStart, 999999),
       levelArmed: r.levelArmed !== false,
-      stage: (["meet", "quiz", "trial", "gate"].includes(r.stage as string) ? r.stage : "meet") as RpgStage,
-      attempts: clampCount(r.attempts, 999),
+      stage: (r.stage === "quiz" ? "trial" : ["meet", "trial", "gate"].includes(r.stage as string) ? r.stage : "meet") as RpgStage, // v5.2 legacy quiz migrates to action
+      attempts: clampCount(r.attempts, 999), quizDone: Array.isArray(r.quizDone) ? [...new Set(r.quizDone.filter((n): n is number => typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= total))] : [],
       cards: sanitizeIds(r.cards, rpgLevels(w).map((l) => l.card)),
       traps: (Array.isArray(r.traps) ? r.traps : []).slice(0, 3)
         .filter((t): t is { x: number; z: number } => Boolean(t) && typeof t === "object")
@@ -4055,7 +4055,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
       return {
         n: i + 1, id: `letter-${l.name.toLowerCase()}`, name: `Free ${l.name}`, icon: l.glyph, glyph: l.glyph,
         why: `${l.name} is a living ally waiting on the letter road.`,
-        doText: `Roam to the gold beacon, meet ${l.glyph} ${l.name}, answer Ren, then send ${Math.min(world.bots, i < 7 ? 1 : i < 15 ? 2 : 3)} green bot${i < 7 ? "" : "s"} home righteous and return to the gate.`,
+        doText: `Roam to the gold beacon, meet ${l.glyph} ${l.name}, send ${Math.min(world.bots, i < 7 ? 1 : i < 15 ? 2 : 3)} green bot${i < 7 ? "" : "s"} home righteous and return to the gate.`,
         earn: `${l.name} card · ${l.name} companion option · Pure Shekels`,
         journey: i + 1 < 22 ? `Next: Level ${i + 2} — free ${LETTERS[i + 1].name}.` : "Next: Level 23 — Journey with Tav.",
         teach: `${l.glyph} ${l.name} — sound ${l.sound}, meaning ${l.meaning}, number ${l.value}, word ${l.word} ${l.translit} (${l.gloss}).`,
@@ -4067,7 +4067,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
     levels.push({
       n: 23, id: "journey-with-tav", name: "Journey with Tav", icon: "ת", glyph: "ת",
       why: "The full alphabet walks with you to the Final Gate.",
-      doText: `Meet Tav at the Final Gate, answer Ren, send ${Math.min(world.bots, 3)} green bots home righteous with your companions, return to the gate.`,
+      doText: `Meet Tav at the Final Gate, send ${Math.min(world.bots, 3)} green bots home righteous with your companions, return to the gate.`,
       earn: "Cluster Pie Piece Card — Level 1 · Tav companion · Pure Shekels",
       journey: "Courtyard of all 22 at the fountain — then Level 24 Final Boss. Piece 2: Hebrew Grammar Journey.",
       teach: "ת Tav — T, mark, final gate, number 400, תּוֹרָה Torah, teaching. Alef to Tav, complete.",
@@ -4077,7 +4077,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
     levels.push({
       n: 24, id: "final-boss-commander", name: "Final Boss — Static Architect", icon: "👑", glyph: "ת",
       why: "The bad-bot commander dims the letter road — every ally walks with you, letters never attacked.",
-      doText: "Cinematic finale, Static Architect 3 phases — fog, prisms, Alef-Tav chorus: verse-light stations at the Tav gate, answer Ren between phases, harmonic beam sends bots bowing/waving home righteous, up to two companions, gold gate. Limestone, wood, crystal.",
+      doText: "Cinematic finale, Static Architect 3 phases — fog, prisms, Alef-Tav chorus: verse-light stations at the Tav gate, harmonic beam sends bots bowing/waving home righteous, up to two companions, gold gate. Limestone, wood, crystal.",
       earn: "Cinematic Complete Card · Tav companion · Pure Shekels",
       journey: "Cinematic game complete — Piece 2 next: Hebrew Grammar Journey, companions carry over. Replay any level.",
       teach: "ת Tav — T, mark, final gate, 400. Alef to Tav, complete. Be a light. Be saved.",
@@ -4110,7 +4110,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
       const order = [...choices.slice(rot), ...choices.slice(0, rot)];
       return {
         n: i + 1, id: `grammar-${i + 1}`, name, icon: glyph, glyph,
-        why, doText: `Roam to the gold beacon, learn it with Ren, send ${Math.min(world.bots, bots)} green bot${Math.min(world.bots, bots) > 1 ? "s" : ""} home righteous, return to the gate.`,
+        why, doText: `Roam to the gold beacon, learn by doing, send ${Math.min(world.bots, bots)} green bot${Math.min(world.bots, bots) > 1 ? "s" : ""} home righteous, return to the gate.`,
         earn: `${name} card · ${companion} companion option · Pure Shekels`,
         journey: i + 1 < rows.length ? `Next: Level ${i + 2} — ${rows[i + 1][0]}.` : "Grammar Journey complete — replay any level.",
         teach, x, z, bots: Math.min(world.bots, bots), companion, card: `grammar-card-${i + 1}`, reward: 15,
@@ -4130,7 +4130,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
       return {
         n: i + 1, id: `gold-night-${i + 1}`, name: i === 10 ? "Night 11 — Golden Intruder Dawn Finale" : `Night ${i + 1} — ${rooms[i % rooms.length]}`, icon: "👑", glyph: letter.glyph,
         why: i === 10 ? "Golden Intruder finale — heavy, dasher and hacker bots, security-cam alerts, dawn win: Golden Core safe, lamp shining." : "Sunset prep (pausable): gravity-goo, holo-decoy, prism-confetti and chime gadgets — kind holy-water traps; night camera alerts, heavy/dasher/hacker bots.",
-        doText: `Roam the glass home, meet the beacon at ${place.name}, answer Ren, place kind traps 🪤 or verse-light ${bots} bots home righteous, return to the gate before dawn. Lamp has 3 lights.`,
+        doText: `Roam the glass home, meet the beacon at ${place.name}, place kind traps 🪤 or verse-light ${bots} bots home righteous, return to the gate before dawn. Lamp has 3 lights.`,
         earn: `${i === 10 ? "Dawn Finale" : `Night ${i + 1}`} card · ${letter.name} companion option · Pure Shekels${i === 1 ? " · Turbo Glide in Night traps mode" : ""}`,
         journey: i + 1 < 11 ? `Next: Night ${i + 2}. Hoverboard 🛹 any time.` : "Dawn — cinematic game complete, lamp shining. Replay any night.",
         teach: `${letter.glyph} ${letter.name} — ${letter.sound}, ${letter.meaning}, ${letter.value}, ${letter.word} ${letter.translit}, ${letter.gloss}. Kind traps only; bots go home righteous.`,
@@ -4152,8 +4152,8 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
         n: i + 1, id: `${world.id}-${i + 1}`, name: place.name, icon: place.icon, glyph: letter.glyph,
         why: `${fam51.verb} — ${world.objective}`,
         doText: bots === 0
-          ? `${fam51.stationAction} at ${place.name}: roam to the gold beacon, answer Ren, visit the station, return to the gate — study/exhibit, no bots here.${world.previewOnly ? " Preview only — open the real Space in Muse." : ""}`
-          : `${fam51.stationAction} at ${place.name}: roam to the gold beacon, answer Ren, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate.${world.previewOnly ? " Preview only — open the real Space in Muse." : ""}`,
+          ? `${fam51.stationAction} at ${place.name}: roam to the gold beacon, visit the station, return to the gate — study/exhibit, no bots here.${world.previewOnly ? " Preview only — open the real Space in Muse." : ""}`
+          : `${fam51.stationAction} at ${place.name}: roam to the gold beacon, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate.${world.previewOnly ? " Preview only — open the real Space in Muse." : ""}`,
         mechanic: fam51.mechanic,
         earn: `${place.name} card · ${letter.name} companion option · Pure Shekels`,
         journey: i + 1 < world.places.length ? `Next: Level ${i + 2} — ${world.places[i + 1].name}.` : `${world.name} complete — replay any level, or open ${world.functionLabel ?? "its function"}.`,
@@ -4183,7 +4183,7 @@ function buildRpgLevels(world: RpgWorld): RpgLevel[] {
     const letter = LETTERS.find((l) => l.name === companion) ?? LETTERS[0];
     return {
       n: i + 1, id: `shalom-${i + 1}`, name, icon, glyph: letter.glyph,
-      why, doText: `Follow the golden path to ${name}, answer Ren, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate. Side alleys stay open.`,
+      why, doText: `Follow the golden path to ${name}, send ${bots} green bot${bots > 1 ? "s" : ""} home righteous, return to the gate. Side alleys stay open.`,
       earn: `${name} card · ${companion} companion option · Pure Shekels`,
       journey: i + 1 < rows.length ? `Next: Level ${i + 2} — ${rows[i + 1][0]}.` : "Shalom Town cinematic complete — free-roam any time, replay any quest.",
       teach, x: shalomCoords[i][0], z: shalomCoords[i][1], bots, companion,
@@ -4289,22 +4289,21 @@ export function rpgUseCompanion(world: RpgWorld, st: RpgProgress, slot: unknown,
 }
 /** Ren quiz gate: retrieval first, wrong answer teaches and
  * stays, no penalty, progress never lost. */
+/** v5.2 optional Ren learning mission: never gates action.
+ * Correct/wrong only teaches + small score, stage untouched
+ * (legacy quiz stage already migrated to trial in sanitize). */
 export function rpgAnswer(world: RpgWorld, st: RpgProgress, choice: unknown):
   { state: RpgProgress; correct: boolean; message: string } {
   const clean = sanitizeRpg({ [world.id]: st })[world.id];
   const level = rpgLevel(world, clean.level);
-  if (clean.stage !== "quiz")
-    return { state: clean, correct: false, message: level.teach };
   const pick = typeof choice === "number" && Number.isInteger(choice) ? choice : -1;
   if (pick !== level.quiz.answer)
     return { state: { ...clean, attempts: clean.attempts + 1 }, correct: false,
-      message: `Ren teaches: ${level.quiz.teach} Try again.` };
-  const stage: RpgStage = level.bots > 0 ? "trial" : "gate";
+      message: `Ren teaches: ${level.quiz.teach} Optional mission — action continues.` };
+  const first52 = !(clean.quizDone ?? []).includes(level.n);
   return { correct: true,
-    state: { ...clean, stage, levelHomeStart: clean.home, score: clean.score + 10 },
-    message: `Ken — ${level.quiz.teach} ${stage === "trial"
-      ? `Trial: send ${level.bots} green bot${level.bots > 1 ? "s" : ""} home righteous ✨`
-      : "Return to the gold gate."}` };
+    state: { ...clean, score: clean.score + (first52 ? 10 : 0), quizDone: first52 ? [...(clean.quizDone ?? []), level.n] : clean.quizDone },
+    message: `Ken — ${level.quiz.teach} Optional mission clear, back to the action.` };
 }
 /** One level step, called as Cohen roams: Meet -> Quiz,
  * Trial counts bots home, Gate completes and unlocks next.
@@ -4318,7 +4317,7 @@ export function rpgLevelStep(world: RpgWorld, st: RpgProgress):
   const none = { state: clean, event: null, level, first: false, shekels: 0, message: "" } as const;
   if (clean.stage === "meet") {
     if (Math.hypot(level.x - clean.x, level.z - clean.z) > 2.3) return { ...none };
-    return { state: { ...clean, stage: "quiz", attempts: 0 }, event: "meet", level,
+    return { state: { ...clean, stage: level.bots > 0 ? "trial" : "gate", attempts: 0, levelHomeStart: clean.home }, event: "meet", level,
       first: false, shekels: 0, message: `${level.icon} ${level.name} — ${level.teach}` };
   }
   if (clean.stage === "trial") {
@@ -4380,7 +4379,6 @@ export function rpgLevelLine(world: RpgWorld, st: RpgProgress): string {
   const clean = sanitizeRpg({ [world.id]: st })[world.id];
   const level = rpgLevel(world, clean.level);
   const stageText = clean.stage === "meet" ? `meet ${level.icon} at the gold beacon`
-    : clean.stage === "quiz" ? "answer Ren"
     : clean.stage === "trial"
       ? `send ${Math.max(0, level.bots - (clean.home - clean.levelHomeStart))} more bot(s) home ✨`
       : "return to the gold gate";
@@ -4737,7 +4735,7 @@ export function padPlan48(cartId: unknown): {
 }
 export function gamepadPlan48(axes: unknown, buttons: unknown):
   { move: { x: number; y: number }; look: { x: number; y: number };
-    verse: boolean; pause: boolean; gift1: boolean; gift2: boolean; boost: boolean } {
+    verse: boolean; pause: boolean; gift1: boolean; gift2: boolean; boost: boolean; context: boolean; interact: boolean } {
   const ax = Array.isArray(axes) ? axes : [];
   const bt = Array.isArray(buttons) ? buttons : [];
   const pressed = (i: number) => bt[i] === true
@@ -4746,7 +4744,7 @@ export function gamepadPlan48(axes: unknown, buttons: unknown):
   const lk = stickVector(ax[2], ax[3]);
   return { move: { x: mv.x, y: mv.y }, look: { x: lk.x, y: lk.y },
     verse: pressed(0) || pressed(7), pause: pressed(1) || pressed(9),
-    gift1: pressed(4) || pressed(2), gift2: pressed(5) || pressed(3),
+    gift1: pressed(4), gift2: pressed(5), context: pressed(2), interact: pressed(3),
     boost: pressed(6) };
 }
 export function cinematicPlan(worldId: unknown): { title: string; beats: string[]; boss: boolean } {
@@ -5090,4 +5088,84 @@ export function cartridgeUpgrade51(cartId: unknown): {
 }
 export function allCartridgesUpgraded51(): ReturnType<typeof cartridgeUpgrade51>[] {
   return CARTRIDGES.map((c) => cartridgeUpgrade51(c.id));
+}
+
+/* ===== v5.2 Action First + Controller Platform + Declutter
+ * (Cohen-supplied analysis direction, original build). ===== */
+export function controllerPlan52(cartId: unknown): {
+  layers: string[]; mapping: Record<string,string>; quizOptional: boolean;
+  hudControls: number; plain: string;
+} {
+  const gold = cartId === "gold-alone";
+  return {
+    layers: ["Device","Pie OS","Controller","Cartridge system","World engine"],
+    mapping: {
+      leftStick: "Character movement", rightStick: "Camera movement",
+      A: "Verse Light", B: "Pause",
+      X: gold ? "Place contraption" : "Context action", Y: "Interact",
+      LB: "Companion 1 gift", RB: "Companion 2 gift",
+      LT: "Hoverboard glide", RT: "Verse Light (alt)",
+    },
+    quizOptional: true, hudControls: 3,
+    plain: "Controller is platform: left stick move, right stick camera, A Verse, B Pause, X context, Y Interact, LB RB companions, LT glide, RT verse alt; Ren quiz optional in Pause, action first",
+  };
+}
+export function padLayout52(width: unknown, height: unknown, cartId: unknown): {
+  rects: PadRect[]; grips: PadRect[]; gripAreaPct: number; centreGapPx: number;
+  overlaps: string[]; plain: string;
+} {
+  const W = typeof width === "number" && width > 0 ? width : 390;
+  const H = typeof height === "number" && height > 0 ? height : 844;
+  const portrait = H >= W;
+  const R = (id: string, x: number, y: number, w: number, h: number): PadRect =>
+    ({ id, x: Math.round(x), y: Math.round(y), w, h });
+  const grips = portrait
+    ? [R("grip-left",0,H-260,118,260), R("grip-right",W-118,H-260,118,260)]
+    : [R("grip-left",0,H-240,170,240), R("grip-right",W-170,H-240,170,240)];
+  const rects = portrait ? [
+    R("left-stick",12,H-128,112,112), R("right-stick",W-78,H-80,64,64),
+    R("A-verse",W-90,H-172,76,76), R("Y-interact",W-150,H-172,52,52),
+    R("X-context",W-146,H-244,56,56), R("LT-glide",W-78,H-244,56,56),
+    R("LB",12,118,52,40), R("LT-shoulder",72,118,52,40),
+    R("RT",W-124,118,52,40), R("RB",W-64,118,52,40),
+    R("B-pause",W/2-44,64,88,44),
+  ] : [
+    R("left-stick",12,H-116,104,104), R("right-stick",W-74,H-76,62,62),
+    R("A-verse",W-86,H-156,72,72), R("Y-interact",W-150,H-148,52,52),
+    R("X-context",W-142,H-222,54,54), R("LT-glide",W-76,H-222,54,54),
+    R("LB",12,64,52,40), R("LT-shoulder",72,64,52,40),
+    R("RT",W-124,64,52,40), R("RB",W-64,64,52,40),
+    R("B-pause",W/2-44,56,88,44),
+  ];
+  const overlaps: string[] = [];
+  for (let i=0;i<rects.length;i++) for (let j=i+1;j<rects.length;j++) {
+    const a=rects[i], b=rects[j];
+    if (a.x < b.x+b.w && b.x < a.x+a.w && a.y < b.y+b.h && b.y < a.y+a.h) overlaps.push(`${a.id}/${b.id}`);
+  }
+  const gripAreaPct = Math.round(grips.reduce((n,g)=>n+g.w*g.h,0)/(W*H)*1000)/10;
+  return { rects, grips, gripAreaPct, centreGapPx: W-grips[0].w*2, overlaps,
+    plain: `Controller platform pad: grips ${gripAreaPct}% screen, centre gap ${W-grips[0].w*2}px, overlaps ${overlaps.length}, A B X Y LB RB LT RT both sticks` };
+}
+export function declutterPlan52(): {
+  hierarchy: string[]; firstViewControls: number; hudControls: number;
+  hiddenDuplicates: string[]; plain: string;
+} {
+  return {
+    hierarchy: ["Device","Pie OS","Library"],
+    firstViewControls: 9, hudControls: 3,
+    hiddenDuplicates: ["side slots duplicate rail","dock duplicate bottombar","ref apps","media panel","profile bar","gift buttons duplicate LB RB","levels replay dual HUD extras"],
+    plain: "Premium hierarchy Device to clean Pie OS to Library; duplicate panels nav tiny labels floating controls hidden first view; game HUD objective guide B Pause only",
+  };
+}
+export function actionFirstPlan52(cartId: unknown): {
+  mainLoop: string[]; quiz: string; blockingQuiz: boolean; plain: string;
+} {
+  return {
+    mainLoop: cartId === "gold-alone"
+      ? ["explore mansion","place contraptions","Start Night","verse-light bots home","dawn gate"]
+      : ["roam","interact","verse-light bots home","gold gate"],
+    quiz: "Ren optional learning mission in Pause only",
+    blockingQuiz: false,
+    plain: "Action first: control character explore interact; Hebrew questions optional learning missions, never interrupt main action",
+  };
 }
