@@ -1,3 +1,7 @@
+# Pie Duo Office / Media Space v6.1 — Aurora Crystal Specs + Behaviour
+
+Cohen image 2026-12-31: full specifications for Pie Duo like this and behaviour. Aurora Crystal translucent cyan/teal/violet glass theme, floating hexagon panels (Cohen profile, honest local activity, progress charts, media, specs, behaviour) expand/collapse on Pie Duo screens, neon edges, full specs registry dimensions/materials/displays/controller/cartridges/OS/behaviour in Settings and Pause. Duo centre, clean word-light OS, not a dashboard. Gold Future, Shalom22, Erie, colour Bible, flying cars/holo/Sky Drive phone-proven preserved. Save 61, cache ?v=610, phone-unverified. Honest: digital concept specs, not manufacturing/hardware; activity local only.
+
 # Pie Duo Office / Media Space v6.0 — Gold Alone Future Edition
 
 Cohen 2026-12-31: next-generation cinematic transformation, benchmarks inspiration only, original identity. Futuristic holiday city snowy night: 8 districts/missions/collectibles, TRAP chain upgrades, GLIDE rooftop chase, VERSE abilities/combos, stealth/puzzle/comedy/boss/chase/mystery, story campaign twist, snowfall/reflections, Pause travel, fallback parity. Colour Bible, Shalom22, Erie, flying cars/holo/Sky Drive phone-proven preserved. Save 60, cache ?v=600, phone-unverified. Honest: procedural phone-web 3D, no facial animation/true physics/orchestral score/voice/console graphics claimed.

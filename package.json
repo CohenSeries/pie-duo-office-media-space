@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v6.0 \u2014 Gold Alone Future Edition: futuristic holiday city snowy night, trap chain glide verse, stealth puzzle comedy boss chase mystery missions collectibles story campaign. Colour Bible Shalom22 Erie flying cars holo Sky Drive preserved. Save version 60.",
+  "description": "Separate project: Pie Duo Office / Media Space v6.1 \u2014 Aurora Crystal specs and behaviour: translucent cyan teal violet aurora glass, floating hexagon panels, activity progress profile media, full Pie Duo specifications. Gold Future Shalom22 Erie colour Bible flying cars holo Sky Drive preserved. Save version 61.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "6.0.0"
+  "version": "6.1.0"
 }

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pie Duo Office / Media Space · Cohen Series</title>
-<meta name="description" content="v6.0 separate project — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
+<meta name="description" content="v6.1 separate project — Aurora Crystal Pie Duo specs and behaviour, floating translucent panels, neon hexagon glass. v6.0 — Office / Cinema Space: office on one side, Giant Pie Cinema Wall on the other (original, not IMAX), options for the other walls — Pie Duo centre, Pie OS on its screens. Be a light. Be saved.">
 <meta name="theme-color" content="#0a1936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=600">
+<link rel="stylesheet" href="./styles.css?v=610">
 </head>
 <body>
 <video id="ar-camera" hidden playsinline muted aria-hidden="true"></video>
@@ -54,6 +54,15 @@
       <span class="clock"><strong id="clock-time">--:--</strong><small id="clock-date"></small></span>
     </header>
     <p class="motto">🌍🧩 Be a light. Be saved. ✝️ <small>— Cohen Laban · World peace</small></p>
+    <div class="aurora61" role="group" aria-label="Aurora Crystal floating panels — Cohen profile, activity, progress, media, specs, behaviour">
+      <button type="button" data-aurora-panel61="profile" aria-expanded="false" aria-label="Cohen profile panel">✝️<small>Cohen</small></button>
+      <button type="button" data-aurora-panel61="activity" aria-expanded="false" aria-label="Activity feed panel, this device only">◈<small>Activity</small></button>
+      <button type="button" data-aurora-panel61="charts" aria-expanded="false" aria-label="Progress charts panel">⬡<small>Progress</small></button>
+      <button type="button" data-aurora-panel61="media" aria-expanded="false" aria-label="Media controls panel">▶<small>Media</small></button>
+      <button type="button" data-aurora-panel61="specs" aria-expanded="false" aria-label="Pie Duo specifications panel">⬢<small>Specs</small></button>
+      <button type="button" data-aurora-panel61="behaviour" aria-expanded="false" aria-label="Pie Duo behaviour panel">✋<small>Behaviour</small></button>
+    </div>
+    <div id="aurora-card61" class="aurora-card61" hidden aria-live="polite"></div>
     <div id="handheld-game" hidden>
       <p class="handheld-head">🎮 Handheld — Shalom Town ride <span id="handheld-coins"></span></p>
       <canvas id="handheld-canvas" width="720" height="360" role="img" aria-label="Handheld Shalom Town ride — hold the gamepad to ride, A B X Y to jump, collect the letter coin"></canvas>
@@ -347,6 +356,6 @@
   <button type="button" id="pad-showcase" hidden aria-label="Inserted cartridge — tap for Pause menu"></button>
   <div id="seat-showcase" hidden aria-hidden="true"></div>
   <div id="pie-pen" hidden aria-hidden="true">✒️</div>
-<script type="module" src="./dist/app.js?v=600"></script>
+<script type="module" src="./dist/app.js?v=610"></script>
 </body>
 </html>
