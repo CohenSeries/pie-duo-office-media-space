@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v7.3 \u2014 Small Shalom Proof. One cartridge Journey 1 companions shoot jump pad pill Pie OS, HUD minimal declutter. Save version 73.",
+  "description": "Separate project: Pie Duo Office / Media Space v7.4 \u2014 Make This Game Journey 1. Screenshot game in play doors objective hearts shield music time Interact Fountain VR Jump Shoot Verse Shield Run cross joystick controls. Save version 74.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --noUnusedLocals --noUnusedParameters src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "7.3.0"
+  "version": "7.4.0"
 }

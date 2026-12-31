@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, 
   NOTEBOOK_INKS, DESK_OBJECTS, fallbackPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, TOWN_DOORS72, TOWN_WEATHER72, townDoor72, townTime72, townFountain72, townGuide72, townVr72, townPlan72, proof73Plan, proof73Objective, type RpgWorld,
+  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, TOWN_DOORS72, TOWN_WEATHER72, townDoor72, townTime72, townFountain72, townGuide72, townVr72, townPlan72, proof73Plan, proof73Objective, JOURNEY74_DOORS, JOURNEY74_CONTROLS, journey74Plan, journey74Geometry, journey74Shield, journey74WeatherNext, type RpgWorld,
   MULTIPLAYER_SERVICES, DISPLAY_MODES, SHELF_FILTERS, displayMode, shelfFilter, cartStatusLabel, cartLaunchGate, isSystemApp, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, librarySearch, REFERENCE_HOME, referenceHomeSearch, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1507,6 +1507,147 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     left.append(box);
   };
 
+  /* v7.4 Make This Game Journey 1 (Cohen resent screenshot):
+   * Journey 1 cartridge IS the screenshot game in play —
+   * doors/objective/music/time/Interact/VR/buttons/controls
+   * visible, not buried in Pause. Other cartridges unchanged. */
+  const journey74 = world.id === "alef-bet-journey";
+  let shield74On = false;
+  let paint74: (() => void) | null = null;
+  let paint74Near: ((label: string | null) => void) | null = null;
+  const setShield74 = (on: boolean) => { shield74On = on;
+    stage.classList.toggle("shield74-on", on);
+    const r74 = journey74Shield(prefs.townShield72, on);
+    teach.textContent = r74.plain; setStatus(`${world.icon} ${r74.plain}`);
+    playCue("ui"); buzz(); paint74?.(); };
+  const setRun74 = (on: boolean) => { if (boost !== on) toggleBoost(); paint74?.(); };
+  if (journey74) {
+    stage.classList.add("journey74");
+    const ov74 = document.createElement("div"); ov74.className = "journey74-ov";
+    const doors74 = document.createElement("nav"); doors74.className = "j74-doors";
+    doors74.setAttribute("aria-label", "Journey 1 doors inside the cartridge");
+    JOURNEY74_DOORS.forEach((d) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.className = `j74-door${d.id === "town" ? " on" : ""}`;
+      b.innerHTML = `<span>${d.icon}</span><small>${d.label}</small>`;
+      b.setAttribute("aria-label", `${d.label} — inside the cartridge`);
+      b.addEventListener("click", (e) => { e.stopPropagation(); wakePad();
+        if (d.id === "town") { teach.textContent = "🏰 Town — you are in Shalom Town, Journey 1. Guide Cohen, Letter School, Healing Fountain, free roam open.";
+          setStatus(`${world.icon} ${teach.textContent}`); playCue("collect"); return; }
+        if (d.id === "how") { teach.textContent = `❓ How to play: ${JOURNEY74_CONTROLS}. Stick move, drag camera, Q/R companion gifts, B Pause, pill back to Pie OS.`;
+          setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); return; }
+        const seated74 = [prefs.cartLoaded, prefs.cartSlot2].filter((x): x is string => Boolean(x));
+        const r74 = townDoor72(d.id, seated74);
+        teach.textContent = r74.plain; setStatus(`${world.icon} ${r74.plain}`);
+        if (r74.action === "open-seated") { const slot74 = cartInside(d.cartId); if (slot74) openCartridge(slot74); }
+        playCue("collect"); save(); });
+      doors74.append(b);
+    });
+    const card74 = document.createElement("section"); card74.className = "j74-card";
+    card74.setAttribute("aria-label", "Journey 1 level objective, hearts and shield");
+    const cardHead74 = document.createElement("strong"); cardHead74.className = "j74-level";
+    const cardObj74 = document.createElement("p"); cardObj74.className = "j74-objective";
+    const cardStats74 = document.createElement("div"); cardStats74.className = "j74-stats";
+    const pause74 = document.createElement("button"); pause74.type = "button";
+    pause74.className = "j74-pause"; pause74.textContent = "B ⏸ Pause";
+    pause74.setAttribute("aria-label", "Pause — levels, companions, cards, exit to Pie OS");
+    padFire(pause74, () => toggleLevels());
+    card74.append(cardHead74, cardObj74, cardStats74, pause74);
+    const music74 = document.createElement("button"); music74.type = "button";
+    music74.className = "j74-music";
+    music74.addEventListener("click", (e) => { e.stopPropagation(); wakePad();
+      prefs.townMusic72 = !prefs.townMusic72;
+      teach.textContent = prefs.townMusic72 ? "🎵 Music on — original town cues inside the cartridge." : "🔇 Music off — town quiet.";
+      setStatus(`${world.icon} ${teach.textContent}`); if (prefs.townMusic72) playCue("collect");
+      save(); paint74?.(); });
+    const time74 = document.createElement("section"); time74.className = "j74-time";
+    time74.setAttribute("aria-label", "Time of day");
+    const timeHead74 = document.createElement("div"); timeHead74.className = "j74-time-head";
+    const slider74 = document.createElement("input"); slider74.type = "range";
+    slider74.min = "0"; slider74.max = "23.5"; slider74.step = "0.5";
+    slider74.className = "j74-slider"; slider74.setAttribute("aria-label", "Time of day");
+    slider74.addEventListener("input", () => { prefs.townTime72 = Number(slider74.value);
+      prefs.townAuto72 = false; save(); paint74?.(); });
+    slider74.addEventListener("pointerdown", (e) => e.stopPropagation());
+    const timeRow74 = document.createElement("div"); timeRow74.className = "j74-time-row";
+    const auto74 = document.createElement("button"); auto74.type = "button"; auto74.className = "j74-auto";
+    auto74.addEventListener("click", (e) => { e.stopPropagation(); wakePad();
+      prefs.townAuto72 = !prefs.townAuto72;
+      if (prefs.townAuto72) prefs.townTime72 = new Date().getHours() + (new Date().getMinutes() >= 30 ? 0.5 : 0);
+      teach.textContent = townTime72(prefs.townTime72, prefs.townAuto72, prefs.townWeather72).plain;
+      setStatus(`${world.icon} ${teach.textContent}`); playCue("collect"); save(); paint74?.(); });
+    const weather74 = document.createElement("button"); weather74.type = "button"; weather74.className = "j74-weather";
+    weather74.addEventListener("click", (e) => { e.stopPropagation(); wakePad();
+      prefs.townWeather72 = journey74WeatherNext(prefs.townWeather72);
+      teach.textContent = townTime72(prefs.townTime72, prefs.townAuto72, prefs.townWeather72).plain;
+      setStatus(`${world.icon} ${teach.textContent}`); playCue("collect"); save(); paint74?.(); });
+    timeRow74.append(auto74, weather74);
+    time74.append(timeHead74, slider74, timeRow74);
+    const interact74 = document.createElement("button"); interact74.type = "button";
+    interact74.className = "j74-interact"; interact74.textContent = "💬 Interact: Healing Fountain";
+    interact74.setAttribute("aria-label", "Interact — Healing Fountain at town centre, or the near place shown");
+    let nearLabel74: string | null = null;
+    paint74Near = (label) => { nearLabel74 = label;
+      interact74.textContent = label ? `💬 Interact: ${label}` : "💬 Interact: Healing Fountain";
+      interact74.classList.toggle("near", Boolean(label)); };
+    padFire(interact74, () => {
+      const cur74 = prefs.rpg[world.id];
+      if (Math.hypot(cur74.x, cur74.z) <= 6) { // fountain wins near centre — label never lies
+        const f74 = townFountain72(prefs.townHearts72, prefs.townShield72);
+        prefs.townHearts72 = f74.heartsAfter; prefs.townShield72 = f74.shieldAfter;
+        teach.textContent = f74.plain; setStatus(`${world.icon} ${f74.plain}`);
+        playCue("collect"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
+      if (nearLabel74) { interactRun51(); return; }
+      teach.textContent = "⛲ Healing Fountain is at the town centre plaza — follow the street to the fountain, then Interact heals hearts and shield.";
+      setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); });
+    const vr74 = document.createElement("button"); vr74.type = "button"; vr74.className = "j74-vr";
+    vr74.addEventListener("click", (e) => { e.stopPropagation(); wakePad();
+      prefs.townVr72 = !prefs.townVr72;
+      stage.classList.toggle("vr74-on", prefs.townVr72);
+      teach.textContent = townVr72(prefs.townVr72).plain;
+      setStatus(`${world.icon} ${teach.textContent}`); playCue("collect"); save(); paint74?.(); });
+    const btns74 = document.createElement("div"); btns74.className = "j74-btns";
+    const mk74 = (label: string, cls: string, aria: string, run: () => void) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.className = `j74-btn ${cls}`; b.textContent = label;
+      b.setAttribute("aria-label", aria); padFire(b, run); btns74.append(b); return b; };
+    const jump74 = mk74("⬆ Jump", "j74-jump", "Jump — Space", () => jump62Run());
+    const shoot74 = mk74("✨ Shoot Verse", "j74-shoot", "Shoot Verse Light — green bots home righteous, F", () => fallbackAction51());
+    const shield74 = mk74("🛡️ Shield", "j74-shield", "Shield guard — hold G", () => setShield74(!shield74On));
+    const run74 = mk74("🏃 Run", "j74-run", "Run — Shift", () => setRun74(!boost));
+    void jump74; void shoot74;
+    const controls74 = document.createElement("div"); controls74.className = "j74-controls";
+    controls74.textContent = JOURNEY74_CONTROLS;
+    ov74.append(doors74, card74, music74, time74, interact74, vr74, btns74, controls74);
+    stage.append(ov74);
+    paint74 = () => {
+      const st74 = prefs.rpg[world.id];
+      const plan74 = journey74Plan(world.cartId, st74.level, st74.completed, st74.chosen,
+        prefs.townHearts72, prefs.townShield72, prefs.townMusic72,
+        prefs.townTime72, prefs.townAuto72, prefs.townWeather72, prefs.townVr72);
+      cardHead74.textContent = plan74.levelLine;
+      cardObj74.textContent = plan74.objective;
+      const glyphs74 = st74.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join(" ");
+      cardStats74.innerHTML = `<span aria-label="Hearts ${plan74.hearts} of 5">${"❤️".repeat(plan74.hearts)}${"🤍".repeat(5 - plan74.hearts)}</span>`
+        + `<span class="j74-shieldbar" aria-label="Shield ${plan74.shield} of 100"><i style="width:${plan74.shield}%"></i></span><b>${plan74.shield}</b>`
+        + (glyphs74 ? `<span class="j74-companions">${glyphs74} follow</span>` : "");
+      music74.textContent = plan74.musicLabel;
+      music74.setAttribute("aria-label", `${plan74.musicLabel} — tap to toggle town music`);
+      timeHead74.innerHTML = `<span>☀️ Time of day</span><b>${plan74.clock}</b>`;
+      if (document.activeElement !== slider74) slider74.value = String(prefs.townTime72);
+      auto74.textContent = plan74.auto ? "▶ Auto day on" : "▶ Auto day";
+      weather74.textContent = `${TOWN_WEATHER72.find((w) => w.id === prefs.townWeather72)?.icon ?? "🌤️"} ${plan74.weatherLabel}`;
+      vr74.textContent = plan74.vrLabel;
+      shield74.classList.toggle("on", shield74On);
+      shield74.setAttribute("aria-pressed", String(shield74On));
+      run74.classList.toggle("on", boost);
+      run74.setAttribute("aria-pressed", String(boost));
+      stage.dataset.journey74 = plan74.plain;
+      stage.dataset.journey74Geometry = journey74Geometry(window.innerWidth, window.innerHeight).plain;
+    };
+    paint74();
+  }
+
   /* v3.9 levels: one panel for level map, Ren quiz gate,
    * companion choice (up to two earned) and cards. Hidden
    * until tapped or Ren asks — screen stays clean. */
@@ -1522,6 +1663,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       : `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
     lbBtn.textContent = st.chosen[0] ? `LB ${LETTERS.find((l) => l.name === st.chosen[0])?.glyph ?? ""}` : "LB gift";
     rbBtn.textContent = st.chosen[1] ? `RB ${LETTERS.find((l) => l.name === st.chosen[1])?.glyph ?? ""}` : "RB gift";
+    paint74?.(); // v7.4 screenshot card hearts/shield/buttons stay true
   }
   function toggleLevels(force?: boolean) {
     const open = force !== undefined ? force : levelsPanel.hidden;
@@ -1903,6 +2045,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       p73Sum.textContent = "🏰 Small Shalom proof — one cartridge, HUD minimal";
       p73.append(p73Sum, mkP(`🏰 ${proof73Plan(world.cartId, st.level, st.stage, st.chosen).plain}`, "teach"));
       levelsPanel.append(p73); }
+    if (journey74) { const j74 = document.createElement("details"); j74.className = "rpg-open57 rpg-journey74";
+      const j74Sum = document.createElement("summary");
+      j74Sum.textContent = "🏰 Journey 1 is this game — screenshot layout in play";
+      j74.append(j74Sum, mkP(`🏰 ${journey74Plan(world.cartId, st.level, st.completed, st.chosen, prefs.townHearts72, prefs.townShield72, prefs.townMusic72, prefs.townTime72, prefs.townAuto72, prefs.townWeather72, prefs.townVr72).plain}`, "teach"),
+        mkP(`📐 ${journey74Geometry(window.innerWidth, window.innerHeight).plain}`, "teach"));
+      levelsPanel.append(j74); }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
       const done = st.completed.includes(l.n);
@@ -2010,8 +2158,17 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     joy.addEventListener("pointerup", joyEnd); joy.addEventListener("pointercancel", joyEnd);
     /* v5.1 Verse/Glide wired before renderer (audit P0) —
      * fallback pad live, no double registration. */
-    stage.addEventListener("keydown", (e) => keys2.add(e.key.toLowerCase()));
-    stage.addEventListener("keyup", (e) => keys2.delete(e.key.toLowerCase()));
+    stage.addEventListener("keydown", (e) => { const k2 = e.key.toLowerCase(); keys2.add(k2);
+      if (journey74 && !e.repeat) { // v7.4 fallback controls line true too
+        if (k2 === " ") { e.preventDefault(); jump62Run(); }
+        else if (k2 === "e") interactRun51();
+        else if (k2 === "f") fallbackAction51();
+        else if (k2 === "g") setShield74(true);
+        else if (k2 === "shift") setRun74(true);
+        else if (k2 === "q" || k2 === "r") useGift(k2 === "q" ? 0 : 1); } });
+    stage.addEventListener("keyup", (e) => { const k2 = e.key.toLowerCase(); keys2.delete(k2);
+      if (journey74 && k2 === "g") setShield74(false);
+      if (journey74 && k2 === "shift") setRun74(false); });
     let alive2 = true, last2 = performance.now(), raf2 = 0;
     const paint2 = (t: number) => {
       if (!alive2) return;
@@ -3182,6 +3339,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   stage.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
     if (k === "escape" || k === "b") { e.preventDefault(); if (!e.repeat) toggleLevels(); return; } // v5.4 keyboard unpause
+    if (journey74) { // v7.4 controls line true: Shift run Space jump E interact F verse Hold G shield
+      if (k === "shift") { e.preventDefault(); if (!e.repeat) setRun74(true); return; }
+      if (k === "g") { e.preventDefault(); if (!e.repeat) setShield74(true); return; }
+      if ([" ", "e", "f", "q", "r"].includes(k)) { e.preventDefault(); e.stopPropagation();
+        if (!e.repeat) { if (k === " ") jump62Run(); else if (k === "e") interactRun51();
+          else if (k === "f") doAction(); else useGift(k === "q" ? 0 : 1); }
+        return; }
+    }
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", " ", "q", "e"].includes(k)) {
       e.preventDefault(); e.stopPropagation();
       if (k === " ") { if (!e.repeat) doAction(); return; }
@@ -3189,7 +3354,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       keys.add(k);
     }
   });
-  stage.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+  stage.addEventListener("keyup", (e) => { const k = e.key.toLowerCase(); keys.delete(k);
+    if (journey74 && k === "shift") setRun74(false);
+    if (journey74 && k === "g") setShield74(false); });
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playerFace = prefs.rpg[world.id].yaw;
@@ -3402,6 +3569,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         : world.id === "gold-alone" && goldCitySpot60(cur.x, cur.z)
           ? { id: `city60-${goldCitySpot60(cur.x, cur.z)!.id}`, icon: goldCitySpot60(cur.x, cur.z)!.icon,
               action: `Y — ${goldCitySpot60(cur.x, cur.z)!.name} mission + collectible` } : null;
+      if (journey74) paint74Near?.(Math.hypot(cur.x, cur.z) <= 6 ? "Healing Fountain"
+        : prompt57 ? prompt57.action.replace(/^Y — /, "").split(":")[0]
+        : prop ? prop.name : null); // v7.4 gold Interact label = outcome, fountain near centre
       if (prompt57 && prompt57.id !== nearPropId) { // v5.7 prompt = outcome
         nearPropId = prompt57.id; interactBtn.hidden = false;
         interactBtn.innerHTML = `<b>Y ${prompt57.icon}</b><small>Interact</small>`;
@@ -4548,7 +4718,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup73 = backupBefore54; // v7.3 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup74 = backupBefore54; // v7.4 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4559,7 +4729,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup73 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup74 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -6260,7 +6430,7 @@ function showSeatShowcase(cart: Cartridge, slot: CartSlotId) {
   const fam = libraryFamily(cart.id);
   el.style.setProperty("--cart", cart.color);
   el.style.setProperty("--family", fam.color);
-  const look70 = cartLook70(cart.id)!; el.innerHTML = `<span class="seat-cart cart70"><span class="cart-pie-slice70" aria-hidden="true"></span><span class="seat-letter" lang="he">${look70.letter}</span><span class="seat-icon" aria-hidden="true">${look70.icon}</span><strong>${look70.name}</strong><small class="cart-title70">${look70.title}</small><small>${fam.icon} ${fam.name} · Slot ${slot} · READY</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦▦</span><span class="light-pipe" aria-hidden="true"></span></span>`;
+  const look70 = cartLook70(cart.id)!; el.innerHTML = `<span class="seat-cart cart70"><span class="cart-pie-slice70" aria-hidden="true"></span><span class="seat-letter" lang="he">${look70.letter}</span><span class="seat-icon" aria-hidden="true">${look70.icon}</span><strong>${look70.name}</strong><small class="cart-title70">${look70.title}</small><small>${fam.icon} ${fam.name} · Slot ${slot} · READY${cart.id === "alef-bet-journey" ? " · Insert activates Journey 1 game" : ""}</small><span class="cart-contacts" aria-hidden="true">▦▦▦▦▦</span><span class="light-pipe" aria-hidden="true"></span></span>`;
   el.hidden = false; el.classList.add("show");
   window.clearTimeout(seatShowTimer);
   seatShowTimer = window.setTimeout(() => { el.classList.remove("show"); el.hidden = true; }, 650); // v4.6 brief, never over the game
