@@ -1,3 +1,28 @@
+# Pie Duo — Office / Media Space v5.1 (Every Cartridge Upgraded)
+
+**v5.1** — Cohen 2026-12-30 21:48 EST: "Then fix the other
+games. Shalom Town game play, 1 and 2, Gold Alone and Bible,
+museum, storehouse and learning to be the cartridges. They
+should be upgraded."
+
+- **Every family its own verb:** Bible Study, Learn with Ren,
+  Game Play, Museum Visit exhibit, Storehouse Inspect +
+  enquire. All 22 crystal cartridges insert → full-screen
+  playable, mechanic named on every level + in Pause.
+- **Shalom Town:** golden-path neighbour quests, free roam.
+  **Journey 1:** Alef–Tav 23 Sparks/ally traits + boss 24.
+  **Journey 2:** grammar continuance, Root Forge, binyanim,
+  market plurals, speaking door, companions carry over.
+  **Gold Alone:** mansion contraptions chapters, graphics
+  step above. **Bible:** study garden, dual study in Pause,
+  references/journal, no generated scripture. **Museum:**
+  exhibit worlds, Space previews honestly labelled.
+  **Storehouse:** spec/enquiry, no prices/checkout, Pure
+  Shekels in-game only. **Learning:** Ren tutor worlds.
+- Pad clear v5.0 kept (press-fire, Trap Gold only, slim
+  grips, overlaps 0 measured). Save 51, cache ?v=510.
+  Phone-unverified.
+
 # Pie Duo — Office / Media Space v5.0 (Pad Clear · Gold Brief · Graphics)
 
 **v5.0** — Cohen 2026-12-30 21:38 EST phone screenshot:

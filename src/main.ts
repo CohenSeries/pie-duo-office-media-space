@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1093,7 +1093,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   interactBtn.setAttribute("aria-label", "Interact with the nearest place, fountain or letter ally");
   let nearPropId = "";
   const visitedProps = new Set<string>();
-  interactBtn.addEventListener("click", (e) => { e.stopPropagation();
+  const interactRun51 = () => {
     const cur0 = prefs.rpg[world.id];
     const prop = nearestPropPlan(world.id, cur0.x, cur0.z);
     if (!prop) return;
@@ -1102,19 +1102,19 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     playCue(prop.id.startsWith("ally-") ? "letter" : "select"); buzzKind("collect"); sparkles();
     visitedProps.add(prop.id); // v4.9 no score — nothing farmable by reinserting
     save(); paintHud(); paintLeft();
-  });
+  };
   const nightBtn = document.createElement("button"); nightBtn.type = "button";
   nightBtn.className = "rpg-start-night"; nightBtn.textContent = "🌙 Start Night";
   nightBtn.hidden = world.id !== "gold-alone";
   nightBtn.setAttribute("aria-label", "Start the night — prep traps first, then bots arrive");
   let goldNightStarted = world.id !== "gold-alone";
-  nightBtn.addEventListener("click", (e) => { e.stopPropagation();
+  const nightRun51 = () => {
     goldNightStarted = true; nightBtn.hidden = true;
     const beat = cinematicBeatPlan(world.id, "night");
     teach.textContent = `🌙 ${beat.beats.join(" · ")} — ${goldNightPlan(true).plain}`;
     setStatus(`${world.icon} ${teach.textContent}`);
     playCue("activate"); buzzKind("insert"); sparkles();
-  });
+  };
   stage.append(interactBtn, nightBtn);
   /* v4.9 pad redesign: translucent blue crystal grips both
    * sides, inner board/battery/motor hints, centre clear.
@@ -1232,6 +1232,34 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     b.addEventListener("click", (e) => { e.stopPropagation();
       if (e.detail === 0 && performance.now() - firedAt > 50) run(); });
   };
+  /* v5.1 audit P0: Verse/Glide wired BEFORE renderer creation
+   * so the 2.5D fallback pad actually works — scene action
+   * replaces the fallback action once 3D is built. */
+  let boost = false;
+  let sceneAction51: (() => void) | null = null;
+  const fallbackAction51 = () => {
+    if (sceneAction51) { sceneAction51(); return; }
+    if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — place kind traps, tap Start Night when ready.";
+      setStatus(`${world.icon} ${teach.textContent}`); return; }
+    const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sentHome]);
+    teach.textContent = r.message;
+    if (r.sent !== null && !sentHome.has(r.sent)) {
+      sentHome.add(r.sent);
+      const st51 = prefs.rpg[world.id];
+      st51.home += 1; st51.score += 15; st51.botsHome = [...sentHome];
+      if (sentHome.size >= Math.max(1, world.bots)) { sentHome.clear(); st51.botsHome = []; }
+      playCue("verse"); buzzKind("collect"); sparkles(); checkLevel();
+    } else { playCue("ui"); buzz(); }
+    setStatus(`${world.icon} ${teach.textContent}`); save(); paintHud(); paintLeft();
+  };
+  const toggleBoost = () => { boost = !boost;
+    boostBtn.setAttribute("aria-pressed", String(boost));
+    boostBtn.classList.toggle("on", boost); buzz();
+    setStatus(boost ? "🛹 Hoverboard boost on — glide faster." : "🚶 Walk pace."); };
+  padFire(actionBtn, fallbackAction51);
+  padFire(boostBtn, toggleBoost);
+  padFire(interactBtn, interactRun51);
+  padFire(nightBtn, nightRun51);
   let dpadOn = false; dpad.hidden = true; // v5.0 stick only; D-pad toggle in Pause
   stage.dataset.padLayout = padLayout50(window.innerWidth, window.innerHeight, world.cartId).plain;
   giftBtns.forEach((b, i) => padFire(b, () => useGift(i)));
@@ -1247,7 +1275,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     save(); paintTraps(); });
   trapBtn.innerHTML = `<b>${goldContraption(0).icon}</b><small>Trap</small>`;
   padFire(lbBtn, () => useGift(0)); padFire(rbBtn, () => useGift(1));
-  padFire(ltBtn, () => boostBtn.click()); padFire(rtBtn, () => doAction());
+  padFire(ltBtn, toggleBoost); padFire(rtBtn, fallbackAction51);
   padFire(pauseBtn, () => toggleLevels(true));
   const levelsPanel = document.createElement("div");
   levelsPanel.className = "rpg-levels"; levelsPanel.hidden = true;
@@ -1287,7 +1315,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
    * until tapped or Ren asks — screen stays clean. */
   function paintHud() {
     const st = prefs.rpg[world.id];
-    objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}${world.id === "gold-alone" && st.stage === "meet" ? ` · 🪤 Prep: ${goldAlonePlan(st.level).plain}` : ""}${bossPlan(world.id).boss && st.level === bossPlan(world.id).level ? " · 👑 Boss finale" : ""}`;
+    objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}${rpgLevel(world, st.level).mechanic ? ` · ${rpgLevel(world, st.level).mechanic}` : ""}${world.id === "gold-alone" && st.stage === "meet" ? ` · 🪤 Prep: ${goldAlonePlan(st.level).plain}` : ""}${bossPlan(world.id).boss && st.level === bossPlan(world.id).level ? " · 👑 Boss finale" : ""}`;
     const chosenGlyphs = st.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join("");
     score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
     giftBtns.forEach((b, i) => {
@@ -1326,6 +1354,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const brief = goldBriefPlan();
       levelsPanel.append(mkP(`👑 Gold Alone chapters: Night ${st.level}/${brief.chapters} · Inventory: ${GOLD_CONTRAPTIONS.map((c) => `${c.icon} ${c.name}`).join(" · ")} · Traps placed ${st.traps.length}/3 · Lamp ${st.lamp} · Cards ${st.cards.length} · Achievements in Collection. ${brief.coop} ${brief.displays}`, "teach"));
     }
+    /* v5.1 every cartridge upgraded — family verb + mechanic in Pause */
+    { const up51 = cartridgeUpgrade51(world.cartId);
+      levelsPanel.append(mkP(`${world.icon} ${up51.verb} cartridge — ${up51.mechanic}. Level mechanic: ${lv.mechanic ?? up51.mechanic}.${up51.previewOnly ? " Preview only — open the real Space in Muse." : ""}${up51.dualOnly ? " Study dual side by side here in Pause." : ""}`, "teach")); }
     if (st.stage === "quiz") {
       levelsPanel.append(mkP(lv.quiz.prompt, "teach"));
       levelsPanel.append(appRow(...lv.quiz.choices.map((c, i) => mkBtn(c, () => {
@@ -1388,7 +1419,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const r = rpgUseCompanion(world, prefs.rpg[world.id], i, performance.now(), [...sentHome]);
     prefs.rpg[world.id] = r.state;
     teach.textContent = r.message; setStatus(`${world.icon} ${r.message}`);
-    if (r.sent !== null) sendBotHome(r.sent);
+    if (r.sent !== null) { if (sceneAction51) sendBotHome(r.sent);
+      else if (!sentHome.has(r.sent)) { sentHome.add(r.sent);
+        const st51 = prefs.rpg[world.id]; st51.home += 1; st51.score += 15;
+        st51.botsHome = [...sentHome]; checkLevel(); } }
     save(); paintHud(); paintLeft();
   }
   let paintTraps: () => void = () => {};
@@ -1429,8 +1463,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     });
     const joyEnd = () => { joyId2 = null; joyVec2.x = 0; joyVec2.z = 0; };
     joy.addEventListener("pointerup", joyEnd); joy.addEventListener("pointercancel", joyEnd);
-    /* v5.0 verse already wired by padFire before scene build —
-     * fallback Glide/Verse both live, no double registration. */
+    /* v5.1 Verse/Glide wired before renderer (audit P0) —
+     * fallback pad live, no double registration. */
     stage.addEventListener("keydown", (e) => keys2.add(e.key.toLowerCase()));
     stage.addEventListener("keyup", (e) => keys2.delete(e.key.toLowerCase()));
     let alive2 = true, last2 = performance.now(), raf2 = 0;
@@ -1444,7 +1478,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       if (keys2.has("w") || keys2.has("arrowup")) jz -= 1;
       if (keys2.has("s") || keys2.has("arrowdown")) jz += 1;
       if (jx || jz) {
-        const r = rpgMove(world, prefs.rpg[world.id], jx, jz, dt, 1.6);
+        const r = rpgMove(world, prefs.rpg[world.id], jx, jz, dt, boost ? 2.6 : 1.6);
         prefs.rpg[world.id] = r.state;
         if (r.found) { teach.textContent = `✨ ${r.found.teach}`; teachPill.hidden = false; teachPill.textContent = teach.textContent; }
         checkLevel(); paintHud();
@@ -1687,6 +1721,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const awning = box(2.2, 0.12, 1.0, std(vc, 0.55), 0, 1.85, 2.05); awning.rotation.x = 0.42; grp.add(awning);
     grp.add(box(0.5, 1.15, 0.06, std(vc, 0.6), -1.45, pl.h * 0.62, 1.74));
     grp.add(box(0.5, 0.28, 0.07, goldMat, -1.45, pl.h * 0.62 + 0.42, 1.74));
+    /* v5.1 family-colour trim — Bible ivory, Learn sapphire, Game coral, Museum amethyst, Storehouse teal */
+    const famCol51 = libraryFamily(world.cartId).color;
+    grp.add(box(3.5, 0.22, 0.1, std(famCol51, 0.45), 0, pl.h - 0.15, 1.74));
+    grp.add(box(0.22, pl.h, 0.1, std(famCol51, 0.45), 1.62, pl.h / 2, 1.74));
     const sign = rpgTextSprite(pl.icon, "#ffffff", 110);
     sign.position.set(0, pl.h + 2.9, 0); sign.scale.set(1.7, 1.7, 1); grp.add(sign);
     placeSigns.push({ pl, sign });
@@ -2078,8 +2116,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   };
   paintTraps();
 
-  /* sentHome hoisted v4.8 */
-  let boost = false;
+  /* sentHome + boost hoisted v5.1 audit P0 */
   /* v3.9 one bot-home path for verse light, companion gifts
    * and kind traps. Shekels pay on level clear only — no
    * farming loop. */
@@ -2111,12 +2148,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     setStatus(`${world.icon} ${teach.textContent}`);
     paintHud(); paintLeft();
   }
-  padFire(actionBtn, () => doAction()); // v5.0 press fires
-  const toggleBoost = () => { boost = !boost;
-    boostBtn.setAttribute("aria-pressed", String(boost));
-    boostBtn.classList.toggle("on", boost); buzz();
-    setStatus(boost ? "🛹 Hoverboard boost on — glide faster." : "🚶 Walk pace."); };
-  padFire(boostBtn, toggleBoost); // v5.0 press fires, fallback too
+  sceneAction51 = doAction; // v5.1 scene verse replaces fallback verse
 
   /* Ergonomic input: one finger, one owner. Joystick roams,
    * canvas drag looks, buttons act. Nothing scrolls the OS. */
