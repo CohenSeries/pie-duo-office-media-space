@@ -1,22 +1,42 @@
 name: Unpack project zip
+
+# QA ignores zip-only pushes and is chained after this workflow via
+# workflow_run, so the unpacked tree is what gets built and tested.
+# The .github directory is never overwritten from the zip, so workflow
+# fixes on the branch survive an unpack of an older archive.
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+      - "feat/**"
     paths:
-      - '*.zip'
+      - "*.zip"
+
+concurrency:
+  group: pie-duo-unpack-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
+
 jobs:
   unpack:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
       - name: Extract zip contents to repo root
         run: |
           python3 - <<'PY'
           import zipfile, os, shutil, pathlib, sys
           zips=sorted(p for p in pathlib.Path('.').glob('*.zip') if p.is_file())
           print('Root zips:', [str(p) for p in zips])
+          if len(zips)==0:
+              print('No root zip to unpack; nothing to do.')
+              sys.exit(0)
           if len(zips)!=1:
               sys.exit(f'Expected exactly one root zip, found {len(zips)}')
           z=str(zips[0])
@@ -32,19 +52,42 @@ jobs:
           entries=[p for p in tmp.iterdir()]
           src=entries[0] if len(entries)==1 and entries[0].is_dir() else tmp
           for p in list(src.iterdir()):
+              if p.name in ('.github', '.git'):
+                  print(f'Skipping {p.name}: branch workflows are preserved.')
+                  continue
               dest=pathlib.Path(p.name)
               if dest.exists():
-                  shutil.rmtree(dest) if dest.is_dir() else dest.unlink()
+                  if dest.is_dir() and not dest.is_symlink(): shutil.rmtree(dest)
+                  else: dest.unlink()
               shutil.move(str(p), str(dest))
           shutil.rmtree(tmp, ignore_errors=True)
-          pathlib.Path('.nojekyll').touch(exist_ok=True)
-          os.remove(z)
+          pathlib.Path(z).unlink()
+          print('Unpack complete.')
           PY
-      - name: Commit unpacked files
+      - name: Commit unpacked tree
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
           git commit -m "Unpack project zip"
-          git push
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              exit 0
+            fi
+            echo "Push attempt $attempt rejected; rebasing onto latest $TARGET_BRANCH."
+            git fetch origin "$TARGET_BRANCH"
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "Rebase conflict while pushing the unpacked tree."
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "Could not push the unpacked tree after 3 attempts."
+          exit 1
