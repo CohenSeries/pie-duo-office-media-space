@@ -1,3 +1,7 @@
+# v7.1 — Earned Learned Revealed Journey + Museum Cards
+
+Journey 1: 23 levels Alef–Tav + Journey with Tav, each mechanic reflects letter meaning, word learned, card earned and revealed, then companion option. Journey 2: biblical grammar roots/prefixes/suffixes/verb patterns. Gold Alone perfect audit: traps trigger on spawn and placement. Museum: Alef–Tav cards only after acquired, feast day cards only after acknowledging; gift card / inquire download design in Storehouse, enquiry awaiting confirmation, no payment. Save 71, cache ?v=710. Phone-unverified.
+
 # v7.0 — 22 Cartridge Look
 
 All 22 translucent colour cartridges: letter top, icon centre, name/title bottom, blue pie-slice corner, rounded notch — shelf, Library, inserted, seat showcase, pill, 3D face. Pie Duo dual screens 0–180 hinge, translucent colour editions, Play · Learn · Discover · Create, Bible/Games/Academy/Store, Shalom card, gold cross lamp ✝ 🌍🧩. Ayin eye fine for letter meaning, no one-eye button elsewhere; never menorah, never Jerusalem sand, holy water only. Save 70, cache ?v=700. Phone-unverified.

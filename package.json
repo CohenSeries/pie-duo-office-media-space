@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v7.0 \u2014 22 Cartridge Look. Translucent colour cartridges letter top icon centre name title bottom blue pie-slice rounded notch, Pie Duo dual 0-180 editions Play Learn Discover Create. Shalom companions futuristic rendering Gold Mine tour Bible flying cars preserved. Save version 70.",
+  "description": "Separate project: Pie Duo Office / Media Space v7.1 \u2014 Earned Learned Revealed Journey + Museum Cards. Journey 1 23 levels meaning, Journey 2 grammar, Gold perfect audit, Museum gating feast acknowledge, gift download Storehouse enquiry. Save version 71.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --noUnusedLocals --noUnusedParameters src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "7.0.0"
+  "version": "7.1.0"
 }

@@ -2376,3 +2376,5 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
 .bay-cart{position:relative;overflow:hidden;border-radius:10px 22px 10px 10px}
 .bay-cart .cart-pie-slice70,.cart-ghost .cart-pie-slice70{width:20px;height:20px;border-bottom-left-radius:20px}
 .cart-ghost{position:relative;overflow:hidden;border-radius:12px 28px 12px 12px}
+
+.rpg-journey71 summary{font-weight:900;color:#ffe9a8}
