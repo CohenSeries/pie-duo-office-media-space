@@ -1039,7 +1039,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   stage.className = "rpg-stage gaming-pad-stage"; stage.tabIndex = 0; stage.dataset.pad = "gaming-pad"; stage.dataset.fullscreen = "single-span";
   stage.setAttribute("role", "application");
   stage.style.background = `linear-gradient(180deg, ${world.sky}, ${world.ground})`; // v4.6 first frame is the world, never black
-  stage.setAttribute("aria-label", `${world.name} 3D free-roam RPG — left thumb joystick to roam, drag to look, verse-light button sends green bots home righteous. Keyboard WASD or arrows, Space for verse light.`);
+  stage.setAttribute("aria-label", `${world.name} 3D action adventure — left stick moves, right stick controls camera, A or RT uses verse light, B or Start opens Pause, LT glides, LB/RB use companions. In Gold Alone, X places a contraption and Y interacts. Learning challenges are optional in Pause.`);
   const hud = document.createElement("div"); hud.className = "rpg-hud";
   const objective = document.createElement("span"); objective.className = "rpg-objective";
   const score = document.createElement("span"); score.className = "rpg-score";
@@ -1358,6 +1358,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     { const up51 = cartridgeUpgrade51(world.cartId);
       levelsPanel.append(mkP(`${world.icon} ${up51.verb} cartridge — ${up51.mechanic}. Level mechanic: ${lv.mechanic ?? up51.mechanic}.${up51.previewOnly ? " Preview only — open the real Space in Muse." : ""}${up51.dualOnly ? " Study dual side by side here in Pause." : ""}`, "teach")); }
     if (st.stage === "quiz") {
+      levelsPanel.append(mkP("OPTIONAL LEARNING CHALLENGE · You can return to the action mission at any time.", "teach"));
       levelsPanel.append(mkP(lv.quiz.prompt, "teach"));
       levelsPanel.append(appRow(...lv.quiz.choices.map((c, i) => mkBtn(c, () => {
         const r = rpgAnswer(world, prefs.rpg[world.id], i);
@@ -1404,7 +1405,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     prefs.rpg[world.id] = r.state;
     teach.textContent = r.message;
     setStatus(`${world.icon} ${r.message}`);
-    if (r.event === "meet") { playCue("letter"); toggleLevels(true); }
+    if (r.event === "meet") { playCue("letter"); teach.textContent = "Optional Ren challenge available in Pause → Levels. Keep exploring — the action mission continues."; }
     if (r.event === "complete") {
       prefs.shekels += r.shekels;
       notice(`🏆 ${world.name} Level ${r.level.n} clear — Be a light. Be saved.`);
@@ -2247,7 +2248,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     }
   }, blackScreenPlan().watchdogMs);
   let levelCheckAt = 0; const lampTouched = new Set<number>();
-  let padPrev48 = { verse: false, pause: false, gift1: false, gift2: false, boost: false }; const padMove48 = { x: 0, z: 0 };
+  let padPrev48 = { verse: false, pause: false, gift1: false, gift2: false, boost: false, x: false, y: false, lb: false, rb: false }; const padMove48 = { x: 0, z: 0 };
   const resize = () => {
     /* v3.6 exact stage size — no 280px floor squeezing the
      * canvas into a narrow Dual screen; FOV reacts to aspect. */
@@ -2330,19 +2331,31 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           }
         }
       }
-      const pad = navigator.getGamepads?.().find(Boolean);
-      if (pad) { // v4.8 physical pad: sticks + A/B/X/Y/LB/RB/LT/RT/Start
+      const pad = navigator.getGamepads?.().find((p) => !!p?.connected);
+      if (pad) { // Standard Xbox / PlayStation-style mapping; gamepad owns action while cartridge runs.
         const gp = gamepadPlan48([...pad.axes], pad.buttons.map((b) => b.pressed));
+        const faceX = !!pad.buttons[2]?.pressed, faceY = !!pad.buttons[3]?.pressed;
+        const shoulderL = !!pad.buttons[4]?.pressed, shoulderR = !!pad.buttons[5]?.pressed;
         padMove48.x = gp.move.x; padMove48.z = gp.move.y;
         if (gp.look.x || gp.look.y) { const st3 = prefs.rpg[world.id];
           st3.yaw -= gp.look.x * 0.09;
           camPitch = Math.max(0.28, Math.min(1.15, camPitch + gp.look.y * 0.05)); }
-        if (gp.verse && !padPrev48.verse) doAction();
-        if (gp.pause && !padPrev48.pause) toggleLevels();
-        if (gp.gift1 && !padPrev48.gift1) useGift(0);
-        if (gp.gift2 && !padPrev48.gift2) useGift(1);
-        if (gp.boost && !padPrev48.boost) boostBtn.click();
-        padPrev48 = { verse: gp.verse, pause: gp.pause, gift1: gp.gift1, gift2: gp.gift2, boost: gp.boost };
+        if (gp.verse && !padPrev48.verse) doAction();                 // A / Cross or RT
+        if (gp.pause && !padPrev48.pause) toggleLevels();             // B / Circle or Start
+        if (world.id === "gold-alone") {
+          if (faceX && !padPrev48.x) trapBtn.click();                 // X / Square = place next kind contraption
+          if (faceY && !padPrev48.y) {                                // Y / Triangle = contextual interaction
+            if (!interactBtn.hidden) interactRun51(); else useGift(1);
+          }
+          if (shoulderL && !padPrev48.lb) useGift(0);                 // LB = companion one
+          if (shoulderR && !padPrev48.rb) useGift(1);                 // RB = companion two
+        } else {
+          if (gp.gift1 && !padPrev48.gift1) useGift(0);
+          if (gp.gift2 && !padPrev48.gift2) useGift(1);
+        }
+        if (gp.boost && !padPrev48.boost) boostBtn.click();            // LT = glide
+        padPrev48 = { verse: gp.verse, pause: gp.pause, gift1: gp.gift1, gift2: gp.gift2,
+          boost: gp.boost, x: faceX, y: faceY, lb: shoulderL, rb: shoulderR };
       } else { padMove48.x = 0; padMove48.z = 0; }
     }
     const cur = prefs.rpg[world.id];
