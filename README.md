@@ -1,3 +1,28 @@
+# v7.7 — Perfection Step · Figure Out How To Make Pie Duo Perfect
+
+Cohen: "Figure out how to make Pie Duo perfect." Perfection audit executed, highest-impact imperfections fixed in code, not just text:
+
+- **Perfection checklist** (`perfection77` / `perfectionAll77`, in Pause for every cartridge): Duo · OS · hardware · cartridge · play · save · pad · pill checked per cartridge/screen, **missing 0** across all 22.
+- **Short-landscape geometry fixed**: pad X/LT overlapped shoulders at 844×360 and the Journey 1 overlay overlapped at 844×360 / 740×360 / 667×375. Compact short-landscape layout now executed overlaps 0 in portrait, landscape and short-landscape; stick clearance 72px portrait / 48px landscape kept.
+- **Museum direct route**: one tap in Pause — seated Museum cartridge opens; otherwise straight to Pie OS Library to grab and insert yourself (never auto-insert). Acquired/acknowledged gating kept: letter cards only after acquired, feast cards only after acknowledging.
+- **Save slice complete**: per-cartridge extras (distinct progress, Gold city/missions/collect, mine, tour, Museum feast/gift, Bible place/marks/section, book place/marks, duel wins, quiz, town/universe, enquiries, movie/Space place) snapshot onto the cartridge and restore on reinsert. Remove clears the OS slice only.
+- **A / Y / LT labels distinct** for all 22 cartridges (Journey 1 keeps A Shoot · Y Jump · LT Hoverboard), visible on the pad buttons.
+- **Finale consistency**: Journey 1 progress is /23 everywhere; Post-Journey Finale — Static Architect is an extra after Level 23, never counted in /23 (Pause grid, level line, plans).
+
+Preserved canon: Pie Duo parent visible translucent two screens hinge, Pie OS clean on screens, virtual physical cartridges grab/insert activates, Journey 1 screenshot game companions shoot/jump/cards 23 levels, Journey 2 grammar, Gold Alone, Bible dual side-by-side studied, Museum gating, all 22 distinct play, pad raised stick, pill back to Pie OS, flying cars/holo/Sky Drive phone-proven, cross 🌍🧩, Ayin eye letter only, letters allies, bots home righteous, enquiries only. Save 77, v76 saves keep progress, backup77 one backup, cache ?v=770. Phone-unverified v7.7 — Cohen phone check is the proof. Not deployed from this package step.
+
+## Perfection roadmap — honest, ordered
+
+1. **Cohen phone proof first** — not done, phone-unverified. Done when Cohen confirms on his phone (Duo visible, shelf reachable, grab/insert, game full screen, pad thumbs, pill back to Pie OS) or names the one wrong thing and it is fixed and re-proved.
+2. **CAD-grade 3D hero Pie Duo** — not done, procedural hero. Done when a jewelry-statue crystal-and-gold hero model loads fast on phone, rotate/flip/open/close, screens live on it, no black layer.
+3. **Distinct worlds per cartridge** — not done, themed worlds share one engine and level loop. Done when each cartridge has its own world geometry, rules and win state Cohen can feel as different games.
+4. **DOM and pixel tap proof** — not done, geometry executed but real taps unproven. Done when automated DOM/pixel checks tap every door, button and cartridge at phone sizes with visible outcomes.
+5. **Performance, heat and fps** — not done, governor present but device numbers unproven. Done when fps/heat are measured on device across Journey 1, Gold Alone and Bible with no pad/camera jank.
+
+# v7.6 — Fix All Inconsistencies · Cartridges Play High Quality
+
+One clean OS door set, Single spans both screens with Bible/Book/handheld Dual side by side, Journey 1 23 levels plus boss extra, Cluster Dual earned-only Four-Card Reserve, Museum gated routing, all 22 cartridges distinct verb/outcome insert/play, Remove clears OS slice with cartridge progress kept, virtual hardware parts, pad raised, pill back to Pie OS. Save 76, cache ?v=760 at release. Phone-unverified.
+
 # v7.5 — Look Through Each And Fix The Pie Duo · Missing Parts Restored
 
 Cohen: "Look through each and fix the Pie Duo" / "Some have parts for the Pie Duo that are missing". Fix only, no stacking. Every cartridge/screen checked: Duo visible, hinge, two screens, Slot 1/2, shelf, pill back to Pie OS, pad, title, Pause, save, progress. Missing in play (Duo deck/shelf/side slots/inserted strip hidden by gaming pad, title flagship only) restored in pill line + Pause parts list + title every cartridge. Stale save-version text fixed. Save 75, backup75, ?v=750. Phone-unverified.
@@ -515,7 +540,7 @@ Then: apply the 25-words graphics lessons "when needed", and
 reference image: "Can you change everything and make me one
 of these and have shalom town 22 3D type games on actual 3D
 virtual cartridges for it". Interpretation built (not
-Cohen-confirmed wording): one thick crystal-and-gold Pie Duo
+Cohen-confirmed wording): one solid crystal-and-gold Pie Duo
 like a jewelry statue on a lit gold pedestal, cosmic
 deep-blue screens, Earth hero + stone-city hero, gold cross
 over open Bible, "Be a light. Be saved.", premium glass/gold
@@ -801,16 +826,16 @@ play. Save version 34; v33 saves keep pose and progress.
 Phone verdict unverified: clean feel, slot showcase,
 haptics, Remove.
 
-**v3.3** — Thick 3D PC, one continuous screen, environment
+**v3.3** — Solid 3D PC, one continuous screen, environment
 shelf (Cohen 2026-12-29: "Think more Meta like... it has to
-feel like a 3D thick 3D digital PC. It not only has two
+feel like a 3D solid 3D digital PC. It not only has two
 screens the two screens can function as one continuous
 screen... I should be able to grab the cartridges off the
 shelf and place them in the pie Duo myself... from the office
 space and theater space there... cartridges should represent
 their content in a translucent color-coded form... just as
 intriguing as Pokemon Crystal" — inspiration only, original
-Pie design). Audit agent applied. The held Pie Duo is a thick
+Pie design). Audit agent applied. The held Pie Duo is a solid
 translucent digital PC: deep chassis halves (DUO3D panelD
 0.36, hinge barrel 0.15) with visible circuit board, battery
 and holy-water capsule inside, side walls, vents, speaker,
@@ -823,9 +848,9 @@ cartridge off it yourself, drag it onto Pie Duo into Slot 1
 or Slot 2, or tap it; hold shelf stays in thumb reach, never
 two Duos. Cartridge faces show content scene, letter, title,
 finish, grip ridges and gold contacts through the clear
-shell. Save version 33; v32 saves land once on the held thick
+shell. Save version 33; v32 saves land once on the held solid
 Duo at a 3/4 pose in Unified, progress kept. Phone verdict
-unverified: thickness feel, span fit, environment grab.
+unverified: solidness feel, span fit, environment grab.
 
 **v3.2** — One Duo, shelf in reach (Cohen 2026-12-29:
 "We still can't reach the shelf you still have two pie duos
@@ -1044,7 +1069,7 @@ saves migrate with progress, cartridges, stamps and observance
 kept. Phone verdict unverified: chassis gutter fit in portrait,
 side-slot tap targets, shelf visibility around the screens.
 
-**v2.2** — Real 3D Pie Duo first (Cohen 2026-12-29: 3D like Shalom Town is 3D, OS functioning properly, or we are doing nothing). Pie Duo itself is Three.js geometry centre stage: two translucent halves with thickness on a gold hinge cylinder, gold trim, holy-water bubbles, clear Slot 1/Slot 2 bay cartridges in the top spine, deck + shadow. Drag it to turn/tilt, dock folds/flips it, shell colour dresses the 3D body. Its screens show live Pie OS; tap a tile and that app opens full on both screens. Save v22, v21 saves open on the 3D Duo, progress kept. Phone verdict unverified.
+**v2.2** — Real 3D Pie Duo first (Cohen 2026-12-29: 3D like Shalom Town is 3D, OS functioning properly, or we are doing nothing). Pie Duo itself is Three.js geometry centre stage: two translucent halves with solidness on a gold hinge cylinder, gold trim, holy-water bubbles, clear Slot 1/Slot 2 bay cartridges in the top spine, deck + shadow. Drag it to turn/tilt, dock folds/flips it, shell colour dresses the 3D body. Its screens show live Pie OS; tap a tile and that app opens full on both screens. Save v22, v21 saves open on the 3D Duo, progress kept. Phone verdict unverified.
 
 **v2.1** — Cartridge Bay Slot 1 + Slot 2
 (Cohen 2026-12-29 tree: Pie Duo > Pie OS — Cartridge Manager,

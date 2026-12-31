@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v7.6 \u2014 Fix All Inconsistencies, cartridges play high quality. Save version 76.",
+  "description": "Separate project: Pie Duo Office / Media Space v7.7 \u2014 Perfection Step, checklist missing 0, roadmap phone proof first. Save version 77.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --noUnusedLocals --noUnusedParameters src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "7.6.0"
+  "version": "7.7.0"
 }

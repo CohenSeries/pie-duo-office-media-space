@@ -2497,3 +2497,22 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
 .clean-os{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
 .clean-os button{min-height:52px;display:grid;justify-items:center;align-content:center;gap:2px}
 .rpg-hardware76 summary{min-height:48px}
+
+/* v7.7 Perfection Step — short-landscape compact: pad X/LT clear
+ * shoulders, Journey 1 overlay overlaps 0, stick clearance kept.
+ * Mirrors geometry77 / journey74Geometry executed in QA. */
+.rpg-perfect77 summary{min-height:48px;font-weight:900;color:#ffe9a8}
+@media (orientation:landscape){
+ .rpg-stage .rpg-boost,.rpg-stage .rpg-trap{bottom:min(212px,calc(100dvh - 158px))}
+}
+@media (orientation:landscape) and (max-height:400px){
+ .j74-doors{top:54px;height:40px}
+ .j74-card{top:98px;width:min(300px,36vw);height:62px}
+ .j74-music{top:98px;width:240px;height:32px}
+ .j74-time{top:134px;width:240px;height:68px}
+ .j74-slider{min-height:24px}.j74-auto,.j74-weather{min-height:24px}
+ .j74-interact{left:calc(min(300px,36vw) + 16px);right:auto;top:164px;bottom:auto;width:min(230px,31vw);height:44px}
+ .j74-vr{left:calc(min(300px,36vw) + 16px);right:auto;top:212px;bottom:auto;width:min(170px,24vw);height:36px}
+ .rpg-stage.journey74 .rpg-teach-pill{left:8px;right:auto;top:164px;bottom:auto;width:min(300px,36vw);min-height:36px}
+ .rpg-stage .rpg-shoulder{top:64px!important}
+}

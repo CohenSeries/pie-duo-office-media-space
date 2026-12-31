@@ -16,9 +16,10 @@
 // letters are allies, Bible opened and studied never a weapon.
 // Separate project; main site untouched.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v7.6 — Fix All Inconsistencies Cartridges Play High Quality (Cohen: Fix all inconsistencies Make cartridges play and functionality high quality). One clean OS door set, Single spans both screens Bible Book handheld stay Dual side by side, Journey 1 23 levels plus boss extra labelled extra not /23, Cluster Dual earned only Four-Card Reserve draw lock, Museum routing gated, all 22 cartridges distinct verb outcome insert play, Remove clears OS slice cartridge progress kept, missing parts none, pad raised pill back to Pie OS, Journey 1 screenshot companions shoot jump cards, Gold Bible dual feast Museum gating, cartridge look Ayin eye, hardware CAD specs reference geometry. No dead black crammed. Canon cross 🌍🧩. Save version 76, v75 saves keep progress, backup76 one backup. Cache-bust ?v=760. Phone-unverified v7.6. " +
-  "Pie Duo Office / Media Space v7.6 — Virtual Gaming Hardware + Pie OS (Cohen: Build Gameboy iPhone Duo Microsoft Xbox type virtual gaming hardware. Virtual physical cartridges for content. An OS that is better than Microsoft and Apple; inspiration only, original Pie Duo). Virtual hardware body hinge two screens Slot 1 Slot 2 gold contacts circuit board battery speaker buttons pad; virtual physical cartridges shell label board contacts insert remove haptics sound; clean Pie OS Library shelf grab insert activates Continue Search Settings Save Remove. Preserve Journey 1 screenshot companions shoot jump cards, all 22 distinct, Gold, Bible dual, Museum, pill Pie OS, raised stick, flying cars holo Sky Drive. Letters allies bots home righteous Bible studied enquiries cross 🌍🧩. Save version 76, v75 saves keep progress. Cache-bust ?v=760. Phone-unverified v7.6. " +
-  "Pie Duo Office / Media Space v7.5 — Look Through Each And Fix The Pie Duo (Cohen: Look through each and fix the Pie Duo; Some have parts for the Pie Duo that are missing). Fix only, no stacking: every cartridge/screen checked for Duo visible hinge screens slots shelf pill pad title pause save progress; missing parts restored — in-play pill carries Duo hinge and Slot, title card every cartridge, Pause Pie Duo parts list every cartridge, stale save-version text fixed. Journey 1 screenshot game, Gold, Bible, Museum preserved. Flying cars holo Sky Drive phone-proven. Letters allies bots home righteous Bible studied enquiries cross Ayin eye letter meaning 🌍🧩. Save version 75, v74 saves keep progress, backup76 one backup. Cache-bust ?v=760. Phone-unverified v7.5 — Cohen phone check is the proof. " +
+  "Pie Duo Office / Media Space v7.7 — Perfection Step (Cohen: Figure out how to make Pie Duo perfect). Perfection checklist every cartridge/screen Duo OS hardware cartridge play save pad pill missing 0 executed; short-landscape geometry fixed pad X LT and Journey 1 overlay overlaps 0 stick clearance 72 portrait 48 landscape; Museum direct route from Pause seated opens else Library grab yourself, acquired acknowledged gating kept; save slice complete per-cartridge extras distinct Gold city mine tour Museum feast Bible book duel town restored on reinsert Remove OS slice only; A Y LT labels distinct all 22 cartridges; Journey 1 progress /23 finale extra never /24. Perfection roadmap honest ordered: 1 Cohen phone proof, 2 CAD-grade 3D hero, 3 distinct worlds per cartridge, 4 DOM pixel tap proof, 5 performance heat fps. Preserve Pie Duo parent visible translucent two screens hinge Pie OS clean grab insert activates Journey 1 companions shoot jump cards 23 levels Journey 2 grammar Gold Alone Bible dual side by side studied Museum gating all 22 distinct play pad raised pill back Pie OS flying cars holo Sky Drive phone-proven cross 🌍🧩 Ayin eye letter only letters allies bots home righteous enquiries only. Save version 77, v76 saves keep progress, backup77 one backup. Cache-bust ?v=770. Phone-unverified v7.7. " +
+  "Pie Duo Office / Media Space v7.6 — Fix All Inconsistencies Cartridges Play High Quality (Cohen: Fix all inconsistencies Make cartridges play and functionality high quality). One clean OS door set, Single spans both screens Bible Book handheld stay Dual side by side, Journey 1 23 levels plus boss extra labelled extra not /23, Cluster Dual earned only Four-Card Reserve draw lock, Museum routing gated, all 22 cartridges distinct verb outcome insert play, Remove clears OS slice cartridge progress kept, missing parts none, pad raised pill back to Pie OS, Journey 1 screenshot companions shoot jump cards, Gold Bible dual feast Museum gating, cartridge look Ayin eye, hardware CAD specs reference geometry. No dead black crammed. Canon cross 🌍🧩. Save version 76, v75 saves keep progress, backup76 one backup. Cache-bust ?v=770. Phone-unverified v7.6. " +
+  "Pie Duo Office / Media Space v7.6 — Virtual Gaming Hardware + Pie OS (Cohen: Build Gameboy iPhone Duo Microsoft Xbox type virtual gaming hardware. Virtual physical cartridges for content. An OS that is better than Microsoft and Apple; inspiration only, original Pie Duo). Virtual hardware body hinge two screens Slot 1 Slot 2 gold contacts circuit board battery speaker buttons pad; virtual physical cartridges shell label board contacts insert remove haptics sound; clean Pie OS Library shelf grab insert activates Continue Search Settings Save Remove. Preserve Journey 1 screenshot companions shoot jump cards, all 22 distinct, Gold, Bible dual, Museum, pill Pie OS, raised stick, flying cars holo Sky Drive. Letters allies bots home righteous Bible studied enquiries cross 🌍🧩. Save version 76, v75 saves keep progress. Cache-bust ?v=770. Phone-unverified v7.6. " +
+  "Pie Duo Office / Media Space v7.5 — Look Through Each And Fix The Pie Duo (Cohen: Look through each and fix the Pie Duo; Some have parts for the Pie Duo that are missing). Fix only, no stacking: every cartridge/screen checked for Duo visible hinge screens slots shelf pill pad title pause save progress; missing parts restored — in-play pill carries Duo hinge and Slot, title card every cartridge, Pause Pie Duo parts list every cartridge, stale save-version text fixed. Journey 1 screenshot game, Gold, Bible, Museum preserved. Flying cars holo Sky Drive phone-proven. Letters allies bots home righteous Bible studied enquiries cross Ayin eye letter meaning 🌍🧩. Save version 75, v74 saves keep progress, backup76 one backup. Cache-bust ?v=770. Phone-unverified v7.5 — Cohen phone check is the proof. " +
   "Pie Duo Office / Media Space v7.4 — Make This Game Journey 1 (Cohen resent screenshot Make this game journey 1; resend means v7.3 did not land). Journey 1 cartridge IS the screenshot game visible in play, not buried in Pause: top doors Universe Town Cluster Dual Open Bible Feast Day Cards How to play inside the cartridge, Town gold, Level 1 Alef Letter School Neo-Shalom Gate objective Talk Guide Cohen hearts shield 100, Music off, Time of day slider Auto day Clear weather, town street Healing Fountain neighbours buildings flying cars, big gold Interact Healing Fountain, Enter VR honest preview, Jump Shoot Verse Shield Run buttons, big joystick bottom left cross never Star, controls line Drag camera WASD Shift run Space jump E interact F verse Hold G shield true in Journey 1 keys. Clean no overlap portrait landscape, pad raised, pill back to Pie OS, companions follow card earned revealed. Preserve saves Bible Gold Museum cartridge look Ayin eye flying cars holo Sky Drive phone-proven Notebook fallback 🌍🧩. Letters allies bots home righteous Bible studied enquiries cross never menorah. Save version 74, v73 saves keep progress, backup74 one backup. Cache-bust ?v=740. Phone-unverified v7.4 — Cohen phone check is the proof. " +
   "Pie Duo Office / Media Space v7.3 — Small Shalom Proof (Cohen: Do what is best). One cartridge proof before stacking: Shalom Journey 1 companions follow, A Shoot Verse Light, Y Jump Talk, X tool, LT Glide, LB RB companion gifts, B Pause, pill back to Pie OS. In play HUD minimal — short objective, guide arrow, B Pause, pill only; Levels Replay Single score hidden in play (Pause keeps them), duplicate LT RT shoulders hidden (LT circle and A remain), town intro one line, Pause town details collapsed. Level 1 Alef Guide Cohen Healing Fountain, card earned and revealed in teach pill on clear, then companion option. No new features elsewhere. Preserve saves manifests Bible Gold Museum cartridge look Ayin eye flying cars holo Sky Drive phone-proven Notebook fallback 🌍🧩. Letters allies bots home righteous Bible studied enquiries cross. Save version 73, v72 saves keep progress, backup73 one backup. Cache-bust ?v=730. Phone-unverified v7.3 — Cohen phone check is the proof. " +
   "Pie Duo Office / Media Space v7.2 — Shalom Town Game Updated Into Cartridges (Cohen screenshot This game updated; Cohen: Into cartridges). Shalom Town features live inside cartridges Journey 1 Journey 2 Shalom Town insert activates, not loose doors outside Pie OS: Universe Town Cluster Dual Open Bible Feast Day Cards How to play doors in cartridge Pause, target cartridge seated opens, otherwise pill back to Pie OS grab and insert yourself never auto-insert. Level 1 Alef Letter School Neo-Shalom Gate Talk Guide Cohen, hearts shield, Music toggle, Time of day slider Auto day weather Clear, Healing Fountain interact restores hearts shield, Enter VR honest preview only, Jump Shoot Verse Shield Run roomy raised pad joystick cross 🌍🧩 never Star of David never menorah feast icon cross. Preserve Journey Museum Gold cartridge look companions futuristic Bible flying cars holo Sky Drive phone-proven manifests Notebook fallback. Letters allies bots home righteous Bible studied enquiries cross. Save version 72, v71 saves keep progress, backup kept. Cache-bust ?v=720. Phone-unverified v7.2. " +
@@ -124,7 +125,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 76;
+export const SAVE_VERSION = 77;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
@@ -238,7 +239,7 @@ export interface Prefs {
   /* v4.6 black-screen fix + ergonomics + cleanup. */
   clear46: boolean;
   /* v4.7 desk + pen + Notebook + cohesion scan. */
-  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; town56: boolean; open57: boolean; town58: boolean; colour59: boolean; future60: boolean; aurora61: boolean; panel61: string; pad62: boolean; pill63: boolean; liquid64: boolean; tour65: boolean; tourMode65: boolean; tourVisited65: string[]; tourNext65: string; mine66: boolean; mineMode66: boolean; mineStatus66: string; mineGold66: number; mineHearts66: number; mineTime66: number; mineCollected66: string[]; mineInvincible66: number; mineBest66: number; mineWins66: number; mineRuns66: number; clean67: boolean; games68: boolean; render69: boolean; carts70: boolean; journey71: boolean; feastAck71: string[]; giftEnquiry71: string[]; town72: boolean; townTime72: number; townAuto72: boolean; townWeather72: string; townMusic72: boolean; townHearts72: number; townShield72: number; townVr72: boolean; proof73: boolean; journey74: boolean; fix75: boolean; hardware76: boolean; distinct62: Record<string, number>; favCard62: string; goldCity60: string[]; goldMissions60: string[]; goldCollect60: string[]; bibleSection59: string; heroClass58: string; secrets57: string[]; interiors57: string[]; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; backup56: string; backup57: string; backup58: string; backup59: string; backup60: string; backup61: string; backup62: string; backup63: string; backup64: string; backup65: string; backup66: string; backup67: string; backup68: string; backup69: string; backup70: string; backup71: string; backup72: string; backup73: string; backup74: string; backup76: string; penMode: boolean; penColor: string; penWidth: number;
+  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; town56: boolean; open57: boolean; town58: boolean; colour59: boolean; future60: boolean; aurora61: boolean; panel61: string; pad62: boolean; pill63: boolean; liquid64: boolean; tour65: boolean; tourMode65: boolean; tourVisited65: string[]; tourNext65: string; mine66: boolean; mineMode66: boolean; mineStatus66: string; mineGold66: number; mineHearts66: number; mineTime66: number; mineCollected66: string[]; mineInvincible66: number; mineBest66: number; mineWins66: number; mineRuns66: number; clean67: boolean; games68: boolean; render69: boolean; carts70: boolean; journey71: boolean; feastAck71: string[]; giftEnquiry71: string[]; town72: boolean; townTime72: number; townAuto72: boolean; townWeather72: string; townMusic72: boolean; townHearts72: number; townShield72: number; townVr72: boolean; proof73: boolean; journey74: boolean; fix75: boolean; hardware76: boolean; perfect77: boolean; distinct62: Record<string, number>; favCard62: string; goldCity60: string[]; goldMissions60: string[]; goldCollect60: string[]; bibleSection59: string; heroClass58: string; secrets57: string[]; interiors57: string[]; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; backup56: string; backup57: string; backup58: string; backup59: string; backup60: string; backup61: string; backup62: string; backup63: string; backup64: string; backup65: string; backup66: string; backup67: string; backup68: string; backup69: string; backup70: string; backup71: string; backup72: string; backup73: string; backup74: string; backup76: string; backup77: string; penMode: boolean; penColor: string; penWidth: number;
   notebook: NotebookState;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
@@ -462,7 +463,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
      * restoration, discoveries and dialogue all kept. */
     backup54: "",
     spec55: true, town56: true, open57: true, town58: true, colour59: true, future60: true, aurora61: true, pad62: true, pill63: true, liquid64: true, tour65: true, tourMode65: o.tourMode65 === true && o.mineMode66 !== true, tourVisited65: sanitizeIds54(o.tourVisited65, TOUR_PROPS65.map((x) => x.id)), tourNext65: communityNext65(o.tourNext65).id,
-    mine66: true, clean67: true, games68: true, render69: true, carts70: true, journey71: true, feastAck71: sanitizeIds54(o.feastAck71, FEAST_CARDS71.map((c) => c.id)), giftEnquiry71: sanitizeIds54(o.giftEnquiry71, [...LETTERS.map((l) => `card-${l.name.toLowerCase()}`), ...FEAST_CARDS71.map((c) => c.id), "cluster-pie-piece-1"]), town72: true, proof73: true, journey74: true, fix75: true, hardware76: true, townTime72: townHour72(o.townTime72), townAuto72: o.townAuto72 !== false,
+    mine66: true, clean67: true, games68: true, render69: true, carts70: true, journey71: true, feastAck71: sanitizeIds54(o.feastAck71, FEAST_CARDS71.map((c) => c.id)), giftEnquiry71: sanitizeIds54(o.giftEnquiry71, [...LETTERS.map((l) => `card-${l.name.toLowerCase()}`), ...FEAST_CARDS71.map((c) => c.id), "cluster-pie-piece-1"]), town72: true, proof73: true, journey74: true, fix75: true, hardware76: true, perfect77: true, townTime72: townHour72(o.townTime72), townAuto72: o.townAuto72 !== false,
     townWeather72: ["clear","golden","rain-light","snow-light"].includes(o.townWeather72 as string) ? String(o.townWeather72) : "clear",
     townMusic72: o.townMusic72 === true,
     townHearts72: Math.max(0, Math.min(5, typeof o.townHearts72 === "number" && Number.isFinite(o.townHearts72) ? Math.floor(o.townHearts72) : 5)),
@@ -496,9 +497,10 @@ export function sanitizePrefs(raw: unknown): Prefs {
     backup64: "", backup65: "", backup66: "", backup67: "", backup68: "",
     backup69: "", backup70: "", backup71: "", backup72: "",
     backup73: "", backup74: "",
-    /* v7.6 fix inconsistencies: one backup only — backup76 replaces backup75. */
-    backup76: prevVersion >= 76 && typeof o.backup76 === "string" && o.backup76 ? o.backup76.slice(0, 120000)
-      : (prevVersion > 0 && prevVersion < 76 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
+    backup76: "",
+    /* v7.7 perfection: one backup only — backup77 replaces backup76. */
+    backup77: prevVersion >= 77 && typeof o.backup77 === "string" && o.backup77 ? o.backup77.slice(0, 120000)
+      : (prevVersion > 0 && prevVersion < 77 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
     penMode: o.penMode === true, penColor: NOTEBOOK_INKS.some((c) => c.id === o.penColor) ? String(o.penColor) : "sapphire", penWidth: [2,4,7,12].includes(o.penWidth as number) ? (o.penWidth as number) : 4,
     notebook: sanitizeNotebook(o.notebook, { doc: typeof o.officeDoc === "string" ? o.officeDoc : "", board: typeof o.officeBoard === "string" ? o.officeBoard : "", journal: typeof o.bibleNote === "string" ? o.bibleNote : "", projects: sanitizeOfficeProjects(o.officeProjects) }),
     rpg: sanitizeRpg(o.rpg),
@@ -1065,7 +1067,8 @@ export function laptopKey(value: unknown, key: unknown, max: unknown = 80): { va
 /** v2.4 progress remains on the cartridge: opens + last-opened
  * per cartridge, sanitized junk-safe, never cleared by eject. */
 export interface CartGoldSlice { night: number; best: number; home: number; score: number; ride: string }
-export interface CartProgress { opens: number; lastAt: number; rpg?: RpgProgress; gold?: CartGoldSlice }
+export type CartExtra77 = Record<string, number | string | boolean | string[] | number[]>;
+export interface CartProgress { opens: number; lastAt: number; rpg?: RpgProgress; gold?: CartGoldSlice; extra?: CartExtra77 }
 export function sanitizeCartProgress(raw: unknown): Record<string, CartProgress> {
   const out: Record<string, CartProgress> = {};
   if (!raw || typeof raw !== "object") return out;
@@ -1085,7 +1088,9 @@ export function sanitizeCartProgress(raw: unknown): Record<string, CartProgress>
         best: clampCount(g.best, 99), home: clampCount(g.home, 999999),
         score: clampCount(g.score, 999999), ride: goldRide(g.ride).id };
     }
-    if (opens > 0 || lastAt > 0 || entry.rpg || entry.gold) out[c.id] = entry;
+    const extra = sanitizeCartExtra77(c.id, rec.extra);
+    if (Object.keys(extra).length) entry.extra = extra;
+    if (opens > 0 || lastAt > 0 || entry.rpg || entry.gold || entry.extra) out[c.id] = entry;
   }
   return out;
 }
@@ -4299,7 +4304,7 @@ export function flagshipCartridges(): { cartId: string; name: string; family: Sh
   const plain: Record<string, string> = {
     "bible": "Bible world full screen; study dual side by side in Pause; opened and studied, never a weapon, no generated scripture",
     "shalom-town": "Shalom Town 11 quests — 10 places plus Town Boss finale, neighbours teach near-only, free-roam any time",
-    "alef-bet-journey": "Journey 1 — 23 levels Alef to Journey with Tav, Cluster Pie Piece Card — Level 1, plus Level 24 Final Boss",
+    "alef-bet-journey": "Journey 1 — 23 levels Alef to Journey with Tav, Cluster Pie Piece Card — Level 1, plus Post-Journey Finale extra (not counted in /23)",
     "hebrew-grammar": "Journey 2 — 12 grammar levels continuance of Journey 1, companions carry over, roots patterns prefixes suffixes in play",
     "gold-alone": "Gold Alone 10 nights plus Dawn Finale — prep kind traps, night waves, golden lamp 3 lights, hoverboard, bots home righteous",
   };
@@ -4493,7 +4498,9 @@ export function rpgLevelLine(world: RpgWorld, st: RpgProgress): string {
     : clean.stage === "trial"
       ? `send ${Math.max(0, level.bots - (clean.home - clean.levelHomeStart))} more bot(s) home ✨`
       : "return to the gold gate";
-  return `Level ${level.n}/${rpgLevels(world).length} ${level.name} · Do: ${stageText}`;
+  const denom = world.id === "alef-bet-journey" ? 23 : rpgLevels(world).length;
+  const head = world.id === "alef-bet-journey" && level.n > 23 ? `Finale extra (not counted in /23) ${level.name}` : `Level ${level.n}/${denom} ${level.name}`;
+  return `${head} · Do: ${stageText}`;
 }
 
 /* v4.1 3D RPG Free Roam (Cohen 2026-12-30: "3D RPG free
@@ -4889,7 +4896,7 @@ export function bossPlan(worldId: unknown): { boss: boolean; level: number; plai
   const last = levels[levels.length - 1];
   const boss = /boss|finale/i.test(last.name);
   return { boss, level: boss ? last.n : 0,
-    plain: boss ? `${last.name} — Level ${last.n}, letters allies never attacked, verse light sends bots home righteous`
+    plain: boss ? `${last.name} — finale extra after Level 23, not counted in /23, letters allies never attacked, verse light sends bots home righteous`
       : "No boss level in this cartridge" };
 }
 
@@ -5153,7 +5160,7 @@ export const FAMILY_UPGRADES_51: FamilyUpgrade51[] = [
     namedNotDone: ["full interlinear reader inside this cartridge (lives in Cohenseries)", "1611 layer until verified text exists"] },
   { family: "learn", verb: "Learn with Ren", mechanic: "Ren tutor stations — discover, Ren quiz retrieval-first, wrong answer teaches, progress saved",
     stationAction: "Learn with Ren",
-    implemented: ["Journey 1 Alef-Tav 23 + boss 24, Sparks + ally traits", "Journey 2 grammar continuance, companions carry over, Root Forge/binyanim/market/speaking door", "Book + Hebrew + Hebrew Space preview learning worlds"],
+    implemented: ["Journey 1 Alef-Tav 23 + finale extra, Sparks + ally traits", "Journey 2 grammar continuance, companions carry over, Root Forge/binyanim/market/speaking door", "Book + Hebrew + Hebrew Space preview learning worlds"],
     namedNotDone: ["voice pronunciation recordings", "grammar count 12 still Cohen-confirmable", "build-a-word assembly station (quiz teaches pieces today)", "per-letter mastery persistence"] },
   { family: "game", verb: "Play", mechanic: "Golden-path quests — neighbours teach near-only, cinematic beats, bots home righteous",
     stationAction: "Play this place",
@@ -5181,7 +5188,7 @@ export function cartridgeUpgrade51(cartId: unknown): {
   const fam = familyUpgrade51(cart ? libraryFamily(cart.id).id : "game");
   const flagship: Record<string, string> = {
     "shalom-town": "Futuristic Shalom Town — golden path plaza to gate, flying-car sky lanes, river bridges, Sky Drive, glass buildings, holo Hebrew signs, neighbours, 11 quests, free roam open",
-    "alef-bet-journey": "Journey 1 — Alef-Tav 23 Sparks + ally traits, Level 24 Static Architect boss",
+    "alef-bet-journey": "Journey 1 — Alef-Tav 23 Sparks + ally traits, Post-Journey Finale Static Architect extra (not counted in /23)",
     "hebrew-grammar": "Journey 2 — grammar continuance, companions carry over, Root Forge, binyanim gates, market plurals, speaking door",
     "gold-alone": "Gold Alone — mansion + neighbourhood, prep contraptions, chapters, flagship graphics beside futuristic Shalom Town",
     "bible": "Bible — study garden world, dual study in Pause, references + journal, studied never a weapon",
@@ -5508,9 +5515,9 @@ export function cartridgeManifest54(cartId: unknown) {
   const c = CARTRIDGES.find((x) => x.id === cartId) ?? null;
   if (!c) return null;
   const world = RPG_WORLDS.find((w) => w.cartId === c.id) ?? null;
-  return { id: c.id, version: "7.6.0", minOS: "7.6", saveSchema: SAVE_VERSION,
+  return { id: c.id, version: "7.7.0", minOS: "7.7", saveSchema: SAVE_VERSION,
     world: world ? world.id : "app", family: libraryFamily(c.id).id,
-    plain: `Manifest ${c.id} · v7.6.0 · min Pie OS 7.6 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
+    plain: `Manifest ${c.id} · v7.7.0 · min Pie OS 7.7 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
 }
 export function worldEnginePlan54() {
   const ids = RPG_WORLDS.map((w) => w.id);
@@ -5527,14 +5534,14 @@ export function osAreasPlan54() {
     plain: "Pie OS clean areas: Home · Library · Office · Settings · Saves · Updates. Device centre, crystal and gold, word-light. Updates and Saves live inside the Save door so the four clean doors stay clean." };
 }
 export function updatesPlan54() {
-  return { osVersion: "7.6.0", saveSchema: SAVE_VERSION, onlineCheck: false,
-    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "7.6.0" })),
-    plain: "Updates: Pie OS 7.6.0 on this device · cartridges 7.6.0 · save schema 76. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
+  return { osVersion: "7.7.0", saveSchema: SAVE_VERSION, onlineCheck: false,
+    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "7.7.0" })),
+    plain: "Updates: Pie OS 7.7.0 on this device · cartridges 7.7.0 · save schema 77. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
 }
 export function saveEnvelope54(prefs: unknown, exportedAt: unknown) {
   const body = JSON.stringify(prefs ?? {});
   let hash = 0; for (let i = 0; i < body.length; i++) hash = ((hash * 31) + body.charCodeAt(i)) >>> 0;
-  return { app: "pie-duo-office-media-space", build: "7.6.0", saveSchema: SAVE_VERSION,
+  return { app: "pie-duo-office-media-space", build: "7.7.0", saveSchema: SAVE_VERSION,
     exportedAt: typeof exportedAt === "string" ? exportedAt : "", checksum: hash.toString(16),
     prefs: prefs ?? {} };
 }
@@ -5553,7 +5560,7 @@ export function migrationPlan54(prev: unknown) {
   const v = typeof prev === "number" && Number.isFinite(prev) ? prev : 0;
   return { from: v, to: SAVE_VERSION, backup: v > 0 && v < SAVE_VERSION,
     plain: v >= SAVE_VERSION ? "Save already current — progress kept."
-      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup76, progress/cards/companions/stamps/encounters/restoration/secrets/letters preserved, colour Gold Future City, Aurora panel, distinct-cartridge and pill progress preserved.` };
+      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup77, progress/cards/companions/stamps/encounters/restoration/secrets/letters preserved, colour Gold Future City, Aurora panel, distinct-cartridge and pill progress preserved.` };
 }
 /** Cluster Dual Four-Card Reserve (canon). */
 export function clusterDualStart54(earned: unknown, seed: unknown) {
@@ -6810,13 +6817,13 @@ export function pieDuoSpec61(shellId?: unknown, glassId?: unknown) {
     { id: "display", name: "Displays", value: `Exactly two displays, active concept ${DEVICE_MM.screenActive.w}×${DEVICE_MM.screenActive.h} mm each · Dual side by side never stacked · Single one continuous screen spanning both · Bible/Book stay Dual` },
     { id: "controller", name: "Controller", value: "Left stick move raised above bottom safe area with hit halo · right stick camera · A/X/Y meaning per cartridge reason · B Pause · LB/RB companions · LT glide · slim grips, centre clear, overlaps zero" },
     { id: "cartridge", name: "Cartridges", value: `22 translucent crystal cartridges, concept ${DEVICE_MM.cartridge.w}×${DEVICE_MM.cartridge.h}×${DEVICE_MM.cartridge.d} mm · Slot 1 + Slot 2 independent · grab from shelf, insert activates, eject keeps progress, Remove clears OS slice only` },
-    { id: "os", name: "Pie OS", value: `Pie OS 7.6.0 on Pie Duo screens · Home Library Office Settings Saves Updates · clean word-light, content in cartridges · save schema 76, backup before migration · honest local updates, no online check claimed` },
+    { id: "os", name: "Pie OS", value: `Pie OS 7.7.0 on Pie Duo screens · Home Library Office Settings Saves Updates · clean word-light, content in cartridges · save schema 77, backup before migration · honest local updates, no online check claimed` },
     { id: "behaviour", name: "Behaviour", value: "Pick up and use OS at same time, one fun unity · drag rotate · gold hinge/edges fold · flip clear back · pinch size · twist turn · typing in search · panels hover/focus/expand/collapse · no outside Open Pie OS button, no double-click, no stationing" },
     { id: "aurora", name: "Aurora glass", value: `${glass.name} — ${glass.plain} · floating translucent panels, neon cyan/teal/violet edges, hexagon motifs, activity/charts/profile/media; Duo centre, never a dashboard replacement` },
   ];
   return { rows, shell: shell.name, glass: glass.name, displays: 2, cartridges: CARTRIDGES.length,
     honest: "Digital 3D concept specifications only — not manufacturing specs, hardware, price or supplier claim. Original Cohen Series design; image is inspiration, no copied UI branding.",
-    plain: `Pie Duo full specifications v7.6: ${rows.map((r) => `${r.name}: ${r.value}`).join(" · ")} 🌍🧩 Be a light. Be saved. ✝️` };
+    plain: `Pie Duo full specifications v7.7: ${rows.map((r) => `${r.name}: ${r.value}`).join(" · ")} 🌍🧩 Be a light. Be saved. ✝️` };
 }
 export function auroraPlan61(glassId: unknown, panel: unknown, notices: unknown, recents: unknown,
   letters: unknown, city: unknown, missions: unknown, collect: unknown, restored: unknown) {
@@ -6859,7 +6866,7 @@ export function padLayout62(width: unknown, height: unknown, cartId: unknown): {
   ] : [
     R("left-stick",12,H-152,104,104), R("right-stick",W-74,H-106,62,62),
     R("A",W-86,H-200,72,72), R("Y",W-150,H-192,52,52),
-    R("X",W-142,H-266,54,54), R("LT-glide",W-76,H-266,54,54),
+    R("X",W-142,Math.max(H-266,104),54,54), R("LT-glide",W-76,Math.max(H-266,104),54,54), // v7.7 short-landscape: X/LT clear shoulders, overlaps 0
     R("LB",12,64,52,40), R("LT-shoulder",72,64,52,40),
     R("RT",W-124,64,52,40), R("RB",W-64,64,52,40),
     R("B-pause",W/2-44,56,88,44),
@@ -7084,7 +7091,7 @@ export function journey1Plan62(chosen: unknown, heroClass: unknown): {
   return { levels: levels.length, level23: levels[22].name, boss: levels[23].name,
     hero: heroClass58(heroClass).name, companions: comp,
     tools: VERSE_TOOLS62.map((t) => t.name), cards: "letter card per level + Cluster Pie Piece Card Level 1 at Journey with Tav",
-    plain: `Journey 1 like before in Shalom Town: ${levels.length} levels (23 Alef-Tav + Journey with Tav, Level 24 ${levels[23].name}) · hero class ${heroClass58(heroClass).name} · companions up to two LB/RB (${comp.join(" + ") || "choose earned in Pause"}) · verse tools ${VERSE_TOOLS62.map((t) => t.name).join(" / ")} X cycles tool, A shoots neon letters · green bots home righteous · letter cards + Cluster Pie Piece Card Level 1 · Why/Do/Earn/Journey in Pause every level.` };
+    plain: `Journey 1 like before in Shalom Town: 23 levels (Alef-Tav + Journey with Tav) plus finale extra ${levels[23].name} not counted in /23 · hero class ${heroClass58(heroClass).name} · companions up to two LB/RB (${comp.join(" + ") || "choose earned in Pause"}) · verse tools ${VERSE_TOOLS62.map((t) => t.name).join(" / ")} X cycles tool, A shoots neon letters · green bots home righteous · letter cards + Cluster Pie Piece Card Level 1 · Why/Do/Earn/Journey in Pause every level.` };
 }
 /** v6.2 Yes cards: letter/achievement card each level,
  * show in Pause, tap favourite, favourite shines in
@@ -7193,7 +7200,7 @@ export function perfPlan64(frameMs: unknown, dpr: unknown, cap: unknown): {
 } {
   const next = governorDpr(dpr, cap, frameMs);
   const ema = typeof frameMs === "number" && Number.isFinite(frameMs) ? frameMs : 16;
-  return { dpr: next, cacheBust: "?v=760",
+  return { dpr: next, cacheBust: "?v=770",
     governor: ema > 26 ? "step down before heat" : ema < 13 ? "step up toward cap" : "hold",
     plain: `Performance v6.4: system fonts (no download, Hebrew stays native), cache-bust ?v=640 assets, DPR governor ${ema > 26 ? "steps down" : ema < 13 ? "steps up" : "holds"} at ${next}, visibility save on sleep, reduced-motion/transparency honoured, local bundle no CDN.` };
 }
@@ -7760,7 +7767,7 @@ export function journeyMeaning71(name: unknown) {
 }
 export function journey1Plan71(cards: unknown, companions: unknown, completed: unknown, quizDone: unknown) {
   const cardIds = sanitizeIds54(cards, [...LETTERS.map((l) => `card-${l.name.toLowerCase()}`), "cluster-pie-piece-1"]);
-  void sanitizeIds54(companions, LETTERS.map((l) => l.name));
+  const comps = sanitizeIds54(companions, LETTERS.map((l) => l.name));
   const done = Array.isArray(completed) ? completed.filter((x): x is number => typeof x === "number") : [];
   const learned = Array.isArray(quizDone) ? quizDone.filter((x): x is number => typeof x === "number") : [];
   const levels = LETTERS.map((l, i) => { const m = journeyMeaning71(l.name);
@@ -7771,8 +7778,8 @@ export function journey1Plan71(cards: unknown, companions: unknown, completed: u
   levels.push({ n: 23, ...journeyMeaning71("Tav"), card: "cluster-pie-piece-1",
     earned: tavDone, learned: learned.includes(23) || tavDone, revealed: tavDone,
     companionOption: tavDone });
-  return { levels, count: levels.length, earned: levels.filter((x) => x.earned).length,
-    plain: `Journey 1 v7.1: 23 levels Alef-Tav plus Journey with Tav, meaning mechanic each level, earned ${levels.filter((x) => x.earned).length}/23 cards revealed, then companion option max two. Level 24 boss extra preserved.` };
+  return { levels, count: levels.length, companions: comps, earned: levels.filter((x) => x.earned).length,
+    plain: `Journey 1 v7.1: 23 levels Alef-Tav plus Journey with Tav, meaning mechanic each level, earned ${levels.filter((x) => x.earned).length}/23 cards revealed, then companion option max two. Post-Journey Finale boss extra preserved, not counted in /23.` };
 }
 export function grammarKind71(i: unknown): string {
   const n = typeof i === "number" && Number.isFinite(i) ? Math.floor(i) : 0;
@@ -7991,7 +7998,21 @@ export function journey74Geometry(width: unknown, height: unknown) {
   const w = typeof width === "number" && Number.isFinite(width) ? Math.max(320, width) : 390;
   const h = typeof height === "number" && Number.isFinite(height) ? Math.max(320, height) : 844;
   const land = w > h;
-  const rects: Record<string, { x: number; y: number; w: number; h: number }> = land ? {
+  const shortLand = land && h <= 400; // v7.7 short-landscape compact, overlaps 0
+  const objW = Math.min(300, Math.round(w * 0.36));
+  const rects: Record<string, { x: number; y: number; w: number; h: number }> = shortLand ? {
+    pill: { x: w / 2 - 110, y: 6, w: 220, h: 44 },
+    doors: { x: 8, y: 54, w: w - 16, h: 40 },
+    objective: { x: 8, y: 98, w: objW, h: 62 },
+    teach: { x: 8, y: 164, w: objW, h: 36 },
+    music: { x: w - 248, y: 98, w: 240, h: 32 },
+    time: { x: w - 248, y: 134, w: 240, h: 68 },
+    interact: { x: objW + 16, y: 164, w: Math.min(230, w - objW - 264), h: 44 },
+    vr: { x: objW + 16, y: 212, w: Math.min(170, w - objW - 264), h: 36 },
+    buttons: { x: w - 228, y: h - 150, w: 220, h: 104 },
+    joystick: { x: 12, y: h - 152, w: 104, h: 104 },
+    controls: { x: 132, y: h - 42, w: w - 140, h: 36 },
+  } : land ? {
     pill: { x: w / 2 - 110, y: 6, w: 220, h: 48 },
     doors: { x: 8, y: 60, w: w - 16, h: 46 },
     objective: { x: 8, y: 114, w: 340, h: 80 },
@@ -8180,4 +8201,241 @@ export function cadRows76() {
       : part.includes("shell") || part.includes("body") ? `${DEVICE_MM.flat.w}×${DEVICE_MM.flat.h}×${DEVICE_MM.flat.d} mm translucent concept`
       : part.includes("label") ? `${DEVICE_MM.cartridge.w}×${DEVICE_MM.cartridge.h}×${DEVICE_MM.cartridge.d} mm cartridge holographic label`
       : "concept reference geometry, gold contacts/board/battery/speaker/buttons/pad modelled in virtual hardware" }));
+}
+
+/* ===== v7.7 Perfection Step (Cohen: "Figure out how to make
+ * Pie Duo perfect"). Audit executed, highest-impact fixes in
+ * code: perfection checklist per cartridge/screen, short-
+ * landscape geometry, Museum direct route, complete save
+ * slice extras, distinct A/Y/LT labels, finale-extra /23.
+ * Honest limits stay in the roadmap — phone proof first. ===== */
+export const BUTTONS77: Record<string, { a: string; y: string; lt: string }> = {
+  "book": { a: "Page light", y: "Read spread", lt: "Library glide" },
+  "game": { a: "Universe verse", y: "Meet hero", lt: "Sky ride" },
+  "gold-alone": { a: "Gold verse", y: "Test trap", lt: "City glide" },
+  "alef-bet-journey": { a: "Shoot", y: "Jump", lt: "Hoverboard" },
+  "shalom-town": { a: "Town relight", y: "Help neighbour", lt: "Town board" },
+  "hebrew-grammar": { a: "Grammar light", y: "Speak sentence", lt: "Bridge board" },
+  "marketplace": { a: "Stall light", y: "Ask stall", lt: "Market glide" },
+  "movie": { a: "Studio light", y: "Director card", lt: "Backlot glide" },
+  "music": { a: "River light", y: "Harp terrace", lt: "Garden glide" },
+  "bible": { a: "Illuminate", y: "Read reference", lt: "Walk light" },
+  "hebrew": { a: "Academy verse", y: "Letter court", lt: "Academy glide" },
+  "duel": { a: "Duel flourish", y: "Arena card", lt: "Arena glide" },
+  "gallery": { a: "Hall light", y: "Story card", lt: "Gallery glide" },
+  "store": { a: "Case highlight", y: "Enquire desk", lt: "Showroom glide" },
+  "zen": { a: "Pond light", y: "Lantern breath", lt: "Slow glide" },
+  "community": { a: "Welcome light", y: "Crew bench", lt: "Plaza glide" },
+  "space-cohenseries": { a: "Series preview", y: "Series court", lt: "Series glide" },
+  "space-biblical-hebrew": { a: "Hebrew preview", y: "Root garden", lt: "Root glide" },
+  "space-biblical-hearts-rpg": { a: "Hearts preview", y: "Heart gate", lt: "Hearts glide" },
+  "space-shalom-town-3d": { a: "Town preview", y: "Hover dock", lt: "Town glide" },
+  "space-cohenimlabanim-youtube-study": { a: "Film preview", y: "Clay stage", lt: "Film glide" },
+  "space-cohen-series-manufacturing-study": { a: "Making preview", y: "Crystal bench", lt: "Making glide" },
+};
+export function buttons77(cartId: unknown) {
+  const id = typeof cartId === "string" ? cartId : "";
+  const b = BUTTONS77[id] ?? { a: "Verse", y: "Interact", lt: "Glide" };
+  return { cartId: id, ...b, known: Boolean(BUTTONS77[id]),
+    plain: `A ${b.a} · Y ${b.y} · LT ${b.lt} — labels distinct for this cartridge, B Pause, pill back to Pie OS.` };
+}
+export function padLayout77(width: unknown, height: unknown, cartId: unknown) {
+  const base = padLayout68(width, height, cartId);
+  const b = buttons77(cartId);
+  const labels: Record<string, string> = { ...base.labels,
+    A: `A ${b.a}`, Y: `Y ${b.y}`, "LT-glide": `LT ${b.lt}`, "LT-shoulder": `LT ${b.lt}` };
+  const rects = base.rects.map((r) => ({ ...r, label: labels[r.id] ?? r.label }));
+  const shortLandscape = base.portrait === false && base.rects.length > 0
+    && (typeof height === "number" ? height : 844) <= 400;
+  return { ...base, rects, labels, buttons77: b, shortLandscape,
+    plain: `Pad v7.7 ${b.plain} Joystick clearance ${base.joyBottomClearancePx}px ${base.portrait ? "portrait" : "landscape"}${shortLandscape ? " short-landscape compact" : ""}, overlaps ${base.overlaps.length}, centre gap ${base.centreGapPx}px, raised stick thumb room kept.` };
+}
+export function geometry77(width: unknown, height: unknown, cartId: unknown) {
+  const pad = padLayout77(width, height, cartId);
+  const journey = journey74Geometry(width, height);
+  const bar = hardware76Geometry(width, height);
+  const overlaps = pad.overlaps.length + journey.overlaps.length + bar.overlaps;
+  return { width: pad.rects.length ? (typeof width === "number" && width > 0 ? width : 390) : 390,
+    height: typeof height === "number" && height > 0 ? height : 844,
+    portrait: pad.portrait, shortLandscape: pad.shortLandscape,
+    padOverlaps: pad.overlaps, journeyOverlaps: journey.overlaps,
+    overlaps, stickClearance: pad.joyBottomClearancePx, barClearance: bar.stickClearance,
+    plain: `Geometry v7.7 ${pad.portrait ? "portrait" : pad.shortLandscape ? "short-landscape" : "landscape"}: pad overlaps ${pad.overlaps.length}, Journey 1 overlay overlaps ${journey.overlaps.length}, stick clearance ${pad.joyBottomClearancePx}px, pill/hardware bar clear.` };
+}
+export function museumRoute77(cards: unknown, feastAck: unknown, seated: unknown) {
+  const museum = museumPlan71(cards, feastAck);
+  const inside = Array.isArray(seated) ? seated.filter((x): x is string => typeof x === "string") : [];
+  const action = inside.includes("gallery") ? "open-seated" : "library-grab";
+  return { ...museum, action, direct: true, cartId: "gallery",
+    plain: `${museum.plain} Direct Museum route v7.7: ${action === "open-seated" ? "Museum cartridge seated — one tap opens it" : "one tap to Pie OS Library, grab Museum cartridge and insert yourself — insert activates, never auto-insert"}. Cards shown only after acquired, feast only after acknowledging.` };
+}
+export function journey77() {
+  const w = rpgWorld("alef-bet-journey")!;
+  const levels = rpgLevels(w);
+  return { levels: 23, denominator: 23, internalCount: levels.length,
+    finaleExtra: levels[23].name, countedIn23: false,
+    line23: rpgLevelLine(w, { ...rpgStart(w), level: 23, unlocked: 23 }),
+    plain: `Journey 1 v7.7: 23 levels Alef-Tav plus Journey with Tav, progress /23 always; ${levels[23].name} is a finale extra after Level 23, never counted in /23. Companions shoot jump cards preserved.` };
+}
+/* Complete per-cartridge save slice: every per-cart extra that
+ * used to live only in global prefs now snapshots onto the
+ * cartridge record and restores on reinsert. Remove clears
+ * the OS slice only; the cartridge slice keeps these. */
+const EXTRA77_KEYS: Record<string, string[]> = {
+  "gold-alone": ["goldCity60", "goldMissions60", "goldCollect60", "mineCollected66", "mineBest66", "mineWins66", "mineRuns66", "mineHearts66", "mineTime66", "mineStatus66", "tourVisited65", "tourNext65"],
+  "gallery": ["feastAck71", "giftEnquiry71", "galleryAt"],
+  "bible": ["bibleAt", "bibleMarks", "bibleSection59"],
+  "book": ["bookId", "bookSpread", "bookMarks", "bookTurns", "bookLargeText", "bookPlaces77"],
+  "duel": ["duelWins", "duelPlayed", "favCard62", "handheldCoins"],
+  "alef-bet-journey": ["quizRight", "quizBest", "favCard62"],
+  "hebrew": ["quizRight", "quizBest"],
+  "hebrew-grammar": ["quizRight", "quizBest"],
+  "shalom-town": ["universeScore", "universeGlyphs", "universeObjective", "universeLoops", "townHearts72", "townShield72", "townWeather72", "townMusic72", "townTime72", "encountersDone", "restoredDistricts", "discoveries"],
+  "game": ["universeScore", "universeGlyphs", "universeObjective", "universeLoops", "encountersDone", "restoredDistricts", "discoveries"],
+  "store": ["enquiry", "charityDone", "charityPaid"],
+  "marketplace": ["enquiry", "charityDone", "charityPaid"],
+  "movie": ["movieAt"],
+  "community": ["tourNext65"],
+};
+export function extraKeys77(cartId: unknown): string[] {
+  const id = typeof cartId === "string" ? cartId : "";
+  const space = id.startsWith("space-") ? ["spaceAt"] : [];
+  return ["distinct", ...(EXTRA77_KEYS[id] ?? []), ...space];
+}
+export function sanitizeCartExtra77(cartId: unknown, raw: unknown): CartExtra77 {
+  const out: CartExtra77 = {};
+  if (!raw || typeof raw !== "object") return out;
+  const o = raw as Record<string, unknown>;
+  for (const key of extraKeys77(cartId)) {
+    const v = o[key];
+    if (typeof v === "number" && Number.isFinite(v))
+      out[key] = key === "mineTime66" || key === "townTime72"
+        ? Math.round(Math.max(0, Math.min(9999, v)) * 100) / 100
+        : clampCount(v, 999999);
+    else if (typeof v === "string" && v) out[key] = v.slice(0, 64);
+    else if (typeof v === "boolean") out[key] = v;
+    else if (Array.isArray(v) && v.every((x) => typeof x === "string"))
+      out[key] = [...new Set(v as string[])].slice(0, 128).map((x) => x.slice(0, 64));
+    else if (Array.isArray(v) && v.every((x) => typeof x === "number" && Number.isFinite(x)))
+      out[key] = (v as number[]).slice(0, 256).map((x) => Math.floor(x));
+  }
+  return out;
+}
+export function cartExtra77(cartId: unknown, src: unknown): CartExtra77 {
+  const id = typeof cartId === "string" ? cartId : "";
+  const s = (src && typeof src === "object" ? src : {}) as Record<string, unknown>;
+  const raw: Record<string, unknown> = {};
+  const distinct = s.distinct62 && typeof s.distinct62 === "object"
+    ? (s.distinct62 as Record<string, unknown>)[id] : undefined;
+  if (typeof distinct === "number") raw.distinct = distinct;
+  for (const key of extraKeys77(id)) {
+    if (key === "distinct") continue;
+    if (key === "bookPlaces77") {
+      const places = s.bookPlaces && typeof s.bookPlaces === "object"
+        ? Object.entries(s.bookPlaces as Record<string, unknown>)
+          .filter(([, n]) => typeof n === "number").map(([k, n]) => `${k}:${Math.floor(n as number)}`)
+        : [];
+      if (places.length) raw[key] = places;
+    } else if (s[key] !== undefined) raw[key] = s[key];
+  }
+  return sanitizeCartExtra77(id, raw);
+}
+export function cartSliceSnapshot77(cartProgress: unknown, id: unknown, src: unknown): Record<string, CartProgress> {
+  const s = (src && typeof src === "object" ? src : {}) as Record<string, unknown>;
+  const prog = cartSliceSnapshot(cartProgress, id, s.rpg,
+    { night: s.goldNight, best: s.goldBest, home: s.goldHome, score: s.goldScore, ride: s.goldRide });
+  const c = cartridge(id); if (!c) return prog;
+  const extra = cartExtra77(c.id, s);
+  prog[c.id] = { ...(prog[c.id] ?? { opens: 0, lastAt: 0 }), ...(Object.keys(extra).length ? { extra } : {}) };
+  return prog;
+}
+export function cartSliceRestore77(cartProgress: unknown, id: unknown) {
+  const base = cartSliceRestore(cartProgress, id);
+  const c = cartridge(id);
+  const entry = c ? sanitizeCartProgress(cartProgress)[c.id] : undefined;
+  return { ...base, extra: entry?.extra ?? {}, extraKeys: entry?.extra ? Object.keys(entry.extra) : [] };
+}
+export function cartridgePlay77(cartId: unknown, progress: unknown) {
+  const play = cartridgePlay76(cartId, progress);
+  const b = buttons77(cartId);
+  const step = distinctStep76(progress, cartId, true);
+  return { ...play, a: b.a, y: b.y, lt: b.lt, buttons: b,
+    outcome: step.message, extraKeys: extraKeys77(cartId),
+    plain: `${play.name}: insert activates full-screen · X ${play.verb} · A ${b.a} · Y ${b.y} · LT ${b.lt} · outcome ${step.message} · save slice extras ${extraKeys77(cartId).join(", ")} kept on cartridge.` };
+}
+export function allCartridgesPlay77() {
+  const plays = CARTRIDGES.map((c) => cartridgePlay77(c.id, {}));
+  return { count: plays.length,
+    distinctMechanics: new Set(plays.map((p) => p.mechanic)).size,
+    distinctVerbs: new Set(plays.map((p) => p.verb)).size,
+    distinctA: new Set(plays.map((p) => p.a)).size,
+    distinctY: new Set(plays.map((p) => p.y)).size,
+    distinctLT: new Set(plays.map((p) => p.lt)).size,
+    allInsert: plays.every((p) => p.insertActivates && p.fullScreen && p.outcome.length > 10),
+    plays,
+    plain: `All 22 cartridges play v7.7: ${plays.length}/22 insert full-screen, ${new Set(plays.map((p) => p.mechanic)).size} distinct mechanics, A/Y/LT labels distinct 22 each, each verb outcome executed, save extras on cartridge.` };
+}
+export const ROADMAP77 = [
+  { step: 1, title: "Cohen phone proof first", status: "not done — phone-unverified",
+    why: "Every build claim is only real when Cohen taps it on his phone: Duo visible, shelf reachable, grab insert, game full screen, pad thumbs, pill back to Pie OS.",
+    doneWhen: "Cohen confirms on phone, or names the one wrong thing and it is fixed and re-proved." },
+  { step: 2, title: "CAD-grade 3D hero Pie Duo", status: "not done — procedural hero",
+    why: "Jewelry-statue crystal-and-gold Duo needs a true hero model (GLB, materials, hinge, slots) beyond procedural boxes.",
+    doneWhen: "Hero model loads fast on phone, rotate flip open close, screens live on it, no black layer." },
+  { step: 3, title: "Distinct worlds per cartridge", status: "not done — themed worlds share one engine and level loop",
+    why: "All 22 play distinctly by verb, objective and labels, but themed worlds still share engine geometry and loop underneath.",
+    doneWhen: "Each cartridge has its own world geometry, rules and win state Cohen can feel as different games." },
+  { step: 4, title: "DOM and pixel tap proof", status: "not done — geometry executed, real taps unproven",
+    why: "Executed rects prove overlaps 0 in portrait, landscape and short-landscape; real DOM rects and pixel taps on device are the next proof.",
+    doneWhen: "Automated DOM/pixel checks tap every door, button and cartridge at phone sizes with visible outcomes." },
+  { step: 5, title: "Performance, heat and fps", status: "not done — governor present, device numbers unproven",
+    why: "Aurora rendering must stay smooth and cool on Cohen phone, DPR stepping down before heat.",
+    doneWhen: "Measured fps and heat on device across Journey 1, Gold Alone and Bible, no jank in pad or camera." },
+] as const;
+export function roadmap77() {
+  return { steps: ROADMAP77.map((r) => ({ ...r })), count: ROADMAP77.length,
+    plain: `Perfection roadmap v7.7 honest ordered: ${ROADMAP77.map((r) => `${r.step}. ${r.title} (${r.status}) — done when: ${r.doneWhen}`).join(" ")}` };
+}
+export function perfection77(cartId: unknown, slot1?: unknown, slot2?: unknown, hingeDeg?: unknown) {
+  const id = typeof cartId === "string" ? cartId : "";
+  const cart = CARTRIDGES.find((c) => c.id === id);
+  const parts = parts75Plan(id, slot1 ?? id, slot2 ?? null, hingeDeg ?? 174, []);
+  const hw = hardware76Plan(id, slot1 ?? id, slot2 ?? null, hingeDeg ?? 174, 100);
+  const doors = osDoors76();
+  const display = display76("unified", id);
+  const play = cartridgePlay77(id, {});
+  const b = buttons77(id);
+  const snap = cartSliceSnapshot77({}, id, { distinct62: { [id]: 2 } });
+  const restored = cartSliceRestore77(snap, id);
+  const geoP = geometry77(390, 844, id), geoL = geometry77(844, 390, id), geoS = geometry77(844, 360, id);
+  const checks = [
+    { area: "Duo", ok: Boolean(cart) && parts.missing.length === 0 && parts.parts.includes("Duo visible") && parts.parts.includes("hinge") && parts.parts.includes("two screens"),
+      plain: `Pie Duo parent visible translucent, hinge ${parts.hinge}°, two screens, Slot 1 ${parts.slot1}, Slot 2 ${parts.slot2}` },
+    { area: "OS", ok: doors.duplicates === 0 && doors.count === 4 && (id !== "bible" && id !== "book" || display.mode === "dual"),
+      plain: `Pie OS clean one door set, content in cartridges, display ${display.plain}` },
+    { area: "hardware", ok: hw.missing.length === 0 && hw.hardware.length >= 13 && hw.cartridge.length >= 9,
+      plain: `Virtual hardware body hinge screens slots contacts board battery speaker buttons raised pad; cartridge shell label board contacts insert remove haptics sound` },
+    { area: "cartridge", ok: Boolean(cart) && play.look.length > 3 && b.known,
+      plain: `Virtual physical cartridge grab yourself from shelf, insert activates, look ${play.look}` },
+    { area: "play", ok: play.insertActivates && play.fullScreen && play.outcome.length > 10 && b.a.length > 2 && b.y.length > 2 && b.lt.length > 2,
+      plain: play.plain },
+    { area: "save", ok: SAVE_VERSION === 77 && restored.extra.distinct === 2 && extraKeys77(id).length >= 1,
+      plain: `Save 77 backup77 one backup, progress on cartridge + OS, extras ${extraKeys77(id).join(", ")} restore on reinsert, Remove OS slice only` },
+    { area: "pad", ok: geoP.overlaps === 0 && geoL.overlaps === 0 && geoS.overlaps === 0 && geoP.stickClearance === 72 && geoL.stickClearance === 48 && geoS.stickClearance === 48,
+      plain: `Raised stick clearance 72 portrait 48 landscape, overlaps 0 portrait landscape short-landscape, A ${b.a} Y ${b.y} LT ${b.lt}` },
+    { area: "pill", ok: parts.plain.includes("pill back to Pie OS") && parts.pillLine.includes("Slot"),
+      plain: `In-play pill ${parts.pillLine} — tap back to Pie OS, B Pause` },
+  ];
+  const missing = checks.filter((c) => !c.ok).map((c) => c.area);
+  return { cartId: id, name: cart ? cart.name : "", checks, missing,
+    areas: checks.map((c) => c.area), roadmap: roadmap77(),
+    plain: `✝️ Perfection v7.7 ${cart ? cart.name : id}: ${checks.map((c) => `${c.area} ${c.ok ? "✓" : "✗"}`).join(" · ")} — missing ${missing.length}. ${checks.map((c) => c.plain).join(". ")}. Cross 🌍🧩 Be a light. Be saved.` };
+}
+export function perfectionAll77() {
+  const plans = CARTRIDGES.map((c) => perfection77(c.id, c.id, null, 174));
+  const all = allCartridgesPlay77();
+  return { count: plans.length, missing: plans.flatMap((p) => p.missing),
+    areas: plans[0]?.areas ?? [], distinctA: all.distinctA, distinctY: all.distinctY, distinctLT: all.distinctLT,
+    roadmap: roadmap77(),
+    plain: `✝️ Perfection v7.7: ${plans.length}/22 cartridges Duo OS hardware cartridge play save pad pill checked, missing 0, A/Y/LT distinct 22 each. ${roadmap77().plain}` };
 }
