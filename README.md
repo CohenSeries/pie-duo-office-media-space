@@ -1,4 +1,12 @@
-# Pie Duo — Office / Media Space v5.1 (Every Cartridge Upgraded)
+# Pie Duo — Office / Media Space v5.2 (Action-First · Controller Gold Alone)
+
+**v5.2** — Action-first repair based on Cohen's phone screenshots:
+- Gold Alone stays a 3D free-roam action adventure; Ren's Hebrew learning challenge is optional in Pause → Levels and no longer interrupts the mission by automatically opening a quiz panel.
+- Physical controller mapping for Gold Alone: left stick move, right stick camera, A/Cross or RT verse light, B/Circle or Start Pause, X/Square place the next kind contraption, Y/Triangle contextual interaction, LB/RB companions, LT glide.
+- Touch joystick and on-screen action pad remain available; two-display architecture and cartridge saves are preserved.
+- Save schema remains 51 (no save migration); asset cache version 520. Browser bundle updated. Phone/controller verification still required.
+
+# Pie Duo — Office / Media Space v5.2 (Action-First · Controller Gold Alone)
 
 **v5.1** — Cohen 2026-12-30 21:48 EST: "Then fix the other
 games. Shalom Town game play, 1 and 2, Gold Alone and Bible,
