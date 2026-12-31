@@ -2612,5 +2612,12 @@ ok(main.includes("gamepadPlan48([...pad.axes]") && main.includes("padMove48.x = 
 ok(read("dist/app.js").includes("Optional Ren challenge available in Pause → Levels")
   && !read("dist/app.js").includes('D.event==="meet")Nt("letter"),io(!0);'),
   "v5.2 deployed bundle keeps Ren quiz optional, not an automatic blocking overlay");
+ok(main.includes("games: left stick move, right stick camera, A action, B pause")
+  && main.includes("Gold Alone X trap, Y interact"),
+  "v5.2 controller help explains the in-game action layout");
+ok(read("dist/app.js").includes("faceX=!!lt.buttons[2]?.pressed")
+  && read("dist/app.js").includes("if(faceX&&!Un.x)Vn.click()")
+  && read("dist/app.js").includes("shoulderL&&!Un.lb"),
+  "v5.2 built game bundle maps Gold Alone face buttons and shoulders to actions");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
