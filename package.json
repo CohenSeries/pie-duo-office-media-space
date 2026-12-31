@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v7.5 \u2014 Look Through Each And Fix The Pie Duo. Every cartridge/screen Duo hinge screens slots shelf pill pad title Pause save progress, missing parts restored. Save version 75.",
+  "description": "Separate project: Pie Duo Office / Media Space v7.6 \u2014 Fix All Inconsistencies, cartridges play high quality. Save version 76.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --noUnusedLocals --noUnusedParameters src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "7.5.0"
+  "version": "7.6.0"
 }

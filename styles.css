@@ -2491,3 +2491,9 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
 @media (prefers-reduced-motion:reduce){.j74-door:active,.j74-interact:active,.j74-btn:active{transform:none}}
 @media (prefers-reduced-transparency:reduce){
  .j74-card,.j74-time,.j74-controls{background:#082f49}.j74-door,.j74-music,.j74-vr{background:#0a265c}}
+
+/* v7.6 fix inconsistencies: one OS door set, duplicates hidden, no crammed home */
+.menu,.tiles,.media-doors,.bottombar,.dock{display:none!important}
+.clean-os{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.clean-os button{min-height:52px;display:grid;justify-items:center;align-content:center;gap:2px}
+.rpg-hardware76 summary{min-height:48px}

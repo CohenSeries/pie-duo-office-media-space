@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, 
   NOTEBOOK_INKS, DESK_OBJECTS, fallbackPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, TOWN_DOORS72, TOWN_WEATHER72, townDoor72, townTime72, townFountain72, townGuide72, townVr72, townPlan72, proof73Plan, proof73Objective, JOURNEY74_DOORS, JOURNEY74_CONTROLS, journey74Plan, journey74Geometry, journey74Shield, journey74WeatherNext, parts75Plan, parts75All, type RpgWorld,
+  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, TOWN_DOORS72, TOWN_WEATHER72, townDoor72, townTime72, townFountain72, townGuide72, townVr72, townPlan72, proof73Plan, proof73Objective, JOURNEY74_DOORS, JOURNEY74_CONTROLS, journey74Plan, journey74Geometry, journey74Shield, journey74WeatherNext, parts75Plan, parts75All, hardware76Plan, hardware76All, osDoors76, display76, journey76, cartridgePlay76, cad76, distinctStep76, type RpgWorld,
   MULTIPLAYER_SERVICES, DISPLAY_MODES, SHELF_FILTERS, displayMode, shelfFilter, cartStatusLabel, cartLaunchGate, isSystemApp, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, librarySearch, REFERENCE_HOME, referenceHomeSearch, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1450,7 +1450,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     if (world.id !== "gold-alone") { // v6.2 X = this cartridge's own verb/mechanic, distinct progress, no farming
       if (world.id === "alef-bet-journey") { const tool62 = verseTool62(prefs.distinct62[world.cartId] ?? 0);
         trapBtn.innerHTML = `<b>X ${tool62.icon}</b><small>Tool</small>`; } // Journey1 like before: Lamed/Zayin/Photon cycle
-      const step62 = distinctStep62(prefs.distinct62, world.cartId);
+      const lvl76 = rpgLevel(world, prefs.rpg[world.id].level); const near76 = Math.hypot(prefs.rpg[world.id].x-lvl76.x, prefs.rpg[world.id].z-lvl76.z)<7 || Math.hypot(prefs.rpg[world.id].x-RPG_GATE.x, prefs.rpg[world.id].z-RPG_GATE.z)<7; const step62 = distinctStep76(prefs.distinct62, world.cartId, near76);
       prefs.distinct62 = step62.progress; if (step62.awarded) prefs.shekels += step62.shekels;
       teach.textContent = world.id === "alef-bet-journey" ? `${verseTool62((prefs.distinct62[world.cartId] ?? 1) - 1).plain} ${step62.message}` : step62.message;
       setStatus(`${world.icon} ${teach.textContent}`); playCue("select"); buzzKind("collect"); sparkles();
@@ -1977,12 +1977,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       if (mus71.letterCards.length) j71.append(appRow(...mus71.letterCards.map((c) => mkBtn(`${c.glyph} ${c.name} card`, () => {
         teach.textContent = `🖼️ Museum card ${c.glyph} ${c.name} — ${c.meaning}, ${c.word} ${c.translit} (${c.gloss}), ${c.value}. Gift or download design enquiry in Storehouse.`;
         setStatus(`${world.icon} ${teach.textContent}`); }))));
-      j71.append(appRow(...FEAST_CARDS71.map((c) => mkBtn(`${prefs.feastAck71.includes(c.id) ? "✓" : "○"} ${c.icon} ${c.name}`, () => {
+      j71.append(appRow(...FEAST_CARDS71.map((c) => mkBtn(prefs.feastAck71.includes(c.id) ? `✓ ${c.icon} ${c.name}` : "○ Acknowledge feast card", () => {
         if (!prefs.feastAck71.includes(c.id)) prefs.feastAck71 = [...prefs.feastAck71, c.id];
         teach.textContent = `🖼️ Feast card acknowledged and revealed: ${c.icon} ${c.name} ${c.hebrew} ${c.translit} — ${c.ref}. Gift or download design enquiry in Storehouse.`;
         setStatus(`${world.icon} ${teach.textContent}`); playCue("collect"); save(); paintLevels(); }))));
       const shown71 = [...mus71.letterCards.map((c) => c.id), ...mus71.feastCards.map((c) => c.id)];
-      if (shown71.length) j71.append(appRow(...shown71.slice(-8).flatMap((id) => [
+      if (shown71.length) j71.append(appRow(...shown71.flatMap((id) => [
         mkBtn(`🎁 Gift ${id.replace("card-", "").replace("feast-", "")}`, () => {
           const r = giftEnquiry71(id, "gift", allCards71, prefs.feastAck71);
           if (r.ok && !prefs.giftEnquiry71.includes(id)) prefs.giftEnquiry71 = [...prefs.giftEnquiry71, id];
@@ -2050,6 +2050,13 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       p75.append(p75Sum, mkP(parts75Plan(world.cartId, prefs.cartLoaded, prefs.cartSlot2, prefs.hingeDeg, st.completed).plain, "teach"),
         mkP(parts75All().plain, "teach"));
       levelsPanel.append(p75); }
+    { const h76 = document.createElement("details"); h76.className = "rpg-open57 rpg-hardware76";
+      const h76Sum = document.createElement("summary"); h76Sum.textContent = "🎮 Virtual hardware + cartridge play — fix inconsistencies";
+      h76.append(h76Sum, mkP(hardware76Plan(world.cartId, prefs.cartLoaded, prefs.cartSlot2, prefs.hingeDeg, 100).plain, "teach"),
+        mkP(hardware76All().plain, "teach"), mkP(cartridgePlay76(world.cartId, prefs.distinct62).plain, "teach"),
+        mkP(osDoors76().plain, "teach"), mkP(display76(prefs.displayMode, world.cartId).plain, "teach"),
+        mkP(journey76().plain, "teach"), mkP(cad76().plain, "teach"));
+      levelsPanel.append(h76); stage.dataset.hardware76 = hardware76Plan(world.cartId, prefs.cartLoaded, prefs.cartSlot2, prefs.hingeDeg, 100).plain; }
     if (journey74) { const j74 = document.createElement("details"); j74.className = "rpg-open57 rpg-journey74";
       const j74Sum = document.createElement("summary");
       j74Sum.textContent = "🏰 Journey 1 is this game — screenshot layout in play";
@@ -3746,7 +3753,7 @@ function syncSpanScreen() {
   if (!el) return;
   const rpgOn = Boolean(rpgActiveWorld); // v4.2 all 22 worlds span in Single (Bible/book dual via spanLayout)
   const layout = spanLayout(prefs.displayMode, currentApp, handheldOn);
-  const worldSpan = rpgOn && worldSpansFullScreen(prefs.displayMode, handheldOn); // v4.4 Bible/Book worlds span too
+  const worldSpan = rpgOn && layout.span && worldSpansFullScreen(prefs.displayMode, handheldOn); // v7.6 Bible/Book/handheld dual guard wins
   device.dataset.span = layout.span || worldSpan ? "full" : "dual";
   const on = worldSpan || (layout.span && (currentApp === "home" || rpgOn));
   el.classList.toggle("span-game-on", on && rpgOn);
@@ -4293,17 +4300,14 @@ function renderApp(id: string, cartId?: string) {
         { label: "✦ Cluster Dual match", run: () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); } });
     } else {
     if (exactCart?.id === "shalom-town") extra.append(appRow(mkBtn("🏰 3D Shalom Town", () => { rpgAltMode = ""; renderApp("game", exactCart.id); }))); // v3.8 duel cart never claims Shalom Town
-    const earned54 = [...new Set([...(prefs.rpg["alef-bet-journey"]?.companions ?? []),
-      ...(prefs.rpg["hebrew-grammar"]?.companions ?? []),
-      ...(prefs.rpg["shalom-town"]?.companions ?? [])])]; // v5.8 town-earned letters count in Cluster Dual (deep audit P0)
+    const earned54 = LETTERS.filter((l) => (prefs.rpg["alef-bet-journey"]?.cards ?? []).includes(`card-${l.name.toLowerCase()}`)).map((l) => l.name); // v7.6 earned Journey 1 cards only
     const reservePlan54 = clusterDualStart54(earned54, prefs.duelPlayed + 1);
     extra.append(mkP(`⚔️ Cluster Dual — ${reservePlan54.plain} Letters are allies; verse light sends bad bots home righteous. Party Room code SHALOM-22, pass-and-play.`, "teach"));
     if (!duelHand.length) { duelScore = [0, 0]; duelRound = 0;
       if (reservePlan54.revealed) { duelDeck54 = reservePlan54.deck; duelReserve54 = reservePlan54.reserve;
         duelBattles54 = reservePlan54.battles;
         duelHand = [LETTERS.find((l) => l.name === reservePlan54.revealed)!];
-        duelCpuDeck54 = LETTERS.map((l) => l.name).filter((n) => !earned54.includes(n));
-        if (!duelCpuDeck54.length) duelCpuDeck54 = LETTERS.map((l) => l.name);
+        duelCpuDeck54 = clusterDualStart54(earned54, prefs.duelPlayed + 101).deck.concat(clusterDualStart54(earned54, prefs.duelPlayed + 101).reserve, clusterDualStart54(earned54, prefs.duelPlayed + 101).revealed ?? []); // v7.6 CPU mirrored earned deck
       } else { duelHand = drawHand(); duelBattles54 = 4; duelDeck54 = []; duelReserve54 = []; duelCpuDeck54 = []; } }
     extra.append(mkP(`Cluster Dual ${duelBattles54 === 4 && !duelReserve54.length && earned54.length < 4 ? "practice match" : "Four-Card Reserve"} — battle ${Math.min(duelRound + 1, duelBattles54)} of ${duelBattles54} · reserve ${duelReserve54.length} · You ${duelScore[0]} — ${duelScore[1]} Computer · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
     const result = mkP(duelLast || "Pick a letter card — your ally delivers verse light. Higher value wins; Alef vs Tav draws and replays.", "teach");
@@ -4313,8 +4317,9 @@ function renderApp(id: string, cartId?: string) {
       const cpu = (cpuName54 ? LETTERS.find((l) => l.name === cpuName54) : null) ?? LETTERS[rnd(22)];
       const out = duelOutcome(card, cpu);
       if (out === "draw" && ((card.name === "Alef" && cpu.name === "Tav") || (card.name === "Tav" && cpu.name === "Alef"))) {
-        result.textContent = `${card.glyph} ${card.name} vs ${cpu.glyph} ${cpu.name} — beginning meets final gate: a draw! Round replayed, pick again.`;
-        duelBusy = false; buzz(); return;
+        result.textContent = `${card.glyph} ${card.name} vs ${cpu.glyph} ${cpu.name} — beginning meets final gate: a draw! Round replayed with reserve swap, never same pairing.`;
+        if (duelReserve54.length) { const swap76 = duelReserve54.shift()!; duelReserve54.push(card.name); duelHand = [LETTERS.find((l) => l.name === swap76)!]; }
+        duelRound++; duelBusy = false; buzz(); window.setTimeout(() => { if (currentApp === "game") renderApp("game"); }, 900); return;
       }
       duelHand.splice(i, 1); duelRound++;
       if (duelDeck54.length || duelReserve54.length) { const nx54 = clusterDualStep54({ deck: duelDeck54, reserve: duelReserve54, revealed: null });
@@ -4325,7 +4330,7 @@ function renderApp(id: string, cartId?: string) {
       else result.textContent = `${card.glyph} ${card.name} vs ${cpu.glyph} ${cpu.name} — tie, no point.`;
       if (duelRound >= duelBattles54) {
         prefs.duelPlayed++;
-        if (duelScore[0] > duelScore[1]) { prefs.duelWins++; prefs.shekels += 10; result.textContent += ` Match won ${duelScore[0]}–${duelScore[1]}! +10 Pure Shekels. 🏆`; sparkles(); }
+        if (duelScore[0] > duelScore[1] && earned54.length >= 4) { prefs.duelWins++; prefs.shekels += 10; result.textContent += ` Match won ${duelScore[0]}–${duelScore[1]}! +10 Pure Shekels. 🏆`; sparkles(); }
         else result.textContent += ` Match ${duelScore[0]}–${duelScore[1]} — good game, play again. No losing punished.`;
         save(); checkAchievements();
         extra.append(mkBtn("▶ New match", () => { duelHand = []; duelLast = ""; duelBusy = false; renderApp("game"); })); duelBusy = false;
@@ -4723,7 +4728,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup75 = backupBefore54; // v7.5 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup76 = backupBefore54; // v7.5 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4734,7 +4739,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup75 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup76 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -6535,7 +6540,7 @@ function removeCartridge(slot: CartSlotId) {
     prefs.mineMode66 = false; prefs.mineStatus66 = "ready"; prefs.mineGold66 = 0; prefs.mineHearts66 = 3;
     prefs.mineTime66 = 90; prefs.mineCollected66 = []; prefs.mineBest66 = 0; prefs.mineWins66 = 0; prefs.mineRuns66 = 0;
     prefs.tourMode65 = false; prefs.tourVisited65 = []; } // v6.6 Remove clears mine/tour OS data
-  prefs.cartOsSave = cleared.cartOsSave; prefs.cartAdded = cleared.cartAdded;
+  delete prefs.distinct62[c.id]; if (c.id==="gold-alone") { prefs.goldCity60=[]; prefs.goldMissions60=[]; prefs.goldCollect60=[]; } prefs.cartOsSave = cleared.cartOsSave; prefs.cartAdded = cleared.cartAdded; // v7.6 Remove clears distinct/Gold OS slice, cartridge slice kept
   prefs.recents = cleared.recents; prefs.favourites = cleared.favourites;
   if (prefs.lastApp === c.door) prefs.lastApp = "home";
   save(); buzzKind("remove"); syncCartridgeUi();
@@ -6569,10 +6574,7 @@ function openCartridge(slot?: CartSlotId) {
   if (cart.spaceSlug) { prefs.spaceAt = cart.id; save(); }
   withPoseForce(() => applyView("home")); // every cartridge world opens on the Duo screens; room views stay in Space
   const plan = gameLaunchPlan(cart.id);
-  if (plan) { // insert initiates full-screen gaming pad play
-    prefs.displayMode = plan.displayMode; save();
-    applyDisplayMode(plan.displayMode, false);
-  }
+  if (plan) { /* v7.6 insert activates full-screen, never overwrites Dual choice; Bible/Book/handheld stay Dual */ }
   try {
     openInfo(cart.door, cart.id);
   } catch {
