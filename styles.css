@@ -2378,3 +2378,7 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
 .cart-ghost{position:relative;overflow:hidden;border-radius:12px 28px 12px 12px}
 
 .rpg-journey71 summary{font-weight:900;color:#ffe9a8}
+
+/* v7.2 Shalom Town into cartridges */
+.rpg-town72 summary{font-weight:900;color:#ffe9a8}
+.town-time72{width:100%;min-height:44px;accent-color:#f2c94c}

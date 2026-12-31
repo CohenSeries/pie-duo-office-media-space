@@ -1,3 +1,7 @@
+# v7.2 — Shalom Town Game Updated Into Cartridges
+
+Cohen screenshot "This game updated" + "Into cartridges": Universe / Town / Journey 1 / Journey 2 / Cluster Dual / Open Bible / Feast Day Cards ✝ / How to play doors live inside the cartridge Pause — seated cartridge opens, otherwise pill back to Pie OS, grab and insert yourself, insert activates, no loose doors outside Pie OS, never auto-insert. Level 1 Alef Letter School / Neo-Shalom Gate, Talk to Guide Cohen, hearts/shield, Music toggle, Time of day slider + Auto day + weather, Healing Fountain interact restores, Enter VR honest preview, Jump/Shoot Verse/Shield/Run roomy raised pad, joystick cross ✝🌍🧩 (never Star of David, never menorah). Save 72, cache ?v=720. Phone-unverified.
+
 # v7.1 — Earned Learned Revealed Journey + Museum Cards
 
 Journey 1: 23 levels Alef–Tav + Journey with Tav, each mechanic reflects letter meaning, word learned, card earned and revealed, then companion option. Journey 2: biblical grammar roots/prefixes/suffixes/verb patterns. Gold Alone perfect audit: traps trigger on spawn and placement. Museum: Alef–Tav cards only after acquired, feast day cards only after acknowledging; gift card / inquire download design in Storehouse, enquiry awaiting confirmation, no payment. Save 71, cache ?v=710. Phone-unverified.

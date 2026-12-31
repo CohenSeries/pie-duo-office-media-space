@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, 
   NOTEBOOK_INKS, DESK_OBJECTS, fallbackPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, type RpgWorld,
+  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, TOWN_DOORS72, TOWN_WEATHER72, townDoor72, townTime72, townFountain72, townGuide72, townVr72, townPlan72, type RpgWorld,
   MULTIPLAYER_SERVICES, DISPLAY_MODES, SHELF_FILTERS, displayMode, shelfFilter, cartStatusLabel, cartLaunchGate, isSystemApp, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, librarySearch, REFERENCE_HOME, referenceHomeSearch, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1844,6 +1844,53 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           teach.textContent = `⬇ ${r.plain}`; setStatus(`${world.icon} ${teach.textContent}`); save(); paintLevels(); }),
       ])));
       levelsPanel.append(j71); stage.dataset.journey71 = plan71.plain; stage.dataset.museum71 = mus71.plain; }
+    { const t72 = document.createElement("details"); t72.className = "rpg-open57 rpg-town72"; t72.open = townPlan72(world.cartId).townCart;
+      const t72Sum = document.createElement("summary");
+      const guide72 = townGuide72(prefs.rpg["alef-bet-journey"]?.level ?? st.level, st.chosen.join(" + "));
+      const time72 = townTime72(prefs.townTime72, prefs.townAuto72, prefs.townWeather72);
+      t72Sum.textContent = `🏰 Shalom Town into cartridges — ${guide72.level === 1 ? "Level 1 Alef" : `Level ${guide72.level} ${guide72.letter}`} · ❤️${prefs.townHearts72}/5 🛡️${prefs.townShield72}`;
+      t72.append(t72Sum, mkP(`🏰 ${townPlan72(world.cartId).plain}`, "teach"),
+        mkP(`🎯 ${guide72.objective}`, "teach"), mkP(`🧭 ${guide72.plain}`, "teach"),
+        mkP(`☀️ ${time72.plain} · ${prefs.townMusic72 ? "🎵 Music on" : "🔇 Music off"} · ${townVr72(prefs.townVr72).plain}`, "teach"));
+      // Doors INSIDE the cartridge (Cohen: Into cartridges) — seated opens, else insert yourself
+      t72.append(appRow(...TOWN_DOORS72.map((d) => mkBtn(`${d.icon} ${d.label}`, () => {
+        const seated72 = [prefs.cartLoaded, prefs.cartSlot2].filter((x): x is string => Boolean(x));
+        const r72 = townDoor72(d.id, seated72);
+        teach.textContent = r72.plain; setStatus(`${world.icon} ${r72.plain}`);
+        if (r72.action === "open-seated") { const slot72 = cartInside(d.cartId); if (slot72) openCartridge(slot72); }
+        else if (r72.action === "insert-yourself") { /* stay in cartridge; pill back to Pie OS to grab + insert */ }
+        playCue("collect"); save();
+      }))));
+      const slider72 = document.createElement("input");
+      slider72.type = "range"; slider72.min = "0"; slider72.max = "23.5"; slider72.step = "0.5";
+      slider72.value = String(prefs.townTime72); slider72.className = "town-time72";
+      slider72.setAttribute("aria-label", "Time of day");
+      slider72.addEventListener("input", () => { prefs.townTime72 = Number(slider72.value); prefs.townAuto72 = false;
+        teach.textContent = townTime72(prefs.townTime72, prefs.townAuto72, prefs.townWeather72).plain;
+        setStatus(`${world.icon} ${teach.textContent}`); save(); });
+      slider72.addEventListener("change", () => { save(); paintLevels(); });
+      t72.append(slider72);
+      t72.append(appRow(
+        mkBtn(prefs.townAuto72 ? "▶ Auto day on" : "▶ Auto day", () => { prefs.townAuto72 = !prefs.townAuto72;
+          if (prefs.townAuto72) prefs.townTime72 = new Date().getHours() + (new Date().getMinutes() >= 30 ? 0.5 : 0);
+          teach.textContent = townTime72(prefs.townTime72, prefs.townAuto72, prefs.townWeather72).plain;
+          setStatus(`${world.icon} ${teach.textContent}`); playCue("collect"); save(); paintLevels(); }),
+        ...TOWN_WEATHER72.map((w) => mkBtn(`${prefs.townWeather72 === w.id ? "✓ " : ""}${w.icon} ${w.label}`, () => {
+          prefs.townWeather72 = w.id;
+          teach.textContent = townTime72(prefs.townTime72, prefs.townAuto72, prefs.townWeather72).plain;
+          setStatus(`${world.icon} ${teach.textContent}`); playCue("collect"); save(); paintLevels(); })),
+        mkBtn(prefs.townMusic72 ? "🎵 Music on" : "🔇 Music off", () => { prefs.townMusic72 = !prefs.townMusic72; /* town music separate from global sound cues */
+          teach.textContent = prefs.townMusic72 ? "🎵 Music on — original town cues inside the cartridge." : "🔇 Music off — town quiet, cues muted.";
+          setStatus(`${world.icon} ${teach.textContent}`); if (prefs.townMusic72) playCue("collect"); save(); paintLevels(); }),
+        mkBtn("⛲ Interact: Healing Fountain", () => { if (Math.hypot(st.x, st.z) > 6) { teach.textContent = "⛲ Healing Fountain is at town centre plaza — walk near it, then Y Interact heals hearts and shield."; setStatus(`${world.icon} ${teach.textContent}`); return; } const f72 = townFountain72(prefs.townHearts72, prefs.townShield72);
+          prefs.townHearts72 = f72.heartsAfter; prefs.townShield72 = f72.shieldAfter;
+          teach.textContent = f72.plain; setStatus(`${world.icon} ${f72.plain}`); playCue("collect"); save(); paintLevels(); paintHud(); }),
+        mkBtn(prefs.townVr72 ? "🥽 Leave VR preview" : "🥽 Enter VR", () => { prefs.townVr72 = !prefs.townVr72;
+          teach.textContent = townVr72(prefs.townVr72).plain; setStatus(`${world.icon} ${teach.textContent}`);
+          playCue("collect"); save(); paintLevels(); }),
+      ));
+      t72.append(mkP("🕹️ Controls roomy raised: stick move ✝ cross joystick · drag camera · A Shoot Verse · Y Jump Talk Interact · X cartridge tool · LT Glide/Run · LB RB companion gifts · B Pause · pill back to Pie OS.", "teach"));
+      levelsPanel.append(t72); stage.dataset.town72 = townPlan72(world.cartId).plain; }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
       const done = st.completed.includes(l.n);
@@ -4488,7 +4535,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup71 = backupBefore54; // v7.1 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup72 = backupBefore54; // v7.1 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4499,7 +4546,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup71 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup72 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
