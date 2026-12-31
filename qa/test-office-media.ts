@@ -2583,5 +2583,18 @@ ok(!/\bthick\b/i.test(html) && !/\bthick\b/i.test(main) && !/\bthick\b/i.test(cs
     && rpgWorld("bible")!.bots===0 && rpgWorld("gallery")!.bots===0
     && rpgLevels(rpgWorld("bible")!)[0].doText.includes("no bots here"),
     "v5.1 audit P0 fallback pad wired before renderer; Bible/Museum study-exhibit no bots");
+ok(main.includes("Optional Ren challenge available in Pause → Levels")
+  && !main.includes('if (r.event === "meet") { playCue("letter"); toggleLevels(true); }'),
+  "v5.2 action-first: Ren quiz no longer interrupts free-roam gameplay");
+ok(main.includes("OPTIONAL LEARNING CHALLENGE") && main.includes("Learning challenges are optional in Pause"),
+  "v5.2 Ren learning remains available as an optional Pause activity");
+ok(main.includes("if (faceX && !padPrev48.x) trapBtn.click()")
+  && main.includes("if (faceY && !padPrev48.y)")
+  && main.includes("shoulderL && !padPrev48.lb")
+  && main.includes("shoulderR && !padPrev48.rb"),
+  "v5.2 Gold Alone controller maps X trap, Y interact, LB/RB companions");
+ok(main.includes("gamepadPlan48([...pad.axes]") && main.includes("padMove48.x = gp.move.x")
+  && main.includes("st3.yaw -= gp.look.x"),
+  "v5.2 physical gamepad maps both sticks to movement and camera");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
