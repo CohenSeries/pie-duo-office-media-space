@@ -1,3 +1,7 @@
+# Pie Duo Office / Media Space v6.4 — Liquid Glass Gold Code + Gold Tactical Deck
+
+Cohen chose Apply useful Gold code parts v6.4, then supplied full Gold code. Useful originalized: liquid-glass shells neon gold/cyan/pink/green tokens, hardware pill bar, 1600px perspective stage preserve-3d, fold top shell rotateX -115deg bottom hinge, backdrop blur, tap highlight, system-font performance. Gold tactical: top 3D mansion bottom Pie OS deck minimap, mission/dialogue, five trap loadout counts, comic popups, snow, vault defence green-bot AI seek/stun/trap collision, scrap restock, levels speed/heart, camera follow+shake, WebAudio synth, HUD score/vault/scrap, D-pad/action. Original cast Golden Intruder, bots home righteous; no copied names/quotes/burglar IP. Rejected old Three r128 CDN, user-scalable=no, external fonts. Preserve v6.3 pill OS, pad raised, distinct, Journey1/2 shoot/jump/cards, aurora, Gold Future, Bible, flying cars phone-proven. Save 64, cache ?v=640, phone-unverified.
+
 # Pie Duo Office / Media Space v6.3 — Pill Back To Pie OS
 
 Cohen 2026-12-31: "Pill should navigate user back to OS." In-play crystal cartridge pill tap saves/suspends, opens Pie OS home, cartridge stays seated visible Slot 1/2, quick resume Play inserted/Continue, no black layer, accessible label, haptic/sound, B Pause still pauses, pill capped 48px top edge clear of pad/HUD overlaps zero executed. Preserve v6.2 pad raised distinct Journey1/2 Shalom shoot/jump/cards aurora Gold Bible flying cars phone-proven. Save 63, cache ?v=630, phone-unverified.
