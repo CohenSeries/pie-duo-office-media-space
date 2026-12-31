@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1381,6 +1381,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   stage.dataset.specMonument55 = spec55 ? `${spec55.interactive.name} at ${spec55.interactive.x},${spec55.interactive.z}` : "";
   stage.dataset.openWorld57 = openWorldPlan57(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone, prefs.secrets57, prefs.interiors57).plain; // v5.7 open-world lesson
   stage.dataset.town58 = town22Plan58(prefs.rpg[world.id]?.letters58, prefs.restoredDistricts, prefs.encountersDone).plain; // v5.8 Shalom Town 22 play
+  stage.dataset.colour59 = colourCodePlan59(prefs.shell).plain; // v5.9 translucent colour-coded Bible etc
+  stage.dataset.bible59 = bibleColourPlan59(prefs.bibleAt, prefs.bibleSection59).plain;
+  stage.dataset.worldPeace59 = WORLD_PEACE59.plain; // 🌍🧩 world peace, cross remains
   stage.dataset.cartOpen57 = cartridgeOpenWorld57(world.cartId)?.plain ?? "";
   if (world.id === "shalom-town") stage.dataset.future56 =
     shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain; // v5.6 futuristic flagship
@@ -1574,7 +1577,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const t58Sum = document.createElement("summary");
       t58Sum.textContent = `א Letters ${(st.letters58 ?? []).length}/22 in town · 5th Captain Erie TrailBlazer`;
       t58.append(t58Sum); levelsPanel.append(t58);
-      t58.append(mkP(`🏰 ${town22Plan58(st.letters58, prefs.restoredDistricts, prefs.encountersDone).plain}`, "teach"));
+      t58.append(mkP(`🏰 ${town22Plan58(st.letters58, prefs.restoredDistricts, prefs.encountersDone).plain} 🌍🧩 World peace monument — letters allies, neighbours together. Be a light. Be saved. ✝️`, "teach"));
       t58.append(appRow(...SHALOM_LETTERS58.map((sp) => mkBtn(`${(st.letters58 ?? []).includes(sp.name) ? "✓" : "▶"} ${sp.glyph}`, () => {
         prefs.rpg[world.id].x = sp.x; prefs.rpg[world.id].z = sp.z;
         teach.textContent = `${sp.glyph} ${sp.name} by ${sp.home} — Y dialogue + ability trial. ${sp.gate}`;
@@ -1595,6 +1598,34 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         const cur58 = prefs.rpg[world.id]; cur58.erie58 = { ...(cur58.erie58 ?? { met: false, guide: false, clip: "light-bridge" }), clip: clip.id };
         teach.textContent = `🛸 Seen-in-Light ${clip.name} (${clip.glyph} ${clip.letter}) — ${clip.plain} Watch, pray, materialize, do, fade. Only good works form.`;
         setStatus(`${world.icon} ${teach.textContent}`); playCue("spec-wake"); save(); paintLevels(); }))));
+    }
+    { // v5.9 translucent colour-coded Bible etc, collapsed so Close/Exit stay reachable
+      const c59 = document.createElement("details"); c59.className = "rpg-open57 rpg-colour59";
+      const c59Sum = document.createElement("summary");
+      const cart59 = cartridgeColour59(world.cartId); const code59 = colourCodePlan59(prefs.shell);
+      c59Sum.textContent = `💎 Translucent colour code — ${cart59 ? cart59.pill : world.name} · Bible ivory/gold`;
+      c59.append(c59Sum); levelsPanel.append(c59);
+      if (cart59) c59.append(mkP(`💎 ${cart59.plain}`, "teach"));
+      c59.append(mkP(`🎨 ${code59.plain} Legend: ${code59.legend}.`, "teach"));
+      const bp59 = bibleColourPlan59(prefs.bibleAt, prefs.bibleSection59);
+      c59.append(mkP(`📖 ${bp59.plain} ${bp59.cartridge}. ${bp59.dual}.`, "teach"));
+      const dual59 = document.createElement("div"); dual59.className = "bible-dual59";
+      dual59.setAttribute("role", "group"); dual59.setAttribute("aria-label", "Bible two study pages side by side, never stacked");
+      const left59 = document.createElement("div"); left59.className = "bible-page59";
+      left59.style.borderColor = bp59.section.color;
+      left59.textContent = `${bp59.section.icon} ${bp59.section.name} · ${bp59.section.colorName} · ${bp59.section.pattern} — ${bp59.ref}: ${bp59.theme}. ${bp59.section.range} (${bp59.section.books} books). ${bp59.section.plain}`;
+      const right59 = document.createElement("div"); right59.className = "bible-page59";
+      right59.textContent = `✝️ Study page — journal + bookmarks (${prefs.bibleMarks.length}) + legend. ${bp59.study}. ${bp59.honest}`;
+      dual59.append(left59, right59); c59.append(dual59);
+      c59.append(appRow(...BIBLE_SECTIONS59.map((s) => { const b59 = mkBtn(`${prefs.bibleSection59 === s.id ? "✓ " : ""}${s.icon} ${s.name.split(" /")[0]}`, () => {
+        prefs.bibleSection59 = s.id;
+        const vi59 = VERSES.findIndex((v) => verseSection59(VERSES.indexOf(v)).id === s.id); if (vi59 >= 0) prefs.bibleAt = vi59;
+        teach.textContent = bibleColourPlan59(prefs.bibleAt, s.id).plain;
+        setStatus(`${world.icon} ${teach.textContent}`); playCue("page"); save(); paintLevels(); });
+        b59.setAttribute("aria-pressed", String(prefs.bibleSection59 === s.id));
+        b59.setAttribute("aria-label", `${s.icon} ${s.name}, ${s.colorName}, ${s.pattern}, ${s.range}`); return b59; })));
+      c59.append(mkP(`🌍🧩 ${WORLD_PEACE59.plain}`, "teach"));
+      c59.append(mkP(`📚 ${bp59.pet} ${code59.etc} Capsules: ${CAPSULES59.map((c) => `${c.icon} ${c.n} ${c.colorName} ${c.letters}`).join(" · ")}. ${code59.access}`, "teach"));
     }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
@@ -3702,14 +3733,29 @@ function renderApp(id: string, cartId?: string) {
   if (id === "bible") {
     const v = VERSES[clampIndex(prefs.bibleAt, VERSES.length)];
     const marked = prefs.bibleMarks.includes(prefs.bibleAt);
-    extra.append(mkP(`📖 ${v.ref} — ${v.theme}. Open your Bible and study it there; full interlinear reader in Pie Duo.`, "teach"));
+    const bp59 = bibleColourPlan59(prefs.bibleAt, prefs.bibleSection59);
+    extra.append(mkP(`📖 ${bp59.plain} ${bp59.cartridge}. Open your Bible and study it there; full interlinear reader in Pie Duo.`, "teach"));
+    const dual59 = document.createElement("div"); dual59.className = "bible-dual59";
+    dual59.setAttribute("role", "group"); dual59.setAttribute("aria-label", "Bible two study pages side by side, never stacked");
+    const left59 = document.createElement("div"); left59.className = "bible-page59"; left59.style.borderColor = bp59.section.color;
+    left59.textContent = `${bp59.section.icon} ${bp59.section.name} · ${bp59.section.colorName} · ${bp59.section.pattern} — ${v.ref}: ${v.theme}. ${bp59.section.range} (${bp59.section.books} books).`;
+    const right59 = document.createElement("div"); right59.className = "bible-page59";
+    right59.textContent = `✝️ ${bp59.dual}. ${bp59.honest} ${bp59.pet}`;
+    dual59.append(left59, right59); extra.append(dual59);
+    extra.append(appRow(...BIBLE_SECTIONS59.map((s) => { const b59 = mkBtn(`${prefs.bibleSection59 === s.id ? "✓ " : ""}${s.icon} ${s.name.split(" /")[0]}`, () => {
+      prefs.bibleSection59 = s.id;
+      const vi59 = VERSES.findIndex((v) => verseSection59(VERSES.indexOf(v)).id === s.id); if (vi59 >= 0) prefs.bibleAt = vi59;
+      playCue("page"); save(); renderApp("bible"); });
+      b59.setAttribute("aria-pressed", String(prefs.bibleSection59 === s.id));
+      b59.setAttribute("aria-label", `${s.icon} ${s.name}, ${s.colorName}, ${s.pattern}, ${s.range}`); return b59; })));
+    extra.append(mkP(`🎨 ${colourCodePlan59(prefs.shell).plain} ${colourCodePlan59(prefs.shell).etc}`, "teach"));
     extra.append(appRow(
-      mkBtn("◀ Prev", () => { playCue("page"); prefs.bibleAt = clampIndex(prefs.bibleAt - 1, VERSES.length); save(); renderApp("bible"); }),
+      mkBtn("◀ Prev", () => { playCue("page"); prefs.bibleAt = clampIndex(prefs.bibleAt - 1, VERSES.length); prefs.bibleSection59 = verseSection59(prefs.bibleAt).id; save(); renderApp("bible"); }),
       mkBtn(marked ? "🔖 Bookmarked" : "🔖 Bookmark", () => {
         prefs.bibleMarks = marked ? prefs.bibleMarks.filter((x) => x !== prefs.bibleAt) : [...prefs.bibleMarks, prefs.bibleAt];
         save(); checkAchievements(); renderApp("bible");
       }),
-      mkBtn("Next ▶", () => { playCue("page"); prefs.bibleAt = clampIndex(prefs.bibleAt + 1, VERSES.length); save(); renderApp("bible"); })));
+      mkBtn("Next ▶", () => { playCue("page"); prefs.bibleAt = clampIndex(prefs.bibleAt + 1, VERSES.length); prefs.bibleSection59 = verseSection59(prefs.bibleAt).id; save(); renderApp("bible"); })));
     const note = document.createElement("textarea");
     note.value = prefs.bibleNote; note.maxLength = 500; note.placeholder = "Study journal — what did you learn? (on this device)";
     note.setAttribute("aria-label", "Bible study journal on this device");
@@ -4040,7 +4086,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup58 = backupBefore54; // v5.8 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup59 = backupBefore54; // v5.8 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4051,7 +4097,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup58 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup59 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }

@@ -2207,3 +2207,8 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 /* v5.7 open-world Pause details — same quiet card as spec */
 .rpg-open57{margin:6px 0;padding:8px 10px;border:1px solid rgba(242,201,76,.35);border-radius:12px;background:rgba(10,25,54,.35)}
 .rpg-open57 summary{cursor:pointer;font-weight:700}
+
+/* v5.9 translucent colour-coded Bible etc — Duo pages side by side, never stacked */
+.bible-dual59{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bible-page59{border:2px solid rgba(248,243,227,.75);border-radius:12px;padding:10px;background:linear-gradient(160deg,rgba(248,243,227,.16),rgba(242,201,76,.10));backdrop-filter:blur(6px);font-size:.92em;line-height:1.45}
+.rpg-colour59 summary{cursor:pointer;font-weight:700}

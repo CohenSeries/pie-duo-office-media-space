@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v5.8 \u2014 Shalom Town 22 Play + 5th Captain Erie TrailBlazer: 22 letter residents dialogue ability trial companion Cluster card, hero classes Fire Water Earth Air Avatar, Erie Unity Captain Seen-in-Light Unity Pulse trail guide, deep audit fixes Cluster town-earned card sanitize Y label mirror. Futuristic Shalom flying cars holo signs Sky Drive phone-proven preserved. Save version 58.",
+  "description": "Separate project: Pie Duo Office / Media Space v5.9 \u2014 Translucent Colour-Coded Bible Etc: Bible ivory/gold 8 sections 66 books Duo pages side by side PET volumes spec, all 22 cartridges family colours, housing 8 editions, Library legend, Notebook cards capsules pills colour+icon+name. Shalom22 Erie flying cars holo Sky Drive preserved. Save version 59.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "5.8.0"
+  "version": "5.9.0"
 }
