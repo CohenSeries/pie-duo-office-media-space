@@ -2382,3 +2382,12 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
 /* v7.2 Shalom Town into cartridges */
 .rpg-town72 summary{font-weight:900;color:#ffe9a8}
 .town-time72{width:100%;min-height:44px;accent-color:#f2c94c}
+
+/* v7.3 Small Shalom Proof — HUD minimal in play, duplicate
+ * LT/RT shoulders hidden, centre clear, pad geometry kept. */
+.rpg-stage.proof73 .hud-extra,.rpg-stage.proof73 .rpg-score{display:none!important}
+.rpg-stage.proof73 .pad-lt,.rpg-stage.proof73 .pad-rt{display:none!important}
+.rpg-stage.proof73 .rpg-objective{max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpg-proof73 summary{font-weight:900;color:#ffe9a8}
+.rpg-stage.proof73 .pad-grip{display:none!important}
+.rpg-stage.proof73 .rpg-intro-card{top:calc(max(64px,env(safe-area-inset-top) + 58px) + 52px)}

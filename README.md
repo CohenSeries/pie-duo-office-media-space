@@ -1,3 +1,7 @@
+# v7.3 — Small Shalom Proof
+
+Cohen: "Do what is best" — small proof before stacking. One cartridge: Shalom Journey 1, companions follow, A Shoot Verse Light, Y Jump/Talk, X tool, LT Glide, LB/RB gifts, B Pause, pill back to Pie OS. HUD minimal in play (short objective, guide arrow, B Pause, pill); Levels/Replay/Single/score hidden in play, duplicate LT/RT shoulders hidden (LT circle + A remain), town intro one line, Pause town details collapsed. Level 1 Alef Guide Cohen, Healing Fountain, card earned and revealed in teach pill on clear. No new features elsewhere. Save 73, cache ?v=730, backup73 one backup. Phone-unverified — Cohen phone check is the proof.
+
 # v7.2 — Shalom Town Game Updated Into Cartridges
 
 Cohen screenshot "This game updated" + "Into cartridges": Universe / Town / Journey 1 / Journey 2 / Cluster Dual / Open Bible / Feast Day Cards ✝ / How to play doors live inside the cartridge Pause — seated cartridge opens, otherwise pill back to Pie OS, grab and insert yourself, insert activates, no loose doors outside Pie OS, never auto-insert. Level 1 Alef Letter School / Neo-Shalom Gate, Talk to Guide Cohen, hearts/shield, Music toggle, Time of day slider + Auto day + weather, Healing Fountain interact restores, Enter VR honest preview, Jump/Shoot Verse/Shield/Run roomy raised pad, joystick cross ✝🌍🧩 (never Star of David, never menorah). Save 72, cache ?v=720. Phone-unverified.
