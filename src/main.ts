@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1115,6 +1115,29 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       setStatus(`${world.icon} ${teach.textContent}`);
       playCue("spec-wake"); window.setTimeout(() => playCue("dialogue"), 180);
       buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
+    if (world.id === "shalom-town") { // v5.6 futuristic spots: bridges, Sky Drive, lost lamp, bot parade, discoveries
+      const spot56 = shalomFutureSpot56(cur0.x, cur0.z);
+      if (spot56) {
+        let msg56 = `${spot56.icon} ${spot56.outcome}`;
+        if (spot56.encounter) { const e56 = encounterStep54(prefs.encountersDone, spot56.encounter);
+          prefs.encountersDone = e56.done; msg56 += ` ${e56.message}`; }
+        if (spot56.restoration) { const r56 = restorationStep54(prefs.restoredDistricts, spot56.restoration);
+          prefs.restoredDistricts = r56.restored; if (r56.changed) msg56 += ` ${r56.message}`; }
+        if (spot56.discovery && !prefs.discoveries.includes(spot56.discovery)) {
+          prefs.discoveries = [...prefs.discoveries, spot56.discovery];
+          msg56 += ` ✦ Discovery ${prefs.discoveries.length}/4.`; }
+        const dlg56 = specDialogueStep55(prefs.dialogueSeen55, spot56.id === "sky-drive-gate" ? "shalom-skydrive" : spot56.id.startsWith("bridge") ? "shalom-bridge" : "shalom-guide");
+        prefs.dialogueSeen55 = dlg56.seen;
+        teach.textContent = msg56;
+        setStatus(`${world.icon} ${teach.textContent}`);
+        playCue(spot56.sfx as never); window.setTimeout(() => playCue("dialogue"), 180);
+        buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
+      const sign56 = SHALOM_HOLO_SIGNS56.find((sg) => Math.hypot(sg.x - cur0.x, sg.z - cur0.z) <= 1.8);
+      if (sign56) {
+        teach.textContent = `✦ Holo sign ${sign56.word} — ${sign56.gloss} · ${sign56.place}. Ren: "${shalomDialogue56("shalom-guide").line}"`;
+        setStatus(`${world.icon} ${teach.textContent}`);
+        playCue("holo-sign"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
+    }
     const prop = nearestPropPlan(world.id, cur0.x, cur0.z);
     if (!prop) { teach.textContent = "Y Interact — walk near a place, fountain or letter ally first.";
       setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); return; }
@@ -1319,6 +1342,11 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const spec55 = cartridgeSpec55(world.cartId); // v5.5 Gold flagship + every cartridge spec
   stage.dataset.spec55 = spec55?.plain ?? "";
   stage.dataset.specMonument55 = spec55 ? `${spec55.interactive.name} at ${spec55.interactive.x},${spec55.interactive.z}` : "";
+  if (world.id === "shalom-town") stage.dataset.future56 =
+    shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain; // v5.6 futuristic flagship
+  const futureCars56: { grp: THREE.Group; lane: string; i: number }[] = [];
+  const holoSigns56: { sp: THREE.Sprite; x: number; z: number }[] = [];
+  let skyRing56: THREE.Group | null = null;
   giftBtns.forEach((b, i) => padFire(b, () => useGift(i)));
   padFire(trapBtn, () => {
     if (world.id !== "gold-alone") { interactRun51(); return; } // v5.2 X context action
@@ -1485,6 +1513,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       specAppend(mkP(`✦ ${spec55.fun.noDeadTime} ${spec55.companions} ${spec55.transport}`, "teach"));
       specAppend(mkP(`✦ ${allCartridgeSpecs55().plain} ${spec55.honest}`, "teach"));
       if (world.id === "gold-alone") specAppend(mkP(`👑 Behaviours: ${spec55.behaviours.join(" · ")}. ${goldBotBehaviour55("intruder", "finale", false).plain}`, "teach"));
+      if (world.id === "shalom-town") specAppend(mkP(`🛸 Behaviours: ${spec55.behaviours.join(" · ")}. ${shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain} ${shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).transport}`, "teach"));
     }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
@@ -1638,9 +1667,29 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       { const bp = bossPlan(world.id); const lv = rpgLevel(world, st.level);
         if (bp.boss && st.level === bp.level) { g.font = "40px serif"; g.textAlign = "center";
           g.fillText("👑", px(lv.x), pz(lv.z) - 30); } }
+      if (world.id === "shalom-town") { // v5.6 fallback parity: futuristic sky lanes, bridges, holo signs
+        SHALOM_SKY_LANES56.forEach((lane) => {
+          g.strokeStyle = lane.color; g.lineWidth = 2; g.globalAlpha = 0.55;
+          g.beginPath(); g.ellipse(w / 2, h * 0.2, lane.radius * 11, lane.radius * 3.2, 0, 0, Math.PI * 2); g.stroke();
+          g.globalAlpha = 1;
+          for (let ci = 0; ci < lane.cars; ci++) {
+            const car = flyingCarStep56(t, lane.id, ci);
+            g.font = "18px serif"; g.textAlign = "center";
+            g.fillText("🚗", w / 2 + car.x * 11, h * 0.2 + car.z * 3.2 - (car.y - 9) * 4); }
+        });
+        SHALOM_BRIDGES56.forEach((br) => {
+          g.strokeStyle = "#f2c94c"; g.lineWidth = 5;
+          g.beginPath(); g.moveTo(px(br.x), pz(14.5)); g.lineTo(px(br.x), pz(21)); g.stroke();
+          g.fillStyle = "#0e7490"; g.font = "700 13px Georgia, serif"; g.textAlign = "center";
+          g.fillText(br.word, px(br.x), pz(16) - 8); });
+        SHALOM_HOLO_SIGNS56.forEach((sg) => {
+          if (Math.hypot(sg.x - st.x, sg.z - st.z) > 12) return;
+          g.fillStyle = "#0284c7"; g.font = "900 17px Georgia, serif"; g.textAlign = "center";
+          g.fillText(sg.word, px(sg.x), pz(sg.z) - 44); });
+      }
       world.places.forEach((pl) => {
         const x = px(pl.x), y = pz(pl.z); if (x < -60 || x > w + 60 || y < 0 || y > h) return;
-        g.fillStyle = "#fff7e0"; g.fillRect(x - 22, y - 34, 44, 34);
+        g.fillStyle = world.id === "shalom-town" ? "rgba(186,230,253,.92)" : "#fff7e0"; g.fillRect(x - 22, y - 34, 44, 34);
         g.fillStyle = world.accent; g.beginPath(); g.moveTo(x - 26, y - 34); g.lineTo(x, y - 52); g.lineTo(x + 26, y - 34); g.fill();
         g.fillStyle = "#1e293b"; g.font = "700 11px system-ui"; g.textAlign = "center";
         if (Math.hypot(pl.x - st.x, pl.z - st.z) < 14) g.fillText(pl.name, x, y + 14);
@@ -2092,6 +2141,100 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         scene.add(fig); halo(cx, 1.6, cz, 1.5, 0.6);
       });
     }
+  }
+  if (world.id === "shalom-town") {
+    /* v5.6 Futuristic Shalom Town flagship (Cohen: "Futureristic
+     * shalom town") — crystal/gold glass town, flying-car sky
+     * lanes, Sky Drive ring, river bridges, holo Hebrew signs,
+     * district relight beams, hover route lights. Original
+     * geometry only; cars ambient, hoverboard is Cohen's ride. */
+    const glass56 = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, transparent: true,
+      opacity: 0.4, roughness: 0.1, metalness: 0.15, envMapIntensity: 1.45 });
+    const crystal56 = new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true,
+      opacity: 0.62, roughness: 0.16, metalness: 0.1, emissive: 0x0e7490, emissiveIntensity: 0.35, envMapIntensity: 1.3 });
+    world.places.forEach((pl) => { // glass front + crystal spire per building
+      const front = box(3.0, pl.h * 0.82, 0.12, glass56, pl.x, pl.h * 0.44, pl.z + 1.78);
+      scene.add(front);
+      const spire = new THREE.Mesh(new THREE.ConeGeometry(0.85, 3.4, 6), crystal56);
+      spire.position.set(pl.x + 2.3, pl.h + 1.2, pl.z - 1.6); scene.add(spire);
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xf2c94c, emissiveIntensity: 1.8 }));
+      tip.position.set(pl.x + 2.3, pl.h + 3.05, pl.z - 1.6); scene.add(tip);
+      halo(pl.x + 2.3, pl.h + 3.05, pl.z - 1.6, 1.5, 0.7);
+    });
+    const dome56 = new THREE.Mesh(new THREE.SphereGeometry(3.1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), glass56);
+    dome56.position.set(0, 0.4, 0); scene.add(dome56); // fountain heart dome
+    const domeRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.09, 10, 44), goldMat);
+    domeRing.rotation.x = Math.PI / 2; domeRing.position.y = 0.45; scene.add(domeRing);
+    SHALOM_SKY_LANES56.forEach((lane) => { // sky lanes + flying cars
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(lane.radius, 0.055, 8, 72),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(lane.color), transparent: true, opacity: 0.5 }));
+      ring.rotation.x = Math.PI / 2; ring.position.y = lane.y; scene.add(ring);
+      for (let ci = 0; ci < lane.cars; ci++) {
+        const car = new THREE.Group();
+        const body = box(1.5, 0.34, 0.72, std(lane.color, 0.3), 0, 0, 0);
+        const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.42, 14, 12), glass56);
+        canopy.scale.set(1.25, 0.62, 0.9); canopy.position.set(-0.08, 0.3, 0);
+        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10),
+          new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xf2c94c, emissiveIntensity: 2 }));
+        nose.position.set(0.82, 0, 0);
+        const trail = box(1.9, 0.1, 0.3,
+          new THREE.MeshBasicMaterial({ color: new THREE.Color(lane.color), transparent: true, opacity: 0.4 }),
+          -1.65, 0, 0);
+        car.add(body, canopy, nose, trail);
+        const p0 = flyingCarStep56(0, lane.id, ci);
+        car.position.set(p0.x, p0.y, p0.z); car.rotation.y = -p0.heading;
+        scene.add(car); futureCars56.push({ grp: car, lane: lane.id, i: ci });
+      }
+    });
+    skyRing56 = new THREE.Group(); // elevated Sky Drive ring on gold pillars
+    const drive = new THREE.Mesh(new THREE.TorusGeometry(14, 0.3, 10, 72), crystal56);
+    drive.rotation.x = Math.PI / 2; drive.position.y = 5.4; skyRing56.add(drive);
+    const driveTrim = new THREE.Mesh(new THREE.TorusGeometry(14, 0.09, 8, 72), goldMat);
+    driveTrim.rotation.x = Math.PI / 2; driveTrim.position.y = 5.72; skyRing56.add(driveTrim);
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2;
+      skyRing56.add(box(0.34, 5.4, 0.34, goldMat, Math.cos(a) * 14, 2.7, Math.sin(a) * 14));
+    }
+    scene.add(skyRing56);
+    const gate56 = new THREE.Group(); gate56.position.set(0, 0, -14.5); // Sky Drive Gate arch
+    gate56.add(box(0.36, 4.4, 0.36, goldMat, -1.9, 2.2, 0), box(0.36, 4.4, 0.36, goldMat, 1.9, 2.2, 0),
+      box(4.2, 0.4, 0.4, crystal56, 0, 4.55, 0));
+    const gateSign = rpgTextSprite("🛸", "#ffe9a8", 100);
+    gateSign.position.y = 5.6; gateSign.scale.set(1.7, 1.7, 1); gate56.add(gateSign);
+    scene.add(gate56); halo(0, 4.6, -14.5, 3.2, 0.85);
+    SHALOM_BRIDGES56.forEach((br) => { // glass river bridges, gold rails + arch
+      const deck = box(2.3, 0.18, 7.4, crystal56, br.x, 0.55, 17.8); scene.add(deck);
+      [-1.05, 1.05].forEach((rx) => scene.add(box(0.12, 0.5, 7.4, goldMat, br.x + rx, 0.95, 17.8)));
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.1, 8, 28, Math.PI), goldMat);
+      arch.position.set(br.x, 0.6, 17.8); scene.add(arch);
+      const word = rpgTextSprite(br.word, "#bae6fd", 84);
+      word.position.set(br.x, 4.1, 17.8); word.scale.set(2.2, 2.2, 1); scene.add(word);
+      halo(br.x, 2.2, 17.8, 2.4, 0.7);
+    });
+    SHALOM_HOLO_SIGNS56.forEach((sg) => { // holographic Hebrew signs, near-only
+      const panel = box(1.9, 1.05, 0.08, glass56, sg.x, 3.1, sg.z); scene.add(panel);
+      const sp = rpgTextSprite(sg.word, "#e0f2fe", 76);
+      sp.position.set(sg.x, 3.15, sg.z); sp.scale.set(2.0, 2.0, 1); scene.add(sp);
+      holoSigns56.push({ sp, x: sg.x, z: sg.z });
+      halo(sg.x, 3.1, sg.z, 1.7, 0.6);
+    });
+    RESTORATION54.forEach((rst, i) => { // district relight beams
+      const lit = prefs.restoredDistricts.includes(rst.id);
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.9, 7, 14, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xf2c94c, transparent: true,
+          opacity: lit ? 0.32 : 0.07, depthWrite: false, side: THREE.DoubleSide }));
+      beam.position.set(-12 + i * 8, 3.5, 12); scene.add(beam);
+    });
+    path49.stops.forEach((stop, si, arr) => { // hoverboard route lights
+      const next = arr[si + 1]; if (!next) return;
+      for (let k = 1; k <= 4; k++) {
+        const lx = stop.x + (next.x - stop.x) * k / 5, lz = stop.z + (next.z - stop.z) * k / 5;
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 10),
+          new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 1.5 }));
+        dot.position.set(lx, 0.42, lz); scene.add(dot);
+      }
+    });
   }
   for (let i = 0; i < 7; i++) {
     const a = i / 7 * Math.PI * 2 + 0.85; // v5.0 no cone due north — no grey pyramid centre
@@ -2690,6 +2833,17 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     placeSigns.forEach(({ pl, sign }) => {
       sign.visible = Math.hypot(pl.x - cur.x, pl.z - cur.z) <= 10; // labels near only
     });
+    if (futureCars56.length) { // v5.6 sky lanes move on game clock; Pause freezes them
+      if (!reduced) futureCars56.forEach((fc) => {
+        const cp = flyingCarStep56(gt53, fc.lane, fc.i);
+        fc.grp.position.set(cp.x, cp.y, cp.z); fc.grp.rotation.y = -cp.heading;
+      });
+      holoSigns56.forEach((hs, hi) => {
+        hs.sp.visible = Math.hypot(hs.x - cur.x, hs.z - cur.z) <= 12; // holo signs near only
+        if (!reduced) hs.sp.position.y = 3.15 + Math.sin(gt53 / 620 + hi * 1.9) * 0.14;
+      });
+      if (skyRing56 && !reduced) skyRing56.rotation.y = gt53 / 60000;
+    }
     glyphMeshes.forEach(({ g, grp, orb }, i) => {
       const got = cur.found.includes(g.id);
       grp.position.y = reduced ? 0 : Math.sin(t / 420 + i * 1.7) * 0.16;
@@ -3704,7 +3858,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup54 = backupBefore54;
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup56 = backupBefore54; // v5.6 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -3715,7 +3869,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup54 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.4 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup56 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.6 backup before reset
       }
     }));
   }

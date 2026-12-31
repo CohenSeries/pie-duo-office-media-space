@@ -1,4 +1,24 @@
-# Pie Duo — Office / Media Space v5.5 (Gold Alone Flagship + Every Cartridge Spec)
+# Pie Duo — Office / Media Space v5.6 (Futuristic Shalom Town Flagship)
+
+**v5.6** — Cohen: "Futureristic shalom town". Shalom Town gets
+the same flagship standard as Gold Alone v5.5: crystal and
+gold futuristic town, two flying-car sky lanes with moving
+cars, hoverboard routes and ramps, two river bridges,
+elevated Sky Drive ring, glass chapel/school/storehouse/
+hangar/café/homes with crystal spires, holographic Hebrew
+signs near-only, six residents with dialogue and behaviours,
+missions/encounters/restoration relighting districts,
+cinematic guided golden path with free roam open, companions
+LB/RB, interactive buildings, original WebAudio town sfx,
+day rhythm. Other 21 cartridges keep v5.5 specs; Shalom spec
+updated futuristic in Pause. Audit fixes: lost-lamp,
+bot-parade, plaza-lamps and discoveries reachable by Y;
+discovery count honest. Original only, no copied sci-fi
+branding; flying cars ambient lanes, not drivable; dialogue
+text not voice acting; honest phone-web. Save 56, cache
+?v=560, v55 backup kept. Phone-unverified.
+
+**v5.5** (Gold Alone Flagship + Every Cartridge Spec)
 
 **v5.5** — Cohen: graphics for Gold Alone, CAD design, graphic
 designer specifications, storyline, characters, dialogue,

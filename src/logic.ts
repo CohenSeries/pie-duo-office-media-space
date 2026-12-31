@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // Separate project; main site untouched.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v5.5 — Gold Alone Flagship + Every Cartridge Spec (Cohen 2026-12-30: graphics CAD design storyline characters dialogue sound effects behaviours visuals fun adventures cinematic guided highest quality companions transportation buildings interactive complex fun at all times, then for all cartridges). Gold Alone full treatment: CAD registry dimensions materials, graphic-design palette type iconography, storyline prep night dawn finale, cast Cohen Ren neighbours Scout Heavy Hacker Golden Intruder with dialogue and behaviours, original WebAudio sfx, glass mansion neighbourhood interactive doors rooms props, missions encounters, companions, hoverboard routes, build-test-master contraptions, no dead time. Same spec template all 22 cartridges family-distinct, Pause shows spec honestly, spec monument visible and Y-interactive in every world. Original only, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross, honest phone-web, dialogue text not voice acting, CAD registry not manufactured mesh, no true physics or online. Save version 55, v54 saves keep progress, backup kept. Cache-bust ?v=550. Phone-unverified. " + "Pie Duo Office / Media Space v5.4 — GPT Games + Action + OS Roadmap (Cohen chose Apply GPT games + action + OS roadmap; GPT advice attributed, original code). P0 audit fixes: companions preserved through every move, Pause cannot trap, save backup + migration validation. Living Shalom Town day rhythm, fountain set piece, encounters, missions, restoration choices. 22 distinct letter abilities/personalities. Grammar bridge pieces. Hoverboard momentum trail ramps. Cinematic camera modes. Cluster Dual Four-Card Reserve earned cards. OS Home Library Office Settings Saves Updates, cartridge manifest, world registry, honest local updates, never-break QA. Save version 54, v53 saves keep progress, backup kept. Cache-bust ?v=540. Phone-unverified. " + "Pie Duo Office / Media Space v5.3 — separate project. GPT Review Polish build 2026-12-30 (Cohen chose Apply GPT review in v5.3; GPT consult attributed advice not fact, GPT opened site but could not verify 3D controller fps). Controller responsiveness: camera smoothing without lag, adjustable deadzone and sensitivity in Pause, immediate visual audio haptic feedback every button, accidental interact guard, touch and physical gamepad every frame, camera never fights movement, Pause never corrupts contraption placement, companion switch preserves movement and camera. Declutter: gameplay HUD essential only, Pause settings Ren exit, Pie OS library settings, office workspace, exactly two displays. Gold Alone build test master: explore collect materials, X preview rotate configure place contraption, contraptions physically trigger animation sound light feedback, improve placement, chapter objective. Lighting materials animation performance LOD baked instancing adaptive resolution smooth highest quality honest phone-web. Progression cartridge identity each family clear. Save version 53, v52 saves keep progress exact place pad settings. Cache-bust ?v=530. Phone-unverified. " + "Pie Duo Office / Media Space v5.2 — separate project. Action First Controller Platform build 2026-12-30 (Cohen-supplied external analysis as direction, built original in this source, no external PR or code claimed: Gold Alone quiz-dominated, Pie Duo visually cluttered, premium gaming product not dashboard, five layers Device Pie OS Controller Cartridge World engine). Action-first gameplay: roam interact contraptions bots main loop, Ren quiz optional learning mission in Pause only never blocking overlay, small teach pill near only. Controller platform: left stick movement, right stick camera touch and physical gamepad, A Verse Light, B Pause, X place contraption or context, Y Interact, LB RB companions, LT glide, RT verse alt, labels match, buttons fire on press, slim grips overlaps zero measured centre clear. Declutter: Device to clean Pie OS to Library hierarchy, duplicate nav panels tiny labels floating controls hidden first view, word-light screens all space. Keep gold cartridge Shalom identity exactly two displays Dual Unified orientation Gold mechanics achievements shelf and every v5.1 cartridge family. Save version 52, v51 saves keep progress and exact place, legacy quiz stage migrates to action trial. Cache-bust ?v=520. Phone-unverified. " + "Pie Duo Office / Media Space v5.1 — separate project. Every Cartridge Upgraded build 2026-12-30 (Cohen: then fix the other games — Shalom Town gameplay, 1 and 2, Gold Alone and Bible, museum, storehouse and learning to be the cartridges; they should be upgraded). Every family a real Pie Duo cartridge insert to full-screen playable with its own verb: Shalom Town golden-path neighbour quests, Journey 1 Alef-Tav 23 plus boss 24 Sparks and ally traits, Journey 2 grammar continuance Root Forge binyanim market speaking door, Gold Alone mansion contraptions chapters graphics step above, Bible study garden dual study in Pause references journal no generated scripture studied never a weapon, Museum exhibit worlds interactive honest Space preview labels, Storehouse spec and enquiry worlds honest labels enquiries only Pure Shekels in-game only, Learning Ren tutor worlds quiz teach progress saved. Pad clear v5.0 kept: buttons fire on press, Trap Gold only, slim grips, overlaps zero measured. Save version 51, v50 saves keep progress and exact place. Cache-bust ?v=510. Phone-unverified. " + "Pie Duo Office / Media Space v5.0 — separate project. Pad Clear Gold Brief build 2026-12-30 (Cohen phone screenshot: game pad crammed, buttons don't work, feels crammed or too far away; make the games better; Gold Alone master brief; use graphics better than Shalom Town). Pad clear: slim translucent blue crystal grips edges only, left stick only with D-pad toggle in Pause never both, Verse Glide gifts spaced no overlaps at phone portrait and landscape, Trap only Gold Alone, shoulders small top corners, buttons fire on press. Games denser vivid: neighbourhood houses lit windows hedges, no grey pyramid centre, cinematic colour script, governor DPR instancing phone smooth, honest phone-web not AAA. Gold Alone original cinematic cartridge: mansion rooms and neighbourhood, 11 chapters nights plus Dawn Finale, four non-lethal contraptions, prep Start Night stealth puzzle comedy beats, collectibles inventory achievements in Pause, co-op pass-and-play architecture honestly labelled no online claimed, independent cartridge save eject version, exactly two displays Dual Unified rotation. Save version 50, v49 saves keep progress and exact place. Cache-bust ?v=500. Phone-unverified. " + "Pie Duo Office / Media Space v4.9 \u2014 separate project. Golden Path Vivid build 2026-12-30 (Cohen: the town should be a bit more linear as to guide experience excitement and fun but still allow for free roaming; cinematic scenes set up for game play; the games themselves should be vivid and attractive intentionally and intellectually; build everything interactive 3D, expensive games and movies appeal and look). Shalom Town golden path plaza to school to chapel to storehouse to hangar to fountain to Golden Gate with glowing stepping stones, arches and lanterns, side alleys and secrets always open for free roam, guide arrow kept. Cinematic beats set up play: skippable camera sweep to control handoff, colour script dawn golden twilight night per scene, sound swell, no black bars. Vivid intentional palettes, awnings and banners, emissive only where meaningful. Interactive 3D props registry: fountain, doors, places, neighbours and letter allies answer when Cohen walks near and taps; office desk pen notebook cartridges kept interactive. Boss entity stands at the gate on boss levels; Gold Alone prep then Start Night. Gaming pad redesigned: translucent blue crystal grips both sides, inner board battery motor hints, ring sticks, crystal D-pad and shoulders, original verse glide trap pause buttons, centre clear. Appeal lessons only, original design and assets, no copied branding maps characters UI or music. Save version 49, v48 saves keep progress and exact place. Cache-bust ?v=490. Honest limit: polished browser 3D, not AAA or a film; Cohen phone is the proof. " + "Pie Duo Office / Media Space v4.8 — separate project. Gaming Pad Boss Cinematic build 2026-12-30 (Cohen: fix gaming pad mode for Pie Duo OS and its games; make games exciting and realistic; Shalom Town Alef-Tav and an extra boss level to complete the cinematic game; Journey 2 teaches Biblical Hebrew Grammar through a fun RPG free-roaming 3D continuance of the first game; Gold Alone futuristic Home Alone-type cinematic, immersive fun realistic; Gemini GPT might have ideas). Gaming pad fixed: radial deadzone sticks, multi-touch D-pad diagonals, per-cartridge labels, idle fade gentler and later, physical gamepad sticks and buttons in game and OS, centre clear, 52px targets. Shalom Town 11 quests with Town Boss finale; Alef-Bet Journey 23 levels Alef to Journey with Tav plus Level 24 Final Boss to complete the cinematic game, Cluster Pie Piece Card kept at Level 23; Journey 2 Grammar 12 levels continuance — companions earned in Journey 1 carry over; Gold Alone 10 nights plus Night 11 Dawn Finale, prep kind traps then night waves, lamp, hoverboard, bots home righteous. Cinematic title beats per flagship, original only, no copied assets or branding; GPT consult 2026-12-30 attributed ideas applied where fitting (three distinct games shared foundation, Static Architect / Corrupted Central Machine 3-phase boss, grammar as gameplay, Gold prep gadgets/robot types/Golden Intruder finale, cinematic camera beats, sound identities, consistent pad, phone performance) — not canon/code; Gemini consult 2026-12-30 attributed ideas applied where fitting (seat zoom chime, verse-light harmonic beam, Sparks, Static Architect boss phases, Root Forge/binyanim, kind gadgets/robot archetypes/Golden Core, elastic camera, pad arc, 30fps governor) — Cohen canon wins conflicts. v4.7 clear game, fallback, crystal cartridges, Notebook pen desk kept. Save version 48, v47 saves keep progress and exact place. Cache-bust ?v=480. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
+  "Pie Duo Office / Media Space v5.6 — Futuristic Shalom Town Flagship (Cohen 2026-12-30: \"Futureristic shalom town\"). Shalom Town same flagship standard as Gold Alone v5.5: crystal and gold futuristic town, two flying-car sky lanes with moving cars, hoverboard routes and ramps, two river bridges, elevated Sky Drive ring, glass chapel school storehouse hangar cafe and homes with crystal spires, holographic Hebrew signs near-only, six residents with dialogue and behaviours, missions encounters and restoration relighting districts, cinematic guided golden path with free roam open, companions LB RB, transportation hoverboard plus sky lanes, interactive buildings doors and props, original WebAudio town sfx, day rhythm. Other 21 cartridges keep v5.5 specs; Shalom spec updated futuristic in Pause. Audit fixes: lost-lamp bot-parade plaza-lamps and discoveries now reachable by Y, discovery count honest. Original only no copied sci-fi branding, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross, honest phone-web highest-quality ambition not claimed console, flying cars ambient lanes not drivable, dialogue text not voice acting. Save version 56, v55 saves keep progress, backup kept. Cache-bust ?v=560. Phone-unverified. " + "Pie Duo Office / Media Space v5.5 — Gold Alone Flagship + Every Cartridge Spec (Cohen 2026-12-30: graphics CAD design storyline characters dialogue sound effects behaviours visuals fun adventures cinematic guided highest quality companions transportation buildings interactive complex fun at all times, then for all cartridges). Gold Alone full treatment: CAD registry dimensions materials, graphic-design palette type iconography, storyline prep night dawn finale, cast Cohen Ren neighbours Scout Heavy Hacker Golden Intruder with dialogue and behaviours, original WebAudio sfx, glass mansion neighbourhood interactive doors rooms props, missions encounters, companions, hoverboard routes, build-test-master contraptions, no dead time. Same spec template all 22 cartridges family-distinct, Pause shows spec honestly, spec monument visible and Y-interactive in every world. Original only, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross, honest phone-web, dialogue text not voice acting, CAD registry not manufactured mesh, no true physics or online. Save version 55, v54 saves keep progress, backup kept. Cache-bust ?v=550. Phone-unverified. " + "Pie Duo Office / Media Space v5.4 — GPT Games + Action + OS Roadmap (Cohen chose Apply GPT games + action + OS roadmap; GPT advice attributed, original code). P0 audit fixes: companions preserved through every move, Pause cannot trap, save backup + migration validation. Living Shalom Town day rhythm, fountain set piece, encounters, missions, restoration choices. 22 distinct letter abilities/personalities. Grammar bridge pieces. Hoverboard momentum trail ramps. Cinematic camera modes. Cluster Dual Four-Card Reserve earned cards. OS Home Library Office Settings Saves Updates, cartridge manifest, world registry, honest local updates, never-break QA. Save version 54, v53 saves keep progress, backup kept. Cache-bust ?v=540. Phone-unverified. " + "Pie Duo Office / Media Space v5.3 — separate project. GPT Review Polish build 2026-12-30 (Cohen chose Apply GPT review in v5.3; GPT consult attributed advice not fact, GPT opened site but could not verify 3D controller fps). Controller responsiveness: camera smoothing without lag, adjustable deadzone and sensitivity in Pause, immediate visual audio haptic feedback every button, accidental interact guard, touch and physical gamepad every frame, camera never fights movement, Pause never corrupts contraption placement, companion switch preserves movement and camera. Declutter: gameplay HUD essential only, Pause settings Ren exit, Pie OS library settings, office workspace, exactly two displays. Gold Alone build test master: explore collect materials, X preview rotate configure place contraption, contraptions physically trigger animation sound light feedback, improve placement, chapter objective. Lighting materials animation performance LOD baked instancing adaptive resolution smooth highest quality honest phone-web. Progression cartridge identity each family clear. Save version 53, v52 saves keep progress exact place pad settings. Cache-bust ?v=530. Phone-unverified. " + "Pie Duo Office / Media Space v5.2 — separate project. Action First Controller Platform build 2026-12-30 (Cohen-supplied external analysis as direction, built original in this source, no external PR or code claimed: Gold Alone quiz-dominated, Pie Duo visually cluttered, premium gaming product not dashboard, five layers Device Pie OS Controller Cartridge World engine). Action-first gameplay: roam interact contraptions bots main loop, Ren quiz optional learning mission in Pause only never blocking overlay, small teach pill near only. Controller platform: left stick movement, right stick camera touch and physical gamepad, A Verse Light, B Pause, X place contraption or context, Y Interact, LB RB companions, LT glide, RT verse alt, labels match, buttons fire on press, slim grips overlaps zero measured centre clear. Declutter: Device to clean Pie OS to Library hierarchy, duplicate nav panels tiny labels floating controls hidden first view, word-light screens all space. Keep gold cartridge Shalom identity exactly two displays Dual Unified orientation Gold mechanics achievements shelf and every v5.1 cartridge family. Save version 52, v51 saves keep progress and exact place, legacy quiz stage migrates to action trial. Cache-bust ?v=520. Phone-unverified. " + "Pie Duo Office / Media Space v5.1 — separate project. Every Cartridge Upgraded build 2026-12-30 (Cohen: then fix the other games — Shalom Town gameplay, 1 and 2, Gold Alone and Bible, museum, storehouse and learning to be the cartridges; they should be upgraded). Every family a real Pie Duo cartridge insert to full-screen playable with its own verb: Shalom Town golden-path neighbour quests, Journey 1 Alef-Tav 23 plus boss 24 Sparks and ally traits, Journey 2 grammar continuance Root Forge binyanim market speaking door, Gold Alone mansion contraptions chapters graphics step above, Bible study garden dual study in Pause references journal no generated scripture studied never a weapon, Museum exhibit worlds interactive honest Space preview labels, Storehouse spec and enquiry worlds honest labels enquiries only Pure Shekels in-game only, Learning Ren tutor worlds quiz teach progress saved. Pad clear v5.0 kept: buttons fire on press, Trap Gold only, slim grips, overlaps zero measured. Save version 51, v50 saves keep progress and exact place. Cache-bust ?v=510. Phone-unverified. " + "Pie Duo Office / Media Space v5.0 — separate project. Pad Clear Gold Brief build 2026-12-30 (Cohen phone screenshot: game pad crammed, buttons don't work, feels crammed or too far away; make the games better; Gold Alone master brief; use graphics better than Shalom Town). Pad clear: slim translucent blue crystal grips edges only, left stick only with D-pad toggle in Pause never both, Verse Glide gifts spaced no overlaps at phone portrait and landscape, Trap only Gold Alone, shoulders small top corners, buttons fire on press. Games denser vivid: neighbourhood houses lit windows hedges, no grey pyramid centre, cinematic colour script, governor DPR instancing phone smooth, honest phone-web not AAA. Gold Alone original cinematic cartridge: mansion rooms and neighbourhood, 11 chapters nights plus Dawn Finale, four non-lethal contraptions, prep Start Night stealth puzzle comedy beats, collectibles inventory achievements in Pause, co-op pass-and-play architecture honestly labelled no online claimed, independent cartridge save eject version, exactly two displays Dual Unified rotation. Save version 50, v49 saves keep progress and exact place. Cache-bust ?v=500. Phone-unverified. " + "Pie Duo Office / Media Space v4.9 \u2014 separate project. Golden Path Vivid build 2026-12-30 (Cohen: the town should be a bit more linear as to guide experience excitement and fun but still allow for free roaming; cinematic scenes set up for game play; the games themselves should be vivid and attractive intentionally and intellectually; build everything interactive 3D, expensive games and movies appeal and look). Shalom Town golden path plaza to school to chapel to storehouse to hangar to fountain to Golden Gate with glowing stepping stones, arches and lanterns, side alleys and secrets always open for free roam, guide arrow kept. Cinematic beats set up play: skippable camera sweep to control handoff, colour script dawn golden twilight night per scene, sound swell, no black bars. Vivid intentional palettes, awnings and banners, emissive only where meaningful. Interactive 3D props registry: fountain, doors, places, neighbours and letter allies answer when Cohen walks near and taps; office desk pen notebook cartridges kept interactive. Boss entity stands at the gate on boss levels; Gold Alone prep then Start Night. Gaming pad redesigned: translucent blue crystal grips both sides, inner board battery motor hints, ring sticks, crystal D-pad and shoulders, original verse glide trap pause buttons, centre clear. Appeal lessons only, original design and assets, no copied branding maps characters UI or music. Save version 49, v48 saves keep progress and exact place. Cache-bust ?v=490. Honest limit: polished browser 3D, not AAA or a film; Cohen phone is the proof. " + "Pie Duo Office / Media Space v4.8 — separate project. Gaming Pad Boss Cinematic build 2026-12-30 (Cohen: fix gaming pad mode for Pie Duo OS and its games; make games exciting and realistic; Shalom Town Alef-Tav and an extra boss level to complete the cinematic game; Journey 2 teaches Biblical Hebrew Grammar through a fun RPG free-roaming 3D continuance of the first game; Gold Alone futuristic Home Alone-type cinematic, immersive fun realistic; Gemini GPT might have ideas). Gaming pad fixed: radial deadzone sticks, multi-touch D-pad diagonals, per-cartridge labels, idle fade gentler and later, physical gamepad sticks and buttons in game and OS, centre clear, 52px targets. Shalom Town 11 quests with Town Boss finale; Alef-Bet Journey 23 levels Alef to Journey with Tav plus Level 24 Final Boss to complete the cinematic game, Cluster Pie Piece Card kept at Level 23; Journey 2 Grammar 12 levels continuance — companions earned in Journey 1 carry over; Gold Alone 10 nights plus Night 11 Dawn Finale, prep kind traps then night waves, lamp, hoverboard, bots home righteous. Cinematic title beats per flagship, original only, no copied assets or branding; GPT consult 2026-12-30 attributed ideas applied where fitting (three distinct games shared foundation, Static Architect / Corrupted Central Machine 3-phase boss, grammar as gameplay, Gold prep gadgets/robot types/Golden Intruder finale, cinematic camera beats, sound identities, consistent pad, phone performance) — not canon/code; Gemini consult 2026-12-30 attributed ideas applied where fitting (seat zoom chime, verse-light harmonic beam, Sparks, Static Architect boss phases, Root Forge/binyanim, kind gadgets/robot archetypes/Golden Core, elastic camera, pad arc, 30fps governor) — Cohen canon wins conflicts. v4.7 clear game, fallback, crystal cartridges, Notebook pen desk kept. Save version 48, v47 saves keep progress and exact place. Cache-bust ?v=480. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.7 — separate project. Clear Game Desk Pen Notebook build 2026-12-30 (Cohen: Library office media space and Pie Duo interactive, a desk and pen for the Pie Duo, Notebook on Pie Duo OS, fix and upgrade all, fix and upgrade Pie Duo OS; then scan code and logic for cohesiveness). Interactive desk in the Office: pick up the crystal-and-gold pen, it follows your finger with a hover glow, write and draw in the Notebook and on the screens, put it back on the desk; pen auto-returns when a cartridge game starts. Notebook is a Pie OS system tool reached from the desk, Office and Library — translucent colour-coded notebooks, sections and pages, pen ink colours and widths, highlighter, eraser, typed text, Hebrew letter stamps, checklists, search across pages, page thumbnails, undo and redo, autosave on this device only, copy or download export; Dual shows index and tools beside the page, Single spans the full length. Your old document, whiteboard, Bible journal and projects are copied into the first Notebook on migration and the originals stay where they were. Cohesion scan: one Duo parent, clean Pie OS only activates cartridges, one launch chain, one save truth, one cartridge registry and family colours, no duplicate nav, every door real or honestly planned. v4.6 clear-screen fix kept frozen: game layer on the body, first frame visible, no black screen, watchdog Retry. Save version 47, v46 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=470. Honest limit: polished browser 3D, local-only Notebook, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.6 — separate project. Clear Screen build 2026-12-30 (Cohen phone verdict: Shalom Town has a black screen on top of it so I can't see the game; larger and better ergonomics; gaming pad mode intuitively for cartridges; clean up the Pie Duo, clean up the code fix errors; correct games and cartridges functional 3D, build each cartridge; fix Pie Duo OS, gestures options behaviours appearance; theme this thing for Cohen Series). Audit found the black screen: the fixed game overlay lived inside the 3D-transformed Duo so it never reached the viewport and its dark background painted over both screens, the game canvas was opaque black until first render with no context-restored or tick-error recovery, the Duel cartridge got a dark fallback card by construction, letterbox bars were pure black, and overlays gaming-pad never hid. Now the game layer lives on the body outside the transformed Duo, first visible frame is the world (sky clear colour, transparent span, no letterbox, small title pill hides after first frame with timeout), tick errors and context loss show Retry/Exit and stop, Duel opens its arena first, gaming pad hides all chrome, larger 48px+ pad targets with no overlaps, HUD objective+Pause only, twist-to-handheld fixed. Save version 46, v45 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=460. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.5 — separate project. Cartridge Showcase + Cinematic Sound + Colour Library build 2026-12-30 (Cohen: cartridges displayed and seen better when in the Pie Duo; sound effects like a premium phone, cinematic for cartridges; make sure cartridges work; better graphics; better Library colour coded Bible Learn Game Museum Storehouse; Bible, Shalom Town, Journey 1 and 2, Gold Alone perfect). Inserted cartridges show as a crystal portion in the slim slot rail and side slots — themed colour, Hebrew letter, title, gold contacts, light-pipe seat glow, Inserted/Running state — and stay seen in gaming-pad play as a top-edge showcase pill that opens Pause, without eating screen space. Original synthesized cinematic sound (no copied sounds or branding): seat click and chime, eject pop, select tick, activate swell, verse light, bot home, level clear, UI tap; on after Cohen asked, only after a user gesture, volume and mute in Customize, haptics paired where supported with honest iOS label. Library is colour-coded by family — chosen scheme reconciled from Gemini/GPT/Claude crew: Bible ivory cross, Learn sapphire letter tile, Game coral gem, Museum amethyst arch, Storehouse teal jar — gold stays the device, green stays the bots, glyph plus hue so colour is never the only signal — every one of 22 cartridges in exactly one family, filter chips and shelf bands in family colour, Space previews honestly in Museum, Storehouse enquiries only. Flagships: Bible world full screen with study dual in Pause, Shalom Town 10 place quests, Journey 1 Alef-Bet 23 levels to Cluster Pie Piece Card, Journey 2 Grammar 12 levels (count Cohen-confirmable), Gold Alone 10 nights. v4.4 same-tap full-screen chain kept and re-verified for all 22, never blank Retry/Exit. Save version 45, v44 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; old shelf filters migrate to families. Cache-bust ?v=450. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
@@ -116,7 +116,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 55;
+export const SAVE_VERSION = 56;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
@@ -230,7 +230,7 @@ export interface Prefs {
   /* v4.6 black-screen fix + ergonomics + cleanup. */
   clear46: boolean;
   /* v4.7 desk + pen + Notebook + cohesion scan. */
-  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; penMode: boolean; penColor: string; penWidth: number;
+  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; town56: boolean; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; backup56: string; penMode: boolean; penColor: string; penWidth: number;
   notebook: NotebookState;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
@@ -449,14 +449,17 @@ export function sanitizePrefs(raw: unknown): Prefs {
     encountersDone: sanitizeIds54(o.encountersDone, ENCOUNTERS54.map((e) => e.id)),
     restoredDistricts: sanitizeIds54(o.restoredDistricts, RESTORATION54.map((e) => e.id)),
     discoveries: sanitizeIds54(o.discoveries, DISCOVERIES54.map((e) => e.id)),
-    /* v5.5 audit: one backup only — backup55 replaces backup54
-     * on migration so the save never carries two 120k copies. */
-    backup54: prevVersion >= 55 && typeof o.backup54 === "string" ? o.backup54.slice(0, 120000) : "",
-    spec55: true,
+    /* v5.6 audit: one backup only — backup56 replaces backup55
+     * and backup54 on migration so the save never carries two
+     * 120k copies. Progress, cards, companions, encounters,
+     * restoration, discoveries and dialogue all kept. */
+    backup54: "",
+    spec55: true, town56: true,
     dialogueSeen55: Array.isArray(o.dialogueSeen55)
       ? [...new Set(o.dialogueSeen55.filter((x): x is string => typeof x === "string"))].slice(0, 64) : [],
-    backup55: typeof o.backup55 === "string" && o.backup55 ? o.backup55.slice(0, 120000)
-      : (prevVersion > 0 && prevVersion < 55 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
+    backup55: "",
+    backup56: prevVersion >= 56 && typeof o.backup56 === "string" && o.backup56 ? o.backup56.slice(0, 120000)
+      : (prevVersion > 0 && prevVersion < 56 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
     penMode: o.penMode === true, penColor: NOTEBOOK_INKS.some((c) => c.id === o.penColor) ? String(o.penColor) : "sapphire", penWidth: [2,4,7,12].includes(o.penWidth as number) ? (o.penWidth as number) : 4,
     notebook: sanitizeNotebook(o.notebook, { doc: typeof o.officeDoc === "string" ? o.officeDoc : "", board: typeof o.officeBoard === "string" ? o.officeBoard : "", journal: typeof o.bibleNote === "string" ? o.bibleNote : "", projects: sanitizeOfficeProjects(o.officeProjects) }),
     rpg: sanitizeRpg(o.rpg),
@@ -3784,6 +3787,10 @@ export const SOUND_CUES = [
   { id: "gold-dawn", plain: "Gold Alone dawn — warm sunrise resolve", notes: [[523.25, 0, 0.3], [783.99, 0.12, 0.34], [1046.5, 0.24, 0.5]], click: false, haptic: "collect" },
   { id: "dialogue", plain: "Character dialogue — soft voice-like blip, text in teach pill", notes: [[740, 0, 0.09], [880, 0.07, 0.11]], click: false, haptic: "tap" },
   { id: "spec-wake", plain: "Spec monument wakes — crystal arch chime", notes: [[987.77, 0, 0.24], [1318.5, 0.09, 0.28], [1975.5, 0.18, 0.34]], click: false, haptic: "insert" },
+  { id: "sky-lane", plain: "Futuristic Shalom Town sky lane — flying car light pass", notes: [[659.25, 0, 0.16], [987.77, 0.07, 0.18], [1318.5, 0.15, 0.22]], click: false, haptic: "tap" },
+  { id: "holo-sign", plain: "Holographic Hebrew sign wakes — crystal shimmer", notes: [[1174.7, 0, 0.14], [1568, 0.06, 0.18], [2093, 0.13, 0.2]], click: false, haptic: "collect" },
+  { id: "bridge-chime", plain: "River bridge chime — gold arch over living water", notes: [[783.99, 0, 0.2], [1046.5, 0.09, 0.24], [1568, 0.18, 0.3]], click: false, haptic: "collect" },
+  { id: "sky-drive", plain: "Sky Drive gate — hover ring swell above the town", notes: [[523.25, 0, 0.22], [783.99, 0.1, 0.26], [1174.7, 0.2, 0.34]], click: false, haptic: "insert" },
 ] as const;
 export type SoundCueId = (typeof SOUND_CUES)[number]["id"];
 export function soundVolume(v: unknown): number {
@@ -5114,10 +5121,10 @@ export function cartridgeUpgrade51(cartId: unknown): {
   const world = cart ? rpgWorld(cart.id) : null;
   const fam = familyUpgrade51(cart ? libraryFamily(cart.id).id : "game");
   const flagship: Record<string, string> = {
-    "shalom-town": "Shalom Town gameplay — golden path plaza to gate, neighbours, 11 quests, free roam open",
+    "shalom-town": "Futuristic Shalom Town — golden path plaza to gate, flying-car sky lanes, river bridges, Sky Drive, glass buildings, holo Hebrew signs, neighbours, 11 quests, free roam open",
     "alef-bet-journey": "Journey 1 — Alef-Tav 23 Sparks + ally traits, Level 24 Static Architect boss",
     "hebrew-grammar": "Journey 2 — grammar continuance, companions carry over, Root Forge, binyanim gates, market plurals, speaking door",
-    "gold-alone": "Gold Alone — mansion + neighbourhood, prep contraptions, chapters, graphics better than Shalom Town",
+    "gold-alone": "Gold Alone — mansion + neighbourhood, prep contraptions, chapters, flagship graphics beside futuristic Shalom Town",
     "bible": "Bible — study garden world, dual study in Pause, references + journal, studied never a weapon",
   };
   const mech51 = (cart ? flagship[cart.id] : undefined) || fam.mechanic;
@@ -5348,7 +5355,7 @@ export function missionsPlan54(done: unknown, restored: unknown) {
   const next = ENCOUNTERS54.find((e) => !d.includes(e.id)) ?? null;
   return { main: "Main: Golden Path — plaza, school, chapel, storehouse, hangar, fountain, Gate.",
     neighbour: next ? `Neighbour mission: ${next.name} — ${next.plain}` : "Neighbour missions complete — town alive and grateful.",
-    discovery: `Discoveries ${sanitizeIds54([], []).length + 0} hidden places wait off the golden path; free roam stays open.`,
+    discovery: `Discoveries: ${DISCOVERIES54.length} hidden places wait off the golden path — Y wakes each one; free roam stays open.`,
     encountersDone: d.length, encountersTotal: ENCOUNTERS54.length,
     restored: r.length, restoredTotal: RESTORATION54.length,
     choice: "Choices restore districts visibly: lamps, awnings, banners, fountain flow.",
@@ -5442,9 +5449,9 @@ export function cartridgeManifest54(cartId: unknown) {
   const c = CARTRIDGES.find((x) => x.id === cartId) ?? null;
   if (!c) return null;
   const world = RPG_WORLDS.find((w) => w.cartId === c.id) ?? null;
-  return { id: c.id, version: "5.5.0", minOS: "5.5", saveSchema: SAVE_VERSION,
+  return { id: c.id, version: "5.6.0", minOS: "5.6", saveSchema: SAVE_VERSION,
     world: world ? world.id : "app", family: libraryFamily(c.id).id,
-    plain: `Manifest ${c.id} · v5.5.0 · min Pie OS 5.5 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
+    plain: `Manifest ${c.id} · v5.6.0 · min Pie OS 5.6 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
 }
 export function worldEnginePlan54() {
   const ids = RPG_WORLDS.map((w) => w.id);
@@ -5461,14 +5468,14 @@ export function osAreasPlan54() {
     plain: "Pie OS clean areas: Home · Library · Office · Settings · Saves · Updates. Device centre, crystal and gold, word-light. Updates and Saves live inside the Save door so the four clean doors stay clean." };
 }
 export function updatesPlan54() {
-  return { osVersion: "5.5.0", saveSchema: SAVE_VERSION, onlineCheck: false,
-    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "5.5.0" })),
-    plain: "Updates: Pie OS 5.5.0 on this device · cartridges 5.5.0 · save schema 55. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
+  return { osVersion: "5.6.0", saveSchema: SAVE_VERSION, onlineCheck: false,
+    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "5.6.0" })),
+    plain: "Updates: Pie OS 5.6.0 on this device · cartridges 5.6.0 · save schema 56. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
 }
 export function saveEnvelope54(prefs: unknown, exportedAt: unknown) {
   const body = JSON.stringify(prefs ?? {});
   let hash = 0; for (let i = 0; i < body.length; i++) hash = ((hash * 31) + body.charCodeAt(i)) >>> 0;
-  return { app: "pie-duo-office-media-space", build: "5.5.0", saveSchema: SAVE_VERSION,
+  return { app: "pie-duo-office-media-space", build: "5.6.0", saveSchema: SAVE_VERSION,
     exportedAt: typeof exportedAt === "string" ? exportedAt : "", checksum: hash.toString(16),
     prefs: prefs ?? {} };
 }
@@ -5487,7 +5494,7 @@ export function migrationPlan54(prev: unknown) {
   const v = typeof prev === "number" && Number.isFinite(prev) ? prev : 0;
   return { from: v, to: SAVE_VERSION, backup: v > 0 && v < SAVE_VERSION,
     plain: v >= SAVE_VERSION ? "Save already current — progress kept."
-      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup55, progress/cards/companions/stamps preserved, new spec/dialogue fields start empty.` };
+      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup56, progress/cards/companions/stamps/encounters/restoration preserved, futuristic town fields start empty.` };
 }
 /** Cluster Dual Four-Card Reserve (canon). */
 export function clusterDualStart54(earned: unknown, seed: unknown) {
@@ -5653,7 +5660,7 @@ const SPEC_SEED55: Record<string, { arc: string; hero: string; heroLine: string;
   "game": { arc: "Earth hero to stone city, one Universe", hero: "Cohen Laban", heroLine: "One Universe, every letter an ally.", guide: "Ren", guideLine: "Golden path guides, free roam stays open.", loop: "Roam, meet allies, bots home righteous", monument: "Universe Gate Monument" },
   "gold-alone": { arc: "Sunset prep, security-cam night, dawn finale", hero: "Cohen", heroLine: "Lamp lit, doors kind, bots home righteous.", guide: "Ren", guideLine: "Build, test, master — then start the night.", loop: "Explore, gather, build, test, guard the lamp", monument: "Golden Lamp Monument" },
   "alef-bet-journey": { arc: "Alef to Tav, 23 levels and the Static Architect", hero: "Cohen", heroLine: "Every letter a living ally. Alef first.", guide: "Ren", guideLine: "Sound, meaning, number, one word — by playing.", loop: "Meet ally, trial, gate, card earned", monument: "Alef Gate Monument" },
-  "shalom-town": { arc: "A living town relights district by district", hero: "Cohen", heroLine: "Shalom Town — let's help the neighbours.", guide: "Ren", guideLine: "Fountain first; the town teaches as you roam.", loop: "Explore, help, restore, celebrate", monument: "Fountain Heart Monument" },
+  "shalom-town": { arc: "Futuristic crystal town relights district by district under flying-car sky lanes", hero: "Cohen", heroLine: "Futuristic Shalom Town — sky lanes above, neighbours below. Let's help.", guide: "Ren", guideLine: "Fountain first, then the golden path; holo signs teach Hebrew as you roam.", loop: "Roam, glide, help, restore, celebrate", monument: "Fountain Heart Monument" },
   "hebrew-grammar": { arc: "Grammar becomes bridges, doors and markets", hero: "Cohen", heroLine: "Roots and patterns — the sentence builds the bridge.", guide: "Ren", guideLine: "Prefix, root, suffix: place the pieces, walk across.", loop: "Gather pieces, build sentences, cross", monument: "Grammar Bridge Monument" },
   "marketplace": { arc: "Crystal stalls, honest labels, enquiries only", hero: "Cohen", heroLine: "Real designs, honest labels, no fake checkout.", guide: "Ren", guideLine: "Inspect a spec, ask an enquiry — nothing is sold here.", loop: "Inspect, compare specs, enquire", monument: "Crystal Case Monument" },
   "movie": { arc: "Panel stages under studio light", hero: "Young Cohen (panel)", heroLine: "Cohen shows, not tells.", guide: "Ren", guideLine: "Panels here — not a finished feature, honestly labelled.", loop: "Visit stages, wake panels, learn the craft", monument: "Panel Stage Monument" },
@@ -5679,14 +5686,17 @@ export function cartridgeSpec55(cartId: unknown): CartSpec55 | null {
   const fam = libraryFamily(cart.id);
   const seed = SPEC_SEED55[cart.id] ?? SPEC_SEED55["game"];
   const gold = cart.id === "gold-alone";
+  const shalom = cart.id === "shalom-town"; // v5.6 futuristic flagship, same standard as Gold
   const idx = CARTRIDGES.findIndex((c) => c.id === cart.id);
   const ang = idx / CARTRIDGES.length * Math.PI * 2 + 0.6;
   const places = world?.places ?? [];
   const palette = gold
     ? ["#123a8f", "#d4af37", "#f2c94c", "#164e7a", "#fff3c4"]
+    : shalom
+    ? ["#38bdf8", "#0284c7", "#f2c94c", "#0e7490", "#e0f2fe", "#fff3c4"]
     : [world?.sky ?? cart.color, world?.ground ?? "#2f9e6e", world?.accent ?? "#f2c94c",
        world?.water ?? "#0e7490", cart.color, "#fff3c4"];
-  const characters: SpecCharacter55[] = gold ? GOLD_CAST55 : [
+  const characters: SpecCharacter55[] = gold ? GOLD_CAST55 : shalom ? SHALOM_CAST56 : [
     { name: seed.hero, role: "hero", dialogue: seed.heroLine,
       behaviour: "Roams, glides, interacts with Y, verse light sends bots home righteous." },
     { name: seed.guide, role: "optional guide — Pause and teach pill only", dialogue: seed.guideLine,
@@ -5700,13 +5710,13 @@ export function cartridgeSpec55(cartId: unknown): CartSpec55 | null {
         ? "No bots in this calm cartridge — peace by design."
         : "Wanders toward the beacon; verse light or a companion gift sends it home." },
   ];
-  const dialogue = gold ? GOLD_DIALOGUE55.map((d) => ({ ...d })) : [
+  const dialogue = gold ? GOLD_DIALOGUE55.map((d) => ({ ...d })) : shalom ? SHALOM_DIALOGUE56.map((d) => ({ ...d })) : [
     { id: `${cart.id}-open`, speaker: seed.hero, line: seed.heroLine, when: "cartridge opens" },
     { id: `${cart.id}-guide`, speaker: seed.guide, line: seed.guideLine, when: "first Y interact" },
     { id: `${cart.id}-ally`, speaker: "Letter Ally", line: `${cart.letter} — with you, Cohen.`, when: "companion gift LB/RB" },
     { id: `${cart.id}-clear`, speaker: seed.hero, line: "Be a light. Be saved.", when: "level clear" },
   ];
-  const sfx: SpecSfx55[] = gold ? GOLD_SFX55 : [
+  const sfx: SpecSfx55[] = gold ? GOLD_SFX55 : shalom ? SHALOM_SFX56 : [
     { id: "spec-wake", cue: "spec-wake", when: `Y wakes the ${seed.monument}` },
     { id: "dialogue", cue: "dialogue", when: "a character speaks in the teach pill" },
     { id: "activate", cue: "activate", when: "cartridge activates into the world" },
@@ -5716,38 +5726,56 @@ export function cartridgeSpec55(cartId: unknown): CartSpec55 | null {
   ];
   const buildings: SpecBuilding55[] = places.map((pl) => ({
     name: pl.name, icon: pl.icon,
-    interactive: `Y at ${pl.name}: ${pl.plain}. Door glow, sign near-only, outcome in teach pill.` }));
+    interactive: shalom
+      ? `Y at glass ${pl.name}: ${pl.plain}. Crystal spire, gold trim, holographic Hebrew sign near-only, door glow, outcome in teach pill.`
+      : `Y at ${pl.name}: ${pl.plain}. Door glow, sign near-only, outcome in teach pill.` }));
   const spec: CartSpec55 = {
-    cartId: cart.id, title: gold ? "Gold Alone — Flagship Spec" : `${cart.name} — Cartridge Spec`,
-    family: fam.id, flagship: gold,
+    cartId: cart.id, title: gold ? "Gold Alone — Flagship Spec" : shalom ? "Shalom Town — Futuristic Flagship Spec" : `${cart.name} — Cartridge Spec`,
+    family: fam.id, flagship: gold || shalom,
     cad: { unit: "mm (concept model, digital cartridge)",
-      cartridgeMm: gold ? [76, 58, 9] : [72, 54, 8],
+      cartridgeMm: gold ? [76, 58, 9] : shalom ? [74, 56, 9] : [72, 54, 8],
       worldScale: gold ? "mansion rooms 6×5 m grid, neighbourhood ring 40 m, lamp heart 1.2 m"
+        : shalom ? "36 m roam disc, glass buildings 6, sky lanes r=15/19 m at y=9/12 m, Sky Drive ring r=14 m, river bridges at x=-6/6 m"
         : `${places.length} buildings on a 36 m roam disc, golden path between them`,
       materials: gold
         ? ["translucent gold crystal shell", "clearcoat glass walls", "polished brass lamp", "limestone steps", "emissive window gold"]
+        : shalom
+        ? ["translucent sky crystal shell", "clearcoat glass walls and spires", "polished gold trim and cross finials", "holographic sign light", "river glass bridges"]
         : [`translucent ${cart.colorName} crystal shell`, "limestone matte halls", "gold cross finials", "family-colour trim", "emissive signs near-only"],
       tolerance: "concept ±0.5 mm shell, ±2 mm world placement; procedural geometry, not a manufactured mesh",
       plain: gold
         ? "CAD registry: gold cartridge 76×58×9 mm concept, mansion room grid, glass/brass/limestone materials, dimensioned doors and lamp heart."
+        : shalom
+        ? "CAD registry: sky crystal cartridge 74×56×9 mm concept, dimensioned glass town, two sky lanes, Sky Drive ring, two river bridges, crystal/gold/holo materials."
         : `CAD registry: ${cart.colorName} cartridge 72×54×8 mm concept, ${places.length} dimensioned buildings, crystal/limestone/gold materials.` },
     design: { palette,
       type: "Cohen Series display — bold rounded titles, one short objective line, teach pill dialogue",
       iconography: gold ? "golden lamp, cross, Tet ט, crystal cartridge — original, no copied film art"
+        : shalom ? "crystal spires, gold cross finials, Nun נ, holographic Hebrew words — original, no copied sci-fi branding"
         : `${cart.icon} ${cart.letter} crystal cartridge, cross/logo only — original iconography`,
       plain: `Graphic design: ${palette.length}-colour palette from the world itself, word-light HUD (objective, guide, B Pause), dialogue in teach pill.` },
     story: { arc: seed.arc,
       chapters: gold
         ? ["Sunset Prep", "First Night", "Security-Cam Nights", "Neighbourhood Watch", "Night 11 — Golden Intruder Dawn Finale"]
+        : shalom
+        ? ["Sky Lane Dawn", "Glass Town Golden Path", "River Bridges", "Sky Drive Gate", "Town at Peace — Static Architect"]
         : [`${world?.name ?? cart.name} opening`, "Golden path journey", "Gate finale"],
       beats: gold
         ? ["Cohen waves neighbours home at sunset", "Build-test-master contraptions", "Start Night — doors glow", "Bots home righteous, comedy kinds", "Dawn — lamp shining, neighbours celebrate"]
+        : shalom
+        ? ["Flying cars cross the sky lanes", "Holo Hebrew signs wake near-only", "Neighbours teach, districts relight", "Hoverboard ramps and Sky Drive ring", "Fountain celebration, bots home righteous"]
         : ["World opens full screen, cinematic sweep", seed.loop, "Gate finale, card earned"] },
     characters, dialogue, sfx,
     behaviours: gold
       ? ["Cohen roams/glides/builds/tests", "Ren guides in Pause only", "Neighbours wave and teach from the lane",
          "Scout dashes, Heavy sturdy, Hacker fiddles doors", "Golden Intruder crosses every room at finale",
          "Every bot ends home righteous, unharmed"]
+      : shalom
+      ? ["Cohen roams, glides hoverboard routes, Y interacts glass buildings and holo signs",
+         "Six residents wander home districts, teach one Hebrew word each, gather at fountain",
+         "Flying cars circle two sky lanes, light trails, never collide with play",
+         "Green bots wander to beacon, verse light sends them home righteous",
+         "Restored districts relight visibly — lamps, awnings, banners, fountain flow"]
       : ["Hero roams and glides", "Guide speaks in teach pill/Pause", "Letter ally follows as light",
          world && world.bots === 0 ? "No bots — calm by design" : "Bots wander to beacon, verse light sends them home",
          "Neighbours teach near-only"],
@@ -5755,6 +5783,12 @@ export function cartridgeSpec55(cartId: unknown): CartSpec55 | null {
       ? ["Glass mansion facade with lit windows and gold door", "Neighbourhood houses ring, hedges, lamps",
          "Golden lamp heart with halo and sparkle", "Night sky, moon, stars, gold horizon",
          "Contraption ghosts, trigger rings, bubble/chime/rug/decoy colours"]
+      : shalom
+      ? ["Crystal and gold futuristic town — glass chapel school storehouse hangar cafe homes, crystal spires",
+         "Two flying-car sky lanes with light trails above the golden path",
+         "Elevated Sky Drive ring on gold pillars, hoverboard ramps and route lights",
+         "River with two glass bridges, holographic Hebrew signs near-only",
+         "Fountain heart dome, district relight pillars, day rhythm sky"]
       : ["Saturated sky and ground from palette", "Limestone buildings, awnings, banners, gold finials",
          "Spec monument crystal arch in family colour", "Golden path stones, arches, lanterns",
          "Instanced trees/grass/lamps, adaptive quality for phone"],
@@ -5762,18 +5796,29 @@ export function cartridgeSpec55(cartId: unknown): CartSpec55 | null {
       missions: gold
         ? ["Prep: gather materials at rooms (Y)", "Build: X preview, X place (max 3)", "Test: Y triggers each contraption",
            "Night: guard the lamp, bots home righteous", "Finale: Golden Intruder dawn"]
+        : shalom
+        ? ["Main: golden path plaza school chapel storehouse hangar fountain Gate",
+           "Neighbour: six residents, one Hebrew word each, fountain gathering",
+           "Discovery: sky lane lookout, river bridges, letter stones, zen corner",
+           "Restoration: relight plaza lamps, cafe awnings, school banners, fountain flow"]
         : ["Main: golden path to the gate", "Neighbour: help and learn a word", "Discovery: monument and side places"],
       encounters: gold
         ? ["Scout dash", "Heavy at the door", "Hacker at the study", "Neighbour wave", "Golden Intruder"]
+        : shalom
+        ? ["Fountain gathering", "Lost lamp", "Bot parade home righteous", "Market morning enquiries",
+           "Hangar test flight", "Chapel story"]
         : ["Neighbour teaching", "Letter ally meeting", "Monument waking"] },
     cinematic: { camera: "explore/action/story modes in Pause; opening sweep hands control to Cohen, tap skips",
       beats: gold ? ["Sunset sweep over the glass home", "Door glow at Start Night", "Dawn light at finale"]
+        : shalom ? ["Sky-lane sweep over crystal spires", "Holo sign wake", "Fountain celebration", "Gate finale glow"]
         : ["Opening sweep", "Monument wake", "Gate finale glow"],
       letterboxPx: 0,
       guided: "Movie-like guided experience: one objective line, gold guide arrow, dialogue beats — free roam always open, no black bars." },
     companions: "Up to two earned letter companions, LB/RB gifts from letter meanings; letters are allies, never attacked.",
     transport: gold
       ? "Hoverboard LT momentum with light trail around mansion and neighbourhood; ramps launch, release settles."
+      : shalom
+      ? "Hoverboard LT momentum on marked routes with ramps; flying cars circle sky lanes above; Sky Drive ring and river bridges to explore — cars ambient, board is Cohen's ride."
       : "Hoverboard LT momentum, light trail and ramps; walk pace on release.",
     buildings,
     interactive: { id: `spec-${cart.id}`, name: seed.monument, icon: gold ? "🪔" : cart.icon,
@@ -5785,10 +5830,14 @@ export function cartridgeSpec55(cartId: unknown): CartSpec55 | null {
       sfx: "spec-wake" },
     fun: { noDeadTime: gold
         ? "Prep is building, night is guarding, dawn is celebrating — a verb every few seconds, dialogue and sfx answer every action."
+        : shalom
+        ? "Sky lanes moving, signs waking, neighbours teaching, districts relighting — a verb every few seconds, dialogue and sfx answer every action."
         : "Roam, interact, glide, meet, wake — a verb every few seconds; dialogue and sfx answer every action.",
       plain: "Fun at all times: complex systems, simple controls — A verse, B Pause, X context, Y interact, LB/RB companions, LT glide." },
     honest: gold
       ? "Honest: procedural phone-web 3D, CAD registry not a manufactured mesh, dialogue text not voice acting, no true physics, no online co-op. Flagship 3D mansion and legacy Night Traps room mode are two modes with separate progress."
+      : shalom
+      ? "Honest: procedural phone-web 3D, CAD registry not a manufactured mesh, dialogue text not voice acting, flying cars ambient sky lanes not drivable, no true physics or online. Highest-quality ambition, not claimed console."
       : `Honest: procedural phone-web 3D spec, dialogue text not voice acting${world?.previewOnly ? ", Space preview only — open the real Space in Muse" : ""}.`,
     plain: "",
   };
@@ -5806,7 +5855,7 @@ export function allCartridgeSpecs55() {
     && s.buildings.length >= 4 && s.interactive.sfx === "spec-wake").length;
   return { specs, total: specs.length, complete,
     flagship: specs.find((s) => s.flagship)?.cartId ?? null,
-    plain: `Cartridge specs v5.5: ${complete}/${specs.length} complete (CAD, design, story, characters, dialogue, sfx, behaviours, visuals, adventure, cinematic, companions, transport, buildings, interactive). Gold Alone flagship first, then all cartridges.` };
+    plain: `Cartridge specs v5.6: ${complete}/${specs.length} complete (CAD, design, story, characters, dialogue, sfx, behaviours, visuals, adventure, cinematic, companions, transport, buildings, interactive). Gold Alone flagship, futuristic Shalom Town flagship, then all cartridges.` };
 }
 export function specDialogueStep55(seen: unknown, dialogueId: unknown) {
   const list = Array.isArray(seen)
@@ -5815,4 +5864,170 @@ export function specDialogueStep55(seen: unknown, dialogueId: unknown) {
   const fresh = !list.includes(id);
   return { seen: fresh ? [...list, id] : list, fresh,
     plain: fresh ? `Dialogue heard: ${id}.` : `Dialogue already heard: ${id} — no farming.` };
+}
+
+/* ===== v5.6 Futuristic Shalom Town Flagship =====
+ * Cohen 2026-12-30 22:54 EST: "Futureristic shalom town".
+ * Same flagship standard as Gold Alone v5.5, applied to
+ * Shalom Town: crystal/gold futuristic town, flying-car sky
+ * lanes, hoverboard routes, river bridges, Sky Drive ring,
+ * glass chapel/school/storehouse/hangar/cafe/homes, holo
+ * Hebrew signs, residents dialogue/behaviours, missions,
+ * encounters, restoration relight, cinematic golden path,
+ * free roam, companions, transport, interactive buildings,
+ * original sfx, day rhythm. Original only — no copied
+ * sci-fi branding, vehicles, maps or music. Flying cars are
+ * ambient sky-lane traffic; Cohen's ride is the hoverboard.
+ * Honest phone-web, highest-quality ambition. */
+export const SHALOM_SKY_LANES56 = [
+  { id: "lane-inner", radius: 15, y: 9, dir: 1, speed: 0.14, cars: 4, color: "#38bdf8",
+    plain: "Inner sky lane — crystal cars circle above the golden path" },
+  { id: "lane-outer", radius: 19, y: 12, dir: -1, speed: 0.1, cars: 4, color: "#f2c94c",
+    plain: "Outer sky lane — gold cars circle the other way, higher" },
+] as const;
+/** Flying car position on a sky lane — pure, executed in QA.
+ *  Deterministic from time; junk-safe; cars never enter the
+ *  roam disc or collide with play (ambient traffic). */
+export function flyingCarStep56(tMs: unknown, laneId: unknown, carIndex: unknown) {
+  const lane = SHALOM_SKY_LANES56.find((l) => l.id === laneId) ?? SHALOM_SKY_LANES56[0];
+  const t = (typeof tMs === "number" && Number.isFinite(tMs) ? tMs : 0) / 1000;
+  const i = typeof carIndex === "number" && Number.isFinite(carIndex)
+    ? Math.abs(Math.floor(carIndex)) % lane.cars : 0;
+  const a = lane.dir * t * lane.speed + (i / lane.cars) * Math.PI * 2;
+  const x = Math.cos(a) * lane.radius, z = Math.sin(a) * lane.radius;
+  const heading = Math.atan2(-Math.sin(a) * lane.dir, Math.cos(a) * lane.dir);
+  return { lane: lane.id, index: i, x: Math.round(x * 1000) / 1000,
+    y: lane.y + Math.sin(t * 0.9 + i * 1.7) * 0.22,
+    z: Math.round(z * 1000) / 1000, heading: Math.round(heading * 1000) / 1000,
+    radius: lane.radius, trail: true,
+    plain: `${lane.plain}. Car ${i + 1}/${lane.cars} at y=${lane.y} m, light trail streaming.` };
+}
+export const SHALOM_BRIDGES56 = [
+  { id: "bridge-west", name: "Mem Bridge West", x: -6, z: 17.5, word: "מים", gloss: "mayim — water",
+    plain: "Glass bridge over the river, gold arch, holo sign מים mayim — water." },
+  { id: "bridge-east", name: "Shalom Bridge East", x: 6, z: 17.5, word: "שלום", gloss: "shalom — peace",
+    plain: "Glass bridge over the river, gold arch, holo sign שלום shalom — peace." },
+] as const;
+export const SHALOM_HOLO_SIGNS56 = [
+  { id: "sign-plaza", x: 2.6, z: 6, word: "שלום", gloss: "shalom — peace", place: "Shalom Plaza" },
+  { id: "sign-chapel", x: -8.4, z: -7, word: "אור", gloss: "or — light", place: "Bethel Chapel" },
+  { id: "sign-school", x: 11.6, z: -9, word: "ספר", gloss: "sefer — book", place: "Lamed Letter School" },
+  { id: "sign-storehouse", x: 15.2, z: 3, word: "טוב", gloss: "tov — good", place: "Storehouse" },
+  { id: "sign-hangar", x: -15.2, z: 7, word: "דרך", gloss: "derekh — the way", place: "Dalet Hangar" },
+  { id: "sign-cafe", x: 6.6, z: 13, word: "לחם", gloss: "lechem — bread", place: "Manna Café" },
+] as const;
+/** Y-interactive futuristic spots. Audit fix: lost-lamp,
+ *  bot-parade, plaza-lamps and all four discoveries were
+ *  unreachable in v5.4/v5.5 — every one now has a real spot.
+ *  Coords stay clear of the spec monument (-1.4, 7.9) so Y
+ *  is never stolen from plaza/cafe. */
+export const SHALOM_FUTURE_SPOTS56 = [
+  { id: "sky-drive-gate", name: "Sky Drive Gate", icon: "🛸", x: 0, z: -14.5, sfx: "sky-drive",
+    encounter: "", restoration: "", discovery: "",
+    outcome: "Sky Drive Gate wakes — elevated ring road glows above the town, flying cars pass on both lanes. LT hoverboard is your ride; the sky is alive." },
+  { id: "bridge-west", name: "Mem Bridge West", icon: "🌉", x: -6, z: 16.2, sfx: "bridge-chime",
+    encounter: "", restoration: "", discovery: "river-lookout",
+    outcome: "Mem Bridge chimes over living water — מים mayim, water. River Lookout discovered; the town reflects in the river." },
+  { id: "bridge-east", name: "Shalom Bridge East", icon: "🌉", x: 6, z: 16.2, sfx: "bridge-chime",
+    encounter: "", restoration: "", discovery: "",
+    outcome: "Shalom Bridge chimes — שלום shalom, peace. Glass, gold and river light; neighbours wave from the far bank." },
+  { id: "lost-lamp-spot", name: "Lost Lamp", icon: "🏮", x: -11, z: 12, sfx: "holo-sign",
+    encounter: "lost-lamp", restoration: "plaza-lamps", discovery: "",
+    outcome: "The lost lamp wakes with Nun light — plaza lamps relight district by district, holo signs brighten." },
+  { id: "bot-parade-spot", name: "Bot Parade Route", icon: "🤖", x: 12, z: -4, sfx: "sky-lane",
+    encounter: "bot-parade", restoration: "", discovery: "",
+    outcome: "Bot parade rolls the sky-lane route below — A verse light sends each green bot home righteous, unharmed." },
+  { id: "sky-lane-lookout", name: "Sky Lane Lookout", icon: "🚀", x: -14, z: -12, sfx: "sky-lane",
+    encounter: "", restoration: "", discovery: "golden-path-arch",
+    outcome: "Sky Lane Lookout — flying cars stream light trails overhead, Golden Path Arch discovered below." },
+  { id: "letter-stones-spot", name: "Letter Stones", icon: "🪨", x: 14, z: 11, sfx: "holo-sign",
+    encounter: "", restoration: "", discovery: "letter-stones",
+    outcome: "Letter Stones hum — holographic letters rise near-only, each ally's gift remembered. LB/RB companions." },
+  { id: "zen-corner-spot", name: "Zen Corner", icon: "🌿", x: -4, z: -15, sfx: "bridge-chime",
+    encounter: "", restoration: "", discovery: "zen-corner",
+    outcome: "Zen Corner — raked gravel, still light, sky lanes quiet above. Breathe; the town rests with you." },
+] as const;
+export function shalomFutureSpot56(x: unknown, z: unknown): (typeof SHALOM_FUTURE_SPOTS56)[number] | null {
+  const px = typeof x === "number" && Number.isFinite(x) ? x : 999;
+  const pz = typeof z === "number" && Number.isFinite(z) ? z : 999;
+  let best: (typeof SHALOM_FUTURE_SPOTS56)[number] | null = null; let bestD = Infinity;
+  SHALOM_FUTURE_SPOTS56.forEach((sp) => {
+    const d = Math.hypot(sp.x - px, sp.z - pz);
+    if (d <= 3.6 && d < bestD) { best = sp; bestD = d; }
+  });
+  return best;
+}
+export const SHALOM_CAST56: SpecCharacter55[] = [
+  { name: "Cohen", role: "hero — keeper of the futuristic town",
+    dialogue: "Sky lanes above, neighbours below. Let's relight Shalom Town.",
+    behaviour: "Roams, glides hoverboard routes, Y interacts glass buildings, holo signs, bridges; verse light only." },
+  { name: "Ren", role: "optional companion-instructor, Pause and teach pill only",
+    dialogue: "Golden path guides, free roam stays open. Holo signs teach Hebrew near-only.",
+    behaviour: "One clear next step; quiz optional in Pause, never blocks the roam." },
+  { name: "Noa the Baker", role: "resident — Manna Café",
+    dialogue: "שָׁלוֹם shalom, Cohen! Bread warm, sky lanes humming.",
+    behaviour: "Wanders the café district, teaches shalom, gathers at the fountain." },
+  { name: "Hannah the Teacher", role: "resident — Lamed Letter School",
+    dialogue: "סֵפֶר sefer — book. The glass school signs glow when you read.",
+    behaviour: "Teaches sefer at the school, banners rise when restored." },
+  { name: "Yonah the Gardener", role: "resident — river bridges",
+    dialogue: "מַיִם mayim — water. The bridges chime when the river is kind.",
+    behaviour: "Tends fountain and riverbank, teaches mayim at Mem Bridge." },
+  { name: "Shimon the Keeper", role: "resident — Dalet Hangar and Sky Drive",
+    dialogue: "נֵר ner — lamp. Sky Drive ring lit, hoverboards ready.",
+    behaviour: "Keeps hangar and lamps, teaches ner, relights plaza lamps." },
+  { name: "Letter Ally", role: "living Hebrew letter companion, never attacked",
+    dialogue: "נ — I travel with you under the sky lanes. LB/RB calls my gift.",
+    behaviour: "Follows as light, gift ability from its meaning, up to two chosen." },
+  { name: "Green Bot", role: "bad bot kind — sent home righteous, never harmed",
+    dialogue: "Beep… the sky lanes are pretty. Home sounds better.",
+    behaviour: "Wanders toward the beacon in bot parade; verse light sends it home." },
+];
+export const SHALOM_DIALOGUE56 = [
+  { id: "shalom-open", speaker: "Cohen", line: "Futuristic Shalom Town — crystal spires, sky lanes, neighbours. Let's go.", when: "cartridge opens" },
+  { id: "shalom-guide", speaker: "Ren", line: "Follow the golden path or roam free. Y wakes holo signs and bridges.", when: "first Y interact" },
+  { id: "shalom-noa", speaker: "Noa the Baker", line: "Shalom, Cohen! The café glass glows at golden hour.", when: "Y at Manna Café" },
+  { id: "shalom-bridge", speaker: "Yonah the Gardener", line: "Mayim — water. Hear the bridge chime?", when: "Y at a river bridge" },
+  { id: "shalom-skydrive", speaker: "Shimon the Keeper", line: "Sky Drive ring lit. LT glide the route, Cohen.", when: "Y at Sky Drive Gate" },
+  { id: "shalom-bot", speaker: "Green Bot", line: "Beep… home sounds better. Thank you for the light.", when: "a bot goes home righteous" },
+  { id: "shalom-relight", speaker: "Hannah the Teacher", line: "District relit! The whole town can see it.", when: "a district is restored" },
+  { id: "shalom-clear", speaker: "Cohen", line: "Town at peace under the sky lanes. Be a light. Be saved.", when: "level clear" },
+] as const;
+export function shalomDialogue56(id: unknown) {
+  return SHALOM_DIALOGUE56.find((d) => d.id === id) ?? SHALOM_DIALOGUE56[0];
+}
+export const SHALOM_SFX56: SpecSfx55[] = [
+  { id: "sky-lane", cue: "sky-lane", when: "flying car passes / Y at Sky Lane Lookout" },
+  { id: "holo-sign", cue: "holo-sign", when: "Y wakes a holographic Hebrew sign" },
+  { id: "bridge-chime", cue: "bridge-chime", when: "Y at a river bridge" },
+  { id: "sky-drive", cue: "sky-drive", when: "Y at Sky Drive Gate" },
+  { id: "spec-wake", cue: "spec-wake", when: "Y wakes the Fountain Heart Monument" },
+  { id: "dialogue", cue: "dialogue", when: "a resident speaks in the teach pill" },
+  { id: "verse", cue: "verse", when: "A verse light sends a bot home" },
+  { id: "level-clear", cue: "level-clear", when: "district relit / level clear" },
+];
+/** Futuristic town plan — day rhythm, relight, transport.
+ *  Pure; executed in QA. Restored districts relight visibly. */
+export function shalomFuturePlan56(hour: unknown, restored: unknown, encounters: unknown) {
+  const day = townDayPlan54(hour);
+  const r = sanitizeIds54(restored, RESTORATION54.map((e) => e.id));
+  const e = sanitizeIds54(encounters, ENCOUNTERS54.map((x) => x.id));
+  const lanesLit = day.phase === "evening" || day.phase === "night" || day.phase === "golden hour";
+  return { phase: day.phase, residents: TOWN_RESIDENTS54.length,
+    skyLanes: SHALOM_SKY_LANES56.length,
+    flyingCars: SHALOM_SKY_LANES56.reduce((n, l) => n + l.cars, 0),
+    bridges: SHALOM_BRIDGES56.length, holoSigns: SHALOM_HOLO_SIGNS56.length,
+    spots: SHALOM_FUTURE_SPOTS56.length,
+    restored: r.length, restoredTotal: RESTORATION54.length,
+    encounters: e.length, encountersTotal: ENCOUNTERS54.length,
+    lanesLit,
+    transport: "Hoverboard LT routes + ramps; flying cars ambient on two sky lanes; Sky Drive ring; two river bridges.",
+    relight: r.length >= RESTORATION54.length
+      ? "Every district relit — futuristic Shalom Town shines whole."
+      : `Districts relit ${r.length}/${RESTORATION54.length} — Y at fountain, café, school and lost lamp relights the rest.`,
+    plain: `Futuristic Shalom Town ${day.phase}: crystal/gold glass town, ${SHALOM_SKY_LANES56.length} sky lanes, ` +
+      `${SHALOM_SKY_LANES56.reduce((n, l) => n + l.cars, 0)} flying cars, Sky Drive ring, ${SHALOM_BRIDGES56.length} river bridges, ` +
+      `${SHALOM_HOLO_SIGNS56.length} holo Hebrew signs, ${TOWN_RESIDENTS54.length} residents, ` +
+      `encounters ${e.length}/${ENCOUNTERS54.length}, districts relit ${r.length}/${RESTORATION54.length}. ` +
+      `Golden path guided, free roam open. Be a light. Be saved.` };
 }

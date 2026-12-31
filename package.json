@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v5.5 \u2014 Gold Alone Flagship + Every Cartridge Spec: CAD registry, graphic design, storyline, characters, dialogue, sfx, behaviours, visuals, cinematic guided adventure, companions, transport, interactive buildings, spec monument in every world. Save version 55.",
+  "description": "Separate project: Pie Duo Office / Media Space v5.6 \u2014 Futuristic Shalom Town Flagship: crystal/gold glass town, flying-car sky lanes, Sky Drive ring, river bridges, holographic Hebrew signs, residents dialogue, missions/encounters/restoration relight, cinematic golden path. Gold Alone + all-cartridge specs preserved. Save version 56.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "5.5.0"
+  "version": "5.6.0"
 }
