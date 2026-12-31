@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, GOLD_COLLECT60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, AURORA_PANELS61, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, DISTINCT62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, GOLD_COLLECT60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, AURORA_PANELS61, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, DISTINCT62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_ROOMS65, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1079,7 +1079,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const beat49 = cinematicBeatPlan(world.id, bossPlan(world.id).boss && prefs.rpg[world.id].level === bossPlan(world.id).level ? "boss" : world.id === "gold-alone" ? "night" : "open");
   const script49 = colourScriptPlan(world.id, prefs.rpg[world.id].level);
   const path49 = goldenPathPlan(world.id);
-  introCard.innerHTML = `<strong>${world.icon} ${beat49.title}</strong><span>${beat49.beats.join(" · ")}</span><span>${script49.scene} light · golden path ${path49.stops.map((x) => x.icon).join(" → ")} · free roam open · tap skips</span>`;
+  const title65 = titleCard65(world.cartId); // v6.5 flagship title card presentation
+  introCard.innerHTML = `<strong>${world.icon} ${beat49.title}</strong><span>${beat49.beats.join(" · ")}</span><span>${script49.scene} light · golden path ${path49.stops.map((x) => x.icon).join(" → ")} · free roam open · tap skips</span>${title65.flagship ? `<span class="rpg-title65">${title65.title} · ${title65.menu.join(" · ")}</span>` : ""}`;
+  stage.dataset.title65 = title65.plain;
   introCard.classList.toggle("rpg-boss-card", cine48.boss);
   stage.style.background = `linear-gradient(180deg, ${script49.sky}, ${script49.horizon} 55%, ${world.ground})`;
   stage.dataset.colourScript = script49.scene; stage.dataset.goldenPath = path49.stops.map((x) => x.id).join(",");
@@ -1107,6 +1109,13 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     if (now53 - interactAt53 < 350) return;
     interactAt53 = now53;
     const cur0 = prefs.rpg[world.id];
+    if (prefs.tourMode65) { // v6.5 opt-in Tour mode: Y props/easter eggs/barks first
+      const prop65 = tourSpot65(world.id, cur0.x, cur0.z);
+      if (prop65) { const step65 = tourStep65(prefs.tourVisited65, prop65.id);
+        prefs.tourVisited65 = step65.visited; if (step65.awarded) prefs.shekels += step65.shekels;
+        teach.textContent = step65.message;
+        setStatus(`${world.icon} ${teach.textContent}`);
+        playCue("dialogue"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; } }
     if (world.id === "gold-alone") { // Y tests a near contraption, else collects materials at a place
       const ti = cur0.traps.findIndex((t) => Math.hypot(t.x - cur0.x, t.z - cur0.z) <= 2.4);
       if (ti >= 0) { const tr = goldTrigger53(cur0.traps[ti].kind);
@@ -1445,6 +1454,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   stage.dataset.liquid64 = liquidGlassPlan64(prefs.glass, prefs.hingeDeg, window.matchMedia("(prefers-reduced-motion: reduce)").matches).plain; // v6.4 liquid-glass Gold code parts
   stage.dataset.perf64 = perfPlan64(16, 1.25, 1.25).plain;
   stage.dataset.gold64 = goldTactical64(prefs.goldNight, {}, prefs.goldScore, 10, prefs.shekels).plain; // v6.4 Gold tactical deck originalized
+  stage.dataset.tour65 = tourPlan65(world.id, prefs.tourVisited65, prefs.tourNext65, prefs.tourMode65).plain; // v6.5 apartment tour
   if (town62) stage.dataset.future56 =
     shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain; // v5.6 futuristic flagship
   const futureCars56: { grp: THREE.Group; lane: string; i: number }[] = [];
@@ -1741,6 +1751,38 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       l64.append(mkP(`💎 ${plan64.plain}`, "teach"));
       l64.append(mkP(`⚡ ${perfPlan64(16, 1.25, 1.25).plain} Gold Alone and every cartridge share this glass; pill still navigates back to Pie OS, B Pause.`, "teach"));
     }
+    { // v6.5 apartment tour, collapsed so Close/Exit stay reachable
+      const t65 = document.createElement("details"); t65.className = "rpg-open57 rpg-tour65";
+      const t65Sum = document.createElement("summary");
+      const plan65 = tourPlan65(world.id, prefs.tourVisited65, prefs.tourNext65, prefs.tourMode65);
+      t65Sum.textContent = `🏠 Apartment Tour — ${titleCard65(world.cartId).title} · props ${plan65.found}/${plan65.props}`;
+      t65.append(t65Sum); levelsPanel.append(t65);
+      t65.append(mkP(`🏠 ${plan65.plain}`, "teach"));
+      t65.append(mkP(`🎬 ${titleCard65(world.cartId).plain} Controls: left stick move · right stick camera · A action/shoot · B Pause · X cartridge verb/trap · Y interact/tour prop · LT glide. Options: deadzone/sensitivity above, Dual/Single, sound in Settings.`, "teach"));
+      t65.append(appRow(
+        mkBtn(prefs.tourMode65 ? "⏹ End Tour mode" : "▶ Start Tour", () => {
+          prefs.tourMode65 = !prefs.tourMode65;
+          const rooms65 = tourRooms65(world.id);
+          if (prefs.tourMode65 && rooms65[0]) { prefs.rpg[world.id].x = rooms65[0].x; prefs.rpg[world.id].z = rooms65[0].z; }
+          teach.textContent = prefs.tourMode65
+            ? `🏠 Tour mode ON — third-person walk the rooms, Y props/easter eggs/dialogue barks. ${rooms65.map((r) => `${r.icon} ${r.name}`).join(" · ")}`
+            : "🏠 Tour mode off — proven Y order back: spots, signs, letters, props.";
+          setStatus(`${world.icon} ${teach.textContent}`); playCue("activate");
+          stage.dataset.tour65 = tourPlan65(world.id, prefs.tourVisited65, prefs.tourNext65, prefs.tourMode65).plain;
+          save(); if (prefs.tourMode65) toggleLevels(false); else paintLevels(); paintHud(); paintLeft(); }),
+        ...(["explore", "action", "story"] as const).map((m) => mkBtn(`🎥 Camera ${m}`, () => {
+          stage.dataset.camera54 = cameraPlan54(m).plain;
+          teach.textContent = `🎥 Camera — ${m === "explore" ? "Third person" : m}: ${cameraPlan54(m).plain}`;
+          setStatus(`${world.icon} ${teach.textContent}`); }))));
+      if (plan65.rooms.length) t65.append(appRow(...plan65.rooms.map((r) => mkBtn(`${r.icon} ${r.name.replace(/^(Gold|Shalom Home) /, "")}`, () => {
+        prefs.tourMode65 = true; prefs.rpg[world.id].x = r.x; prefs.rpg[world.id].z = r.z;
+        teach.textContent = `${r.icon} ${r.name} — ${r.plain}. ${r.dialogue} Y props here.`;
+        setStatus(`${world.icon} ${teach.textContent}`); toggleLevels(false); save(); paintHud(); paintLeft(); }))));
+      t65.append(mkP(`🗳️ ${communityNext65(prefs.tourNext65).plain}`, "teach"));
+      t65.append(appRow(...TOUR_NEXT65.map((n) => mkBtn(`${prefs.tourNext65 === n.id ? "✓ " : ""}${n.icon} ${n.name}`, () => {
+        prefs.tourNext65 = n.id; teach.textContent = communityNext65(n.id).plain;
+        setStatus(`${world.icon} ${teach.textContent}`); playCue("select"); save(); paintLevels(); }))));
+    }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
       const done = st.completed.includes(l.n);
@@ -1951,6 +1993,19 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           g.font = "24px serif"; g.textAlign = "center"; g.fillText(sp.icon, px(sp.x), pz(sp.z) - 28); g.globalAlpha = 1;
           if (Math.hypot(sp.x - st.x, sp.z - st.z) < 6) { g.fillStyle = "#1e293b"; g.font = "700 11px system-ui";
             g.fillText(sp.name, px(sp.x), pz(sp.z) + 16); } }); }
+      { // v6.5 fallback parity: tour rooms + props drawn, Y in Tour mode
+        tourRooms65(world.id).forEach((r65) => {
+          if (Math.hypot(r65.x - st.x, r65.z - st.z) > 16) return;
+          g.strokeStyle = r65.color; g.lineWidth = 3;
+          g.beginPath(); g.ellipse(px(r65.x), pz(r65.z), 48, 26, 0, 0, Math.PI * 2); g.stroke();
+          g.font = "22px serif"; g.textAlign = "center"; g.fillText(r65.icon, px(r65.x), pz(r65.z) - 30);
+          if (Math.hypot(r65.x - st.x, r65.z - st.z) < 6) { g.fillStyle = "#1e293b"; g.font = "700 11px system-ui";
+            g.fillText(r65.name, px(r65.x), pz(r65.z) + 16); } });
+        TOUR_PROPS65.filter((pr65) => tourRooms65(world.id).some((r65) => r65.id === pr65.roomId)).forEach((pr65) => {
+          if (Math.hypot(pr65.x - st.x, pr65.z - st.z) > 14) return;
+          g.globalAlpha = prefs.tourVisited65.includes(pr65.id) ? 0.5 : 1;
+          g.font = "18px serif"; g.textAlign = "center"; g.fillText(pr65.icon, px(pr65.x), pz(pr65.z));
+          g.globalAlpha = 1; }); }
       world.places.forEach((pl) => {
         const x = px(pl.x), y = pz(pl.z); if (x < -60 || x > w + 60 || y < 0 || y > h) return;
         g.fillStyle = town62 ? "rgba(186,230,253,.92)" : "#fff7e0"; g.fillRect(x - 22, y - 34, 44, 34);
@@ -2406,6 +2461,22 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       });
     }
   }
+  { // v6.5 tour rooms/props in 3D: room pads, prop plinths, near icons
+    tourRooms65(world.id).forEach((r65) => {
+      const pad65 = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.14, 28),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(r65.color), transparent: true, opacity: 0.32, roughness: 0.35 }));
+      pad65.position.set(r65.x, 0.08, r65.z); scene.add(pad65);
+      const ring65 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.07, 8, 40), goldMat);
+      ring65.rotation.x = Math.PI / 2; ring65.position.set(r65.x, 0.16, r65.z); scene.add(ring65);
+      const rIcon65 = rpgTextSprite(r65.icon, "#ffe9a8", 88);
+      rIcon65.position.set(r65.x, 3.0, r65.z); rIcon65.scale.set(1.35, 1.35, 1); scene.add(rIcon65);
+      halo(r65.x, 1.8, r65.z, 2.4, 0.55); });
+    TOUR_PROPS65.filter((pr65) => tourRooms65(world.id).some((r65) => r65.id === pr65.roomId)).forEach((pr65) => {
+      const found65 = prefs.tourVisited65.includes(pr65.id);
+      scene.add(box(0.55, 0.8, 0.55, std(found65 ? "#94a3b8" : "#f2c94c", 0.4), pr65.x, 0.4, pr65.z));
+      const pIcon65 = rpgTextSprite(pr65.icon, "#fff3c4", 80);
+      pIcon65.position.set(pr65.x, 1.55, pr65.z); pIcon65.scale.set(1.05, 1.05, 1); scene.add(pIcon65);
+      halo(pr65.x, 1.1, pr65.z, 1.25, found65 ? 0.25 : 0.6); }); }
   if (town62) {
     /* v5.6 Futuristic Shalom Town flagship (Cohen: "Futureristic
      * shalom town") — crystal/gold glass town, flying-car sky
@@ -3093,7 +3164,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const sign58 = town62 && SHALOM_HOLO_SIGNS56.some((sg) => Math.hypot(sg.x - cur.x, sg.z - cur.z) <= 1.8);
       const letter58P = town62 && !monument58 && !shalomFutureSpot56(cur.x, cur.z) && !sign58 ? letterSpot58(cur.x, cur.z) : null;
       const trapNear60 = world.id === "gold-alone" && cur.traps.some((t) => Math.hypot(t.x - cur.x, t.z - cur.z) <= 2.4);
-      const prompt57 = trapNear60 ? { id: "gold-trap-test60", icon: "🧪", action: "Y — test near contraption, chain reaction" }
+      const tourProp65 = prefs.tourMode65 ? tourSpot65(world.id, cur.x, cur.z) : null;
+      const prompt57 = tourProp65 ? { id: `tour65-${tourProp65.id}`, icon: tourProp65.icon, action: `Y — Tour prop ${tourProp65.name}: dialogue bark + easter egg` }
+        : trapNear60 ? { id: "gold-trap-test60", icon: "🧪", action: "Y — test near contraption, chain reaction" }
         : letter58P ? { id: `letter58-${letter58P.id}`, icon: letter58P.glyph, action: `Y — ${letter58P.glyph} ${letter58P.name} dialogue + ability trial` }
         : town62 && !monument58 && !shalomFutureSpot56(cur.x, cur.z) && !sign58 && erieAt58(cur.x, cur.z)
           ? { id: "erie58", icon: "🛸", action: "Y — Captain Erie TrailBlazer, Seen-in-Light clip + trail guide" }
@@ -4228,7 +4301,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup64 = backupBefore54; // v6.4 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup65 = backupBefore54; // v6.4 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4239,7 +4312,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup64 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup65 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -4705,6 +4778,7 @@ function renderApp(id: string, cartId?: string) {
     const spec61 = pieDuoSpec61(prefs.shell, prefs.glass);
     extra.append(mkP(`⬡ Aurora Crystal Pie Duo — ${spec61.plain}`, "teach"));
     extra.append(mkP(`💎 ${liquidGlassPlan64(prefs.glass, prefs.hingeDeg, window.matchMedia("(prefers-reduced-motion: reduce)").matches).plain} ⚡ ${perfPlan64(16, 1.25, 1.25).plain}`, "teach"));
+    extra.append(mkP(`🏠 ${tourPlan65("gold-alone", prefs.tourVisited65, prefs.tourNext65, prefs.tourMode65).plain}`, "teach")); // v6.5 apartment tour
     extra.append(mkP(`◈ ${activityFeed61(prefs.notices, prefs.recents).plain} ${progressChart61(prefs.rpg["shalom-town"]?.letters58, prefs.goldCity60, prefs.goldMissions60, prefs.goldCollect60, prefs.restoredDistricts).plain} ${spec61.honest}`, "teach"));
     extra.append(appRow(mkBtn(prefs.glass === "aurora-crystal" ? "✓ ⬡ Aurora Crystal glass" : "⬡ Aurora Crystal glass", () => { applyGlass("aurora-crystal"); renderApp("settings"); }),
       mkBtn("📐 Full specs — Design Studio", () => openInfo("design"))));

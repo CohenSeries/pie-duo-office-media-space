@@ -2329,3 +2329,7 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
 .rpg-gold64 summary{cursor:pointer;font-weight:700;color:var(--neon-gold)}
 @media (prefers-reduced-motion:reduce){#duo-body::before,#control-dock button{transition:none}}
 @media (prefers-reduced-transparency:reduce){#duo-deck,#pad-showcase{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* v6.5 apartment tour: title menu line + Pause tour details */
+.rpg-title65{display:block;margin-top:4px;color:#ffe9a8;font-weight:800}
+.rpg-tour65 summary{cursor:pointer;font-weight:700;color:var(--neon-gold)}
