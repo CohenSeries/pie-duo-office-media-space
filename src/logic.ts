@@ -7760,7 +7760,7 @@ export function journeyMeaning71(name: unknown) {
 }
 export function journey1Plan71(cards: unknown, companions: unknown, completed: unknown, quizDone: unknown) {
   const cardIds = sanitizeIds54(cards, [...LETTERS.map((l) => `card-${l.name.toLowerCase()}`), "cluster-pie-piece-1"]);
-  const comps = sanitizeIds54(companions, LETTERS.map((l) => l.name));
+  void sanitizeIds54(companions, LETTERS.map((l) => l.name));
   const done = Array.isArray(completed) ? completed.filter((x): x is number => typeof x === "number") : [];
   const learned = Array.isArray(quizDone) ? quizDone.filter((x): x is number => typeof x === "number") : [];
   const levels = LETTERS.map((l, i) => { const m = journeyMeaning71(l.name);
