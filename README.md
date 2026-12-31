@@ -1,6 +1,14 @@
-# Pie Duo Office / Media Space v6.7 — Clean And Fix Coding
+# Pie Duo Office / Media Space v6.9 — Best Futuristic Rendering Ever
 
-Cohen 2026-12-31: "Clean and fix coding". Dead Universe renderer/CSS removed, 30+ unused imports/locals removed, dead gift/cart-stars/high-contrast CSS removed, build.mjs cleans stale dist chunks itself, typecheck fails on unused code, WebGPU + KTX2/RGBE/GLTF loaders typed (no any in src). No behaviour change intended. Preserve v6.6 Gold Mine, tour, liquid, tactical, pill OS, pad raised, distinct 22, Journey1/2 shoot/jump/cards, aurora, colour Bible, flying cars/holo/Sky Drive phone-proven, manifests, Notebook, fallback 🌍🧩. Save 67, cache ?v=670, phone-unverified.
+Cohen 2026-12-31: "Best futuristic rendering ever". Aurora liquid glass neon crystal/gold all cartridges: ACES exposure lift, aurora cyan/violet/gold lights + rim every 3D world, sky dome/fog, PMREM reflections, CSS bloom-feel glow/vignette/sheen, performance governor DPR, reduced motion/transparency honoured, honest phone-web. Shalom futuristic flying cars/holo/Sky Drive preserved; companions follow/jump/shared town carts (audit fixes). Save 69, cache ?v=690, phone-unverified.
+
+## v6.8 — Shalom Town Companions Restored + All Games Buttons Layout
+
+Cohen 2026-12-31: "Fix all games and cartridges and buttons layout. better than Xbox. Games should be fun enjoyable and something intelligent cool and quality. I miss the shalom town 3D game with companions ect.." Journey 1 first on hold shelf + Home front centre, easy insert (grab yourself), earned companions auto-follow visible orbs glyph/name/ring LB/RB abilities, A shoot Verse Light, Y jump/talk, X tool, LT glide, neighbours/districts/flying cars phone-proven, cards. All 22 distinct verb/objective/win, roomy raised labelled A/B/X/Y/LB/RB/LT/RT no overlap centre clear, title/Pause/pill Pie OS. Xbox inspiration only, original pad, better-than is aim not claim. Preserve Gold Mine/tour/liquid/Bible colour/manifests/Notebook/fallback 🌍🧩. Save 68, cache ?v=690, phone-unverified.
+
+## v6.7 — Clean And Fix Coding
+
+Cohen 2026-12-31: "Clean and fix coding". Dead Universe renderer/CSS removed, 30+ unused imports/locals removed, dead gift/cart-stars/high-contrast CSS removed, build.mjs cleans stale dist chunks itself, typecheck fails on unused code, WebGPU + KTX2/RGBE/GLTF loaders typed (no any in src). No behaviour change intended. Preserve v6.6 Gold Mine, tour, liquid, tactical, pill OS, pad raised, distinct 22, Journey1/2 shoot/jump/cards, aurora, colour Bible, flying cars/holo/Sky Drive phone-proven, manifests, Notebook, fallback 🌍🧩. Save 67, cache ?v=690, phone-unverified.
 
 # Pie Duo Office / Media Space v6.6 — Gold Mine Mode + Fix Bugs
 
