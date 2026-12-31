@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1068,7 +1068,15 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   hud.append(objective, guide, pauseBtn, levelsBtn, score, loopBtn, modeBtn);
   /* v4.1 cinematic title card over the opening sweep. */
   const introCard = document.createElement("div"); introCard.className = "rpg-intro-card";
-  const cine48 = cinematicPlan(world.id); introCard.innerHTML = `<strong>${world.icon} ${cine48.title}</strong><span>${cine48.beats.join(" · ")}</span><span>${world.objective}</span>`; introCard.classList.toggle("rpg-boss-card", cine48.boss);
+  const cine48 = cinematicPlan(world.id);
+  const beat49 = cinematicBeatPlan(world.id, bossPlan(world.id).boss && prefs.rpg[world.id].level === bossPlan(world.id).level ? "boss" : world.id === "gold-alone" ? "night" : "open");
+  const script49 = colourScriptPlan(world.id, prefs.rpg[world.id].level);
+  const path49 = goldenPathPlan(world.id);
+  introCard.innerHTML = `<strong>${world.icon} ${beat49.title}</strong><span>${beat49.beats.join(" · ")}</span><span>${script49.scene} light · golden path ${path49.stops.map((x) => x.icon).join(" → ")} · free roam open · tap skips</span>`;
+  introCard.classList.toggle("rpg-boss-card", cine48.boss);
+  stage.style.background = `linear-gradient(180deg, ${script49.sky}, ${script49.horizon} 55%, ${world.ground})`;
+  stage.dataset.colourScript = script49.scene; stage.dataset.goldenPath = path49.stops.map((x) => x.id).join(",");
+  window.setTimeout(() => playCue("activate"), 60); // v4.9 cinematic sound swell, gesture already given by insert tap
   stage.append(introCard);
   stage.classList.toggle("rpg-dual", !single);
   /* v4.1 audit: teach pill inside the stage — Single keeps
@@ -1077,6 +1085,50 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   teachPill.className = "rpg-teach-pill"; teachPill.hidden = true;
   teachPill.setAttribute("role", "status");
   stage.append(teachPill);
+  /* v4.9 interactive 3D props: walk near, tap, real outcome.
+   * Gold Alone prep then Start Night. Centre stays clear —
+   * buttons sit above the teach pill, thumb reachable. */
+  const interactBtn = document.createElement("button"); interactBtn.type = "button";
+  interactBtn.className = "rpg-interact"; interactBtn.hidden = true;
+  interactBtn.setAttribute("aria-label", "Interact with the nearest place, fountain or letter ally");
+  let nearPropId = "";
+  const visitedProps = new Set<string>();
+  interactBtn.addEventListener("click", (e) => { e.stopPropagation();
+    const cur0 = prefs.rpg[world.id];
+    const prop = nearestPropPlan(world.id, cur0.x, cur0.z);
+    if (!prop) return;
+    teach.textContent = `${prop.icon} ${prop.outcome}`;
+    setStatus(`${world.icon} ${teach.textContent}`);
+    playCue(prop.id.startsWith("ally-") ? "letter" : "select"); buzzKind("collect"); sparkles();
+    visitedProps.add(prop.id); // v4.9 no score — nothing farmable by reinserting
+    save(); paintHud(); paintLeft();
+  });
+  const nightBtn = document.createElement("button"); nightBtn.type = "button";
+  nightBtn.className = "rpg-start-night"; nightBtn.textContent = "🌙 Start Night";
+  nightBtn.hidden = world.id !== "gold-alone";
+  nightBtn.setAttribute("aria-label", "Start the night — prep traps first, then bots arrive");
+  let goldNightStarted = world.id !== "gold-alone";
+  nightBtn.addEventListener("click", (e) => { e.stopPropagation();
+    goldNightStarted = true; nightBtn.hidden = true;
+    const beat = cinematicBeatPlan(world.id, "night");
+    teach.textContent = `🌙 ${beat.beats.join(" · ")} — ${goldNightPlan(true).plain}`;
+    setStatus(`${world.icon} ${teach.textContent}`);
+    playCue("activate"); buzzKind("insert"); sparkles();
+  });
+  stage.append(interactBtn, nightBtn);
+  /* v4.9 pad redesign: translucent blue crystal grips both
+   * sides, inner board/battery/motor hints, centre clear.
+   * Original Pie Duo pad — inspiration only, no copied
+   * branding or trade dress. Grips never take touches. */
+  const pad49 = padPlan49(world.cartId);
+  stage.dataset.padShell = pad49.shell;
+  ["left", "right"].forEach((side) => {
+    const grip = document.createElement("div");
+    grip.className = `pad-grip pad-grip-${side}`;
+    grip.setAttribute("aria-hidden", "true");
+    grip.innerHTML = `<span class="grip-board"></span><span class="grip-battery"></span><span class="grip-motor"></span><span class="grip-contacts"></span>`;
+    stage.append(grip);
+  });
   const sentHome = new Set<number>(prefs.rpg[world.id].botsHome ?? []); // v4.8 hoisted: fallback pad never TDZ
   let teachSeen = "", teachUntil = 0;
   const joy = document.createElement("div"); joy.className = "rpg-joy";
@@ -1298,6 +1350,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     save(); paintHud(); paintLeft(); if (!levelsPanel.hidden) paintLevels();
   }
   function useGift(i: number) {
+    if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — companions wait for night. Tap Start Night when ready.";
+      setStatus(`${world.icon} ${teach.textContent}`); return; }
     const r = rpgUseCompanion(world, prefs.rpg[world.id], i, performance.now(), [...sentHome]);
     prefs.rpg[world.id] = r.state;
     teach.textContent = r.message; setStatus(`${world.icon} ${r.message}`);
@@ -1344,6 +1398,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     joy.addEventListener("pointerup", joyEnd); joy.addEventListener("pointercancel", joyEnd);
     actionBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — place kind traps, tap Start Night when ready."; setStatus(`${world.icon} ${teach.textContent}`); return; }
       const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sent]);
       if (r.sent !== null) { sent.add(r.sent); prefs.rpg[world.id].botsHome = [...sent]; prefs.rpg[world.id].home = sent.size; playCue("bot-home"); }
       teach.textContent = r.message; setStatus(`${world.icon} ${r.message}`); save(); paintHud(); checkLevel();
@@ -1373,11 +1428,21 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const g = cv.getContext("2d"); if (!g) return;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const sky = g.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, world.sky); sky.addColorStop(0.55, world.sky); sky.addColorStop(0.56, world.ground); sky.addColorStop(1, world.ground);
+      sky.addColorStop(0, script49.sky); sky.addColorStop(0.55, script49.horizon); sky.addColorStop(0.56, world.ground); sky.addColorStop(1, world.ground);
       g.fillStyle = sky; g.fillRect(0, 0, w, h);
       const px = (x: number) => w / 2 + (x - st.x) * 14;
       const pz = (z: number) => h * 0.62 + (z - st.z) * 10;
       g.fillStyle = world.water; g.fillRect(0, pz(24), w, 26);
+      /* v4.9 fallback golden path dots + boss crown parity. */
+      g.fillStyle = "#f2c94c";
+      path49.stops.forEach((stop, si) => {
+        g.beginPath(); g.arc(px(stop.x), pz(stop.z), 7, 0, Math.PI * 2); g.fill();
+        g.font = "16px serif"; g.textAlign = "center"; g.fillText(stop.icon, px(stop.x), pz(stop.z) - 12);
+        void si;
+      });
+      { const bp = bossPlan(world.id); const lv = rpgLevel(world, st.level);
+        if (bp.boss && st.level === bp.level) { g.font = "40px serif"; g.textAlign = "center";
+          g.fillText("👑", px(lv.x), pz(lv.z) - 30); } }
       world.places.forEach((pl) => {
         const x = px(pl.x), y = pz(pl.z); if (x < -60 || x > w + 60 || y < 0 || y > h) return;
         g.fillStyle = "#fff7e0"; g.fillRect(x - 22, y - 34, 44, 34);
@@ -1400,7 +1465,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           teachPill.hidden = false; teachPill.textContent = `💬 ${n.name} — ${n.teach}`;
         }
       });
-      for (let i = 0; i < world.bots; i++) {
+      for (let i = 0; goldNightStarted && i < world.bots; i++) {
         const b = rpgBotPos(world, i, t, [...sent]); if (b.home) continue;
         g.font = "26px serif"; g.textAlign = "center"; g.fillText("🤖", px(b.x), pz(b.z));
       }
@@ -1433,9 +1498,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   renderer.setPixelRatio(gfxDpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; // tone mapping polish
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = script49.exposure; // v4.9 colour script
   if (gfx.shadowMap > 0) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
-  renderer.setClearColor(new THREE.Color(world.sky), 1); // v4.6 sky, never black
+  renderer.setClearColor(new THREE.Color(script49.sky), 1); // v4.6 sky, never black
   let contextRetried = false;
   renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault();
     alive = false; cancelAnimationFrame(raf); // v4.6 stop rendering into a dead context
@@ -1450,16 +1515,16 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   stage.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(world.sky);
-  scene.fog = new THREE.Fog(new THREE.Color(world.sky), 30, 68);
+  scene.background = new THREE.Color(script49.sky); // v4.9 colour script dawn/golden/twilight/night
+  scene.fog = new THREE.Fog(new THREE.Color(script49.fog), 30, 68);
   /* v4.1 gradient sky dome — one draw, cinematic depth. */
   {
     const c = document.createElement("canvas"); c.width = 4; c.height = 128;
     const g = c.getContext("2d")!;
     const grad = g.createLinearGradient(0, 0, 0, 128);
-    grad.addColorStop(0, world.night ? "#081a4a" : world.sky);
-    grad.addColorStop(0.55, world.sky);
-    grad.addColorStop(1, world.night ? "#1d3a5f" : "#fef3c7");
+    grad.addColorStop(0, world.night ? "#081a4a" : script49.sky);
+    grad.addColorStop(0.55, script49.sky);
+    grad.addColorStop(1, script49.horizon); // v4.9 vivid horizon
     g.fillStyle = grad; g.fillRect(0, 0, 4, 128);
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     const dome = new THREE.Mesh(new THREE.SphereGeometry(70, 20, 14),
@@ -1488,7 +1553,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     envTex.dispose(); pmrem.dispose();
   } catch { /* hemisphere + sun still light the world */ }
   scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(world.ground), world.night ? 0.65 : 0.95));
-  const sun = new THREE.DirectionalLight(world.night ? 0xbfd4ff : 0xfff2cc, world.night ? 1.1 : 2.0);
+  const sun = new THREE.DirectionalLight(new THREE.Color(script49.sun), script49.sunI); // v4.9 colour script sun
   sun.position.set(14, 22, 8);
   if (gfx.shadowMap > 0) { // one crisp caster, tight to the roam
     sun.castShadow = true;
@@ -1587,6 +1652,13 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     grp.add(box(0.9, 1.5, 0.1, std("#3a2a18"), 0, 0.75, 1.73));
     const winMat = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: world.night ? 1.4 : 0.55 });
     [-1, 1].forEach((sx) => grp.add(box(0.55, 0.7, 0.08, winMat, sx, pl.h * 0.58, 1.73)));
+    /* v4.9 vivid intentional: coloured awning + banner per
+     * place, family palette cycle, readable silhouette. */
+    const vividCols = ["#e11d48", "#2563eb", "#059669", "#d97706", "#7c3aed", "#0891b2"];
+    const vc = vividCols[world.places.indexOf(pl) % vividCols.length];
+    const awning = box(2.2, 0.12, 1.0, std(vc, 0.55), 0, 1.85, 2.05); awning.rotation.x = 0.42; grp.add(awning);
+    grp.add(box(0.5, 1.15, 0.06, std(vc, 0.6), -1.45, pl.h * 0.62, 1.74));
+    grp.add(box(0.5, 0.28, 0.07, goldMat, -1.45, pl.h * 0.62 + 0.42, 1.74));
     const sign = rpgTextSprite(pl.icon, "#ffffff", 110);
     sign.position.set(0, pl.h + 2.9, 0); sign.scale.set(1.7, 1.7, 1); grp.add(sign);
     placeSigns.push({ pl, sign });
@@ -1865,6 +1937,61 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   beaconLabel.position.y = 3.1; beacon.add(beaconLabel);
   let beaconKey = "";
   scene.add(beacon);
+  /* v4.9 golden path: glowing stepping stones, arches and
+   * lanterns guide plaza to gate; side alleys stay open,
+   * nothing locked — linear guide, free roam kept. One
+   * instanced draw for stones, one for lanterns. */
+  {
+    const stops = path49.stops;
+    const stonePts: [number, number][] = [];
+    for (let i = 0; i < stops.length - 1; i++) {
+      const a = stops[i], b = stops[i + 1];
+      const d = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(2, Math.floor(d / 1.6));
+      for (let k = 0; k < n; k++) stonePts.push([a.x + (b.x - a.x) * k / n, a.z + (b.z - a.z) * k / n]);
+    }
+    const stones = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.5, 0.09, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: 0.55, roughness: 0.4 }),
+      Math.max(1, stonePts.length));
+    stonePts.forEach(([x, z], i) => { dummy.position.set(x, 0.05, z); dummy.rotation.set(0, i, 0);
+      dummy.scale.setScalar(1); dummy.updateMatrix(); stones.setMatrixAt(i, dummy.matrix); });
+    stones.count = stonePts.length; scene.add(stones);
+    const lanterns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 10, 10),
+      new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xf2c94c, emissiveIntensity: 1.5 }),
+      Math.max(1, stops.length * 2));
+    stops.forEach((st2, i) => {
+      [-1.9, 1.9].forEach((off, j) => {
+        dummy.position.set(st2.x + off, 2.5, st2.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1);
+        dummy.updateMatrix(); lanterns.setMatrixAt(i * 2 + j, dummy.matrix);
+      });
+      const arch = new THREE.Group(); arch.position.set(st2.x, 0, st2.z);
+      arch.add(box(0.22, 3.1, 0.22, goldMat, -1.9, 1.55, 0), box(0.22, 3.1, 0.22, goldMat, 1.9, 1.55, 0),
+        box(4.0, 0.26, 0.26, goldMat, 0, 3.15, 0));
+      const archSign = rpgTextSprite(st2.icon, "#ffe9a8", 96);
+      archSign.position.y = 3.85; archSign.scale.set(1.25, 1.25, 1); arch.add(archSign);
+      scene.add(arch);
+    });
+    lanterns.count = stops.length * 2; scene.add(lanterns);
+  }
+  /* v4.9 boss entity: Static Architect stands at the Golden
+   * Gate on boss levels — brass and emerald automaton, rings
+   * turning, verse-light sends its bots home righteous. */
+  const bossGroup = new THREE.Group(); bossGroup.position.set(0, 0, -14);
+  {
+    const brass = std("#b8860b", 0.35), emerald = std("#15803d", 0.45);
+    bossGroup.add(box(2.6, 3.4, 1.8, emerald, 0, 2.2, 0));
+    bossGroup.add(box(1.7, 1.5, 1.4, brass, 0, 4.7, 0));
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xf2c94c, emissiveIntensity: 1.6 }));
+    eye.position.set(0, 4.8, 0.78); bossGroup.add(eye);
+    bossGroup.add(box(0.5, 2.6, 0.5, brass, -1.8, 2.4, 0), box(0.5, 2.6, 0.5, brass, 1.8, 2.4, 0));
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.14, 10, 40), goldMat);
+    ring1.position.y = 3.4; ring1.name = "boss-ring"; bossGroup.add(ring1);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.1, 10, 40), emerald);
+    ring2.position.y = 3.4; ring2.rotation.x = Math.PI / 2.4; ring2.name = "boss-ring2"; bossGroup.add(ring2);
+    const bossLabel = rpgTextSprite("👑", "#ffe9a8", 100);
+    bossLabel.position.y = 6.4; bossLabel.scale.set(1.7, 1.7, 1); bossGroup.add(bossLabel);
+    bossGroup.visible = false; scene.add(bossGroup);
+  }
   const companionGroup = new THREE.Group(); scene.add(companionGroup);
   paintCompanions = () => {
     companionGroup.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose?.();
@@ -1922,6 +2049,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     save(); syncProfile(); checkLevel();
   }
   function doAction() {
+    if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — place kind traps, tap Start Night when ready.";
+      setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); return; } // v4.9 prep gates verse too
     const r = rpgAction(world, prefs.rpg[world.id], performance.now(), [...sentHome]);
     teach.textContent = r.message;
     if (r.sent !== null) { playCue("verse"); sendBotHome(r.sent); } else { playCue("ui"); buzz(); }
@@ -2020,7 +2149,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playerFace = prefs.rpg[world.id].yaw;
-  let neighbourCheckAt = 0;
+  let neighbourCheckAt = 0; let guideAt = 0;
+  const guideArrowEl = guide.querySelector<HTMLElement>(".rpg-guide-arrow");
+  const guideDistEl = guide.querySelector<HTMLElement>(".rpg-guide-dist");
   const neighboursMet = new Set<string>();
   let raf = 0, last = performance.now(), saveAt = 0, alive = true;
   let framesDrawn = 0; const launchAt = performance.now();
@@ -2084,14 +2215,15 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     if (t - levelCheckAt > 280) {
       levelCheckAt = t;
       checkLevel();
-      const trapR = rpgTrapStep(world, prefs.rpg[world.id], t, [...sentHome]);
+      const trapR = goldNightStarted ? rpgTrapStep(world, prefs.rpg[world.id], t, [...sentHome])
+        : { state: prefs.rpg[world.id], sent: [] as number[] }; // v4.9 prep: traps wait for night
       if (trapR.sent.length) {
         prefs.rpg[world.id] = trapR.state;
         trapR.sent.forEach((idx) => sendBotHome(idx));
         teach.textContent = "💧 Kind trap — holy-water bubbles send a green bot home righteous.";
         setStatus(`${world.icon} ${teach.textContent}`); paintTraps(); paintHud(); paintLeft();
       }
-      if (world.id === "gold-alone") {
+      if (world.id === "gold-alone" && goldNightStarted) { // v4.9 prep phase lamp safe
         const lamp = world.places[0];
         for (let i = 0; i < world.bots; i++) {
           const b = rpgBotPos(world, i, t, [...sentHome]);
@@ -2170,13 +2302,33 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         teachPill.hidden = false; teachUntil = t + 4200;
       }
       if (!teachPill.hidden && t > teachUntil) teachPill.hidden = true;
-      /* Gold guide arrow + distance, word-light. */
+      /* guide updated below at 150ms cadence (v4.9) */
+      /* v4.9 interactive props prompt, near only. */
+      const prop = nearestPropPlan(world.id, cur.x, cur.z);
+      if (prop && prop.id !== nearPropId) {
+        nearPropId = prop.id;
+        interactBtn.hidden = false;
+        interactBtn.textContent = `${prop.icon} ${prop.action}`;
+        interactBtn.setAttribute("aria-label", `${prop.action} — ${prop.outcome}`);
+      } else if (!prop && nearPropId) { nearPropId = ""; interactBtn.hidden = true; }
+    }
+    if (t - guideAt > 150) { // v4.9 guide arrow responsive, cached nodes
+      guideAt = t;
       const gd = rpgGuide(world, cur, t);
-      const arrow = guide.querySelector<HTMLElement>(".rpg-guide-arrow");
-      const distEl = guide.querySelector<HTMLElement>(".rpg-guide-dist");
-      if (arrow) arrow.style.transform = `rotate(${gd.bearing - 90}deg)`;
-      if (distEl) distEl.textContent = `${gd.label} ${gd.dist}m`;
-      guide.title = `Guide to ${gd.label} — ${gd.dist} metres`;
+      if (guideArrowEl) guideArrowEl.style.transform = `rotate(${gd.bearing - 90}deg)`;
+      if (guideDistEl) guideDistEl.textContent = goldNightStarted ? `${gd.label} ${gd.dist}m` : `🌅 Prep`;
+      guide.title = goldNightStarted ? `Guide to ${gd.label} — ${gd.dist} metres` : "Prep phase — Start Night when ready";
+    }
+    /* v4.9 boss entity visible + turning on boss levels. */
+    {
+      const bp = bossPlan(world.id);
+      bossGroup.visible = bp.boss && cur.level === bp.level;
+      if (bossGroup.visible) bossGroup.position.set(rpgLevel(world, cur.level).x, bossGroup.position.y, rpgLevel(world, cur.level).z); // v4.9 boss stands at the beacon
+      if (bossGroup.visible && !reduced) {
+        const r1 = bossGroup.getObjectByName("boss-ring"); if (r1) r1.rotation.z = t / 1400;
+        const r2 = bossGroup.getObjectByName("boss-ring2"); if (r2) r2.rotation.z = -t / 1900;
+        bossGroup.position.y = Math.sin(t / 650) * 0.14;
+      }
     }
     if (!reduced) {
       cloudGroup.children.forEach((cloud, i) => {
@@ -2224,7 +2376,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     });
     botMeshes.forEach((grp, i) => {
       const b = rpgBotPos(world, i, t, [...sentHome]);
-      grp.visible = !b.home;
+      grp.visible = !b.home && goldNightPlan(goldNightStarted).botsVisible; // v4.9 Gold prep calm
       grp.position.set(b.x, reduced ? 0 : Math.abs(Math.sin(t / 260 + i * 2)) * 0.12, b.z);
       grp.rotation.y = Math.atan2(cur.x - b.x, cur.z - b.z);
     });
@@ -2257,7 +2409,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           if (px[0] + px[1] + px[2] === 0) { alive = false; cancelAnimationFrame(raf); startFallback2D("3D frame drew black on this device"); return; }
         } catch { /* sampling is proof only, never a new failure */ }
       }
-      if (framesDrawn === 1) { introCard.style.opacity = "0"; stage.classList.remove("rpg-intro"); } // v4.6 title hides after first frame
+      /* v4.9 beat pill readable over the sweep, fades with
+       * intro.done above; small, top, pointer-none — world
+       * visible behind it from frame one, never black. */
     } catch {
       alive = false; cancelAnimationFrame(raf); // tick error: auto 2.5D fallback, no black loop
       startFallback2D("3D drawing stopped on this device");
@@ -7299,4 +7453,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v4.8 — Gaming Pad Boss Cinematic. Tap a cartridge, its game opens full screen and visible — no black screen on top. 22 crystal cartridge worlds, gaming pad, Cohen Series crystal and gold." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.9 — Golden Path Vivid. Tap a cartridge, its game opens full screen and visible — guided golden path, free roam open, cinematic beats, interactive 3D. 22 crystal cartridge worlds, Cohen Series crystal and gold." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

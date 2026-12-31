@@ -2053,3 +2053,85 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 @media (orientation:portrait){
  .rpg-stage .rpg-teach-pill{bottom:300px!important;max-width:72%!important}
 }
+
+/* v4.9 Golden Path Vivid: interact + Start Night, centre clear */
+.rpg-interact,.rpg-start-night{position:absolute;left:50%;transform:translateX(-50%);z-index:8;
+  min-height:52px;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,233,168,.85);
+  background:linear-gradient(180deg,rgba(20,40,90,.82),rgba(8,20,50,.88));color:#fff3c4;
+  font-weight:900;font-size:.95rem;box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 18px rgba(242,201,76,.35);
+  cursor:pointer;touch-action:manipulation}
+.rpg-interact{bottom:172px}
+.rpg-start-night{bottom:172px;background:linear-gradient(180deg,rgba(88,28,135,.88),rgba(30,10,60,.92))}
+.rpg-interact[hidden],.rpg-start-night[hidden]{display:none}
+.rpg-interact:active,.rpg-start-night:active{transform:translateX(-50%) scale(.97)}
+@media (max-height:560px){.rpg-interact,.rpg-start-night{bottom:118px;min-height:48px;padding:8px 14px}}
+@media (prefers-reduced-motion:reduce){.rpg-interact,.rpg-start-night{transition:none}}
+
+/* v4.9 gaming pad redesign — translucent blue crystal grips,
+   inner board/battery/motor hints, original Pie Duo pad.
+   Inspiration only, no copied branding/trade dress. */
+.pad-grip{position:absolute;bottom:0;z-index:4;width:min(36vw,200px);height:min(58dvh,430px);
+  pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 78%,rgba(125,211,252,.5),transparent 34%),
+    radial-gradient(circle at 72% 30%,rgba(255,255,255,.35),transparent 30%),
+    linear-gradient(160deg,rgba(56,189,248,.42),rgba(37,99,235,.34) 55%,rgba(30,58,138,.46));
+  border:2px solid rgba(186,230,253,.75);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),inset 0 -28px 44px rgba(30,58,138,.45),0 18px 40px rgba(0,0,0,.35);
+  backdrop-filter:blur(3px) saturate(1.25)}
+.pad-grip-left{left:0;border-radius:0 64px 90px 28px / 0 90px 120px 28px;transform:skewY(2deg);transform-origin:bottom left}
+.pad-grip-right{right:0;border-radius:64px 0 28px 90px / 90px 0 28px 120px;transform:skewY(-2deg);transform-origin:bottom right}
+.grip-board{position:absolute;inset:16% 14% 20% 14%;border-radius:22px;opacity:.55;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 14px,rgba(186,230,253,.5) 14px 16px),
+    repeating-linear-gradient(0deg,transparent 0 18px,rgba(242,201,76,.45) 18px 20px),
+    linear-gradient(150deg,rgba(8,47,73,.55),rgba(12,74,110,.35));
+  border:1.5px solid rgba(125,211,252,.65)}
+.grip-battery{position:absolute;left:22%;bottom:12%;width:34%;height:15%;border-radius:12px;
+  background:linear-gradient(180deg,rgba(224,242,254,.85),rgba(56,189,248,.65));
+  border:2px solid rgba(255,255,255,.7);box-shadow:inset 0 0 12px rgba(37,99,235,.6)}
+.grip-motor{position:absolute;right:16%;bottom:30%;width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle,#e0f2fe 0 18%,#38bdf8 19% 42%,rgba(30,58,138,.8) 43% 70%,rgba(186,230,253,.5) 71%);
+  border:2px solid rgba(255,255,255,.65)}
+.pad-grip-right .grip-battery{left:auto;right:22%}
+.pad-grip-right .grip-motor{right:auto;left:16%}
+.grip-contacts{position:absolute;left:18%;right:18%;top:7%;height:10px;border-radius:4px;
+  background:repeating-linear-gradient(90deg,#f2c94c 0 12px,transparent 12px 20px);opacity:.85}
+.gaming-pad-stage .rpg-joy,.gaming-pad-stage .rpg-rstick{
+  background:
+    radial-gradient(circle at 50% 50%,transparent 58%,rgba(125,211,252,.55) 59% 66%,transparent 67%),
+    radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),rgba(56,189,248,.42) 52%,rgba(30,58,138,.62));
+  border:2.5px solid rgba(186,230,253,.9);
+  box-shadow:0 14px 32px rgba(0,0,0,.45),0 0 22px rgba(56,189,248,.45),inset 0 0 18px rgba(125,211,252,.5)}
+.gaming-pad-stage .rpg-knob{
+  background:radial-gradient(circle at 38% 30%,#fff7d6,#f2c94c 55%,#b8860b);
+  border:2.5px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 5px rgba(56,189,248,.35)}
+.rpg-dpad-btn{background:linear-gradient(160deg,rgba(125,211,252,.55),rgba(37,99,235,.55));
+  border:2px solid rgba(186,230,253,.9);color:#fff;text-shadow:0 1px 6px rgba(30,58,138,.9);
+  box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.rpg-dpad-btn.on{background:linear-gradient(160deg,#ffe9a8,#f2c94c);color:#3a2403}
+.rpg-shoulder{background:linear-gradient(180deg,rgba(125,211,252,.6),rgba(37,99,235,.6));
+  border:2px solid rgba(186,230,253,.9);color:#fff;border-radius:16px 16px 8px 8px;
+  box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.75)}
+.rpg-shoulder:active{transform:translateY(2px)}
+.gaming-pad-stage .rpg-action{border:3px solid rgba(255,255,255,.95)}
+.gaming-pad-stage .rpg-boost{background:radial-gradient(circle at 38% 30%,rgba(224,242,254,.95),rgba(56,189,248,.8) 58%,rgba(30,58,138,.9));
+  border:2.5px solid rgba(186,230,253,.95);color:#082f49}
+.gaming-pad-stage .rpg-trap{background:radial-gradient(circle at 38% 30%,rgba(209,250,229,.95),rgba(52,211,153,.8) 58%,rgba(6,78,59,.9));
+  border:2.5px solid rgba(167,243,208,.95);color:#064e3b}
+.gaming-pad-stage .rpg-gift{background:radial-gradient(circle at 38% 30%,rgba(237,233,254,.95),rgba(167,139,250,.8) 58%,rgba(76,29,149,.9));
+  border:2.5px solid rgba(221,214,254,.95);color:#fff}
+.gaming-pad-stage.pad-idle .rpg-joy,.gaming-pad-stage.pad-idle .rpg-dpad,
+.gaming-pad-stage.pad-idle .rpg-rstick,.gaming-pad-stage.pad-idle .rpg-action,
+.gaming-pad-stage.pad-idle .rpg-boost,.gaming-pad-stage.pad-idle .rpg-gift,
+.gaming-pad-stage.pad-idle .rpg-trap,.gaming-pad-stage.pad-idle .rpg-shoulder,
+.gaming-pad-stage.pad-idle .pad-grip{opacity:.82}
+@media (orientation:portrait){.pad-grip{width:min(42vw,180px);height:min(52dvh,400px)}}
+@media (orientation:landscape){.pad-grip{width:min(27vw,220px);height:min(78dvh,430px)}}
+@media (prefers-reduced-transparency:reduce){
+  .pad-grip{background:#1d4ed8;backdrop-filter:none}
+  .gaming-pad-stage.pad-idle .pad-grip{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rpg-shoulder:active{transform:none}}
+
+.rpg-intro-card{pointer-events:none;transition:opacity .45s ease}

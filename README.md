@@ -1,3 +1,36 @@
+# Pie Duo — Office / Media Space v4.9 (Golden Path · Vivid · Interactive 3D)
+
+**v4.9** — Cohen 2026-12-30 19:30 EST: town a bit more
+linear to guide excitement and fun, still free roaming;
+cinematic scenes set up gameplay; games vivid and attractive
+intentionally and intellectually; everything interactive 3D;
+expensive games/movies appeal and look (inspiration only,
+original design/assets, no copied branding/maps/UI/music;
+honest phone-web, not AAA).
+
+- **Golden path:** Shalom Town plaza → school → chapel →
+  storehouse → hangar → fountain → Golden Gate, glowing
+  stepping stones, gold arches, lanterns; side alleys, café,
+  neighbours and secrets always open — guided, never locked.
+- **Cinematic beats:** skippable sweep to control handoff,
+  colour script dawn/golden/twilight/night per scene, sound
+  swell, no black bars.
+- **Vivid intentional:** saturated palettes, limestone/wood/
+  crystal/gold contrast, coloured awnings and banners,
+  emissive only where meaningful, readable HUD, no clutter.
+- **Interactive 3D:** fountain/lamp, doors, places and letter
+  allies answer walk-near + tap with real outcomes; office,
+  library, media, desk, pen, cartridges kept interactive.
+- **Gaming pad redesigned:** translucent blue crystal curved
+  grips both sides, inner board/battery/motor hints, ring
+  sticks, crystal D-pad/shoulders, original verse/glide/
+  trap/pause buttons, centre clear, gentle idle fade.
+- **Boss entity** stands at the Golden Gate on boss levels;
+  **Gold Alone** prep phase then Start Night.
+- v4.8 pad/boss/Journey 2 carry-over/Gold finale, v4.7 clear
+  game/fallback/crystal cartridges/Notebook/pen kept.
+  Save 49, cache ?v=490. Phone-unverified.
+
 # Pie Duo — Office / Media Space v4.8 (Gaming Pad · Boss · Cinematic)
 
 **v4.8** — Cohen 2026-12-30 19:19 EST: fix gaming pad mode

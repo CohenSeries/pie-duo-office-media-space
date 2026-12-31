@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v4.8 \u2014 Gaming Pad Boss Cinematic: pad fixed OS+games, Shalom Town boss finale, Alef-Bet 23 + Final Boss, Journey 2 grammar continuance companions carry over, Gold Alone 10 nights + Dawn Finale. Save version 48.",
+  "description": "Separate project: Pie Duo Office / Media Space v4.9 \u2014 Golden Path Vivid: linear guided town free roam kept, cinematic beats colour script, vivid interactive 3D, boss entity, Gold prep Start Night. Save version 49.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "4.8.0"
+  "version": "4.9.0"
 }
