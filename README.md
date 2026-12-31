@@ -1,3 +1,28 @@
+# Pie Duo — Office / Media Space v5.3 (GPT Review Polish)
+
+**v5.3** — Cohen chose Apply GPT review in v5.3
+(GPT attributed advice; GPT opened site but could not
+verify 3D/controller/fps). GPT vision: Pie Duo childhood
+dream future, digital jewelry crystal/gold, physical pick
+up/rotate/flip/open, two-screen unity, grab/insert
+cartridge seen inside, cinematic worlds, motto. Physical
+Pie Duo centre, never interface replace device, never
+website dashboard.
+
+- **Controller:** smoothing without lag, adjustable
+  deadzone/sensitivity in Pause, immediate visual/audio/
+  haptic feedback, accidental interact guard, touch +
+  physical pad every frame, B cancels preview, companion
+  switch preserves movement/camera.
+- **Declutter:** HUD essential only, Pause settings/Ren/
+  exit, OS library/settings, office workspace, exactly
+  two displays, dock-more hidden first view.
+- **Gold Alone build→test→master:** collect materials,
+  X preview/place, Y test/collect, contraptions trigger
+  ring/sound/light, chapter objective.
+- Lighting/materials/animation/performance governor.
+  Save 53, cache ?v=530. Phone-unverified.
+
 # Pie Duo — Office / Media Space v5.2 (Action First · Controller Platform · Declutter)
 
 **v5.2** — Cohen-supplied analysis direction 2026-12-30,

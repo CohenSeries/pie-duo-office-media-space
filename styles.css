@@ -2190,3 +2190,16 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 .rpg-levels{max-height:42dvh}
 .rpg-stage .rpg-shoulder{min-height:44px;height:44px}
 .rpg-stage .rpg-action small,.rpg-stage .rpg-boost small,.rpg-stage .rpg-trap small,.rpg-stage .rpg-interact small{font-size:11px}
+
+/* v5.3 GPT Review Polish + GPT vision: physical Pie Duo centre,
+ * digital jewelry crystal/gold, pick up rotate flip open, two-screen
+ * unity, grab insert cartridge seen inside, motto. Interface never
+ * replaces device, never website dashboard. */
+#control-dock .dock-more{display:none!important}
+#control-dock{gap:6px}
+.rpg-stage button.on{transform:scale(.93);box-shadow:0 0 0 3px #ffe9a8,0 0 26px rgba(242,201,76,.9)!important;filter:brightness(1.18)}
+.rpg-levels input[type=range]{width:100%;min-height:44px;accent-color:#d4af37}
+.rpg-stage .rpg-objective{max-width:52vw}
+.status{font-size:.82rem;opacity:.92}
+
+.rpg-levels{z-index:20!important}

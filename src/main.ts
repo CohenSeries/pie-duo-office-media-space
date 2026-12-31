@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1093,16 +1093,33 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   interactBtn.setAttribute("aria-label", "Interact with the nearest place, fountain or letter ally");
   let nearPropId = "";
   const visitedProps = new Set<string>();
+  let interactAt53 = 0; // v5.3 accidental interact guard + cooldown
   const interactRun51 = () => {
+    const now53 = performance.now();
+    if (now53 - interactAt53 < 350) return;
+    interactAt53 = now53;
     const cur0 = prefs.rpg[world.id];
+    if (world.id === "gold-alone") { // Y tests a near contraption, else collects materials at a place
+      const ti = cur0.traps.findIndex((t) => Math.hypot(t.x - cur0.x, t.z - cur0.z) <= 2.4);
+      if (ti >= 0) { const tr = goldTrigger53(cur0.traps[ti].kind);
+        cur0.tested = (cur0.tested ?? 0) + 1;
+        teach.textContent = `🧪 Test: ${tr.plain}. ${goldBuildPlan53(cur0).plain}`;
+        setStatus(`${world.icon} ${teach.textContent}`); playCue(tr.sound as never); buzzKind("collect"); sparkles(); triggerFx53(cur0.traps[ti].x, cur0.traps[ti].z, cur0.traps[ti].kind);
+        save(); paintHud(); paintLeft(); return; }
+    }
     const prop = nearestPropPlan(world.id, cur0.x, cur0.z);
-    if (!prop) return;
-    teach.textContent = `${prop.icon} ${prop.outcome}`;
+    if (!prop) { teach.textContent = "Y Interact — walk near a place, fountain or letter ally first.";
+      setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); return; }
+    let extra53 = "";
+    if (world.id === "gold-alone" && !visitedProps.has(prop.id + "-" + cur0.level)) {
+      cur0.mats = Math.min(9, (cur0.mats ?? 3) + 1); extra53 = ` · 🧱 +1 building material (${cur0.mats})`; }
+    teach.textContent = `${prop.icon} ${prop.outcome}${extra53}`;
     setStatus(`${world.icon} ${teach.textContent}`);
     playCue(prop.id.startsWith("ally-") ? "letter" : "select"); buzzKind("collect"); sparkles();
-    visitedProps.add(prop.id); // v4.9 no score — nothing farmable by reinserting
+    visitedProps.add(prop.id); visitedProps.add(prop.id + "-" + cur0.level);
     save(); paintHud(); paintLeft();
   };
+  let triggerFx53: (x: number, z: number, kind?: string) => void = () => {}; // scene ring, fallback sparkles
   const nightBtn = document.createElement("button"); nightBtn.type = "button";
   nightBtn.className = "rpg-start-night"; nightBtn.textContent = "🌙 Start Night";
   nightBtn.hidden = world.id !== "gold-alone";
@@ -1154,6 +1171,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   trapBtn.setAttribute("aria-label", "Place a kind holy-water trap here");
   trapBtn.hidden = false; // v5.2 X context always, Trap label Gold only
   let contraptionIx = 0; // v5.0 Gold contraptions cycle, wired by padFire below
+  let preview53 = false; let previewRot53 = 0; // v5.3 X preview -> X place, B cancels, Pause never corrupts
   /* v4.3 gaming pad: D-pad left, right look stick, LB/RB
    * gifts, LT/RT shoulders — thumb corners, centre clear. */
   const dpadVec = { x: 0, z: 0 };
@@ -1188,7 +1206,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
     let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
     const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
-    const sv = stickVector(dx, dy, padPlan48(world.cartId).deadzone); // v4.8 radial deadzone
+    const sv = stickVector(dx, dy, prefs.padDeadzone); // v5.3 adjustable deadzone
     lookVec.x = sv.x; lookVec.y = sv.y;
     rknob.style.transform = `translate(calc(-50% + ${dx * 22}px), calc(-50% + ${dy * 22}px))`;
   };
@@ -1226,7 +1244,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const padFire = (b: HTMLButtonElement, run: () => void) => {
     let firedAt = 0;
     b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation();
-      firedAt = performance.now(); wakePad(); b.classList.add("on"); run(); });
+      firedAt = performance.now(); wakePad(); b.classList.add("on"); buzz(); playCue("ui"); run(); }); // v5.3 immediate visual+audio+haptic
     b.addEventListener("pointerup", () => b.classList.remove("on"));
     b.addEventListener("pointercancel", () => b.classList.remove("on"));
     b.addEventListener("click", (e) => { e.stopPropagation();
@@ -1261,23 +1279,29 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   padFire(interactBtn, interactRun51);
   padFire(nightBtn, nightRun51);
   let dpadOn = false; dpad.hidden = true; // v5.0 stick only; D-pad toggle in Pause
-  stage.dataset.padLayout = padLayout52(window.innerWidth, window.innerHeight, world.cartId).plain; stage.dataset.controller = controllerPlan52(world.cartId).plain; stage.dataset.actionFirst = actionFirstPlan52(world.cartId).plain;
+  stage.dataset.padLayout = padLayout52(window.innerWidth, window.innerHeight, world.cartId).plain; stage.dataset.controller = controllerPlan52(world.cartId).plain; stage.dataset.actionFirst = actionFirstPlan52(world.cartId).plain; stage.dataset.controller53 = controllerPlan53(prefs.padDeadzone, prefs.padSensitivity).plain; stage.dataset.declutter53 = declutterPlan53().plain; stage.dataset.graphics53 = graphicsPlan53().plain;
   giftBtns.forEach((b, i) => padFire(b, () => useGift(i)));
   padFire(trapBtn, () => {
     if (world.id !== "gold-alone") { interactRun51(); return; } // v5.2 X context action
     const c = goldContraption(contraptionIx);
-    const r = rpgPlaceTrap(world, prefs.rpg[world.id]);
+    if (!preview53) { preview53 = true; previewRot53 = prefs.rpg[world.id].yaw;
+      teach.textContent = `${c.icon} Preview ${c.name} ahead — walk to aim, X places (1 material), B cancels. ${goldBuildPlan53(prefs.rpg[world.id]).plain}`;
+      trapBtn.innerHTML = `<b>X ${c.icon}</b><small>Place</small>`;
+      setStatus(`${world.icon} ${teach.textContent}`); playCue("select"); paintTraps(); return; }
+    preview53 = false;
+    const r = rpgPlaceTrap(world, prefs.rpg[world.id], c.id, previewRot53);
     prefs.rpg[world.id] = r.state;
-    const placed = r.message.includes("placed");
-    if (placed) contraptionIx++;
-    teach.textContent = placed ? `${c.icon} ${c.name} placed — ${c.plain}. Next: ${goldContraption(contraptionIx).name}.` : r.message;
+    if (r.placed) contraptionIx++;
+    teach.textContent = r.placed ? `${r.message} Next: ${goldContraption(contraptionIx).name}.` : r.message;
     trapBtn.innerHTML = `<b>X ${goldContraption(contraptionIx).icon}</b><small>Trap</small>`;
     setStatus(`${world.icon} ${teach.textContent}`); playCue("select"); buzzKind("collect");
     save(); paintTraps(); });
   if (world.id === "gold-alone") trapBtn.innerHTML = `<b>X ${goldContraption(0).icon}</b><small>Trap</small>`;
   padFire(lbBtn, () => useGift(0)); padFire(rbBtn, () => useGift(1));
   padFire(ltBtn, toggleBoost); padFire(rtBtn, fallbackAction51);
-  padFire(pauseBtn, () => toggleLevels(true));
+  padFire(pauseBtn, () => { if (preview53) { preview53 = false; teach.textContent = "Placement preview cancelled — nothing spent.";
+      setStatus(`${world.icon} ${teach.textContent}`); paintTraps(); return; } toggleLevels(); }); // v5.3 B cancels preview, else toggles real Pause
+  let paused53 = false, pauseStart53 = 0, pauseOffset53 = 0; // v5.3 real Pause + game clock
   const levelsPanel = document.createElement("div");
   levelsPanel.className = "rpg-levels"; levelsPanel.hidden = true;
   levelsPanel.setAttribute("aria-label", `${world.name} levels, quiz, companions, cards`);
@@ -1319,6 +1343,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}`; // v5.2 one short line, mechanic in Pause
     const chosenGlyphs = st.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join("");
     score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
+    lbBtn.textContent = st.chosen[0] ? `LB ${LETTERS.find((l) => l.name === st.chosen[0])?.glyph ?? ""}` : "LB";
+    rbBtn.textContent = st.chosen[1] ? `RB ${LETTERS.find((l) => l.name === st.chosen[1])?.glyph ?? ""}` : "RB";
     giftBtns.forEach((b, i) => {
       const name = st.chosen[i];
       const letter = LETTERS.find((l) => l.name === name);
@@ -1328,8 +1354,13 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     });
   }
   function toggleLevels(force?: boolean) {
-    levelsPanel.hidden = force !== undefined ? !force : !levelsPanel.hidden;
-    if (!levelsPanel.hidden) paintLevels();
+    const open = force !== undefined ? force : levelsPanel.hidden;
+    if (open && !paused53) { paused53 = true; pauseStart53 = performance.now();
+      joyVec.x = joyVec.z = lookVec.x = lookVec.y = padMove48.x = padMove48.z = 0;
+      dpadHeld.clear(); dpadSync(); keys.clear(); }
+    if (!open && paused53) { paused53 = false; pauseOffset53 += performance.now() - pauseStart53; }
+    levelsPanel.hidden = !open;
+    if (open) paintLevels();
   }
   function paintLevels() {
     const st = prefs.rpg[world.id];
@@ -1358,6 +1389,23 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       mkBtn(single ? "▦ Dual screens" : "▭ Single full screen", () => applyDisplayMode(single ? "dual" : "unified"))));
     const card = mkP(`Why: ${lv.why} Do: ${lv.doText} Earn: ${lv.earn} Journey: ${lv.journey}`, "teach");
     levelsPanel.append(card);
+    { // v5.3 controller settings in Pause only
+      const dz = document.createElement("input"); dz.type = "range"; dz.min = "8"; dz.max = "30";
+      dz.value = String(Math.round(prefs.padDeadzone * 100)); dz.setAttribute("aria-label", "Stick deadzone");
+      const dzLab = mkP(`🎮 Controller — deadzone ${prefs.padDeadzone.toFixed(2)} · sensitivity ${prefs.padSensitivity.toFixed(1)} · ${controllerPlan53(prefs.padDeadzone, prefs.padSensitivity).plain}`, "teach");
+      dz.addEventListener("input", () => { prefs.padDeadzone = padDeadzone53(Number(dz.value) / 100); save(); paintLevels(); });
+      const sn = document.createElement("input"); sn.type = "range"; sn.min = "6"; sn.max = "16";
+      sn.value = String(Math.round(prefs.padSensitivity * 10)); sn.setAttribute("aria-label", "Camera sensitivity");
+      sn.addEventListener("input", () => { prefs.padSensitivity = padSensitivity53(Number(sn.value) / 10); save(); paintLevels(); });
+      levelsPanel.append(dzLab, dz, sn);
+    }
+    if (world.id === "gold-alone") {
+      levelsPanel.append(mkP(`👑 ${goldBuildPlan53(st).plain}`, "teach"));
+      levelsPanel.append(appRow(...GOLD_CONTRAPTIONS.map((c, i) => mkBtn(`${c.icon} ${c.name}`, () => {
+        contraptionIx = i; preview53 = false;
+        trapBtn.innerHTML = `<b>X ${c.icon}</b><small>Trap</small>`;
+        setStatus(`👑 ${c.name} selected — X previews, X places.`); paintLevels(); }))));
+    }
     levelsPanel.append(appRow(mkBtn(dpadOn ? "🕹️ Use left stick" : "✚ Use D-pad instead", () => {
       dpadOn = !dpadOn; dpad.hidden = !dpadOn; joy.hidden = dpadOn;
       setStatus(dpadOn ? "✚ D-pad on — stick hidden, never both." : "🕹️ Left stick on — D-pad hidden.");
@@ -1414,7 +1462,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     }
     save(); paintHud(); paintLeft(); if (!levelsPanel.hidden) paintLevels();
   }
+  let giftAt53 = 0;
   function useGift(i: number) {
+    if (performance.now() - giftAt53 < 600) return; giftAt53 = performance.now(); // v5.3 gift cooldown, movement/camera untouched
     if (!goldNightStarted) { teach.textContent = "🌅 Prep phase — companions wait for night. Tap Start Night when ready.";
       setStatus(`${world.icon} ${teach.textContent}`); return; }
     const r = rpgUseCompanion(world, prefs.rpg[world.id], i, performance.now(), [...sentHome]);
@@ -1459,8 +1509,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     joy.addEventListener("pointermove", (e) => {
       if (joyId2 !== e.pointerId) return;
       const r = joy.getBoundingClientRect();
-      joyVec2.x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
-      joyVec2.z = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+      const sv2 = stickVector((e.clientX - r.left - r.width / 2) / (r.width / 2),
+        (e.clientY - r.top - r.height / 2) / (r.height / 2), prefs.padDeadzone); // v5.3 fallback same deadzone
+      joyVec2.x = sv2.x; joyVec2.z = sv2.y;
     });
     const joyEnd = () => { joyId2 = null; joyVec2.x = 0; joyVec2.z = 0; };
     joy.addEventListener("pointerup", joyEnd); joy.addEventListener("pointercancel", joyEnd);
@@ -2106,16 +2157,37 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     trapGroup.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose?.();
       const mt = m.material as THREE.Material | undefined; mt?.dispose?.(); });
     trapGroup.clear();
+    const kindCol: Record<string, number> = { bubbles: 0x7dd3fc, chime: 0xf2c94c, rug: 0x34d399, decoy: 0xf472b6 };
     prefs.rpg[world.id].traps.forEach((t) => {
+      const c = GOLD_CONTRAPTIONS.find((x) => x.id === t.kind) ?? GOLD_CONTRAPTIONS[0];
       const bubbles = new THREE.Mesh(new THREE.SphereGeometry(0.62, 14, 14),
-        new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45, emissive: 0x0e7490, emissiveIntensity: 0.5 }));
-      bubbles.position.set(t.x, 0.55, t.z);
-      const label = rpgTextSprite("💧", "#ffffff", 92);
+        new THREE.MeshStandardMaterial({ color: kindCol[c.id], transparent: true, opacity: 0.5, emissive: kindCol[c.id], emissiveIntensity: 0.55 }));
+      bubbles.position.set(t.x, 0.55, t.z); bubbles.rotation.y = t.rot ?? 0;
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.9, 0.14, 20),
+        new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.35, metalness: 0.55 }));
+      base.position.set(t.x, 0.08, t.z); base.rotation.y = t.rot ?? 0;
+      const label = rpgTextSprite(c.icon, "#ffffff", 92);
       label.scale.set(1, 1, 1); label.position.set(t.x, 1.5, t.z);
-      trapGroup.add(bubbles, label);
+      trapGroup.add(bubbles, base, label);
     });
+    if (preview53 && world.id === "gold-alone") { // ghost preview ahead of Cohen
+      const curP = prefs.rpg[world.id];
+      const gx = curP.x + Math.sin(curP.yaw) * 1.6, gz = curP.z + Math.cos(curP.yaw) * 1.6;
+      const ghost = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.07, 10, 36),
+        new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.9 }));
+      ghost.rotation.x = Math.PI / 2; ghost.position.set(gx, 0.16, gz); ghost.name = "preview53";
+      trapGroup.add(ghost);
+    }
   };
   paintTraps();
+  const fxRings53: { mesh: THREE.Mesh; until: number }[] = [];
+  triggerFx53 = (x, z, kind) => { // v5.3 contraption physically answers: expanding light ring
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.09, 10, 40),
+      new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.95 }));
+    ring.rotation.x = Math.PI / 2; ring.position.set(x, 0.35, z);
+    scene.add(ring); fxRings53.push({ mesh: ring, until: performance.now() + 900 });
+    void kind;
+  };
 
   /* sentHome + boost hoisted v5.1 audit P0 */
   /* v3.9 one bot-home path for verse light, companion gifts
@@ -2161,7 +2233,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
     const len = Math.hypot(dx, dy);
     if (len > 1) { dx /= len; dy /= len; }
-    const sv = stickVector(dx, dy, padPlan48(world.cartId).deadzone);
+    const sv = stickVector(dx, dy, prefs.padDeadzone);
     joyVec.x = sv.x; joyVec.z = sv.y;
     knob.style.transform = `translate(calc(-50% + ${dx * 30}px), calc(-50% + ${dy * 30}px))`;
   };
@@ -2207,8 +2279,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     }
     if (e.pointerId !== lookId) return;
     const st = prefs.rpg[world.id];
-    st.yaw -= (e.clientX - lookX) * 0.008; lookX = e.clientX;
-    camPitch = Math.max(0.28, Math.min(1.15, camPitch + (e.clientY - lookY) * 0.005));
+    st.yaw -= (e.clientX - lookX) * 0.008 * prefs.padSensitivity; lookX = e.clientX;
+    camPitch = Math.max(0.28, Math.min(1.15, camPitch + (e.clientY - lookY) * 0.005 * prefs.padSensitivity));
     lookY = e.clientY;
     e.preventDefault();
   });
@@ -2263,6 +2335,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const tick = (t: number) => {
     if (!alive) return;
     raf = requestAnimationFrame(tick);
+    if (paused53) { last = t; try { renderer!.render(scene, camera); } catch { /* paused frame */ } return; } // v5.3 Pause freezes world
+    const gt53 = t - pauseOffset53; // game clock excludes paused time
     const rawMs = t - last;
     const dt = Math.min(0.05, Math.max(0.001, rawMs / 1000)); last = t;
     if (rawMs > 0 && rawMs < 250) frameEma = frameEma * 0.92 + rawMs * 0.08;
@@ -2270,10 +2344,28 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const next = governorDpr(gfxDpr, Math.min(window.devicePixelRatio || 1, gfx.dprCap), frameEma);
       if (next !== gfxDpr) { gfxDpr = next; renderer!.setPixelRatio(gfxDpr); resize(); }
     }
+    /* v5.3 physical gamepad polled every frame, dt-scaled look */
+    const pad = navigator.getGamepads?.().find(Boolean);
+    if (pad) { // v4.8 physical pad: sticks + A/B/X/Y/LB/RB/LT/RT/Start
+      const gp = gamepadPlan48([...pad.axes], pad.buttons.map((b) => b.pressed), prefs.padDeadzone);
+      padMove48.x = gp.move.x; padMove48.z = gp.move.y;
+      if (gp.look.x || gp.look.y) { const st3 = prefs.rpg[world.id];
+        st3.yaw -= gp.look.x * dt * 2.4 * prefs.padSensitivity; // companion switch preserves movement/camera: gifts never touch yaw
+        camPitch = Math.max(0.28, Math.min(1.15, camPitch + gp.look.y * dt * 1.5 * prefs.padSensitivity)); }
+      if (gp.verse && !padPrev48.verse) doAction();
+      if (gp.pause && !padPrev48.pause) { if (preview53) { preview53=false; paintTraps(); } else toggleLevels(); }
+      if (gp.gift1 && !padPrev48.gift1) useGift(0);
+      if (gp.gift2 && !padPrev48.gift2) useGift(1);
+      if (gp.boost && !padPrev48.boost) toggleBoost();
+      if (gp.context && !padPrev48.context) trapBtn.dispatchEvent(new PointerEvent("pointerdown"));
+      if (gp.interact && !padPrev48.interact) interactRun51();
+      padPrev48 = { verse: gp.verse, pause: gp.pause, gift1: gp.gift1, gift2: gp.gift2, boost: gp.boost, context: gp.context, interact: gp.interact };
+    } else { padMove48.x = 0; padMove48.z = 0; }
+
     let jx = joyVec.x + dpadVec.x + padMove48.x, jz = joyVec.z + dpadVec.z + padMove48.z;
     if (lookVec.x || lookVec.y) { const st2 = prefs.rpg[world.id];
-      st2.yaw -= lookVec.x * dt * 2.4;
-      camPitch = Math.max(0.28, Math.min(1.15, camPitch + lookVec.y * dt * 1.5)); }
+      st2.yaw -= lookVec.x * dt * 2.4 * prefs.padSensitivity;
+      camPitch = Math.max(0.28, Math.min(1.15, camPitch + lookVec.y * dt * 1.5 * prefs.padSensitivity)); }
     if (keys.has("a") || keys.has("arrowleft")) jx -= 1;
     if (keys.has("d") || keys.has("arrowright")) jx += 1;
     if (keys.has("w") || keys.has("arrowup")) jz -= 1;
@@ -2301,18 +2393,20 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     if (t - levelCheckAt > 280) {
       levelCheckAt = t;
       checkLevel();
-      const trapR = goldNightStarted ? rpgTrapStep(world, prefs.rpg[world.id], t, [...sentHome])
-        : { state: prefs.rpg[world.id], sent: [] as number[] }; // v4.9 prep: traps wait for night
+      const trapR = goldNightStarted ? rpgTrapStep(world, prefs.rpg[world.id], gt53, [...sentHome])
+        : { state: prefs.rpg[world.id], sent: [] as number[], triggered: [] as ReturnType<typeof goldTrigger53>[] };
       if (trapR.sent.length) {
         prefs.rpg[world.id] = trapR.state;
         trapR.sent.forEach((idx) => sendBotHome(idx));
-        teach.textContent = "💧 Kind trap — holy-water bubbles send a green bot home righteous.";
+        const tr53 = trapR.triggered[0];
+        if (tr53) { playCue(tr53.sound as never); triggerFx53(prefs.rpg[world.id].x, prefs.rpg[world.id].z, tr53.kind); }
+        teach.textContent = tr53 ? tr53.plain : "Kind trap sends a green bot home righteous.";
         setStatus(`${world.icon} ${teach.textContent}`); paintTraps(); paintHud(); paintLeft();
       }
       if (world.id === "gold-alone" && goldNightStarted) { // v4.9 prep phase lamp safe
         const lamp = world.places[0];
         for (let i = 0; i < world.bots; i++) {
-          const b = rpgBotPos(world, i, t, [...sentHome]);
+          const b = rpgBotPos(world, i, gt53, [...sentHome]);
           if (b.home || lampTouched.has(i)) continue;
           if (Math.hypot(b.x - lamp.x, b.z - lamp.z) <= 1.35) {
             lampTouched.add(i);
@@ -2331,22 +2425,6 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           }
         }
       }
-      const pad = navigator.getGamepads?.().find(Boolean);
-      if (pad) { // v4.8 physical pad: sticks + A/B/X/Y/LB/RB/LT/RT/Start
-        const gp = gamepadPlan48([...pad.axes], pad.buttons.map((b) => b.pressed));
-        padMove48.x = gp.move.x; padMove48.z = gp.move.y;
-        if (gp.look.x || gp.look.y) { const st3 = prefs.rpg[world.id];
-          st3.yaw -= gp.look.x * 0.09;
-          camPitch = Math.max(0.28, Math.min(1.15, camPitch + gp.look.y * 0.05)); }
-        if (gp.verse && !padPrev48.verse) doAction();
-        if (gp.pause && !padPrev48.pause) toggleLevels();
-        if (gp.gift1 && !padPrev48.gift1) useGift(0);
-        if (gp.gift2 && !padPrev48.gift2) useGift(1);
-        if (gp.boost && !padPrev48.boost) boostBtn.click();
-        if (gp.context && !padPrev48.context) trapBtn.dispatchEvent(new PointerEvent("pointerdown"));
-        if (gp.interact && !padPrev48.interact) interactRun51();
-        padPrev48 = { verse: gp.verse, pause: gp.pause, gift1: gp.gift1, gift2: gp.gift2, boost: gp.boost, context: gp.context, interact: gp.interact };
-      } else { padMove48.x = 0; padMove48.z = 0; }
     }
     const cur = prefs.rpg[world.id];
     const moving = Math.hypot(jx, jz) > 0.12;
@@ -2370,14 +2448,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     }
     /* Neighbours wander; near one teaches, label near only. */
     neighbourMeshes.forEach(({ grp, label }, i) => {
-      const np = rpgNeighbourPos(world, i, t);
+      const np = rpgNeighbourPos(world, i, gt53);
       grp.position.set(np.x, reduced ? 0 : Math.abs(Math.sin(t / 340 + i * 2)) * 0.06, np.z);
       grp.rotation.y = Math.atan2(cur.x - np.x, cur.z - np.z);
       label.visible = Math.hypot(np.x - cur.x, np.z - cur.z) <= 6.5;
     });
     if (t - neighbourCheckAt > 700) {
       neighbourCheckAt = t;
-      const near = rpgNearestNeighbour(world, cur, t);
+      const near = rpgNearestNeighbour(world, cur, gt53);
       if (near && !neighboursMet.has(near.neighbour.name)) {
         neighboursMet.add(near.neighbour.name);
         teach.textContent = `💬 ${near.neighbour.teach}`;
@@ -2402,7 +2480,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     }
     if (t - guideAt > 150) { // v4.9 guide arrow responsive, cached nodes
       guideAt = t;
-      const gd = rpgGuide(world, cur, t);
+      const gd = rpgGuide(world, cur, gt53);
       if (guideArrowEl) guideArrowEl.style.transform = `rotate(${gd.bearing - 90}deg)`;
       if (guideDistEl) guideDistEl.textContent = goldNightStarted ? `${gd.label} ${gd.dist}m` : `🌅 Prep`;
       guide.title = goldNightStarted ? `Guide to ${gd.label} — ${gd.dist} metres` : "Prep phase — Start Night when ready";
@@ -2430,6 +2508,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         fountainNormal.offset.x = (t / 5000) % 1; fountainNormal.offset.y = -(t / 7000) % 1;
       }
     }
+    for (let i = fxRings53.length - 1; i >= 0; i--) {
+      const f = fxRings53[i]; f.mesh.scale.multiplyScalar(1 + dt * 3.2);
+      (f.mesh.material as THREE.MeshBasicMaterial).opacity -= dt * 1.1;
+      if (t > f.until) { scene.remove(f.mesh); f.mesh.geometry.dispose();
+        (f.mesh.material as THREE.Material).dispose(); fxRings53.splice(i, 1); }
+    }
+    if (preview53) { const g53 = trapGroup.getObjectByName("preview53");
+      if (g53) g53.position.set(cur.x + Math.sin(cur.yaw) * 1.6, 0.16, cur.z + Math.cos(cur.yaw) * 1.6); }
     if (beamMesh.visible && t > beamUntil) {
       const m = beamMesh.material as THREE.MeshBasicMaterial;
       m.opacity -= dt * 2.4;
@@ -2463,7 +2549,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       (orb.material as THREE.MeshStandardMaterial).emissiveIntensity = got ? 0.15 : 0.85;
     });
     botMeshes.forEach((grp, i) => {
-      const b = rpgBotPos(world, i, t, [...sentHome]);
+      const b = rpgBotPos(world, i, gt53, [...sentHome]);
       grp.visible = !b.home && goldNightPlan(goldNightStarted).botsVisible; // v4.9 Gold prep calm
       grp.position.set(b.x, reduced ? 0 : Math.abs(Math.sin(t / 260 + i * 2)) * 0.12, b.z);
       grp.rotation.y = Math.atan2(cur.x - b.x, cur.z - b.z);
@@ -2480,7 +2566,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const height = intro.done ? Math.max(2.6, camDist * Math.tan(camPitch) * 0.72) : intro.height;
     const camTarget = new THREE.Vector3(cur.x - fx * dist, height, cur.z - fz * dist);
     if (reduced || camera.position.lengthSq() === 0) camera.position.copy(camTarget);
-    else camera.position.lerp(camTarget, dampFactor(dt, intro.done ? 5.5 : 10)); // same feel 60/120Hz
+    else camera.position.lerp(camTarget, dampFactor(dt, intro.done ? controllerPlan53().cameraDampRate : 10)); // v5.3 smoothing without lag
     camera.lookAt(cur.x + fx * 4, 1.4, cur.z + fz * 4);
     const wantFov = stageFov(stage.clientWidth || 360, stage.clientHeight || 480) + (boost && moving ? 5 : 0);
     if (Math.abs(camera.fov - wantFov) > 0.1) {
