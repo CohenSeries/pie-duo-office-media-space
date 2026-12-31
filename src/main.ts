@@ -5,15 +5,15 @@
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
 import {
-  ACHIEVEMENTS, APPS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, PIE_DUO_SPECS, pieDuoSpecsSearch, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_GLYPHS, UNIVERSE_MODES, UNIVERSE_OBJECTIVES, UNIVERSE_PLACES, AVATARS, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
-  IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartAction, cartBayLabel, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
-  appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, assetQuality, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, idleSpinDeg, inputAction, mmToScene, museSpace, renderMode, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, universeMode, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
+  ACHIEVEMENTS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, PIE_DUO_SPECS, pieDuoSpecsSearch, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_OBJECTIVES, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
+  IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
+  appBadge, appInfo, firstDuoFold, firstDuoProgress, firstDuoSearch, firstDuoSpin, crewAssist, deskFrame, edgeFoldDeg, effectiveScale, glitterPose, proofNetChange, proofSummary, recordGestureProof, resetViewPose, assetSwapPlan, deviceProportionCheck, inputAction, mmToScene, museSpace, rendererPlan, sanitizeAssetManifest, scholarView, clampDeviceScale, displayOrientation, moveUniverse, nextDisplayOrientation, officeStyle, arMode, cadView, designPalette, designTab, gameSetup, paintLevelTile, posterLayout, roomAssemblySteps, validateLevel, roomFootprintM2, roomPiece, setupRoomFit, arPose, arScreenWidthM, avatar, clampArDistance, clampArScale, bookById, bookMarkKey, bookProgress, bookSpread, bookSpreadCount, clampHinge, clampSpread, turnSpread, clampIndex, foldAngle, clampPitch, clampRotate, dragRotate, duelOutcome, earnedAchievements, flickVelocity, gamepadAction, gestureAxis, gestureMode, glassTheme, hingeState, levelFromXp, makeQuiz, pinchScale, pushNotice, recordRecent, sanitizeGestures, searchApps, duo3dPose, duo3dTap, duo3dSearch, ENCYCLOPEDIA_CATS, encyclopediaEntries, encyclopediaEntry, encyclopediaSearch, encyclopediaToggleBookmark, DUO3D, DUO3D_LEFT, DUO3D_RIGHT, snapHinge, toggleId, twistDelta, xpTotal,
   ZEN_CALM, orbitClamp, sanitizePrefs, shellColor, wallOption, zenBreath,
-  OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
-  NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
+  OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, 
+  NOTEBOOK_INKS, DESK_OBJECTS, fallbackPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, GOLD_COLLECT60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, AURORA_PANELS61, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, DISTINCT62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_ROOMS65, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, type RpgWorld,
-  CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
+  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, type RpgWorld,
+  MULTIPLAYER_SERVICES, DISPLAY_MODES, SHELF_FILTERS, displayMode, shelfFilter, cartStatusLabel, cartLaunchGate, isSystemApp, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, librarySearch, REFERENCE_HOME, referenceHomeSearch, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -493,14 +493,27 @@ async function drawWebGpuPreview(canvas: HTMLCanvasElement, label: HTMLElement) 
     webGpuStatus = why; label.textContent = why;
   };
   try {
-    const gpu = (navigator as unknown as { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
+    type GpuDevice = {
+      createShaderModule: (d: { code: string }) => unknown;
+      createBuffer: (d: { size: number; usage: number }) => unknown;
+      createRenderPipeline: (d: unknown) => unknown;
+      createCommandEncoder: () => { beginRenderPass: (d: unknown) => {
+        setPipeline: (p: unknown) => void; setVertexBuffer: (i: number, b: unknown) => void;
+        draw: (n: number) => void; end: () => void }; finish: () => unknown };
+      queue: { writeBuffer: (b: unknown, o: number, v: Float32Array) => void; submit: (c: unknown[]) => void };
+    };
+    type GpuCtx = { configure: (d: unknown) => void;
+      getCurrentTexture: () => { createView: () => unknown } };
+    const gpu = (navigator as unknown as { gpu?: {
+      requestAdapter: () => Promise<{ requestDevice: () => Promise<GpuDevice> } | null>;
+      getPreferredCanvasFormat: () => string } }).gpu;
     if (!gpu || prefs.renderMode === "webgl") { fallback(rendererPlan(prefs.renderMode, false, !roomFailed).plain); return; }
-    const adapter = await gpu.requestAdapter() as { requestDevice: () => Promise<any> } | null;
+    const adapter = await gpu.requestAdapter();
     if (!adapter) { fallback("WebGPU adapter not available — canvas preview here, WebGL room. Honest fallback."); return; }
     const device = await adapter.requestDevice();
-    const ctx = canvas.getContext("webgpu") as any;
+    const ctx = canvas.getContext("webgpu") as unknown as GpuCtx | null;
     if (!ctx) { fallback("WebGPU canvas context unavailable — canvas preview here, WebGL room."); return; }
-    const format = (navigator as any).gpu.getPreferredCanvasFormat();
+    const format = gpu.getPreferredCanvasFormat();
     ctx.configure({ device, format, alphaMode: "opaque" });
     const shader = device.createShaderModule({ code: `
       struct VsOut { @builtin(position) pos: vec4f, @location(0) col: vec4f };
@@ -533,81 +546,9 @@ async function drawWebGpuPreview(canvas: HTMLCanvasElement, label: HTMLElement) 
   } catch { fallback("WebGPU preview could not start — canvas preview here, WebGL room. Honest fallback."); }
 }
 
-let universeRaf = 0;
-function stopUniverseAnim() { if (universeRaf) cancelAnimationFrame(universeRaf); universeRaf = 0; }
 function universeState() {
   return { x: prefs.universeX, y: prefs.universeY, glyphs: prefs.universeGlyphs,
     score: prefs.universeScore, objective: prefs.universeObjective, loops: prefs.universeLoops };
-}
-function drawUniverse(canvas: HTMLCanvasElement, t = 0) {
-  const g = canvas.getContext("2d"); if (!g) return;
-  const w = canvas.width, h = canvas.height, X = (v: number) => v / 100 * w, Y = (v: number) => v / 100 * h;
-  const sky = g.createLinearGradient(0, 0, 0, h);
-  sky.addColorStop(0, "#123a8f"); sky.addColorStop(.55, "#38bdf8"); sky.addColorStop(1, "#f2c94c");
-  g.fillStyle = sky; g.fillRect(0, 0, w, h);
-  g.fillStyle = "rgba(255,233,168,.9)"; g.beginPath(); g.arc(w * .84, h * .16, 24, 0, Math.PI * 2); g.fill();
-  // Futuristic Portland waterfront: river, bridges, towers, stone city.
-  g.fillStyle = "#0e7490"; g.fillRect(0, h * .68, w, h * .32);
-  g.strokeStyle = "rgba(255,255,255,.65)"; g.lineWidth = 3;
-  for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(0, h * (.73 + i * .05)); g.bezierCurveTo(w*.3,h*(.70+i*.05),w*.65,h*(.76+i*.05),w,h*(.72+i*.05)); g.stroke(); }
-  const towers: [number,number,number,string][] = [[.04,.34,.09,"#d6c7a8"],[.15,.25,.08,"#9db8d2"],[.27,.40,.10,"#e7d8b7"],[.42,.28,.09,"#b8c7dd"],[.55,.36,.11,"#e2cf9f"],[.70,.24,.08,"#a9c6de"],[.82,.38,.10,"#dcc79d"]];
-  towers.forEach(([x,hh,ww,c],i)=>{ g.fillStyle=c; g.fillRect(w*x,h*(.68-hh),w*ww,h*hh);
-    g.fillStyle=i%2?"#f2c94c":"#1646b8"; g.beginPath(); g.moveTo(w*x,h*(.68-hh)); g.lineTo(w*(x+ww/2),h*(.60-hh)); g.lineTo(w*(x+ww),h*(.68-hh)); g.fill();
-    g.fillStyle="rgba(255,243,196,.95)"; for(let r=0;r<4;r++) for(let col=0;col<3;col++) g.fillRect(w*(x+.015+col*ww/3),h*(.70-hh+r*.07),5,7); });
-  g.strokeStyle="#f2c94c"; g.lineWidth=7; g.beginPath(); g.moveTo(0,h*.70); g.quadraticCurveTo(w*.5,h*.56,w,h*.70); g.stroke();
-  g.lineWidth=2; for(let i=1;i<8;i++){const x=w*i/8; g.beginPath(); g.moveTo(x,h*.70-Math.sin(i/8*Math.PI)*h*.065); g.lineTo(x,h*.82); g.stroke();}
-  // Hoverboard loop path + places + glyph allies.
-  g.strokeStyle="rgba(255,255,255,.85)"; g.setLineDash([8,7]); g.lineWidth=3; g.beginPath();
-  UNIVERSE_PLACES.forEach((pl,i)=> i ? g.lineTo(X(pl.x),Y(pl.y)) : g.moveTo(X(pl.x),Y(pl.y))); g.closePath(); g.stroke(); g.setLineDash([]);
-  g.textAlign="center";
-  UNIVERSE_PLACES.forEach((pl)=>{ g.font="24px system-ui"; g.fillText(pl.icon,X(pl.x),Y(pl.y)-8);
-    g.font="800 11px system-ui"; g.fillStyle="#071224"; g.fillText(pl.name,X(pl.x),Y(pl.y)+16); });
-  UNIVERSE_GLYPHS.forEach((gl)=>{ const got=prefs.universeGlyphs.includes(gl.id);
-    g.globalAlpha=got?.35:1; g.fillStyle=got?"#94a3b8":"#fff3c4"; g.beginPath(); g.arc(X(gl.x),Y(gl.y),17,0,Math.PI*2); g.fill();
-    g.strokeStyle="#f2c94c"; g.lineWidth=3; g.stroke(); g.fillStyle="#7c2d12"; g.font="900 22px system-ui"; g.fillText(gl.glyph,X(gl.x),Y(gl.y)+8); g.globalAlpha=1; });
-  const bob = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.sin(t/280)*3;
-  g.save(); g.translate(X(prefs.universeX),Y(prefs.universeY)+bob);
-  g.fillStyle="rgba(56,189,248,.45)"; g.beginPath(); g.ellipse(0,16,30,8,0,0,Math.PI*2); g.fill();
-  g.fillStyle="#f2c94c"; g.beginPath(); g.ellipse(0,12,28,7,0,0,Math.PI*2); g.fill();
-  g.font="30px system-ui"; g.fillText("🧑🏽‍🦱",0,8); g.font="18px system-ui"; g.fillText("✝",16,-18); g.restore();
-  g.fillStyle="rgba(4,20,50,.78)"; g.fillRect(10,10,Math.min(w-20,330),42);
-  g.fillStyle="#ffe9a8"; g.textAlign="left"; g.font="900 15px system-ui";
-  g.fillText(`Shalom Town · Score ${prefs.universeScore} · Glyphs ${prefs.universeGlyphs.length}/5`,20,36);
-}
-function renderUniverse(extra: HTMLElement) {
-  stopUniverseAnim();
-  const left = document.getElementById("universe-left");
-  const objective = UNIVERSE_OBJECTIVES[prefs.universeObjective];
-  const hud = document.createElement("div"); hud.className = "universe-hud";
-  hud.innerHTML = `<h2>🌍 Universe HUD</h2><p><strong>Objective:</strong> ${objective}</p>
-    <p>Score <strong>${prefs.universeScore}</strong> · Glyphs <strong>${prefs.universeGlyphs.length}/5</strong> · Loops <strong>${prefs.universeLoops}</strong></p>
-    <p class="universe-map" aria-label="Shalom Town map">${UNIVERSE_PLACES.map((pl)=>`<span style="left:${pl.x}%;top:${pl.y}%" title="${pl.name}">${pl.icon}</span>`).join("")}<b style="left:${prefs.universeX}%;top:${prefs.universeY}%">🛹</b></p>
-    <p>Left: map, HUD, controls. Right: world. Span keeps compact HUD left. Saved on this device.</p>`;
-  const move = (dx: number, dy: number, label: string) => {
-    const next = moveUniverse(universeState(), dx, dy);
-    prefs.universeX = next.x; prefs.universeY = next.y; prefs.universeGlyphs = next.glyphs;
-    prefs.universeScore = next.score; prefs.universeObjective = next.objective; prefs.universeLoops = next.loops;
-    if (next.found) { prefs.shekels += 5; notice(`✨ ${next.found} ally joined — +5 Pure Shekels`); chime(); buzzKind("collect"); sparkles(); }
-    save(); setStatus(`🛹 ${label} — near ${next.place}. ${UNIVERSE_OBJECTIVES[prefs.universeObjective]}.`);
-    renderApp("game");
-  };
-  const pad = document.createElement("div"); pad.className = "universe-pad"; pad.setAttribute("aria-label","Hoverboard controls");
-  pad.append(mkBtn("⬆",()=>move(0,-9,"North")), mkBtn("⬅",()=>move(-9,0,"West")),
-    mkBtn("✝",()=>move(0,0,"Be a light")), mkBtn("➡",()=>move(9,0,"East")), mkBtn("⬇",()=>move(0,9,"South")));
-  hud.append(pad, appRow(...UNIVERSE_MODES.map((m)=>mkBtn(`${prefs.universeMode===m.id?"✓ ":""}${m.name}`,()=>{
-    prefs.universeMode=m.id; save(); renderApp("game"); setStatus(`${m.name} — ${m.plain}.`);
-  }))));
-  if (left) { left.hidden=false; left.innerHTML=""; left.append(hud); }
-  const wrap=document.createElement("div"); wrap.className=`universe-world ${prefs.universeMode}`;
-  const canvas=document.createElement("canvas"); canvas.width=720; canvas.height=460; canvas.className="universe-canvas";
-  canvas.setAttribute("aria-label","Shalom Town hoverboard world inside Pie Duo — use left-screen controls or arrow keys");
-  wrap.append(canvas, mkP(prefs.universeMode==="span"
-    ? "Span both displays: world wide across Pie Duo, compact HUD left. Native here, not a detached page."
-    : "Right screen world: futuristic Shalom Town waterfront, hoverboard loop, letter glyph allies.", "teach"));
-  extra.append(wrap);
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  drawUniverse(canvas);
-  if (!reduced) { const tick=(t:number)=>{ if(currentApp!=="game") return; drawUniverse(canvas,t); universeRaf=requestAnimationFrame(tick); }; universeRaf=requestAnimationFrame(tick); }
 }
 /* v3.1 Gold Alone — cinematic futuristic home game on the
  * Pie Duo screens. Left screen: blueprint HUD + controls.
@@ -1832,6 +1773,11 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
             : "⛏️ Mine mode off — Gold Alone city/tour Y order back, mine progress saved.";
           setStatus(`${world.icon} ${teach.textContent}`); save(); paintLevels(); paintHud(); })));
     }
+    { const c67 = document.createElement("details"); c67.className = "rpg-open57 rpg-clean67";
+      const c67Sum = document.createElement("summary");
+      c67Sum.textContent = "🧹 Clean coding v6.7 — same games, less dead code";
+      c67.append(c67Sum, mkP(`🧹 ${cleanPlan67().plain} Pad raised, pill back to Pie OS, flying cars holo Sky Drive preserved.`, "teach"));
+      levelsPanel.append(c67); stage.dataset.clean67 = cleanPlan67().plain; }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
       const done = st.completed.includes(l.n);
@@ -3728,7 +3674,7 @@ function renderApp(id: string, cartId?: string) {
   syncSpanScreen();
   document.getElementById("device")!.dataset.app = id; // book mode: pages across BOTH screens
   if (id !== "books") { const bl = document.getElementById("book-left"); if (bl) { bl.hidden = true; bl.innerHTML = ""; } }
-  if (id !== "game" && id !== "gold" && id !== "learn") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } stopUniverseAnim(); }
+  if (id !== "game" && id !== "gold" && id !== "learn") { const ul = document.getElementById("universe-left"); if (ul) { ul.hidden = true; ul.innerHTML = ""; } }
   if (id !== "gold") stopGoldAnim();
   stopRpg(); stopNotebook(); syncSpanScreen();
   const extra = infoExtra;
@@ -4435,7 +4381,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup66 = backupBefore54; // v6.6 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup67 = backupBefore54; // v6.7 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4446,7 +4392,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup66 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup67 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -4556,7 +4502,6 @@ function renderApp(id: string, cartId?: string) {
     }
     if (tab.id === "first") {
       const prog = firstDuoProgress(prefs.firstDuoDone);
-      const shell = shellColor(prefs.shell);
       extra.append(mkP("🥧 Ren first Pie Duo — Cohen supplied Claude code in chat: a small Three.js teaching prototype. Its steps and challenges live here in original bench code with a CSS mini-Duo preview, and every challenge happens on the real Duo. Claude exact desk code was supplied by Cohen in chat and its mechanics merged cohesively in v1.9.", "teach"));
       extra.append(mkP(prog.plain));
       const stage = document.createElement("div"); stage.className = "first-duo-stage";
@@ -5511,7 +5456,7 @@ window.addEventListener("pointerdown", (e) => {
     : t.closest("#grab-handle") ? "handle" : t.closest("#control-dock") ? "dock"
     : t.closest("#inserted-cartridges") ? "cartBay" : t.closest("#cartridge-shelf, #hold-shelf") ? "cartShelf" : t.closest(".hold-edge") ? "edge"
     : t.closest(".notebook-page, .notebook-wrap") ? "notebook" : t.closest("#pie-pen") ? "pen"
-    : t.closest(".rpg-stage") ? "handheldPad" : t.closest(".first-duo-stage") ? "bench" : t.closest("#handheld-pad") ? "handheldPad" : t.closest(".universe-pad, .universe-canvas") ? "universe" : t.closest("#customize") ? "customize"
+    : t.closest(".rpg-stage") ? "handheldPad" : t.closest(".first-duo-stage") ? "bench" : t.closest("#handheld-pad") ? "handheldPad" : t.closest("#customize") ? "customize"
     : isFormControl(t) ? "form" : "screen";
   if (inputAction(zone) !== "pie-os" && inputAction(zone) !== "scroll") return; // strict UI vs camera separation
   const scroller = t.closest<HTMLElement>("#info-panel, #universe-left, #book-left, .screen, #customize"); /* v3.7 review: innermost scroller actually scrolls */
@@ -7259,12 +7204,12 @@ IDLE_STYLES.forEach((m) => {
  * saved rotate; stops the moment Cohen touches/keys/types, rests
  * while Customize/closed/flipped/spinning/gesturing, still under
  * Reduced Motion. ~20fps var updates — kind to phone battery. */
-let lastTouchAt = performance.now(), idleRaf = 0, lastIdleAt = 0, lastIdlePoseKey = "";
+let lastTouchAt = performance.now(), lastIdleAt = 0, lastIdlePoseKey = "";
 function wakeIdle() { lastTouchAt = performance.now(); }
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach((ev) =>
   window.addEventListener(ev, wakeIdle, { passive: true }));
 function idleTick(now: number) {
-  idleRaf = requestAnimationFrame(idleTick);
+  requestAnimationFrame(idleTick);
   if (now - lastIdleAt < 50) return; lastIdleAt = now;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const busy = document.hidden || prefs.viewLock || handheldOn || !customizeEl.hidden || !closedEl.hidden || flipped || laptopPose
@@ -7282,7 +7227,7 @@ function idleTick(now: number) {
   r.setProperty("--idle-pitch", `${pose.pitch}deg`);
   r.setProperty("--idle-glow", String(Math.round(pose.glow * 100) / 100));
 }
-idleRaf = requestAnimationFrame(idleTick);
+requestAnimationFrame(idleTick);
 
 /* Zen Calm: DOM softens, 3D garden appears. Registrar declared up top. */
 function applyZen(on: boolean, announce = true) {
@@ -8234,7 +8179,7 @@ try {
         const res = await fetch("./assets/manifest.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("no pack");
         const manifest = await res.json() as unknown;
-        const { accepted, rejected } = sanitizeAssetManifest(manifest);
+        const { rejected } = sanitizeAssetManifest(manifest);
         const plan = assetSwapPlan(manifest).filter((x) => x.source === "pack");
         if (!plan.length) throw new Error("empty pack");
         let loaded = 0;
@@ -8243,7 +8188,7 @@ try {
             if (item.loader === "image" || item.loader === "ktx2") {
               let tex: THREE.Texture;
               if (item.loader === "ktx2") {
-                const mod = await import("three/examples/jsm/loaders/KTX2Loader.js" as never) as any;
+                const mod = await import("three/examples/jsm/loaders/KTX2Loader.js");
                 const ktx2 = new mod.KTX2Loader().setTranscoderPath("./assets/basis/").detectSupport(renderer);
                 tex = await ktx2.loadAsync(`./${item.path}`);
               } else tex = await new THREE.TextureLoader().loadAsync(`./${item.path}`);
@@ -8254,7 +8199,7 @@ try {
               else { tex.dispose(); continue; }
               loaded++;
             } else if (item.loader === "hdri") {
-              const mod = await import("three/examples/jsm/loaders/RGBELoader.js" as never) as any;
+              const mod = await import("three/examples/jsm/loaders/RGBELoader.js");
               const hdr = await new mod.RGBELoader().loadAsync(`./${item.path}`);
               hdr.mapping = THREE.EquirectangularReflectionMapping;
               const pm = new THREE.PMREMGenerator(renderer);
@@ -8263,7 +8208,7 @@ try {
               oldEnv?.dispose(); hdr.dispose(); pm.dispose();
               loaded++;
             } else if (item.loader === "glb") {
-              const mod = await import("three/examples/jsm/loaders/GLTFLoader.js" as never) as any;
+              const mod = await import("three/examples/jsm/loaders/GLTFLoader.js");
               const gltf = await new mod.GLTFLoader().loadAsync(`./${item.path}`);
               const model = gltf.scene as THREE.Object3D;
               model.name = `asset-pack-${item.id}`; model.scale.setScalar(0.62);

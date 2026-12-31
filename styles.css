@@ -75,7 +75,6 @@ body.no-labels .menu small,body.no-labels .tiles small,body.no-labels .media-doo
 }
 @media (prefers-reduced-motion:reduce){#device{transition:none}}
 @media (prefers-reduced-transparency:reduce){.panel,.bottombar,#customize,button{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a265c}}
-body.high-contrast .panel,body.high-contrast button{background:#000;border-color:#fff;backdrop-filter:none}
 .wall-note{font-size:.85rem;opacity:.9;margin:6px 0 0}
 
 /* Zen Calm: softer light, slower motion, quieter screens. */
@@ -680,13 +679,6 @@ body.ar-live #device{transform:perspective(1500px) translate(calc(-50% + var(--a
 #universe-left{margin:10px 0}
 .universe-hud{padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(4,20,50,.78),rgba(14,116,144,.55));border:2px solid var(--accent)}
 .universe-hud h2{margin:0 0 6px;color:#ffe9a8}
-.universe-map{position:relative;height:120px;border-radius:14px;background:linear-gradient(180deg,#38bdf8,#0e7490);overflow:hidden}
-.universe-map span,.universe-map b{position:absolute;transform:translate(-50%,-50%);font-size:1.15rem}
-.universe-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
-.universe-pad button{min-height:48px;font-weight:900}
-.universe-world{margin:8px 0}
-.universe-canvas{width:100%;height:auto;display:block;border-radius:18px;border:2px solid var(--accent);background:#123a8f;box-shadow:0 14px 34px rgba(0,0,0,.4)}
-#device[data-app="game"] .universe-world.span{margin-left:-8px;margin-right:-8px}
 body[data-display-orientation="landscape"] #device{width:100dvw!important;height:100dvh!important;max-width:none;max-height:none;border-radius:18px}
 body[data-display-orientation="portrait"] #device{width:min(100dvw,620px)!important;height:100dvh!important;max-height:none}
 body.screen-focus #stage,body.screen-focus #starfield,body.screen-focus #pedestal{display:none!important}
@@ -696,8 +688,8 @@ body[data-office-style="quiet-glass"]{background:radial-gradient(900px 520px at 
 #control-dock{flex-wrap:wrap;justify-content:center}
 #hinge{background:repeating-linear-gradient(180deg,rgba(0,0,0,.30) 0 22px,transparent 22px 44px),linear-gradient(90deg,#6b4e12,#f2c94c 30%,#7dd3fc 50%,#fff3c4 64%,#8a6a1f)}
 .screen{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 18px 34px rgba(125,211,252,.18),inset 0 -28px 34px rgba(242,201,76,.10)}
-@media (max-width:640px){.universe-map{height:96px}.universe-pad button{min-height:44px;padding:.35rem}}
-@media (prefers-reduced-motion:reduce){.universe-canvas{box-shadow:none}}
+@media (max-width:640px){}
+@media (prefers-reduced-motion:reduce){}
 
 /* v1.4 complete target: WebGPU preview + scholar sheets */
 .webgpu-preview{width:100%;height:auto;display:block;border-radius:16px;border:2px solid var(--accent);background:#050a1c;margin:8px 0}
@@ -1010,7 +1002,6 @@ body.duo3d #stage{cursor:grab}
    Glitter flecks through every translucent shell (front + back),
    holographic star label, see-through Pie circuit back. */
 .cart-shelf button,.side-slot{background-image:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.3px,transparent 2.4px),radial-gradient(circle at 78% 40%,rgba(255,255,255,.9) 0 1.2px,transparent 2.3px),radial-gradient(circle at 42% 74%,rgba(255,233,168,.95) 0 1.3px,transparent 2.4px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 1.1px,transparent 2.2px),linear-gradient(165deg,color-mix(in srgb,var(--cart,#7dd3fc) 40%,transparent),rgba(10,25,55,.58));background-size:22px 22px,28px 28px,24px 24px,30px 30px,100% 100%}
-.cart-shelf .cart-stars{font-size:.62rem;color:#ffe9a8;letter-spacing:.35em;text-shadow:0 0 6px rgba(125,211,252,.9)}
 .cart-shelf .cart-seal{font-size:.56rem;font-weight:900;color:#ffe9a8}
 .cart-shelf .cart-screw,.side-slot .cart-screw{font-size:1rem;color:#f2c94c;text-shadow:0 0 5px rgba(242,201,76,.8)}
 .cart-shelf .cart-board{display:grid;gap:2px;width:72%;padding:4px;background:rgba(8,32,44,.82);border:1px solid rgba(125,211,252,.7);border-radius:4px}
@@ -1628,19 +1619,14 @@ body.rpg-on .kicker,body.rpg-on #info-title,body.rpg-on #info-body{display:none}
 .rpg-level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:10px 0}
 .rpg-level-grid button{border-radius:12px;font-weight:900}
 .rpg-level-grid button.current{outline:3px solid #f2c94c}
-.rpg-gift{position:absolute;right:20px;z-index:5;width:52px;height:52px;border-radius:50%;
   font-size:1.25rem;font-weight:900;color:#3a2403;background:linear-gradient(180deg,#ffe9a8,#f2c94c);
   border:2px solid rgba(255,255,255,.75);box-shadow:0 8px 22px rgba(0,0,0,.4)}
-.rpg-gift-0{bottom:142px}.rpg-gift-1{bottom:202px}
-.rpg-gift[hidden]{display:none}
 .rpg-trap{position:absolute;right:108px;bottom:112px;z-index:5;width:52px;height:52px;border-radius:50%;
   font-size:1.2rem;background:rgba(14,116,144,.9);border:2px solid rgba(186,230,253,.8)}
 .rpg-trap[hidden]{display:none}
 .rpg-map-target{color:#f2c94c;font-weight:900;text-shadow:0 2px 8px #000}
 @media (max-width:520px){
   .rpg-levels{inset:40px 6px 104px;padding:10px}
-  .rpg-gift{width:48px;height:48px;right:14px}
-  .rpg-gift-0{bottom:128px}.rpg-gift-1{bottom:184px}
   .rpg-trap{right:84px;bottom:100px;width:48px;height:48px}
 }
 
@@ -1692,8 +1678,6 @@ body.rpg-on .rpg-stage.rpg-dual::before,body.rpg-on .rpg-stage.rpg-dual::after{h
 .rpg-stage.rpg-dual .rpg-joy{width:84px;height:84px;left:8px;bottom:18px}
 .rpg-stage.rpg-dual .rpg-action{width:60px;height:60px;right:10px;bottom:24px}
 .rpg-stage.rpg-dual .rpg-boost{width:44px;height:44px;right:76px;bottom:18px}
-.rpg-stage.rpg-dual .rpg-gift{width:44px;height:44px;right:10px}
-.rpg-stage.rpg-dual .rpg-gift-0{bottom:92px}.rpg-stage.rpg-dual .rpg-gift-1{bottom:142px}
 .rpg-stage.rpg-dual .rpg-trap{width:44px;height:44px;right:76px;bottom:70px}
 .rpg-stage.rpg-dual .rpg-objective{max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rpg-stage.rpg-dual .rpg-teach-pill{bottom:112px;font-size:.78rem}
@@ -1719,7 +1703,7 @@ button{border-radius:14px}
 #device.unified-display[data-app="bible"]:not(.handheld) #hinge{flex:0 0 6px;width:6px;opacity:1}
 
 /* v4.3 gestures + graphics: RPG buttons own their touches */
-.rpg-gift,.rpg-trap,.rpg-boost,.rpg-joy,.rpg-canvas{touch-action:none}
+.rpg-trap,.rpg-boost,.rpg-joy,.rpg-canvas{touch-action:none}
 
 /* v4.3 Gaming Pad full screen (Cohen P0): stage fills both
  * screens, dock/slot chrome auto-hides, controls thumb
@@ -1748,10 +1732,10 @@ body.gaming-pad #span-screen{padding:0}
 .pad-rb{right:max(12px,env(safe-area-inset-right))}
 .pad-rt{right:calc(max(12px,env(safe-area-inset-right)) + 62px)}
 .gaming-pad-stage .rpg-joy,.gaming-pad-stage .rpg-dpad,.gaming-pad-stage .rpg-rstick,
-.gaming-pad-stage .rpg-action,.gaming-pad-stage .rpg-boost,.gaming-pad-stage .rpg-gift,
+.gaming-pad-stage .rpg-action,.gaming-pad-stage .rpg-boost,
 .gaming-pad-stage .rpg-trap,.gaming-pad-stage .rpg-shoulder{transition:opacity .5s ease}
 .gaming-pad-stage.pad-idle .rpg-joy,.gaming-pad-stage.pad-idle .rpg-dpad,.gaming-pad-stage.pad-idle .rpg-rstick,
-.gaming-pad-stage.pad-idle .rpg-action,.gaming-pad-stage.pad-idle .rpg-boost,.gaming-pad-stage.pad-idle .rpg-gift,
+.gaming-pad-stage.pad-idle .rpg-action,.gaming-pad-stage.pad-idle .rpg-boost,
 .gaming-pad-stage.pad-idle .rpg-trap,.gaming-pad-stage.pad-idle .rpg-shoulder{opacity:.45}
 @media (orientation:portrait){
   .rpg-dpad{bottom:142px;width:120px;height:120px}
@@ -1885,7 +1869,7 @@ body.gaming-pad #stage,body.gaming-pad #starfield{display:none!important}
 .rpg-shoulder{min-width:56px;min-height:48px;top:max(116px,env(safe-area-inset-top))}
 .gaming-pad-stage.pad-idle .rpg-joy,.gaming-pad-stage.pad-idle .rpg-dpad,
 .gaming-pad-stage.pad-idle .rpg-rstick,.gaming-pad-stage.pad-idle .rpg-action,
-.gaming-pad-stage.pad-idle .rpg-boost,.gaming-pad-stage.pad-idle .rpg-gift,
+.gaming-pad-stage.pad-idle .rpg-boost,
 .gaming-pad-stage.pad-idle .rpg-trap,.gaming-pad-stage.pad-idle .rpg-shoulder{opacity:.7}
 .rpg-levels{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;max-height:55dvh;background:rgba(8,18,44,.88)}
 .seat-cart{width:132px;padding:10px 10px 14px}
@@ -2029,20 +2013,18 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 /* v4.8 Gaming Pad Boss Cinematic: larger ergonomic pad,
  * centre clear, labels under glyphs, gentler idle fade. */
 .rpg-stage{touch-action:none;-webkit-user-select:none;user-select:none}
-.rpg-stage .rpg-action,.rpg-stage .rpg-boost,.rpg-stage .rpg-trap,.rpg-stage .rpg-gift{min-width:52px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05}
+.rpg-stage .rpg-action,.rpg-stage .rpg-boost,.rpg-stage .rpg-trap{min-width:52px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05}
 .rpg-stage .rpg-action small,.rpg-stage .rpg-boost small,.rpg-stage .rpg-trap small{font-size:10px;font-weight:800;letter-spacing:.02em}
 .rpg-stage .rpg-dpad-btn{min-width:52px;min-height:52px;touch-action:none}
 .rpg-stage .rpg-dpad-btn.on,.rpg-stage .rpg-shoulder:active{filter:brightness(1.35);transform:scale(.96)}
 .rpg-stage .rpg-shoulder{min-height:52px;min-width:56px}
-.rpg-stage.pad-idle .rpg-joy,.rpg-stage.pad-idle .rpg-dpad,.rpg-stage.pad-idle .rpg-rstick,.rpg-stage.pad-idle .rpg-action,.rpg-stage.pad-idle .rpg-boost,.rpg-stage.pad-idle .rpg-trap,.rpg-stage.pad-idle .rpg-gift,.rpg-stage.pad-idle .rpg-shoulder{opacity:.82!important}
+.rpg-stage.pad-idle .rpg-joy,.rpg-stage.pad-idle .rpg-dpad,.rpg-stage.pad-idle .rpg-rstick,.rpg-stage.pad-idle .rpg-action,.rpg-stage.pad-idle .rpg-boost,.rpg-stage.pad-idle .rpg-trap,.rpg-stage.pad-idle .rpg-stage.pad-idle .rpg-shoulder{opacity:.82!important}
 .rpg-intro-card.rpg-boss-card{border:2px solid #f2c94c;box-shadow:0 0 28px rgba(242,201,76,.55)}
 @media (orientation:portrait){.rpg-stage .rpg-objective{max-width:62vw}}
 @media (orientation:landscape){.rpg-stage .rpg-joy,.rpg-stage .rpg-rstick{width:112px;height:112px}}
 
 /* v4.8 audit pad overlap fixes: gifts never cover verse/glide;
  * landscape shoulders clear D-pad/boost/trap. */
-.rpg-stage .rpg-gift-0{right:118px!important;bottom:104px!important}
-.rpg-stage .rpg-gift-1{right:118px!important;bottom:168px!important}
 @media (orientation:landscape) and (max-height:500px){
  .rpg-stage .pad-lb,.rpg-stage .pad-lt{top:64px!important}
  .rpg-stage .pad-rb,.rpg-stage .pad-rt{top:64px!important}
@@ -2120,11 +2102,10 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
   border:2.5px solid rgba(186,230,253,.95);color:#082f49}
 .gaming-pad-stage .rpg-trap{background:radial-gradient(circle at 38% 30%,rgba(209,250,229,.95),rgba(52,211,153,.8) 58%,rgba(6,78,59,.9));
   border:2.5px solid rgba(167,243,208,.95);color:#064e3b}
-.gaming-pad-stage .rpg-gift{background:radial-gradient(circle at 38% 30%,rgba(237,233,254,.95),rgba(167,139,250,.8) 58%,rgba(76,29,149,.9));
   border:2.5px solid rgba(221,214,254,.95);color:#fff}
 .gaming-pad-stage.pad-idle .rpg-joy,.gaming-pad-stage.pad-idle .rpg-dpad,
 .gaming-pad-stage.pad-idle .rpg-rstick,.gaming-pad-stage.pad-idle .rpg-action,
-.gaming-pad-stage.pad-idle .rpg-boost,.gaming-pad-stage.pad-idle .rpg-gift,
+.gaming-pad-stage.pad-idle .rpg-boost,
 .gaming-pad-stage.pad-idle .rpg-trap,.gaming-pad-stage.pad-idle .rpg-shoulder,
 .gaming-pad-stage.pad-idle .pad-grip{opacity:.82}
 @media (orientation:portrait){.pad-grip{width:min(42vw,180px);height:min(52dvh,400px)}}
@@ -2149,8 +2130,6 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 .rpg-stage .rpg-action{width:76px;height:76px;right:14px;bottom:96px}
 .rpg-stage .rpg-boost{width:56px;height:56px;right:22px;bottom:188px}
 .rpg-stage .rpg-trap{width:56px;height:56px;right:90px;bottom:188px}
-.rpg-stage .rpg-gift-0{right:98px!important;bottom:120px!important;width:52px;height:52px}
-.rpg-stage .rpg-gift-1{right:98px!important;bottom:60px!important;width:52px;height:52px}
 .rpg-stage .rpg-shoulder{min-width:52px;min-height:40px;width:52px;height:40px;padding:2px 4px;font-size:.8rem;top:118px}
 .rpg-stage .pad-lt{left:72px}.rpg-stage .pad-rt{right:72px}
 .rpg-stage .rpg-rstick{display:none!important}
@@ -2164,8 +2143,6 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
  .rpg-stage .rpg-action{width:72px;height:72px;bottom:84px}
  .rpg-stage .rpg-boost{width:54px;height:54px;bottom:168px}
  .rpg-stage .rpg-trap{width:54px;height:54px;right:88px;bottom:168px}
- .rpg-stage .rpg-gift-0{bottom:96px!important}
- .rpg-stage .rpg-gift-1{bottom:32px!important}
  .rpg-stage .rpg-shoulder{top:64px!important}
  .rpg-stage .rpg-dpad{transform:none}
 }
@@ -2174,7 +2151,6 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 .rpg-stage .rpg-rstick{display:flex!important;width:64px;height:64px;right:14px;bottom:16px;z-index:9}
 .rpg-stage .rpg-interact{left:auto;transform:none;right:98px;bottom:120px;width:52px;height:52px;min-height:52px;padding:2px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;z-index:9}
 .rpg-stage .rpg-interact:active{transform:scale(.96)}
-.rpg-stage .rpg-gift{display:none!important}
 .rpg-stage .hud-extra{display:none!important}
 .rpg-stage .rpg-objective{max-width:56vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rpg-stage .rpg-score{display:none!important}
@@ -2269,7 +2245,6 @@ body[data-aurora61="on"] .panel,body[data-aurora61="on"] .clean-os button,body[d
 .rpg-stage.rpg-dual .rpg-action{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .rpg-stage.rpg-dual .rpg-boost{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 @media (orientation:portrait){.rpg-stage .rpg-teach-pill{bottom:372px!important}}
-.rpg-distinct62 summary{cursor:pointer;font-weight:700}
 
 /* v6.3 pill back to Pie OS: capped top-edge crystal cartridge,
    clear of HUD row (top 64) and raised pad below. */
@@ -2326,7 +2301,6 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
   transform-origin:bottom center;transform:rotateX(var(--shell64));
   transition:transform .65s cubic-bezier(.22,1,.36,1)}
 .rpg-liquid64 summary{cursor:pointer;font-weight:700;color:var(--neon-gold)}
-.rpg-gold64 summary{cursor:pointer;font-weight:700;color:var(--neon-gold)}
 @media (prefers-reduced-motion:reduce){#duo-body::before,#control-dock button{transition:none}}
 @media (prefers-reduced-transparency:reduce){#duo-deck,#pad-showcase{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
@@ -2335,3 +2309,4 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
 .rpg-tour65 summary{cursor:pointer;font-weight:700;color:var(--neon-gold)}
 
 .rpg-mine66 summary{cursor:pointer;font-weight:800;color:var(--neon-gold)}
+.rpg-clean67 summary{cursor:pointer;font-weight:700;color:var(--neon-green,#06d6a0)}

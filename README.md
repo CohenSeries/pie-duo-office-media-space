@@ -1,3 +1,7 @@
+# Pie Duo Office / Media Space v6.7 — Clean And Fix Coding
+
+Cohen 2026-12-31: "Clean and fix coding". Dead Universe renderer/CSS removed, 30+ unused imports/locals removed, dead gift/cart-stars/high-contrast CSS removed, build.mjs cleans stale dist chunks itself, typecheck fails on unused code, WebGPU + KTX2/RGBE/GLTF loaders typed (no any in src). No behaviour change intended. Preserve v6.6 Gold Mine, tour, liquid, tactical, pill OS, pad raised, distinct 22, Journey1/2 shoot/jump/cards, aurora, colour Bible, flying cars/holo/Sky Drive phone-proven, manifests, Notebook, fallback 🌍🧩. Save 67, cache ?v=670, phone-unverified.
+
 # Pie Duo Office / Media Space v6.6 — Gold Mine Mode + Fix Bugs
 
 Cohen chose Apply Gold mine mode v6.6, then "Fix bugs". Underground Lamp Facility mine inside Gold Alone: collect 20 gold nuggets, hearts 3, timer 90s, green bots bounce/seek, exit gate, touch-hold raised joystick, invincible flash. Supplied-code bug fixed: 24 nuggets spawn (never 15 for a 20 goal). A Verse Light stuns bots home righteous, Y collect/exit, X kind trap, LT glide, B Pause start/restart, HUD gold/hearts/time, pill back to Pie OS, best/wins/runs saved. Deep bug audit pad/pill/black layer/dead buttons/saves/all-22/Gold/Journey/Bible/tour — P0/P1 fixed, remaining named in delivery. Preserve v6.5 tour, liquid glass, Gold tactical, pill, pad, distinct, Journey1/2 shoot/jump/cards, aurora, Bible, flying cars/holo/Sky Drive phone-proven, manifests, Notebook, fallback 🌍🧩. Save 66, cache ?v=660, phone-unverified.
