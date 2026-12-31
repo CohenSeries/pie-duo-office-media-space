@@ -2596,5 +2596,21 @@ ok(main.includes("if (faceX && !padPrev48.x) trapBtn.click()")
 ok(main.includes("gamepadPlan48([...pad.axes]") && main.includes("padMove48.x = gp.move.x")
   && main.includes("st3.yaw -= gp.look.x"),
   "v5.2 physical gamepad maps both sticks to movement and camera");
+ok(main.includes("Optional Ren challenge available in Pause → Levels")
+  && !main.includes('if (r.event === "meet") { playCue("letter"); toggleLevels(true); }'),
+  "v5.2 action-first: Ren quiz no longer interrupts free-roam gameplay");
+ok(main.includes("OPTIONAL LEARNING CHALLENGE") && main.includes("Learning challenges are optional in Pause"),
+  "v5.2 Ren learning remains available as an optional Pause activity");
+ok(main.includes("if (faceX && !padPrev48.x) trapBtn.click()")
+  && main.includes("if (faceY && !padPrev48.y)")
+  && main.includes("shoulderL && !padPrev48.lb")
+  && main.includes("shoulderR && !padPrev48.rb"),
+  "v5.2 Gold Alone controller maps X trap, Y interact, LB/RB companions");
+ok(main.includes("gamepadPlan48([...pad.axes]") && main.includes("padMove48.x = gp.move.x")
+  && main.includes("st3.yaw -= gp.look.x"),
+  "v5.2 physical gamepad maps both sticks to movement and camera");
+ok(read("dist/app.js").includes("Optional Ren challenge available in Pause → Levels")
+  && !read("dist/app.js").includes('D.event==="meet")Nt("letter"),io(!0);'),
+  "v5.2 deployed bundle keeps Ren quiz optional, not an automatic blocking overlay");
 console.log(fail ? `QA FAIL ${fail}` : "QA ALL PASS");
 if (fail) process.exit(1);
