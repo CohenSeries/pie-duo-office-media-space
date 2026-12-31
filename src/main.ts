@@ -4228,7 +4228,7 @@ function pollPad() {
   } else padAxisDir = 0;
 }
 window.addEventListener("gamepadconnected", (e) => {
-  controllerStatus = `🎮 Controller connected: ${e.gamepad.id.slice(0, 48)} — D-pad moves, A opens, B back, LB/RB move, Start Settings.`;
+  controllerStatus = `🎮 Controller connected: ${e.gamepad.id.slice(0, 48)} — games: left stick move, right stick camera, A action, B pause; Gold Alone X trap, Y interact, LB/RB companions, LT glide.`;
   notice("🎮 Controller connected");
   if (!padTimer) padTimer = window.setInterval(pollPad, 120);
 });
