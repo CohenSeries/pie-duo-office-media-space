@@ -1951,7 +1951,7 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
  * a small crystal cartridge: translucent themed body, Hebrew
  * letter, title, gold contacts along the bottom edge, grip ridges
  * on both sides, holographic sheen + glitter, family-colour edge.
- * Small, top edge only, never covering the game centre; tap=Pause. */
+ * Small, top edge only, never covering the game centre; tap = back to Pie OS, B pauses. */
 #pad-showcase{border-radius:14px 14px 7px 7px;padding:6px 16px 10px 8px;overflow:hidden;
   background:
     radial-gradient(circle at 18% 30%,rgba(255,255,255,.85) 0 1.5px,transparent 2.5px),
@@ -2270,3 +2270,16 @@ body[data-aurora61="on"] .panel,body[data-aurora61="on"] .clean-os button,body[d
 .rpg-stage.rpg-dual .rpg-boost{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 @media (orientation:portrait){.rpg-stage .rpg-teach-pill{bottom:372px!important}}
 .rpg-distinct62 summary{cursor:pointer;font-weight:700}
+
+/* v6.3 pill back to Pie OS: capped top-edge crystal cartridge,
+   clear of HUD row (top 64) and raised pad below. */
+#pad-showcase{top:max(6px,env(safe-area-inset-top));height:48px;min-height:48px;max-height:48px;
+  max-width:min(78vw,360px);padding:4px 14px 8px 6px}
+#pad-showcase .pad-cart{width:34px;height:34px}
+#pad-showcase:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
+
+/* v6.3 audit: visible Pie OS label on phones + HUD/intro
+   clear pill under safe-area (notched phones). */
+#pad-showcase small{display:block!important}
+.rpg-hud{top:calc(max(64px,env(safe-area-inset-top) + 58px))}
+.rpg-intro-card{top:calc(max(64px,env(safe-area-inset-top) + 58px))}

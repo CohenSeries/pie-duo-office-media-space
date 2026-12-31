@@ -1,3 +1,7 @@
+# Pie Duo Office / Media Space v6.3 — Pill Back To Pie OS
+
+Cohen 2026-12-31: "Pill should navigate user back to OS." In-play crystal cartridge pill tap saves/suspends, opens Pie OS home, cartridge stays seated visible Slot 1/2, quick resume Play inserted/Continue, no black layer, accessible label, haptic/sound, B Pause still pauses, pill capped 48px top edge clear of pad/HUD overlaps zero executed. Preserve v6.2 pad raised distinct Journey1/2 Shalom shoot/jump/cards aurora Gold Bible flying cars phone-proven. Save 63, cache ?v=630, phone-unverified.
+
 # Pie Duo Office / Media Space v6.2 — Pad Raised + Every Cartridge Plays For A Reason
 
 Cohen phone 2026-12-31: joystick too close to bottom, all cartridges play similarly not the goal, Shalom Town Journey 1 and 2 play for a reason; clarification 2 cartridges both Shalom Town world. Joystick raised clearance 72px portrait / 48px landscape executed, hit halo, thumb travel 36px, right cluster + Dual lifted, overlaps zero centre 154/504. Distinct mechanic registry all 22, X is cartridge verb not Y duplicate, A/Y/LT meanings per reason, HUD objective reason first, Pause reason. Shalom Town = Journey 1 letters then Journey 2 grammar unified campaign; Journey 1 and Journey 2 are 2 cartridges entering same Shalom town dressing/spots/Erie/shared letters progress, distinct chapters. Save 62, cache ?v=620, phone-unverified. Honest: themed worlds still share engine geometry under distinct mechanics; grammar bridge steps via X, not drag pieces in 3D.

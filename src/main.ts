@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, GOLD_COLLECT60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, AURORA_PANELS61, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, DISTINCT62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleSection59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, GOLD_COLLECT60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, AURORA_PANELS61, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, DISTINCT62, distinct62, distinctStep62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -26,6 +26,9 @@ const save = () => { window.clearTimeout(saveTimer); saveTimer = window.setTimeo
   try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); }
   catch { if (!saveWarned) { saveWarned = true; setStatus("Save could not write on this device — progress may not keep. Export a save in Save Backup."); } }
 }, 180); };
+const saveNow = () => { window.clearTimeout(saveTimer); // v6.3 pill exit flush, no 180ms window
+  try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); }
+  catch { if (!saveWarned) { saveWarned = true; setStatus("Save could not write on this device — progress may not keep. Export a save in Save Backup."); } } };
 const setStatus = (t: string) => { statusEl.textContent = t; };
 /* v0.3.2: gestures must be SEEN happening. Big toast on the Duo
  * while fingers move — the status line alone was too easy to miss. */
@@ -104,6 +107,7 @@ function suspendRunning(): string | null {
   panelPlaying = ""; window.clearInterval(movieTimer);
   return was;
 }
+function exitToPieOs63() { saveNow(); openInfo("home"); saveNow(); syncCartridgeUi(); paintLoadedCarts(); }
 function markRunning(id: string) {
   if (runningCartId && runningCartId !== id) suspendRunning();
   runningCartId = id; prefs.cartRunning = id;
@@ -1027,7 +1031,7 @@ function showRpgFallback(stage: HTMLElement, world: RpgWorld, extra: HTMLElement
   const head = document.createElement("strong"); head.textContent = `${world.icon} ${world.name} couldn't start 3D here`;
   const plain = mkP("Progress kept. Tap Retry, or exit to Pie OS and insert again.", "teach");
   const retry = mkBtn("↻ Retry game", () => { card.remove(); renderRpg(world, extra, fn); syncSpanScreen(); });
-  const exit = mkBtn("⏸ Exit to Pie OS", () => { save(); openInfo("home"); });
+  const exit = mkBtn("⏸ Exit to Pie OS", () => exitToPieOs63());
   card.append(head, plain, retry, exit);
   stage.append(card);
 }
@@ -1549,7 +1553,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     /* v4.3 pause: exit restores Pie OS chrome; cartridge
      * function/study lives here, never before the game. */
     levelsPanel.append(appRow(
-      mkBtn("⏸ Exit to Pie OS", () => { save(); openInfo("home"); }),
+      mkBtn("⏸ Exit to Pie OS", () => exitToPieOs63()),
       ...(fn ? [mkBtn(fn.label, () => fn.run())] : []),
       mkBtn(single ? "▦ Dual screens" : "▭ Single full screen", () => applyDisplayMode(single ? "dual" : "unified"))));
     const card = mkP(`Why: ${lv.why} Do: ${lv.doText} Earn: ${lv.earn} Journey: ${lv.journey}`, "teach");
@@ -1810,7 +1814,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const dText = mkP(`${world.icon} ${plan.diagnostic} ${plan.label}.`, "teach");
     diag.append(dText, appRow(
       mkBtn("↻ Retry 3D", () => { fallbackStarted = false; renderRpg(world, extra, fn); syncSpanScreen(); }),
-      mkBtn("⏸ Exit to Pie OS", () => { save(); openInfo("home"); })));
+      mkBtn("⏸ Exit to Pie OS", () => exitToPieOs63())));
     stage.append(diag);
     setStatus(`${world.icon} ${world.name} — 2.5D fallback playing, progress kept. No black screen.`);
     const sent = new Set<number>(prefs.rpg[world.id].botsHome);
@@ -4209,7 +4213,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup62 = backupBefore54; // v6.2 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup63 = backupBefore54; // v6.3 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4220,7 +4224,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup62 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup63 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -5887,8 +5891,8 @@ function syncCartridgeUi() {
   const sp = document.getElementById("span-play") as HTMLButtonElement | null;
   if (sp) { const c = cartridge(cartInSlot(bay, bay.target)) ?? cartridge(bay.slot1) ?? cartridge(bay.slot2);
     sp.textContent = c ? `▶ Play ${c.name}` : "▶ Play inserted"; sp.disabled = !c; }
-  /* v4.5 gaming-pad showcase pill: inserted cartridge stays
-   * seen in play, top edge, tap opens Pause. */
+  /* v6.3 gaming-pad showcase pill: inserted cartridge stays
+   * seen in play, top edge, tap navigates back to Pie OS. */
   const padShow = document.getElementById("pad-showcase") as HTMLButtonElement | null;
   if (padShow) {
     const plan = insertedShowcasePlan(bay, runningCartId, document.body.classList.contains("gaming-pad"));
@@ -5898,8 +5902,10 @@ function syncCartridgeUi() {
       padShow.style.setProperty("--cart", shown.color);
       padShow.style.setProperty("--family", libraryFamily(shown.cartId).color); // seam tinted library hue
       padShow.dataset.slot = String(shown.slot);
-      padShow.innerHTML = `<span class="pad-cart" aria-hidden="true"><span lang="he">${shown.letter}</span><span class="cart-contacts">▦▦▦</span><span class="light-pipe"></span></span><strong>${shown.title}</strong><small>Slot ${shown.slot} · ${shown.status === "running" ? "▶ Running — tap Pause" : "Inserted — tap Play"}</small><span class="pill-contacts" aria-hidden="true"></span>`;
-      padShow.setAttribute("aria-label", `${shown.title} in Slot ${shown.slot}, ${shown.status} — tap for Pause menu`);
+      const pill63 = pillNav63(bay, runningCartId, document.body.classList.contains("gaming-pad"), window.innerWidth, window.innerHeight);
+      padShow.dataset.pillAction63 = pill63.action;
+      padShow.innerHTML = `<span class="pad-cart" aria-hidden="true"><span lang="he">${shown.letter}</span><span class="cart-contacts">▦▦▦</span><span class="light-pipe"></span></span><strong>${shown.title}</strong><small>${pill63.label}</small><span class="pill-contacts" aria-hidden="true"></span>`;
+      padShow.setAttribute("aria-label", pill63.aria);
     }
   }
 }
@@ -6082,7 +6088,7 @@ function showLaunchFallback(cart: Cartridge) {
       const card = document.createElement("div"); card.className = "rpg-fallback"; card.setAttribute("role", "alert");
       card.append(mkP(`${cart.icon} ${cart.name} couldn't open — progress kept.`, "teach"),
         mkBtn("↻ Retry game", () => openCartridge(cartInside(cart.id) ?? undefined)),
-        mkBtn("⏸ Exit to Pie OS", () => openInfo("home")));
+        mkBtn("⏸ Exit to Pie OS", () => exitToPieOs63()));
       stage.append(card);
     }
     host.append(stage);
@@ -6152,8 +6158,17 @@ document.getElementById("hold-play")?.addEventListener("click", (e) => {
 });
 document.getElementById("pad-showcase")?.addEventListener("click", (e) => {
   const slot = cartSlotId(Number((e.currentTarget as HTMLElement).dataset.slot));
-  const pause = document.querySelector<HTMLButtonElement>(".rpg-pause");
-  if (pause && runningCartId) pause.click(); else openCartridge(slot);
+  const pill63 = pillNav63(bayState(), runningCartId, document.body.classList.contains("gaming-pad"), window.innerWidth, window.innerHeight);
+  buzzKind("tap"); playCue(pill63.cue);
+  if (pill63.action === "os") { // v6.3 pill back to Pie OS: save, suspend, seated, quick resume
+    exitToPieOs63();
+    setStatus(`⌂ Pie OS — ${pill63.quickResume}. Progress saved, cartridge stays seated in Slot ${pill63.slot}.`);
+    showGesture("⌂ Pie OS");
+    const resumeBtn = [...document.querySelectorAll<HTMLButtonElement>("#info-extra button")]
+      .find((b) => b.textContent?.startsWith("▶ Play") && b.textContent.includes(cartridge(pill63.cartId)?.name.replace(" Pie", "") ?? ""));
+    resumeBtn?.focus({ preventScroll: true }); // v6.3 audit: focus lands on quick resume, not body
+  } else if (pill63.action === "play") openCartridge(slot);
+  else openInfo("library");
 });
 document.getElementById("library-search")?.addEventListener("input", () => syncCartridgeUi());
 document.querySelectorAll<HTMLButtonElement>("[data-bay-play]").forEach((btn) =>

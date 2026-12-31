@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v6.2 \u2014 Pad raised, every cartridge distinct reason, Shalom Town Journey 1 and 2 two cartridges both Shalom world shared progress. Aurora Shalom22 Erie colour Bible Gold Future flying cars holo Sky Drive preserved. Save version 62.",
+  "description": "Separate project: Pie Duo Office / Media Space v6.3 \u2014 Pill back to Pie OS, pad raised, every cartridge distinct reason, Shalom Town Journey 1 and 2 two cartridges both Shalom world shared progress. Aurora Shalom22 Erie colour Bible Gold Future flying cars holo Sky Drive preserved. Save version 63.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "6.2.0"
+  "version": "6.3.0"
 }
