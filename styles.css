@@ -1239,8 +1239,8 @@ body.duo3d #duo-deck{position:relative;z-index:8;pointer-events:auto;
 
 #control-dock #grab-handle{touch-action:none} /* v3.2 drag handle turns, never scrolls dock */
 
-/* v3.3 Thick 3D digital PC + one continuous screen +
- * environment shelf (Cohen 2026-12-29: Meta-like, thick 3D
+/* v3.3 crystal 3D digital PC + one continuous screen +
+ * environment shelf (Cohen 2026-12-29: Meta-like, crystal 3D
  * digital PC, two screens function as one continuous screen,
  * grab cartridges from the office/theater shelf, crystal
  * cartridges that represent their content). */
@@ -1984,7 +1984,7 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 
 /* v4.7 Cohen: cartridges look better — premium crystal cartridge,
  * original Cohen Series design (reference quality only, no copied
- * branding/art): thick translucent glitter shell, top grip ridge,
+ * branding/art): crystal translucent glitter shell, top grip ridge,
  * inset label with silver strips + family band, inner board hint,
  * gold screw, cross seal, gold contacts. Same look on shelf,
  * hold shelf, slot showcase and in-play pill. */
@@ -2025,3 +2025,31 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
     linear-gradient(160deg,color-mix(in srgb,var(--cart,#f2c94c) 44%,#fff8e6),color-mix(in srgb,var(--cart,#f2c94c) 76%,transparent));
   box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -10px 16px rgba(7,16,51,.35),
     0 30px 70px rgba(0,0,0,.55),0 0 54px color-mix(in srgb,var(--cart,#f2c94c) 85%,transparent)}
+
+/* v4.8 Gaming Pad Boss Cinematic: larger ergonomic pad,
+ * centre clear, labels under glyphs, gentler idle fade. */
+.rpg-stage{touch-action:none;-webkit-user-select:none;user-select:none}
+.rpg-stage .rpg-action,.rpg-stage .rpg-boost,.rpg-stage .rpg-trap,.rpg-stage .rpg-gift{min-width:52px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05}
+.rpg-stage .rpg-action small,.rpg-stage .rpg-boost small,.rpg-stage .rpg-trap small{font-size:10px;font-weight:800;letter-spacing:.02em}
+.rpg-stage .rpg-dpad-btn{min-width:52px;min-height:52px;touch-action:none}
+.rpg-stage .rpg-dpad-btn.on,.rpg-stage .rpg-shoulder:active{filter:brightness(1.35);transform:scale(.96)}
+.rpg-stage .rpg-shoulder{min-height:52px;min-width:56px}
+.rpg-stage.pad-idle .rpg-joy,.rpg-stage.pad-idle .rpg-dpad,.rpg-stage.pad-idle .rpg-rstick,.rpg-stage.pad-idle .rpg-action,.rpg-stage.pad-idle .rpg-boost,.rpg-stage.pad-idle .rpg-trap,.rpg-stage.pad-idle .rpg-gift,.rpg-stage.pad-idle .rpg-shoulder{opacity:.82!important}
+.rpg-intro-card.rpg-boss-card{border:2px solid #f2c94c;box-shadow:0 0 28px rgba(242,201,76,.55)}
+@media (orientation:portrait){.rpg-stage .rpg-objective{max-width:62vw}}
+@media (orientation:landscape){.rpg-stage .rpg-joy,.rpg-stage .rpg-rstick{width:112px;height:112px}}
+
+/* v4.8 audit pad overlap fixes: gifts never cover verse/glide;
+ * landscape shoulders clear D-pad/boost/trap. */
+.rpg-stage .rpg-gift-0{right:118px!important;bottom:104px!important}
+.rpg-stage .rpg-gift-1{right:118px!important;bottom:168px!important}
+@media (orientation:landscape) and (max-height:500px){
+ .rpg-stage .pad-lb,.rpg-stage .pad-lt{top:64px!important}
+ .rpg-stage .pad-rb,.rpg-stage .pad-rt{top:64px!important}
+ .rpg-stage .rpg-dpad{bottom:18px!important;transform:scale(.82);transform-origin:bottom left}
+ .rpg-stage .rpg-boost{bottom:150px!important}
+ .rpg-stage .rpg-trap{bottom:214px!important}
+}
+@media (orientation:portrait){
+ .rpg-stage .rpg-teach-pill{bottom:300px!important;max-width:72%!important}
+}

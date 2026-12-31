@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -359,7 +359,7 @@ function paintCartFace(g: CanvasRenderingContext2D, w: number, h: number, cart: 
   const fin = cartridgeFinish(cart.id).finish;
   const label = cartridgeLabel(cart.id, side)!;
   g.clearRect(0, 0, w, h);
-  // Thick translucent crystal shell: colour depth + glass light.
+  // crystal translucent crystal shell: colour depth + glass light.
   const shell = g.createLinearGradient(0, 0, w, h);
   shell.addColorStop(0, "rgba(255,255,255,.5)"); shell.addColorStop(0.35, cart.color);
   shell.addColorStop(1, "rgba(7,16,51,.55)");
@@ -450,7 +450,7 @@ function paintCartFace(g: CanvasRenderingContext2D, w: number, h: number, cart: 
     g.fillStyle = "#f2c94c";
     for (let k = 0; k < 8; k++) g.fillRect(w * (0.14 + k * 0.09), h * 0.955, w * 0.05, h * 0.035);
   }
-  // Thick shell edge: gold rim + inner glass highlight.
+  // crystal shell edge: gold rim + inner glass highlight.
   g.strokeStyle = "#f2c94c"; g.lineWidth = Math.max(3, w * 0.03); g.strokeRect(3, 3, w - 6, h - 6);
   g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = Math.max(1.4, w * 0.012);
   g.strokeRect(w * 0.035, h * 0.025, w * 0.93, h * 0.95);
@@ -1068,7 +1068,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   hud.append(objective, guide, pauseBtn, levelsBtn, score, loopBtn, modeBtn);
   /* v4.1 cinematic title card over the opening sweep. */
   const introCard = document.createElement("div"); introCard.className = "rpg-intro-card";
-  introCard.innerHTML = `<strong>${world.icon} ${world.name}</strong><span>${world.objective}</span>`;
+  const cine48 = cinematicPlan(world.id); introCard.innerHTML = `<strong>${world.icon} ${cine48.title}</strong><span>${cine48.beats.join(" · ")}</span><span>${world.objective}</span>`; introCard.classList.toggle("rpg-boss-card", cine48.boss);
   stage.append(introCard);
   stage.classList.toggle("rpg-dual", !single);
   /* v4.1 audit: teach pill inside the stage — Single keeps
@@ -1077,16 +1077,17 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   teachPill.className = "rpg-teach-pill"; teachPill.hidden = true;
   teachPill.setAttribute("role", "status");
   stage.append(teachPill);
+  const sentHome = new Set<number>(prefs.rpg[world.id].botsHome ?? []); // v4.8 hoisted: fallback pad never TDZ
   let teachSeen = "", teachUntil = 0;
   const joy = document.createElement("div"); joy.className = "rpg-joy";
   joy.setAttribute("aria-label", "Joystick — drag to roam");
   const knob = document.createElement("span"); knob.className = "rpg-knob"; knob.textContent = "✝";
   joy.append(knob);
   const actionBtn = document.createElement("button"); actionBtn.type = "button";
-  actionBtn.className = "rpg-action"; actionBtn.textContent = "✨";
+  actionBtn.className = "rpg-action"; actionBtn.innerHTML = `<b>✨</b><small>${padPlan48(world.cartId).labels.verse.replace("✨ ","")}</small>`;
   actionBtn.setAttribute("aria-label", "Verse light — send the nearest green bot home righteous");
   const boostBtn = document.createElement("button"); boostBtn.type = "button";
-  boostBtn.className = "rpg-boost"; boostBtn.textContent = "🛹";
+  boostBtn.className = "rpg-boost"; boostBtn.innerHTML = `<b>🛹</b><small>Glide</small>`;
   boostBtn.setAttribute("aria-label", "Hoverboard boost — faster roam");
   boostBtn.setAttribute("aria-pressed", "false");
   const giftBtns = [0, 1].map((i) => {
@@ -1097,7 +1098,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     return b;
   });
   const trapBtn = document.createElement("button"); trapBtn.type = "button";
-  trapBtn.className = "rpg-trap"; trapBtn.textContent = "🪤";
+  trapBtn.className = "rpg-trap"; trapBtn.innerHTML = `<b>🪤</b><small>Trap</small>`;
   trapBtn.setAttribute("aria-label", "Place a kind holy-water trap here");
   trapBtn.hidden = world.id !== "gold-alone";
   trapBtn.addEventListener("click", (e) => { e.stopPropagation();
@@ -1107,6 +1108,11 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   /* v4.3 gaming pad: D-pad left, right look stick, LB/RB
    * gifts, LT/RT shoulders — thumb corners, centre clear. */
   const dpadVec = { x: 0, z: 0 };
+  const dpadHeld = new Map<number, { x: number; z: number }>(); // v4.8 multi-touch diagonals
+  const dpadSync = () => { dpadVec.x = 0; dpadVec.z = 0;
+    dpadHeld.forEach((v) => { dpadVec.x += v.x; dpadVec.z += v.z; });
+    const l = Math.hypot(dpadVec.x, dpadVec.z);
+    if (l > 1) { dpadVec.x /= l; dpadVec.z /= l; } };
   const lookVec = { x: 0, y: 0 };
   const dpad = document.createElement("div"); dpad.className = "rpg-dpad";
   dpad.setAttribute("aria-label", "D-pad — roam step by step");
@@ -1114,8 +1120,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const b = document.createElement("button"); b.type = "button";
     b.className = `rpg-dpad-btn dpad-${name}`; b.textContent = glyph;
     b.setAttribute("aria-label", `D-pad ${name}`);
-    const on = (e: PointerEvent) => { e.preventDefault(); e.stopPropagation(); dpadVec.x = dx; dpadVec.z = dz; wakePad(); };
-    const off = () => { if (dpadVec.x === dx && dpadVec.z === dz) { dpadVec.x = 0; dpadVec.z = 0; } };
+    const on = (e: PointerEvent) => { e.preventDefault(); e.stopPropagation();
+      try { b.setPointerCapture(e.pointerId); } catch { /* mouse */ }
+      dpadHeld.set(e.pointerId, { x: dx, z: dz }); dpadSync(); b.classList.add("on"); wakePad(); };
+    const off = (e: PointerEvent) => { dpadHeld.delete(e.pointerId); dpadSync(); b.classList.remove("on"); };
     b.addEventListener("pointerdown", on);
     b.addEventListener("pointerup", off); b.addEventListener("pointercancel", off);
     b.addEventListener("lostpointercapture", off); b.addEventListener("pointerleave", off);
@@ -1131,7 +1139,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
     let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
     const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
-    lookVec.x = dx; lookVec.y = dy;
+    const sv = stickVector(dx, dy, padPlan48(world.cartId).deadzone); // v4.8 radial deadzone
+    lookVec.x = sv.x; lookVec.y = sv.y;
     rknob.style.transform = `translate(calc(-50% + ${dx * 22}px), calc(-50% + ${dy * 22}px))`;
   };
   rstick.addEventListener("pointerdown", (e) => { rstickId = e.pointerId;
@@ -1159,9 +1168,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   function wakePad() {
     stage.classList.remove("pad-idle");
     window.clearTimeout(padIdleTimer);
-    padIdleTimer = window.setTimeout(() => stage.classList.add("pad-idle"), 4200);
+    padIdleTimer = window.setTimeout(() => stage.classList.add("pad-idle"), padPlan48(world.cartId).idleFadeMs); // v4.8 gentler, later
   }
-  stage.addEventListener("pointerdown", wakePad);
+  stage.addEventListener("pointerdown", wakePad); stage.addEventListener("pointermove", wakePad); stage.addEventListener("contextmenu", (e) => e.preventDefault());
   wakePad();
   const levelsPanel = document.createElement("div");
   levelsPanel.className = "rpg-levels"; levelsPanel.hidden = true;
@@ -1201,7 +1210,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
    * until tapped or Ren asks — screen stays clean. */
   function paintHud() {
     const st = prefs.rpg[world.id];
-    objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}`;
+    objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}${world.id === "gold-alone" && st.stage === "meet" ? ` · 🪤 Prep: ${goldAlonePlan(st.level).plain}` : ""}${bossPlan(world.id).boss && st.level === bossPlan(world.id).level ? " · 👑 Boss finale" : ""}`;
     const chosenGlyphs = st.chosen.map((n) => LETTERS.find((l) => l.name === n)?.glyph ?? "").join("");
     score.textContent = `⭐ ${st.score} · 🤖 home ${st.home}${chosenGlyphs ? ` · ${chosenGlyphs}` : ""}${world.id === "gold-alone" ? ` · 🪔 ${st.lamp}` : ""}`;
     giftBtns.forEach((b, i) => {
@@ -1888,7 +1897,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   };
   paintTraps();
 
-  const sentHome = new Set<number>(prefs.rpg[world.id].botsHome ?? []); // v3.8 bots home persist, no farming
+  /* sentHome hoisted v4.8 */
   let boost = false;
   /* v3.9 one bot-home path for verse light, companion gifts
    * and kind traps. Shekels pay on level clear only — no
@@ -1937,7 +1946,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
     const len = Math.hypot(dx, dy);
     if (len > 1) { dx /= len; dy /= len; }
-    joyVec.x = dx; joyVec.z = dy;
+    const sv = stickVector(dx, dy, padPlan48(world.cartId).deadzone);
+    joyVec.x = sv.x; joyVec.z = sv.y;
     knob.style.transform = `translate(calc(-50% + ${dx * 30}px), calc(-50% + ${dy * 30}px))`;
   };
   joy.addEventListener("pointerdown", (e) => {
@@ -2021,7 +2031,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     }
   }, blackScreenPlan().watchdogMs);
   let levelCheckAt = 0; const lampTouched = new Set<number>();
-  let padPrev = [false, false];
+  let padPrev48 = { verse: false, pause: false, gift1: false, gift2: false, boost: false }; const padMove48 = { x: 0, z: 0 };
   const resize = () => {
     /* v3.6 exact stage size — no 280px floor squeezing the
      * canvas into a narrow Dual screen; FOV reacts to aspect. */
@@ -2043,7 +2053,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const next = governorDpr(gfxDpr, Math.min(window.devicePixelRatio || 1, gfx.dprCap), frameEma);
       if (next !== gfxDpr) { gfxDpr = next; renderer!.setPixelRatio(gfxDpr); resize(); }
     }
-    let jx = joyVec.x + dpadVec.x, jz = joyVec.z + dpadVec.z;
+    let jx = joyVec.x + dpadVec.x + padMove48.x, jz = joyVec.z + dpadVec.z + padMove48.z;
     if (lookVec.x || lookVec.y) { const st2 = prefs.rpg[world.id];
       st2.yaw -= lookVec.x * dt * 2.4;
       camPitch = Math.max(0.28, Math.min(1.15, camPitch + lookVec.y * dt * 1.5)); }
@@ -2104,12 +2114,19 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         }
       }
       const pad = navigator.getGamepads?.().find(Boolean);
-      if (pad) {
-        const lb = Boolean(pad.buttons[4]?.pressed), rb = Boolean(pad.buttons[5]?.pressed);
-        if (lb && !padPrev[0]) useGift(0);
-        if (rb && !padPrev[1]) useGift(1);
-        padPrev = [lb, rb];
-      }
+      if (pad) { // v4.8 physical pad: sticks + A/B/X/Y/LB/RB/LT/RT/Start
+        const gp = gamepadPlan48([...pad.axes], pad.buttons.map((b) => b.pressed));
+        padMove48.x = gp.move.x; padMove48.z = gp.move.y;
+        if (gp.look.x || gp.look.y) { const st3 = prefs.rpg[world.id];
+          st3.yaw -= gp.look.x * 0.09;
+          camPitch = Math.max(0.28, Math.min(1.15, camPitch + gp.look.y * 0.05)); }
+        if (gp.verse && !padPrev48.verse) doAction();
+        if (gp.pause && !padPrev48.pause) toggleLevels();
+        if (gp.gift1 && !padPrev48.gift1) useGift(0);
+        if (gp.gift2 && !padPrev48.gift2) useGift(1);
+        if (gp.boost && !padPrev48.boost) boostBtn.click();
+        padPrev48 = { verse: gp.verse, pause: gp.pause, gift1: gp.gift1, gift2: gp.gift2, boost: gp.boost };
+      } else { padMove48.x = 0; padMove48.z = 0; }
     }
     const cur = prefs.rpg[world.id];
     const moving = Math.hypot(jx, jz) > 0.12;
@@ -3885,7 +3902,7 @@ $("search").addEventListener("keydown", (e) => {
   else if (cohesiveSearch(query) && /handheld|gamepad|sideways/.test(query.toLowerCase())) { openInfo("game"); setStatus("🎮 Handheld — tap 🎮 Pad in the gold dock, or twist two fingers far sideways. Game on one screen, gamepad on the other."); }
   else if (/hide.*(dock|buttons)|buttons.*hide/.test(query.toLowerCase())) { setDockHidden(true); }
   else if (/show.*(dock|buttons)|buttons.*show/.test(query.toLowerCase())) { setDockHidden(false); }
-  else if (/single screen|one continuous|continuous screen|span screen|one screen|thick.*pc|digital pc/.test(query.toLowerCase())) { applyDisplayMode("unified"); }
+  else if (/single screen|one continuous|continuous screen|span screen|one screen|crystal.*pc|digital pc/.test(query.toLowerCase())) { applyDisplayMode("unified"); }
   else if (/dual screen|two screens/.test(query.toLowerCase())) { applyDisplayMode("dual"); }
   else if (rpgSearch(query)) { openInfo("library"); setStatus("🏰 3D free-roam RPG cartridges — Shalom Town, Alef-Bet Journey, Hebrew Grammar Journey, Gold Alone. Insert one and it activates."); }
   else if (/environment shelf|office shelf|theater shelf|theatre shelf|grab.*cartridge/.test(query.toLowerCase())) { applyView("office"); setStatus("💎 Office shelf — grab a crystal cartridge off the shelf in the office space and drag it onto Pie Duo, or tap it to insert. Theater side has its shelf too."); }
@@ -3936,6 +3953,7 @@ function moveFocus(dir: number) {
 }
 let padPrev: boolean[] = [], padTimer = 0, padAxisAt = 0, padAxisDir = 0;
 function pollPad() {
+  if (rpgActiveWorld) return; // v4.8 one gamepad router: game owns pad in play
   if (handheldOn) return; // pad screen owns play; physical pad rests
   const pad = [...(navigator.getGamepads?.() ?? [])].find(Boolean);
   if (!pad) { window.clearInterval(padTimer); padTimer = 0; return; }
@@ -3945,7 +3963,7 @@ function pollPad() {
   padPrev = pressed;
   const action = gamepadAction(edge);
   if (typing) { if (action === "back") (document.activeElement as HTMLElement).blur(); return; } // pad never steals typing
-  const axisX = pad.axes[0] ?? 0, axisY = pad.axes[1] ?? 0;
+  const axv = stickVector(pad.axes[0] ?? 0, pad.axes[1] ?? 0); const axisX = axv.x, axisY = axv.y; // v4.8 OS pad deadzone
   if (action === "activate") (document.activeElement as HTMLButtonElement)?.click?.();
   else if (action === "back") { if (!$("customize").hidden) setCustomize(false); else openInfo("home"); }
   else if (action === "settings") setCustomize(true);
@@ -6209,7 +6227,7 @@ try {
   /* v2.2 REAL 3D Pie Duo (Cohen: 3D like Shalom Town is 3D, OS
    * functioning properly). The device itself is Three.js
    * geometry centre stage — two translucent halves with real
-   * thickness pivoting on a gold hinge cylinder, gold trim,
+   * depth pivoting on a gold hinge cylinder, gold trim,
    * holy-water bubbles inside the shell, clear bay cartridges
    * in the top spine, deck below. Its screens are live Pie OS
    * canvas textures; tapping a tile raycasts to that real app
@@ -6231,7 +6249,7 @@ try {
     for (let i = 0; i < 70; i++) g.fillRect((i * 139) % W, (i * 211) % H, 2, 2);
     g.textAlign = "center";
     if (spanScreen(prefs.displayMode).span) {
-      /* v3.3 one continuous screen on the thick Duo: a single
+      /* v3.3 one continuous screen on the crystal Duo: a single
        * Pie OS scene painted across both displays — each canvas
        * is one half of the wide picture, שלום crosses the seam. */
       const ox = side === "left" ? 0 : -W; // wide scene is 2W across
@@ -6311,9 +6329,9 @@ try {
     const pivot = new THREE.Group(); duo3d.add(pivot); duoHalves.push(pivot);
     const inner = new THREE.Group(); inner.position.z = -sgn * 0.09; pivot.add(inner); // closed stack separates, no z-fight
     const cx = sgn * 1.08;
-    /* v3.3 thick 3D digital PC (Cohen): deep translucent
+    /* v3.3 crystal 3D digital PC (Cohen): deep translucent
      * chassis half — not a thin card. Back plate, side wall,
-     * top spine, vents and speaker give it real thickness you
+     * top spine, vents and speaker give it real depth you
      * see and feel turn, like a handheld PC in your hands. */
     const panel = box(DUO3D.panelW, DUO3D.panelH, DUO3D.panelD, duoShellMat); panel.position.set(cx, 0, 0); inner.add(panel);
     const backPlate = box(1.92, 2.76, 0.08, std(duoShellC.hex, 0.18, 0.3, Math.min(0.72, duoShellC.opacity + 0.28)));
@@ -6324,7 +6342,7 @@ try {
     for (let v = 0; v < 5; v++) { const vent = box(0.05, 0.3, 0.05, std("#141c38", 0.4, 0.4));
       vent.position.set(cx + sgn * 1.11, 0.9 - v * 0.18, 0.1); inner.add(vent); }
     /* Visible internals through the translucent shell sell
-     * the thickness: circuit board, battery, holy-water
+     * the depth: circuit board, battery, holy-water
      * capsule inside each deep chassis half. */
     const board = box(1.5, 1.9, 0.05, std("#0e3a2e", 0.5, 0.25)); board.position.set(cx, 0.25, -0.08); inner.add(board);
     const chip = box(0.55, 0.55, 0.07, std("#141c38", 0.35, 0.5)); chip.position.set(cx, 0.45, -0.05); inner.add(chip);
@@ -6356,7 +6374,7 @@ try {
     const back = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.4),
       new THREE.MeshBasicMaterial({ map: backTex, transparent: true, toneMapped: false }));
     back.position.set(cx, 0, -0.2); back.rotation.y = Math.PI; inner.add(back);
-    // Gold trim: top, bottom, outer edge — real thickness you see turn.
+    // Gold trim: top, bottom, outer edge — real depth you see turn.
     [[2.09, 0.07, cx, 1.47], [2.09, 0.07, cx, -1.47], [0.07, 2.94, cx + sgn * 1.05, 0]].forEach(([w, h, x, y]) => {
       const t = box(w, h, 0.4, gold); t.position.set(x, y, 0); inner.add(t);
     });
@@ -6386,12 +6404,12 @@ try {
     duoCartMeshes.push({ grp, face: cface, canvas: cc, tex: ctex, body: cartBody, backCanvas: bc, backTex: btex });
     void hi;
   });
-  const duoHinge = new THREE.Mesh(new THREE.CylinderGeometry(DUO3D.hingeR, DUO3D.hingeR, 2.98, 28), gold); // v3.3 thick hinge barrel
+  const duoHinge = new THREE.Mesh(new THREE.CylinderGeometry(DUO3D.hingeR, DUO3D.hingeR, 2.98, 28), gold); // v3.3 crystal hinge barrel
   duo3d.add(duoHinge);
   const duoSeam = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 2.96, 12),
     new THREE.MeshBasicMaterial({ color: 0x7dd3fc, toneMapped: false }));
   duoSeam.position.z = 0.19; duo3d.add(duoSeam);
-  /* v3.3 keyboard deck is part of the one thick Duo body —
+  /* v3.3 keyboard deck is part of the one crystal Duo body —
    * a digital PC base under the two screens, keys and all. */
   const duoDeck = box(4.34, 0.24, 1.02, std("#141c38", 0.3, 0.65, 0.96));
   duoDeck.position.set(0, -1.68, 0.28); duo3d.add(duoDeck);
@@ -6814,7 +6832,7 @@ try {
     const x = spaceRow ? -1.4 + rowI * 0.56 : -3.6 + i * (7.2 / Math.max(1, frontN - 1)); // v3.0 count-aware: whole front row spaced within the rail
     const grp = new THREE.Group(); grp.position.set(x, spaceRow ? -2.68 : -3.52, spaceRow ? 4.12 : 4.6); grp.rotation.y = 0.04; shelfGroup.add(grp);
     const finMat = crystal(cart.color, cartridgeFinish(cart.id).finish === "translucent" ? 0.42 : 0.58, 1.9); // premium crystal, not flat alpha
-    const body = box(0.44, 0.8, 0.14, finMat); // v3.8 thick crystal body actually added
+    const body = box(0.44, 0.8, 0.14, finMat); // v3.8 crystal crystal body actually added
     body.userData.cartId = cart.id; grp.add(body);
     const caseSpine = box(0.05, 0.8, 0.11, gold); caseSpine.position.x = -0.22; grp.add(caseSpine);
     /* v4.2 actual 3D virtual cartridge: inner board core + chip
@@ -7281,4 +7299,4 @@ syncCartridgeUi(); paintLoadedCarts(); // boot/import: both slots restored, neve
 syncDeskProps(); syncPhoneCheck(); withPoseForce(() => { applyView(prefs.lookView); applyHinge(prefs.hingeDeg, false); applyRotate(prefs.deviceYaw, prefs.devicePitch, false); });
 syncLockUi(); syncPickupUi(); syncWater(); syncDockHidden(); applyDisplayMode(prefs.displayMode, false); syncShelfFilter(false); // v3.8 hide survives reload
 setStatus(hingeState(prefs.hingeDeg) === "closed" ? "Pie Duo closed."
-  : "Pie Duo v4.6 — Clear Screen. Tap a cartridge, its game opens full screen and visible — no black screen on top. 22 crystal cartridge worlds, gaming pad, Cohen Series crystal and gold." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));
+  : "Pie Duo v4.8 — Gaming Pad Boss Cinematic. Tap a cartridge, its game opens full screen and visible — no black screen on top. 22 crystal cartridge worlds, gaming pad, Cohen Series crystal and gold." + (roomFailed ? " 3D room paused — Pie OS still works." : ""));

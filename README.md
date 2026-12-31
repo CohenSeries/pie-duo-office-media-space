@@ -1,3 +1,33 @@
+# Pie Duo — Office / Media Space v4.8 (Gaming Pad · Boss · Cinematic)
+
+**v4.8** — Cohen 2026-12-30 19:19 EST: fix gaming pad mode
+for Pie Duo OS and its games; games exciting and realistic
+(honest phone-web, not AAA); Shalom Town Alef–Tav plus an
+extra boss level to complete the cinematic game; Journey 2
+teaches Biblical Hebrew Grammar as a free-roam 3D continuance
+of the first game; Gold Alone futuristic Home Alone-type
+cinematic (inspiration only, original). GPT + Gemini consults 2026-12-30: attributed ideas applied
+where fitting, reconciled, Cohen canon wins; no code/assets.
+
+- **Gaming pad fixed:** radial deadzone sticks (no drift),
+  multi-touch D-pad diagonals, per-cartridge labels
+  (Verse/Glide/Trap only Gold Alone), 52px targets, centre
+  clear, idle fade later and gentler, physical gamepad
+  sticks + A/B/X/Y/LB/RB/LT/RT/Start in game, deadzone in OS.
+- **Shalom Town:** 11 quests — 10 places + Town Boss Static Architect finale, Sparks.
+- **Journey 1 Alef-Bet:** 23 levels Alef–Journey with Tav,
+  Cluster Pie Piece Card at 23, plus Level 24 Final Boss —
+  Static Architect 3 phases fog/prisms/chorus, cinematic
+  complete card, letters allies, courtyard of all 22.
+- **Journey 2 Grammar:** 12 levels continuance — companions carry over, Root Forge shoresh+prefix/suffix,
+  binyanim gates, market plurals, Ren quiz, free-roam play.
+- **Gold Alone:** 10 nights + Night 11 Dawn Finale — prep
+  kind gadgets (gravity-goo/holo-decoy/prism-confetti/chime),
+  heavy/dasher/hacker bots, Golden Core dawn, lamp 3 lights,
+  hoverboard glide, bots home righteous, cinematic beats.
+- v4.7 clear game/fallback/crystal cartridges/Notebook/pen/
+  desk/clean OS kept. Save 48, cache ?v=480. Phone-unverified.
+
 # Pie Duo — Office / Media Space v4.7 (Clear Game · Desk · Pen · Notebook)
 
 **v4.7** — Cohen phone screenshot 18:45 EST proved the game
