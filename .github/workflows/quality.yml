@@ -1,0 +1,27 @@
+name: Pie Duo quality
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: bun install
+      - name: Build browser app
+        run: bun run build
+      - name: Type-check application
+        run: bun run typecheck
+      - name: Run project QA
+        run: bun run qa
