@@ -1310,9 +1310,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     left.append(box);
   };
 
-  /* v3.9 levels: one panel for level map, Ren quiz gate,
-   * companion choice (up to two earned) and cards. Hidden
-   * until tapped or Ren asks — screen stays clean. */
+  /* v5.2 Pause panel: level map, optional Ren learning
+   * challenge, companion choice (up to two earned) and cards.
+   * Never auto-opens during action; the player stays in control. */
   function paintHud() {
     const st = prefs.rpg[world.id];
     objective.textContent = `${world.icon} ${rpgLevelLine(world, st)}${rpgLevel(world, st.level).mechanic ? ` · ${rpgLevel(world, st.level).mechanic}` : ""}${world.id === "gold-alone" && st.stage === "meet" ? ` · 🪤 Prep: ${goldAlonePlan(st.level).plain}` : ""}${bossPlan(world.id).boss && st.level === bossPlan(world.id).level ? " · 👑 Boss finale" : ""}`;
