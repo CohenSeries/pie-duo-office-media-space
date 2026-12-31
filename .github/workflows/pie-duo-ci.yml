@@ -1,5 +1,9 @@
 name: Pie Duo build and QA
 
+# A zip-only push must not run QA against the pre-unpack tree. The unpack
+# workflow commits the final tree with GITHUB_TOKEN, which does not trigger
+# push workflows, so QA is chained explicitly via workflow_run below and
+# checks out the branch head (the unpacked tree), not the zip commit.
 on:
   push:
     branches:
@@ -7,15 +11,28 @@ on:
       - "feat/**"
     paths-ignore:
       - "dist/**"
+      - "*.zip"
+      - "**/*.zip"
   pull_request:
     branches:
       - main
     paths-ignore:
       - "dist/**"
+      - "*.zip"
+      - "**/*.zip"
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "Unpack project zip"
+    types:
+      - completed
+    branches:
+      - main
+      - "feat/**"
 
 concurrency:
-  group: pie-duo-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: pie-duo-ci-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
@@ -23,34 +40,67 @@ permissions:
 jobs:
   build-test:
     name: Build, typecheck, and regression QA
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+          fetch-depth: 0
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
+
       - name: Install dependencies
         run: bun install
+
       - name: Build browser bundle
         run: bun run build
-      - name: TypeScript strict typecheck
+
+      - name: Typecheck
         run: bun run typecheck
-      - name: Run regression and cartridge QA
+
+      - name: Regression QA
         run: bun run qa
-      - name: Commit the fresh browser bundle for GitHub Pages
-        if: github.event_name == 'push'
+
+      - name: Commit generated browser bundle
+        if: github.event_name == 'push' || github.event_name == 'workflow_run'
+        env:
+          TARGET_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist/
-          if ! git diff --cached --quiet; then
-            git commit -m "Build Pie Duo v2.1 browser bundle"
-            git push
+          if git diff --cached --quiet; then
+            echo "dist/ already up to date; nothing to commit."
+            exit 0
           fi
-      - name: Upload browser build
-        if: success()
+          git commit -m "Build Pie Duo v2.1 browser bundle"
+          for attempt in 1 2 3; do
+            git fetch origin "$TARGET_BRANCH"
+            if [ "$(git rev-parse HEAD^)" != "$(git rev-parse FETCH_HEAD)" ]; then
+              echo "$TARGET_BRANCH moved while QA ran (e.g. an unpack commit)."
+              echo "Skipping the dist push; the newer tree gets its own QA run."
+              exit 0
+            fi
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying."
+            sleep 5
+          done
+          echo "Could not push the built bundle after 3 attempts."
+          exit 1
+
+      - name: Upload browser bundle
         uses: actions/upload-artifact@v4
         with:
           name: pie-duo-v2.1-browser-build
