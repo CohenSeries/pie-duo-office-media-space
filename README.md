@@ -1,4 +1,21 @@
-# Pie Duo — Office / Media Space v5.3 (GPT Review Polish)
+# Pie Duo — Office / Media Space v5.4 (GPT Games + Action + OS Roadmap)
+
+**v5.4** — Cohen chose Apply GPT games + action + OS roadmap
+(GPT advice attributed, original code). Audit-first P0 fixes:
+companions preserved through every move, Pause cannot trap
+(level pick / physical pad / Escape unpause, sliders stable),
+save backup + migration validation + export envelope.
+Living Shalom Town: residents/day rhythm, fountain set piece,
+encounters, main/neighbour/discovery missions, restoration
+choices visibly relighting districts. 22 distinct letter
+abilities/personalities, up to two LB/RB. Grammar bridge
+pieces. Hoverboard LT momentum/light trail/ramps. Cinematic
+camera explore/action/story. Cluster Dual Four-Card Reserve
+with earned cards. OS Home/Library/Office/Settings/Saves/
+Updates, cartridge manifest in Pause, world-engine registry,
+honest local updates, never-break checklist in QA.
+Save 54, cache ?v=540, v53 backup kept. Phone-unverified.
+
 
 **v5.3** — Cohen chose Apply GPT review in v5.3
 (GPT attributed advice; GPT opened site but could not

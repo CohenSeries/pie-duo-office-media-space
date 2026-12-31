@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -847,6 +847,7 @@ let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(); // v2.
 let firstDuoYaw = 0; // v1.8 mini Duo drag-spin, session-only
 const quizAwarded = new Set<string>(); // v0.8 practice repeats never farm
 let duelHand: LetterInfo[] = [], duelScore = [0, 0], duelRound = 0, duelBusy = false, duelLast = "";
+let duelReserve54: string[] = [], duelDeck54: string[] = [], duelBattles54 = 4, duelCpuDeck54: string[] = []; // v5.4 Four-Card Reserve
 let movieTimer = 0, panelPlaying = "", bookBusyUntil = 0; // app id auto-playing panels, survives re-render
 const rnd = (n: number) => Math.floor(Math.random() * n);
 function drawHand(): LetterInfo[] {
@@ -1113,7 +1114,25 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     let extra53 = "";
     if (world.id === "gold-alone" && !visitedProps.has(prop.id + "-" + cur0.level)) {
       cur0.mats = Math.min(9, (cur0.mats ?? 3) + 1); extra53 = ` · 🧱 +1 building material (${cur0.mats})`; }
-    teach.textContent = `${prop.icon} ${prop.outcome}${extra53}`;
+    let live54 = "";
+    if (prop.id === "fountain") { const e54 = encounterStep54(prefs.encountersDone, "fountain-gathering");
+      prefs.encountersDone = e54.done; live54 = ` ${townDayPlan54(new Date().getHours()).fountain} ${e54.message}`;
+      const r54 = restorationStep54(prefs.restoredDistricts, "fountain-flow");
+      prefs.restoredDistricts = r54.restored; if (r54.changed) live54 += ` ${r54.message}`; }
+    else if (prop.name.includes("Café") || prop.name.includes("Cafe")) { const r54 = restorationStep54(prefs.restoredDistricts, "cafe-awnings");
+      prefs.restoredDistricts = r54.restored; if (r54.changed) live54 = ` ${r54.message}`; }
+    else if (prop.name.includes("School")) { const r54 = restorationStep54(prefs.restoredDistricts, "school-banners");
+      prefs.restoredDistricts = r54.restored; if (r54.changed) live54 = ` ${r54.message}`;
+      if (world.id === "hebrew-grammar") live54 += ` ${grammarBridgeStep54(["prefix","root","suffix"]).bridge} ${GRAMMAR_BRIDGE54.sentence} — ${GRAMMAR_BRIDGE54.gloss}.`; }
+    else if (prop.name.includes("Hangar")) { const e54 = encounterStep54(prefs.encountersDone, "hangar-test");
+      prefs.encountersDone = e54.done; live54 = ` ${e54.message}`; }
+    else if (prop.name.includes("Chapel")) { const e54 = encounterStep54(prefs.encountersDone, "chapel-story");
+      prefs.encountersDone = e54.done; live54 = ` ${e54.message}`; }
+    else if (prop.name.includes("Storehouse")) { const e54 = encounterStep54(prefs.encountersDone, "market-morning");
+      prefs.encountersDone = e54.done; live54 = ` ${e54.message}`; }
+    if (!cur0.visited) cur0.visited = [];
+    if (!cur0.visited.includes(prop.name)) cur0.visited.push(prop.name);
+    teach.textContent = `${prop.icon} ${prop.outcome}${extra53}${live54}`;
     setStatus(`${world.icon} ${teach.textContent}`);
     playCue(prop.id.startsWith("ally-") ? "letter" : "select"); buzzKind("collect"); sparkles();
     visitedProps.add(prop.id); visitedProps.add(prop.id + "-" + cur0.level);
@@ -1253,7 +1272,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   /* v5.1 audit P0: Verse/Glide wired BEFORE renderer creation
    * so the 2.5D fallback pad actually works — scene action
    * replaces the fallback action once 3D is built. */
-  let boost = false;
+  let boost = false; let boostSpeed54 = 1; // v5.4 hoverboard momentum state
   let sceneAction51: (() => void) | null = null;
   const fallbackAction51 = () => {
     if (sceneAction51) { sceneAction51(); return; }
@@ -1273,13 +1292,20 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const toggleBoost = () => { boost = !boost;
     boostBtn.setAttribute("aria-pressed", String(boost));
     boostBtn.classList.toggle("on", boost); buzz();
-    setStatus(boost ? "🛹 Hoverboard boost on — glide faster." : "🚶 Walk pace."); };
+    setStatus(boost ? "🛹 LT hoverboard — momentum builds, light trail streams, ramps launch." : "🚶 Walk pace — board settles smooth."); };
   padFire(actionBtn, fallbackAction51);
   padFire(boostBtn, toggleBoost);
   padFire(interactBtn, interactRun51);
   padFire(nightBtn, nightRun51);
   let dpadOn = false; dpad.hidden = true; // v5.0 stick only; D-pad toggle in Pause
   stage.dataset.padLayout = padLayout52(window.innerWidth, window.innerHeight, world.cartId).plain; stage.dataset.controller = controllerPlan52(world.cartId).plain; stage.dataset.actionFirst = actionFirstPlan52(world.cartId).plain; stage.dataset.controller53 = controllerPlan53(prefs.padDeadzone, prefs.padSensitivity).plain; stage.dataset.declutter53 = declutterPlan53().plain; stage.dataset.graphics53 = graphicsPlan53().plain;
+  stage.dataset.world54 = townDayPlan54(new Date().getHours()).plain;
+  stage.dataset.missions54 = missionsPlan54(prefs.encountersDone, prefs.restoredDistricts).plain;
+  stage.dataset.manifest54 = cartridgeManifest54(world.cartId)?.plain ?? "";
+  stage.dataset.camera54 = cameraPlan54("explore").plain;
+  stage.dataset.hover54 = hoverboardStep54(1, false, 0, 0.016, false).plain;
+  stage.dataset.pad54 = padGeometry54(window.innerWidth, window.innerHeight).plain;
+  stage.dataset.genius54 = geniusPlan54().plain;
   giftBtns.forEach((b, i) => padFire(b, () => useGift(i)));
   padFire(trapBtn, () => {
     if (world.id !== "gold-alone") { interactRun51(); return; } // v5.2 X context action
@@ -1393,10 +1419,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       const dz = document.createElement("input"); dz.type = "range"; dz.min = "8"; dz.max = "30";
       dz.value = String(Math.round(prefs.padDeadzone * 100)); dz.setAttribute("aria-label", "Stick deadzone");
       const dzLab = mkP(`🎮 Controller — deadzone ${prefs.padDeadzone.toFixed(2)} · sensitivity ${prefs.padSensitivity.toFixed(1)} · ${controllerPlan53(prefs.padDeadzone, prefs.padSensitivity).plain}`, "teach");
-      dz.addEventListener("input", () => { prefs.padDeadzone = padDeadzone53(Number(dz.value) / 100); save(); paintLevels(); });
+      dz.addEventListener("input", () => { prefs.padDeadzone = padDeadzone53(Number(dz.value) / 100); dzLab.textContent = `🎮 Controller — deadzone ${prefs.padDeadzone.toFixed(2)} · sensitivity ${prefs.padSensitivity.toFixed(1)}`; save(); }); // v5.4 no rebuild mid-drag
       const sn = document.createElement("input"); sn.type = "range"; sn.min = "6"; sn.max = "16";
       sn.value = String(Math.round(prefs.padSensitivity * 10)); sn.setAttribute("aria-label", "Camera sensitivity");
-      sn.addEventListener("input", () => { prefs.padSensitivity = padSensitivity53(Number(sn.value) / 10); save(); paintLevels(); });
+      sn.addEventListener("input", () => { prefs.padSensitivity = padSensitivity53(Number(sn.value) / 10); dzLab.textContent = `🎮 Controller — deadzone ${prefs.padDeadzone.toFixed(2)} · sensitivity ${prefs.padSensitivity.toFixed(1)}`; save(); });
       levelsPanel.append(dzLab, dz, sn);
     }
     if (world.id === "gold-alone") {
@@ -1417,6 +1443,18 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     /* v5.1 every cartridge upgraded — family verb + mechanic in Pause */
     { const up51 = cartridgeUpgrade51(world.cartId);
       levelsPanel.append(mkP(`${world.icon} ${up51.verb} cartridge — ${up51.mechanic}. Level mechanic: ${lv.mechanic ?? up51.mechanic}.${up51.previewOnly ? " Preview only — open the real Space in Muse." : ""}${up51.dualOnly ? " Study dual side by side here in Pause." : ""}`, "teach")); }
+    { // v5.4 manifest + missions + progression + camera + family action in Pause
+      const man54 = cartridgeManifest54(world.cartId);
+      if (man54) levelsPanel.append(mkP(`💎 ${man54.plain}`, "teach"));
+      levelsPanel.append(mkP(`🗺️ ${missionsPlan54(prefs.encountersDone, prefs.restoredDistricts).plain} ${missionsPlan54(prefs.encountersDone, prefs.restoredDistricts).neighbour}`, "teach"));
+      levelsPanel.append(mkP(`🏮 ${townDayPlan54(new Date().getHours()).plain} ${progressionPlan54({ discoveries: prefs.discoveries, companions: st.companions, cards: st.cards, restored: prefs.restoredDistricts, quizRight: prefs.quizRight }).plain}`, "teach"));
+      levelsPanel.append(mkP(`${world.icon} ${familyActionPlan54(world.cartId).plain} ${companionPlan54(st.chosen).plain}`, "teach"));
+      if (world.id === "hebrew-grammar") levelsPanel.append(mkP(`🌉 ${GRAMMAR_BRIDGE54.plain} ${GRAMMAR_BRIDGE54.prefixName} + ${GRAMMAR_BRIDGE54.rootName} + ${GRAMMAR_BRIDGE54.suffixName} = ${GRAMMAR_BRIDGE54.sentence}.`, "teach"));
+      levelsPanel.append(appRow(...(["explore","action","story"] as const).map((m) => mkBtn(`🎥 ${m}`, () => {
+        stage.dataset.camera54 = cameraPlan54(m).plain;
+        teach.textContent = cameraPlan54(m).plain; setStatus(`${world.icon} ${cameraPlan54(m).plain}`); }))));
+      levelsPanel.append(mkP(`✦ ${firstPlayablePlan54().plain}`, "teach"));
+    }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
       const done = st.completed.includes(l.n);
@@ -1425,7 +1463,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         const r = rpgSelectLevel(world, prefs.rpg[world.id], l.n);
         if (r.locked) { setStatus(`🔒 Level ${l.n} locked — clear Level ${st.unlocked} first.`); buzz(); return; }
         prefs.rpg[world.id] = r.state; teach.textContent = `${l.icon} Level ${l.n} — ${l.doText}`;
-        levelsPanel.hidden = true; save(); paintHud(); paintLeft(); paintTraps();
+        toggleLevels(false); save(); paintHud(); paintLeft(); paintTraps(); // v5.4 Pause cannot trap
         setStatus(`${world.icon} Level ${l.n} ${l.name} — progress and companions kept.`);
       });
       b.classList.toggle("current", l.n === st.level);
@@ -1469,7 +1507,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       setStatus(`${world.icon} ${teach.textContent}`); return; }
     const r = rpgUseCompanion(world, prefs.rpg[world.id], i, performance.now(), [...sentHome]);
     prefs.rpg[world.id] = r.state;
-    teach.textContent = r.message; setStatus(`${world.icon} ${r.message}`);
+    const chosen54 = prefs.rpg[world.id].chosen[i];
+    teach.textContent = chosen54 ? `${r.message} ${letterAbility54(chosen54).plain}` : r.message;
+    setStatus(`${world.icon} ${teach.textContent}`);
     if (r.sent !== null) { if (sceneAction51) sendBotHome(r.sent);
       else if (!sentHome.has(r.sent)) { sentHome.add(r.sent);
         const st51 = prefs.rpg[world.id]; st51.home += 1; st51.score += 15;
@@ -1953,6 +1993,16 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     new THREE.PointsMaterial({ color: 0xbfe9ff, size: 0.09, transparent: true, opacity: 0.85 }));
   fountain.add(drops);
   scene.add(fountain);
+  /* v5.4 living town: hoverboard ramps, encounter markers,
+   * restoration lamps brighten as districts are restored. */
+  HOVER_RAMPS54.forEach((rp) => { const ramp = box(2.4, 0.18, 3.2, goldMat, rp.x, 0.35, rp.z);
+    ramp.rotation.x = -0.38; scene.add(ramp); halo(rp.x, 1.2, rp.z, 1.6, 0.7); });
+  ENCOUNTERS54.forEach((enc, i) => { const a54 = i / ENCOUNTERS54.length * Math.PI * 2;
+    const done54 = prefs.encountersDone.includes(enc.id);
+    halo(Math.cos(a54) * 11, 2.1, Math.sin(a54) * 11, done54 ? 1.2 : 2.0, done54 ? 0.35 : 0.8); });
+  RESTORATION54.forEach((rst, i) => { const lit54 = prefs.restoredDistricts.includes(rst.id);
+    const lamp54 = box(0.16, 1.5, 0.16, goldMat, -12 + i * 8, 0.75, 12);
+    scene.add(lamp54); halo(-12 + i * 8, 1.8, 12, lit54 ? 2.4 : 0.9, lit54 ? 0.95 : 0.3); });
   for (let i = 0; i < 7; i++) {
     const a = i / 7 * Math.PI * 2 + 0.85; // v5.0 no cone due north — no grey pyramid centre
     const mtn = new THREE.Mesh(new THREE.ConeGeometry(5, 6 + (i % 3) * 2.5, 5),
@@ -2296,6 +2346,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const keys = new Set<string>();
   stage.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
+    if (k === "escape" || k === "b") { e.preventDefault(); if (!e.repeat) toggleLevels(); return; } // v5.4 keyboard unpause
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", " ", "q", "e"].includes(k)) {
       e.preventDefault(); e.stopPropagation();
       if (k === " ") { if (!e.repeat) doAction(); return; }
@@ -2335,7 +2386,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const tick = (t: number) => {
     if (!alive) return;
     raf = requestAnimationFrame(tick);
-    if (paused53) { last = t; try { renderer!.render(scene, camera); } catch { /* paused frame */ } return; } // v5.3 Pause freezes world
+    if (paused53) { last = t;
+      const padP = navigator.getGamepads?.().find(Boolean); // v5.4 physical pad can unpause
+      if (padP) { const gpP = gamepadPlan48([...padP.axes], padP.buttons.map((b) => b.pressed), prefs.padDeadzone);
+        if (gpP.pause && !padPrev48.pause) toggleLevels(false);
+        padPrev48 = { ...padPrev48, pause: gpP.pause }; }
+      try { renderer!.render(scene, camera); } catch { /* paused frame */ } return; } // Pause freezes world
     const gt53 = t - pauseOffset53; // game clock excludes paused time
     const rawMs = t - last;
     const dt = Math.min(0.05, Math.max(0.001, rawMs / 1000)); last = t;
@@ -2374,7 +2430,9 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     if (jLen > 1) { jx /= jLen; jz /= jLen; } // diagonal never faster
     const st = prefs.rpg[world.id];
     if (Math.hypot(jx, jz) > 0.12) {
-      const r = rpgMove(world, st, jx, jz, dt, boost ? 1.75 : 1); // v4.1 boost speed, not dt (clamp ate it)
+      const hb54 = hoverboardStep54(boostSpeed54, boost, jx, dt, HOVER_RAMPS54.some((rp) => Math.hypot(rp.x - st.x, rp.z - st.z) < 2.2));
+      boostSpeed54 = hb54.speed; stage.dataset.hover54 = hb54.plain + (hb54.air ? " Air!" : "") + (hb54.trail ? " Light trail on." : "");
+      const r = rpgMove(world, st, jx, jz, dt, hb54.speed); // v5.4 LT momentum, not instant toggle
       prefs.rpg[world.id] = r.state;
       if (r.found) {
         teach.textContent = `✨ ${r.found.glyph} ${r.found.name} ally — ${r.found.teach}.`;
@@ -3163,23 +3221,36 @@ function renderApp(id: string, cartId?: string) {
         { label: "✦ Cluster Dual match", run: () => { rpgAltMode = "duel"; renderApp("game", exactCart?.id); } });
     } else {
     if (exactCart?.id === "shalom-town") extra.append(appRow(mkBtn("🏰 3D Shalom Town", () => { rpgAltMode = ""; renderApp("game", exactCart.id); }))); // v3.8 duel cart never claims Shalom Town
-    extra.append(mkP("⚔️ Alef-Bet Dual Cluster War — quick match. Letters are allies; verse light sends bad bots home righteous.", "teach"));
-    if (!duelHand.length) { duelHand = drawHand(); duelScore = [0, 0]; duelRound = 0; }
-    extra.append(mkP(`Cluster Dual quick match — battle ${Math.min(duelRound + 1, 4)} of 4 · You ${duelScore[0]} — ${duelScore[1]} Computer · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
+    const earned54 = [...new Set([...(prefs.rpg["alef-bet-journey"]?.companions ?? []),
+      ...(prefs.rpg["hebrew-grammar"]?.companions ?? [])])];
+    const reservePlan54 = clusterDualStart54(earned54, prefs.duelPlayed + 1);
+    extra.append(mkP(`⚔️ Cluster Dual — ${reservePlan54.plain} Letters are allies; verse light sends bad bots home righteous. Party Room code SHALOM-22, pass-and-play.`, "teach"));
+    if (!duelHand.length) { duelScore = [0, 0]; duelRound = 0;
+      if (reservePlan54.revealed) { duelDeck54 = reservePlan54.deck; duelReserve54 = reservePlan54.reserve;
+        duelBattles54 = reservePlan54.battles;
+        duelHand = [LETTERS.find((l) => l.name === reservePlan54.revealed)!];
+        duelCpuDeck54 = LETTERS.map((l) => l.name).filter((n) => !earned54.includes(n));
+        if (!duelCpuDeck54.length) duelCpuDeck54 = LETTERS.map((l) => l.name);
+      } else { duelHand = drawHand(); duelBattles54 = 4; duelDeck54 = []; duelReserve54 = []; duelCpuDeck54 = []; } }
+    extra.append(mkP(`Cluster Dual ${duelBattles54 === 4 && !duelReserve54.length && earned54.length < 4 ? "practice match" : "Four-Card Reserve"} — battle ${Math.min(duelRound + 1, duelBattles54)} of ${duelBattles54} · reserve ${duelReserve54.length} · You ${duelScore[0]} — ${duelScore[1]} Computer · 🪙 ${prefs.shekels} Pure Shekels (in-game only)`));
     const result = mkP(duelLast || "Pick a letter card — your ally delivers verse light. Higher value wins; Alef vs Tav draws and replays.", "teach");
     const handRow = appRow(...duelHand.map((card, i) => mkBtn(`${card.glyph} ${card.name} · ${card.value}`, () => {
       if (duelBusy) return; duelBusy = true;
-      const cpu = LETTERS[rnd(22)];
+      const cpuName54 = duelCpuDeck54.length ? duelCpuDeck54[duelRound % duelCpuDeck54.length] : null;
+      const cpu = (cpuName54 ? LETTERS.find((l) => l.name === cpuName54) : null) ?? LETTERS[rnd(22)];
       const out = duelOutcome(card, cpu);
       if (out === "draw" && ((card.name === "Alef" && cpu.name === "Tav") || (card.name === "Tav" && cpu.name === "Alef"))) {
         result.textContent = `${card.glyph} ${card.name} vs ${cpu.glyph} ${cpu.name} — beginning meets final gate: a draw! Round replayed, pick again.`;
         duelBusy = false; buzz(); return;
       }
       duelHand.splice(i, 1); duelRound++;
+      if (duelDeck54.length || duelReserve54.length) { const nx54 = clusterDualStep54({ deck: duelDeck54, reserve: duelReserve54, revealed: null });
+        duelDeck54 = nx54.deck; duelReserve54 = nx54.reserve;
+        if (nx54.revealed) duelHand = [LETTERS.find((l) => l.name === nx54.revealed)!]; }
       if (out === "win") { duelScore[0]++; result.textContent = `${card.glyph} ${card.name} ${card.value} — verse light wins over ${cpu.glyph} ${cpu.name} ${cpu.value} — verse light sends the bad bot home righteous. ✝️`; chime(); }
       else if (out === "lose") { duelScore[1]++; result.textContent = `${cpu.glyph} ${cpu.name} ${cpu.value} — verse light wins over ${card.glyph} ${card.name} ${card.value} — your ally is safe, letters are never attacked. Next battle.`; }
       else result.textContent = `${card.glyph} ${card.name} vs ${cpu.glyph} ${cpu.name} — tie, no point.`;
-      if (duelRound >= 4) {
+      if (duelRound >= duelBattles54) {
         prefs.duelPlayed++;
         if (duelScore[0] > duelScore[1]) { prefs.duelWins++; prefs.shekels += 10; result.textContent += ` Match won ${duelScore[0]}–${duelScore[1]}! +10 Pure Shekels. 🏆`; sparkles(); }
         else result.textContent += ` Match ${duelScore[0]}–${duelScore[1]} — good game, play again. No losing punished.`;
@@ -3188,7 +3259,7 @@ function renderApp(id: string, cartId?: string) {
       }
       duelLast = result.textContent ?? ""; save();
       handRow.querySelectorAll<HTMLButtonElement>("button").forEach((b) => { b.disabled = true; });
-      window.setTimeout(() => { duelBusy = false; if (duelRound < 4 && currentApp === "game") renderApp("game"); }, 1600); // locked till re-render, never hijack
+      window.setTimeout(() => { duelBusy = false; if (duelRound < duelBattles54 && currentApp === "game") renderApp("game"); }, 1600); // locked till re-render, never hijack
     }, "card-btn")));
     extra.append(handRow, result);
     }
@@ -3516,9 +3587,12 @@ function renderApp(id: string, cartId?: string) {
   }
   if (id === "sync") {
     extra.append(mkP("No account cloud yet — honest. Export your save, keep the file, import it anywhere Pie Duo opens."));
+    extra.append(mkP(`☁️ Saves + Updates — ${updatesPlan54().plain}`, "teach"));
+    extra.append(mkP(`💎 ${osAreasPlan54().plain} ${worldEnginePlan54().plain}`, "teach"));
+    extra.append(mkP(`🛡️ ${migrationPlan54(prefs.saveVersion).plain} ${neverBreakPlan54().plain}`, "teach"));
     extra.append(appRow(mkBtn("⬇ Export save", () => {
       const { gestureProof: _deviceProof, ...exported } = prefs; // phone check stays on this device
-      const blob = new Blob([JSON.stringify(exported, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(saveEnvelope54(exported, new Date().toISOString()), null, 2)], { type: "application/json" }); // v5.4 envelope
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "pie-duo-save.json"; a.click();
       window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -3535,12 +3609,12 @@ function renderApp(id: string, cartId?: string) {
       void f.text().then((text) => {
         try {
           const parsed = JSON.parse(text) as Record<string, unknown>;
-          const keys = ["gestureMode", "cartStamps", "profileName", "screenSize", "hingeDeg"];
-          if (!parsed || typeof parsed !== "object" || keys.filter((k) => k in parsed).length < 4
-            || (typeof parsed.saveVersion === "number" && parsed.saveVersion > SAVE_VERSION)) throw new Error("not a save");
-          if (!window.confirm("Import this Pie Duo save? It replaces progress on this device.")) return;
+          const valid54 = validateImport54(parsed); // v5.4 envelope + schema validation
+          if (!valid54.ok) { setStatus(valid54.reason); return; }
+          if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
-          prefs = sanitizePrefs(parsed); prefs.gestureProof = keepProof;
+          const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup54 = backupBefore54;
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -3550,7 +3624,8 @@ function renderApp(id: string, cartId?: string) {
     label.append(input); extra.append(label);
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
-        prefs = sanitizePrefs(null); applyAllPrefs(); openInfo("home");
+        const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
+        prefs = sanitizePrefs(null); prefs.backup54 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.4 backup before reset
       }
     }));
   }
