@@ -2203,3 +2203,7 @@ body.gaming-pad .rpg-canvas,body.gaming-pad .rpg-fallback-canvas{position:absolu
 .status{font-size:.82rem;opacity:.92}
 
 .rpg-levels{z-index:20!important}
+
+/* v5.7 open-world Pause details — same quiet card as spec */
+.rpg-open57{margin:6px 0;padding:8px 10px;border:1px solid rgba(242,201,76,.35);border-radius:12px;background:rgba(10,25,54,.35)}
+.rpg-open57 summary{cursor:pointer;font-weight:700}

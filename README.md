@@ -1,4 +1,24 @@
-# Pie Duo — Office / Media Space v5.6 (Futuristic Shalom Town Flagship)
+# Pie Duo — Office / Media Space v5.7 (Open-World Lesson)
+
+**v5.7** — Cohen chose Apply open-world lesson. L321 best
+open worlds lesson attributed, original code: dense reactive
+authored detail, traversal itself fun, diegetic guidance
+(light, music, landmark, doves, wind), six distinct Shalom
+districts (silhouette/palette/transit/sound/social rule),
+NPC routines by clock reacting to restoration, enterable
+useful building stations (Y), eight varied detour secrets
+(joke/character/item/word, no copy-paste collectibles),
+hoverboard ramps + shortcuts, Gold Alone authored encounters
+(tracks/camp/rumour/weather/stranger/ruin), all 22 cartridges
+one verb/rule/secret/landmark registry in Pause + monument
+world spot, instant travel district doors in Pause. Cohen
+phone verdict v5.6 "Flying cars, holo sign, Sky Drive work"
+— preserved exactly, Y order unchanged. Original only, no
+copied games; stations are teach-pill outcomes, not a fake
+interior mesh; dialogue text not voice; honest phone-web.
+Save 57, cache ?v=570, v56 backup kept. Phone-unverified v5.7.
+
+**v5.6** (Futuristic Shalom Town Flagship)
 
 **v5.6** — Cohen: "Futureristic shalom town". Shalom Town gets
 the same flagship standard as Gold Alone v5.5: crystal and

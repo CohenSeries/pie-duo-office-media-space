@@ -12,7 +12,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, type OfficeToolId,
   NOTEBOOK_INKS, DESK_OBJECTS, penPlan, cohesionPlan, fallbackPlan, contextPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, type RpgWorld,
+  RPG_WORLDS, GRAPHICS_WORDS, GAMING_PAD, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, padLayout, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, interactivePropsPlan, nearestPropPlan, vividPlan, goldNightPlan, padPlan49, padLayout50, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, declutterPlan52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, districtAt57, residentRoutine57, buildingInterior57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, type RpgWorld,
   CARTRIDGE_EXPERIENCES, MULTIPLAYER_SERVICES, COHESIVE_MERGE, DISPLAY_MODES, SHELF_FILTERS, displayMode, displayModeStatus, shelfCartridges, shelfFilter, cartStatus, cartStatusLabel, cartLaunchGate, isSystemApp, doorCartridge, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotLabel, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, cartSliceSnapshot, cartSliceRestore, exactCartGate, activationStillValid, SAVE_VERSION, librarySearch, REFERENCE_HOME, referenceHomeSearch, HANDHELD_CONTROLS, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -1108,10 +1108,18 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         setStatus(`${world.icon} ${teach.textContent}`); playCue(tr.sound as never); buzzKind("collect"); sparkles(); triggerFx53(cur0.traps[ti].x, cur0.traps[ti].z, cur0.traps[ti].kind);
         save(); paintHud(); paintLeft(); return; }
     }
+    if (world.id === "gold-alone") { // v5.7 authored encounters + environmental storytelling
+      const authored57 = goldAuthoredAt57(cur0.x, cur0.z);
+      if (authored57) {
+        if (authored57.id === "gold-stranger" && !visitedProps.has("gold-stranger57")) {
+          cur0.mats = Math.min(9, (cur0.mats ?? 3) + 1); visitedProps.add("gold-stranger57"); }
+        teach.textContent = `${authored57.icon} ${authored57.name}: ${authored57.outcome}`;
+        setStatus(`${world.icon} ${teach.textContent}`);
+        playCue("dialogue"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; } }
     if (spec55 && Math.hypot(spec55.interactive.x - cur0.x, spec55.interactive.z - cur0.z) <= 3.6) {
       const dlg55 = specDialogueStep55(prefs.dialogueSeen55, `${world.cartId}-open`);
       prefs.dialogueSeen55 = dlg55.seen;
-      teach.textContent = `${spec55.interactive.icon} ${spec55.interactive.outcome}`;
+      teach.textContent = `${spec55.interactive.icon} ${spec55.interactive.outcome} ${cartridgeOpenWorld57(world.cartId)?.plain ?? ""}`; // v5.7 verb/rule/secret/landmark world spot
       setStatus(`${world.icon} ${teach.textContent}`);
       playCue("spec-wake"); window.setTimeout(() => playCue("dialogue"), 180);
       buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
@@ -1138,6 +1146,22 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         setStatus(`${world.icon} ${teach.textContent}`);
         playCue("holo-sign"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
     }
+    if (world.id === "shalom-town") { // v5.7 detour secrets + building stations (after proven v5.6 spots/signs)
+      const secret57 = secretAt57(cur0.x, cur0.z);
+      if (secret57) { const step57 = secretStep57(prefs.secrets57, secret57.id);
+        prefs.secrets57 = step57.found; if (step57.awarded) prefs.shekels += step57.shekels;
+        const foundIcon57 = secretIcons57.get(secret57.id);
+        if (foundIcon57) { foundIcon57.visible = false; secretIcons57.delete(secret57.id); } // reactive in-session
+        teach.textContent = `${secret57.icon} ${step57.message} ${diegeticGuide57(cur0.x, cur0.z, new Date().getHours()).plain}`;
+        setStatus(`${world.icon} ${teach.textContent}`);
+        playCue("spec-wake"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; }
+      const district57 = OPEN_WORLD_DISTRICTS57.find((d) => Math.hypot(d.x - cur0.x, d.z - cur0.z) <= 3.4);
+      if (district57) { const step57 = interiorStep57(prefs.interiors57, district57.id);
+        prefs.interiors57 = step57.visited;
+        const routine57 = residentRoutine57(OPEN_WORLD_DISTRICTS57.indexOf(district57), new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone);
+        teach.textContent = `${step57.message} ${routine57.plain}`;
+        setStatus(`${world.icon} ${teach.textContent}`);
+        playCue("dialogue"); buzzKind("collect"); sparkles(); save(); paintHud(); paintLeft(); return; } }
     const prop = nearestPropPlan(world.id, cur0.x, cur0.z);
     if (!prop) { teach.textContent = "Y Interact — walk near a place, fountain or letter ally first.";
       setStatus(`${world.icon} ${teach.textContent}`); playCue("ui"); return; }
@@ -1342,10 +1366,14 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const spec55 = cartridgeSpec55(world.cartId); // v5.5 Gold flagship + every cartridge spec
   stage.dataset.spec55 = spec55?.plain ?? "";
   stage.dataset.specMonument55 = spec55 ? `${spec55.interactive.name} at ${spec55.interactive.x},${spec55.interactive.z}` : "";
+  stage.dataset.openWorld57 = openWorldPlan57(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone, prefs.secrets57, prefs.interiors57).plain; // v5.7 open-world lesson
+  stage.dataset.cartOpen57 = cartridgeOpenWorld57(world.cartId)?.plain ?? "";
   if (world.id === "shalom-town") stage.dataset.future56 =
     shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain; // v5.6 futuristic flagship
   const futureCars56: { grp: THREE.Group; lane: string; i: number }[] = [];
   const holoSigns56: { sp: THREE.Sprite; x: number; z: number }[] = [];
+  const birds57: THREE.Sprite[] = []; // v5.7 diegetic doves
+  const secretIcons57 = new Map<string, THREE.Sprite>(); // v5.7 reactive secret markers
   let skyRing56: THREE.Group | null = null;
   giftBtns.forEach((b, i) => padFire(b, () => useGift(i)));
   padFire(trapBtn, () => {
@@ -1514,6 +1542,26 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       specAppend(mkP(`✦ ${allCartridgeSpecs55().plain} ${spec55.honest}`, "teach"));
       if (world.id === "gold-alone") specAppend(mkP(`👑 Behaviours: ${spec55.behaviours.join(" · ")}. ${goldBotBehaviour55("intruder", "finale", false).plain}`, "teach"));
       if (world.id === "shalom-town") specAppend(mkP(`🛸 Behaviours: ${spec55.behaviours.join(" · ")}. ${shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain} ${shalomFuturePlan56(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).transport}`, "teach"));
+    }
+    { // v5.7 open-world lesson in Pause, collapsed so Close/Exit stay reachable
+      const ow57 = document.createElement("details"); ow57.className = "rpg-open57";
+      const owSum = document.createElement("summary");
+      owSum.textContent = "🗺️ Open world — districts, routines, secrets, instant travel";
+      ow57.append(owSum); levelsPanel.append(ow57);
+      ow57.append(mkP(`🗺️ ${openWorldPlan57(new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone, prefs.secrets57, prefs.interiors57).plain}`, "teach"));
+      ow57.append(mkP(`💎 ${cartridgeOpenWorld57(world.cartId)?.plain ?? ""} ${allCartridgeOpenWorld57().plain}`, "teach"));
+      ow57.append(mkP(`🕊️ ${diegeticGuide57(st.x, st.z, new Date().getHours()).plain} ${traversalPlan57().plain}`, "teach"));
+      if (world.id === "shalom-town") {
+        ow57.append(mkP(`🏘️ Districts: ${OPEN_WORLD_DISTRICTS57.map((d) => `${d.icon} ${d.name} — ${d.socialRule}`).join(" · ")}`, "teach"));
+        ow57.append(mkP(`🧑 Routines now: ${[0,1,2,3,4,5].map((i) => residentRoutine57(i, new Date().getHours(), prefs.restoredDistricts, prefs.encountersDone).plain).join(" ")}`, "teach"));
+        ow57.append(mkP(`✦ Secrets ${prefs.secrets57.length}/${OPEN_WORLD_SECRETS57.length} · Stations ${prefs.interiors57.length}/${OPEN_WORLD_DISTRICTS57.length} — detours reward wandering, no copy-paste collectibles.`, "teach"));
+        ow57.append(appRow(...OPEN_WORLD_DISTRICTS57.map((d) => mkBtn(`${d.icon} ${d.name.split(" ")[0]}`, () => {
+          const travel57 = instantTravel57(d.id); if (!travel57) return;
+          prefs.rpg[world.id].x = travel57.x; prefs.rpg[world.id].z = travel57.z;
+          teach.textContent = travel57.plain; setStatus(`${world.icon} ${travel57.plain}`);
+          toggleLevels(false); save(); paintHud(); paintLeft(); })))); }
+      if (world.id === "gold-alone")
+        ow57.append(mkP(`👑 Authored encounters: ${GOLD_AUTHORED57.map((a) => `${a.icon} ${a.name}`).join(" · ")} — tracks, camp, rumour, weather, stranger, ruin tell the story in place.`, "teach"));
     }
     const grid = document.createElement("div"); grid.className = "rpg-level-grid";
     rpgLevels(world).forEach((l) => {
@@ -1687,6 +1735,17 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
           g.fillStyle = "#0284c7"; g.font = "900 17px Georgia, serif"; g.textAlign = "center";
           g.fillText(sg.word, px(sg.x), pz(sg.z) - 44); });
       }
+      if (world.id === "shalom-town") { // v5.7 fallback parity: districts, secrets, doves
+        OPEN_WORLD_DISTRICTS57.forEach((d) => {
+          g.strokeStyle = d.color; g.lineWidth = 3;
+          g.beginPath(); g.ellipse(px(d.x), pz(d.z), 52, 30, 0, 0, Math.PI * 2); g.stroke();
+          g.font = "18px serif"; g.textAlign = "center"; g.fillText(d.icon, px(d.x), pz(d.z) - 40); });
+        OPEN_WORLD_SECRETS57.forEach((sec) => {
+          if (prefs.secrets57.includes(sec.id)) return;
+          g.font = "16px serif"; g.textAlign = "center"; g.fillText(sec.icon, px(sec.x), pz(sec.z)); });
+        for (let bi = 0; bi < 5; bi++) { const bird = birdsStep57(t, bi);
+          g.font = "15px serif"; g.textAlign = "center";
+          g.fillText("🕊️", w / 2 + bird.x * 11, h * 0.24 + bird.z * 3); } }
       world.places.forEach((pl) => {
         const x = px(pl.x), y = pz(pl.z); if (x < -60 || x > w + 60 || y < 0 || y > h) return;
         g.fillStyle = world.id === "shalom-town" ? "rgba(186,230,253,.92)" : "#fff7e0"; g.fillRect(x - 22, y - 34, 44, 34);
@@ -2236,6 +2295,35 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       }
     });
   }
+  if (world.id === "shalom-town") { // v5.7 district silhouettes, secret sparkles, diegetic doves
+    OPEN_WORLD_DISTRICTS57.forEach((d, di) => {
+      const ring57 = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.07, 8, 40),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(d.color), transparent: true, opacity: 0.55 }));
+      ring57.rotation.x = Math.PI / 2; ring57.position.set(d.x, 0.12, d.z); scene.add(ring57);
+      const marker57 = di % 3 === 0
+        ? new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.6, 6), std(d.color, 0.4))
+        : di % 3 === 1 ? box(0.7, 1.3, 0.7, std(d.color, 0.4), 0, 0, 0)
+        : new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.4, 12), std(d.color, 0.4));
+      marker57.position.set(d.x + 2.9, 0.8, d.z + 2.4); scene.add(marker57);
+      const dIcon = rpgTextSprite(d.icon, "#fff3c4", 84);
+      dIcon.position.set(d.x + 2.9, 2.2, d.z + 2.4); dIcon.scale.set(1.1, 1.1, 1); scene.add(dIcon);
+      halo(d.x, 1.6, d.z, 2.2, 0.45); });
+    OPEN_WORLD_SECRETS57.forEach((sec) => {
+      if (prefs.secrets57.includes(sec.id)) return;
+      const sIcon = rpgTextSprite(sec.icon, "#ffe9a8", 76);
+      sIcon.position.set(sec.x, 1.5, sec.z); sIcon.scale.set(1.0, 1.0, 1); scene.add(sIcon);
+      secretIcons57.set(sec.id, sIcon);
+      halo(sec.x, 1.2, sec.z, 1.3, 0.6); });
+    for (let bi = 0; bi < 5; bi++) {
+      const dove = rpgTextSprite("🕊️", "#ffffff", 84);
+      const bp57 = birdsStep57(0, bi);
+      dove.position.set(bp57.x, bp57.y, bp57.z); dove.scale.set(1.2, 1.2, 1);
+      scene.add(dove); birds57.push(dove); } }
+  if (world.id === "gold-alone") { // v5.7 authored encounter markers
+    GOLD_AUTHORED57.forEach((a57) => {
+      const aIcon = rpgTextSprite(a57.icon, "#ffe9a8", 80);
+      aIcon.position.set(a57.x, 1.7, a57.z); aIcon.scale.set(1.15, 1.15, 1); scene.add(aIcon);
+      halo(a57.x, 1.3, a57.z, 1.5, 0.6); }); }
   for (let i = 0; i < 7; i++) {
     const a = i / 7 * Math.PI * 2 + 0.85; // v5.0 no cone due north — no grey pyramid centre
     const mtn = new THREE.Mesh(new THREE.ConeGeometry(5, 6 + (i % 3) * 2.5, 5),
@@ -2762,7 +2850,20 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       /* guide updated below at 150ms cadence (v4.9) */
       /* v4.9 interactive props prompt, near only. */
       const prop = nearestPropPlan(world.id, cur.x, cur.z);
-      if (prop && prop.id !== nearPropId) {
+      const prompt57 = world.id === "shalom-town" && !shalomFutureSpot56(cur.x, cur.z)
+        ? (secretAt57(cur.x, cur.z) ? { id: `secret-${secretAt57(cur.x, cur.z)!.id}`, icon: secretAt57(cur.x, cur.z)!.icon, action: `Y — ${secretAt57(cur.x, cur.z)!.name} secret` }
+          : OPEN_WORLD_DISTRICTS57.find((d) => Math.hypot(d.x - cur.x, d.z - cur.z) <= 3.4)
+            ? { id: `station-${OPEN_WORLD_DISTRICTS57.find((d) => Math.hypot(d.x - cur.x, d.z - cur.z) <= 3.4)!.id}`,
+                icon: OPEN_WORLD_DISTRICTS57.find((d) => Math.hypot(d.x - cur.x, d.z - cur.z) <= 3.4)!.icon,
+                action: `Y — ${OPEN_WORLD_DISTRICTS57.find((d) => Math.hypot(d.x - cur.x, d.z - cur.z) <= 3.4)!.interior}` } : null)
+        : world.id === "gold-alone" && goldAuthoredAt57(cur.x, cur.z)
+          ? { id: `authored-${goldAuthoredAt57(cur.x, cur.z)!.id}`, icon: goldAuthoredAt57(cur.x, cur.z)!.icon,
+              action: `Y — ${goldAuthoredAt57(cur.x, cur.z)!.name}` } : null;
+      if (prompt57 && prompt57.id !== nearPropId) { // v5.7 prompt = outcome
+        nearPropId = prompt57.id; interactBtn.hidden = false;
+        interactBtn.innerHTML = `<b>Y ${prompt57.icon}</b><small>Interact</small>`;
+        interactBtn.setAttribute("aria-label", prompt57.action);
+      } else if (!prompt57 && prop && prop.id !== nearPropId) {
         nearPropId = prop.id;
         interactBtn.hidden = false;
         interactBtn.innerHTML = `<b>Y ${prop.icon}</b><small>Interact</small>`; interactBtn.setAttribute("aria-label", `Y Interact — ${prop.action}`);
@@ -2844,6 +2945,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
       });
       if (skyRing56 && !reduced) skyRing56.rotation.y = gt53 / 60000;
     }
+    if (birds57.length && !reduced) birds57.forEach((dove, bi) => { // v5.7 doves on game clock, Pause freezes
+      const bp57 = birdsStep57(gt53, bi); dove.position.set(bp57.x, bp57.y, bp57.z); });
     glyphMeshes.forEach(({ g, grp, orb }, i) => {
       const got = cur.found.includes(g.id);
       grp.position.y = reduced ? 0 : Math.sin(t / 420 + i * 1.7) * 0.16;
@@ -3858,7 +3961,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup56 = backupBefore54; // v5.6 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup57 = backupBefore54; // v5.7 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -3869,7 +3972,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup56 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.6 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup57 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
