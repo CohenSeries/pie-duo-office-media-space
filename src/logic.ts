@@ -16,7 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // Separate project; main site untouched.
 export const PROJECT_NOTE =
-  "Pie Duo Office / Media Space v5.7 — Open-World Lesson (Cohen chose Apply open-world lesson in v5.7; L321 best open worlds video lesson attributed, original code): dense reactive authored detail, traversal itself fun, diegetic guidance light music landmark doves wind, six distinct Shalom districts silhouette palette transit sound social rule, NPC routines by clock reacting to restoration, enterable useful building stations Y, eight varied detour secrets joke character item word no copy-paste collectibles, hoverboard ramps shortcuts, Gold Alone authored encounters tracks camp rumour weather stranger ruin, all 22 cartridges one verb rule secret landmark registry in Pause with world monument spot, instant travel district doors in Pause. Cohen phone verdict v5.6 flying cars holo sign Sky Drive work — preserved exactly, Y order unchanged. Original only no copied games, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross honest phone-web, stations teach-pill outcomes not fake interior mesh, dialogue text not voice. Save version 57, v56 saves keep progress, backup kept. Cache-bust ?v=570. Phone-unverified v5.7. " + "Pie Duo Office / Media Space v5.6 — Futuristic Shalom Town Flagship (Cohen 2026-12-30: \"Futureristic shalom town\"). Shalom Town same flagship standard as Gold Alone v5.5: crystal and gold futuristic town, two flying-car sky lanes with moving cars, hoverboard routes and ramps, two river bridges, elevated Sky Drive ring, glass chapel school storehouse hangar cafe and homes with crystal spires, holographic Hebrew signs near-only, six residents with dialogue and behaviours, missions encounters and restoration relighting districts, cinematic guided golden path with free roam open, companions LB RB, transportation hoverboard plus sky lanes, interactive buildings doors and props, original WebAudio town sfx, day rhythm. Other 21 cartridges keep v5.5 specs; Shalom spec updated futuristic in Pause. Audit fixes: lost-lamp bot-parade plaza-lamps and discoveries now reachable by Y, discovery count honest. Original only no copied sci-fi branding, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross, honest phone-web highest-quality ambition not claimed console, flying cars ambient lanes not drivable, dialogue text not voice acting. Save version 56, v55 saves keep progress, backup kept. Cache-bust ?v=560. Phone-unverified. " + "Pie Duo Office / Media Space v5.5 — Gold Alone Flagship + Every Cartridge Spec (Cohen 2026-12-30: graphics CAD design storyline characters dialogue sound effects behaviours visuals fun adventures cinematic guided highest quality companions transportation buildings interactive complex fun at all times, then for all cartridges). Gold Alone full treatment: CAD registry dimensions materials, graphic-design palette type iconography, storyline prep night dawn finale, cast Cohen Ren neighbours Scout Heavy Hacker Golden Intruder with dialogue and behaviours, original WebAudio sfx, glass mansion neighbourhood interactive doors rooms props, missions encounters, companions, hoverboard routes, build-test-master contraptions, no dead time. Same spec template all 22 cartridges family-distinct, Pause shows spec honestly, spec monument visible and Y-interactive in every world. Original only, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross, honest phone-web, dialogue text not voice acting, CAD registry not manufactured mesh, no true physics or online. Save version 55, v54 saves keep progress, backup kept. Cache-bust ?v=550. Phone-unverified. " + "Pie Duo Office / Media Space v5.4 — GPT Games + Action + OS Roadmap (Cohen chose Apply GPT games + action + OS roadmap; GPT advice attributed, original code). P0 audit fixes: companions preserved through every move, Pause cannot trap, save backup + migration validation. Living Shalom Town day rhythm, fountain set piece, encounters, missions, restoration choices. 22 distinct letter abilities/personalities. Grammar bridge pieces. Hoverboard momentum trail ramps. Cinematic camera modes. Cluster Dual Four-Card Reserve earned cards. OS Home Library Office Settings Saves Updates, cartridge manifest, world registry, honest local updates, never-break QA. Save version 54, v53 saves keep progress, backup kept. Cache-bust ?v=540. Phone-unverified. " + "Pie Duo Office / Media Space v5.3 — separate project. GPT Review Polish build 2026-12-30 (Cohen chose Apply GPT review in v5.3; GPT consult attributed advice not fact, GPT opened site but could not verify 3D controller fps). Controller responsiveness: camera smoothing without lag, adjustable deadzone and sensitivity in Pause, immediate visual audio haptic feedback every button, accidental interact guard, touch and physical gamepad every frame, camera never fights movement, Pause never corrupts contraption placement, companion switch preserves movement and camera. Declutter: gameplay HUD essential only, Pause settings Ren exit, Pie OS library settings, office workspace, exactly two displays. Gold Alone build test master: explore collect materials, X preview rotate configure place contraption, contraptions physically trigger animation sound light feedback, improve placement, chapter objective. Lighting materials animation performance LOD baked instancing adaptive resolution smooth highest quality honest phone-web. Progression cartridge identity each family clear. Save version 53, v52 saves keep progress exact place pad settings. Cache-bust ?v=530. Phone-unverified. " + "Pie Duo Office / Media Space v5.2 — separate project. Action First Controller Platform build 2026-12-30 (Cohen-supplied external analysis as direction, built original in this source, no external PR or code claimed: Gold Alone quiz-dominated, Pie Duo visually cluttered, premium gaming product not dashboard, five layers Device Pie OS Controller Cartridge World engine). Action-first gameplay: roam interact contraptions bots main loop, Ren quiz optional learning mission in Pause only never blocking overlay, small teach pill near only. Controller platform: left stick movement, right stick camera touch and physical gamepad, A Verse Light, B Pause, X place contraption or context, Y Interact, LB RB companions, LT glide, RT verse alt, labels match, buttons fire on press, slim grips overlaps zero measured centre clear. Declutter: Device to clean Pie OS to Library hierarchy, duplicate nav panels tiny labels floating controls hidden first view, word-light screens all space. Keep gold cartridge Shalom identity exactly two displays Dual Unified orientation Gold mechanics achievements shelf and every v5.1 cartridge family. Save version 52, v51 saves keep progress and exact place, legacy quiz stage migrates to action trial. Cache-bust ?v=520. Phone-unverified. " + "Pie Duo Office / Media Space v5.1 — separate project. Every Cartridge Upgraded build 2026-12-30 (Cohen: then fix the other games — Shalom Town gameplay, 1 and 2, Gold Alone and Bible, museum, storehouse and learning to be the cartridges; they should be upgraded). Every family a real Pie Duo cartridge insert to full-screen playable with its own verb: Shalom Town golden-path neighbour quests, Journey 1 Alef-Tav 23 plus boss 24 Sparks and ally traits, Journey 2 grammar continuance Root Forge binyanim market speaking door, Gold Alone mansion contraptions chapters graphics step above, Bible study garden dual study in Pause references journal no generated scripture studied never a weapon, Museum exhibit worlds interactive honest Space preview labels, Storehouse spec and enquiry worlds honest labels enquiries only Pure Shekels in-game only, Learning Ren tutor worlds quiz teach progress saved. Pad clear v5.0 kept: buttons fire on press, Trap Gold only, slim grips, overlaps zero measured. Save version 51, v50 saves keep progress and exact place. Cache-bust ?v=510. Phone-unverified. " + "Pie Duo Office / Media Space v5.0 — separate project. Pad Clear Gold Brief build 2026-12-30 (Cohen phone screenshot: game pad crammed, buttons don't work, feels crammed or too far away; make the games better; Gold Alone master brief; use graphics better than Shalom Town). Pad clear: slim translucent blue crystal grips edges only, left stick only with D-pad toggle in Pause never both, Verse Glide gifts spaced no overlaps at phone portrait and landscape, Trap only Gold Alone, shoulders small top corners, buttons fire on press. Games denser vivid: neighbourhood houses lit windows hedges, no grey pyramid centre, cinematic colour script, governor DPR instancing phone smooth, honest phone-web not AAA. Gold Alone original cinematic cartridge: mansion rooms and neighbourhood, 11 chapters nights plus Dawn Finale, four non-lethal contraptions, prep Start Night stealth puzzle comedy beats, collectibles inventory achievements in Pause, co-op pass-and-play architecture honestly labelled no online claimed, independent cartridge save eject version, exactly two displays Dual Unified rotation. Save version 50, v49 saves keep progress and exact place. Cache-bust ?v=500. Phone-unverified. " + "Pie Duo Office / Media Space v4.9 \u2014 separate project. Golden Path Vivid build 2026-12-30 (Cohen: the town should be a bit more linear as to guide experience excitement and fun but still allow for free roaming; cinematic scenes set up for game play; the games themselves should be vivid and attractive intentionally and intellectually; build everything interactive 3D, expensive games and movies appeal and look). Shalom Town golden path plaza to school to chapel to storehouse to hangar to fountain to Golden Gate with glowing stepping stones, arches and lanterns, side alleys and secrets always open for free roam, guide arrow kept. Cinematic beats set up play: skippable camera sweep to control handoff, colour script dawn golden twilight night per scene, sound swell, no black bars. Vivid intentional palettes, awnings and banners, emissive only where meaningful. Interactive 3D props registry: fountain, doors, places, neighbours and letter allies answer when Cohen walks near and taps; office desk pen notebook cartridges kept interactive. Boss entity stands at the gate on boss levels; Gold Alone prep then Start Night. Gaming pad redesigned: translucent blue crystal grips both sides, inner board battery motor hints, ring sticks, crystal D-pad and shoulders, original verse glide trap pause buttons, centre clear. Appeal lessons only, original design and assets, no copied branding maps characters UI or music. Save version 49, v48 saves keep progress and exact place. Cache-bust ?v=490. Honest limit: polished browser 3D, not AAA or a film; Cohen phone is the proof. " + "Pie Duo Office / Media Space v4.8 — separate project. Gaming Pad Boss Cinematic build 2026-12-30 (Cohen: fix gaming pad mode for Pie Duo OS and its games; make games exciting and realistic; Shalom Town Alef-Tav and an extra boss level to complete the cinematic game; Journey 2 teaches Biblical Hebrew Grammar through a fun RPG free-roaming 3D continuance of the first game; Gold Alone futuristic Home Alone-type cinematic, immersive fun realistic; Gemini GPT might have ideas). Gaming pad fixed: radial deadzone sticks, multi-touch D-pad diagonals, per-cartridge labels, idle fade gentler and later, physical gamepad sticks and buttons in game and OS, centre clear, 52px targets. Shalom Town 11 quests with Town Boss finale; Alef-Bet Journey 23 levels Alef to Journey with Tav plus Level 24 Final Boss to complete the cinematic game, Cluster Pie Piece Card kept at Level 23; Journey 2 Grammar 12 levels continuance — companions earned in Journey 1 carry over; Gold Alone 10 nights plus Night 11 Dawn Finale, prep kind traps then night waves, lamp, hoverboard, bots home righteous. Cinematic title beats per flagship, original only, no copied assets or branding; GPT consult 2026-12-30 attributed ideas applied where fitting (three distinct games shared foundation, Static Architect / Corrupted Central Machine 3-phase boss, grammar as gameplay, Gold prep gadgets/robot types/Golden Intruder finale, cinematic camera beats, sound identities, consistent pad, phone performance) — not canon/code; Gemini consult 2026-12-30 attributed ideas applied where fitting (seat zoom chime, verse-light harmonic beam, Sparks, Static Architect boss phases, Root Forge/binyanim, kind gadgets/robot archetypes/Golden Core, elastic camera, pad arc, 30fps governor) — Cohen canon wins conflicts. v4.7 clear game, fallback, crystal cartridges, Notebook pen desk kept. Save version 48, v47 saves keep progress and exact place. Cache-bust ?v=480. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
+  "Pie Duo Office / Media Space v5.8 — Shalom Town 22 Play + 5th Captain Erie TrailBlazer (Cohen 2026-12-31: More like shalom town 22 play; 5th Captain Erie TrailBlazer; Dig deep to make this thing right). Shalom Town is a 22-letter play town: all 22 Hebrew letters live in town as allies with home district, dialogue and ability trial Y, progress Letters n/22 in Pause, letter gates along golden path with free roam, Cluster card and companion earned per letter, Town Boss Static Architect kept, companions up to two LB/RB. Captain Erie TrailBlazer fifth character Unity Captain at Dalet Hangar trailhead, violet striped visor white navy violet gold Unity uniform gold cross, Unity Pulse drone does not count toward two letter companions, Seen-in-Light clips Light Bridge Shield Bubble Rescue Hook Unity Steps watch pray materialize do fade only good works, trail guide to next letter. Hero classes Fire David Shin Water Moses Mem Earth Ruth Bet Air Esther He Avatar Daniel Alef preserved, Erie beside them never replacing Avatar. Deep audit fixes: Cluster Dual sees town-earned letters, letter cards survive sanitize, Y label mirrors Y outcome, dialogue cap raised. Flying cars holo sign Sky Drive phone-proven preserved exactly Y order unchanged. Letters allies never attacked bots home righteous Bible studied enquiries cinema not IMAX cross original honest phone-web dialogue text not voice. Save version 58, v57 saves keep progress, backup kept. Cache-bust ?v=580. Phone-unverified v5.8. " + "Pie Duo Office / Media Space v5.7 — Open-World Lesson (Cohen chose Apply open-world lesson in v5.7; L321 best open worlds video lesson attributed, original code): dense reactive authored detail, traversal itself fun, diegetic guidance light music landmark doves wind, six distinct Shalom districts silhouette palette transit sound social rule, NPC routines by clock reacting to restoration, enterable useful building stations Y, eight varied detour secrets joke character item word no copy-paste collectibles, hoverboard ramps shortcuts, Gold Alone authored encounters tracks camp rumour weather stranger ruin, all 22 cartridges one verb rule secret landmark registry in Pause with world monument spot, instant travel district doors in Pause. Cohen phone verdict v5.6 flying cars holo sign Sky Drive work — preserved exactly, Y order unchanged. Original only no copied games, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross honest phone-web, stations teach-pill outcomes not fake interior mesh, dialogue text not voice. Save version 57, v56 saves keep progress, backup kept. Cache-bust ?v=570. Phone-unverified v5.7. " + "Pie Duo Office / Media Space v5.6 — Futuristic Shalom Town Flagship (Cohen 2026-12-30: \"Futureristic shalom town\"). Shalom Town same flagship standard as Gold Alone v5.5: crystal and gold futuristic town, two flying-car sky lanes with moving cars, hoverboard routes and ramps, two river bridges, elevated Sky Drive ring, glass chapel school storehouse hangar cafe and homes with crystal spires, holographic Hebrew signs near-only, six residents with dialogue and behaviours, missions encounters and restoration relighting districts, cinematic guided golden path with free roam open, companions LB RB, transportation hoverboard plus sky lanes, interactive buildings doors and props, original WebAudio town sfx, day rhythm. Other 21 cartridges keep v5.5 specs; Shalom spec updated futuristic in Pause. Audit fixes: lost-lamp bot-parade plaza-lamps and discoveries now reachable by Y, discovery count honest. Original only no copied sci-fi branding, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross, honest phone-web highest-quality ambition not claimed console, flying cars ambient lanes not drivable, dialogue text not voice acting. Save version 56, v55 saves keep progress, backup kept. Cache-bust ?v=560. Phone-unverified. " + "Pie Duo Office / Media Space v5.5 — Gold Alone Flagship + Every Cartridge Spec (Cohen 2026-12-30: graphics CAD design storyline characters dialogue sound effects behaviours visuals fun adventures cinematic guided highest quality companions transportation buildings interactive complex fun at all times, then for all cartridges). Gold Alone full treatment: CAD registry dimensions materials, graphic-design palette type iconography, storyline prep night dawn finale, cast Cohen Ren neighbours Scout Heavy Hacker Golden Intruder with dialogue and behaviours, original WebAudio sfx, glass mansion neighbourhood interactive doors rooms props, missions encounters, companions, hoverboard routes, build-test-master contraptions, no dead time. Same spec template all 22 cartridges family-distinct, Pause shows spec honestly, spec monument visible and Y-interactive in every world. Original only, letters allies bots home righteous Bible studied enquiries cinema not IMAX cross, honest phone-web, dialogue text not voice acting, CAD registry not manufactured mesh, no true physics or online. Save version 55, v54 saves keep progress, backup kept. Cache-bust ?v=550. Phone-unverified. " + "Pie Duo Office / Media Space v5.4 — GPT Games + Action + OS Roadmap (Cohen chose Apply GPT games + action + OS roadmap; GPT advice attributed, original code). P0 audit fixes: companions preserved through every move, Pause cannot trap, save backup + migration validation. Living Shalom Town day rhythm, fountain set piece, encounters, missions, restoration choices. 22 distinct letter abilities/personalities. Grammar bridge pieces. Hoverboard momentum trail ramps. Cinematic camera modes. Cluster Dual Four-Card Reserve earned cards. OS Home Library Office Settings Saves Updates, cartridge manifest, world registry, honest local updates, never-break QA. Save version 54, v53 saves keep progress, backup kept. Cache-bust ?v=540. Phone-unverified. " + "Pie Duo Office / Media Space v5.3 — separate project. GPT Review Polish build 2026-12-30 (Cohen chose Apply GPT review in v5.3; GPT consult attributed advice not fact, GPT opened site but could not verify 3D controller fps). Controller responsiveness: camera smoothing without lag, adjustable deadzone and sensitivity in Pause, immediate visual audio haptic feedback every button, accidental interact guard, touch and physical gamepad every frame, camera never fights movement, Pause never corrupts contraption placement, companion switch preserves movement and camera. Declutter: gameplay HUD essential only, Pause settings Ren exit, Pie OS library settings, office workspace, exactly two displays. Gold Alone build test master: explore collect materials, X preview rotate configure place contraption, contraptions physically trigger animation sound light feedback, improve placement, chapter objective. Lighting materials animation performance LOD baked instancing adaptive resolution smooth highest quality honest phone-web. Progression cartridge identity each family clear. Save version 53, v52 saves keep progress exact place pad settings. Cache-bust ?v=530. Phone-unverified. " + "Pie Duo Office / Media Space v5.2 — separate project. Action First Controller Platform build 2026-12-30 (Cohen-supplied external analysis as direction, built original in this source, no external PR or code claimed: Gold Alone quiz-dominated, Pie Duo visually cluttered, premium gaming product not dashboard, five layers Device Pie OS Controller Cartridge World engine). Action-first gameplay: roam interact contraptions bots main loop, Ren quiz optional learning mission in Pause only never blocking overlay, small teach pill near only. Controller platform: left stick movement, right stick camera touch and physical gamepad, A Verse Light, B Pause, X place contraption or context, Y Interact, LB RB companions, LT glide, RT verse alt, labels match, buttons fire on press, slim grips overlaps zero measured centre clear. Declutter: Device to clean Pie OS to Library hierarchy, duplicate nav panels tiny labels floating controls hidden first view, word-light screens all space. Keep gold cartridge Shalom identity exactly two displays Dual Unified orientation Gold mechanics achievements shelf and every v5.1 cartridge family. Save version 52, v51 saves keep progress and exact place, legacy quiz stage migrates to action trial. Cache-bust ?v=520. Phone-unverified. " + "Pie Duo Office / Media Space v5.1 — separate project. Every Cartridge Upgraded build 2026-12-30 (Cohen: then fix the other games — Shalom Town gameplay, 1 and 2, Gold Alone and Bible, museum, storehouse and learning to be the cartridges; they should be upgraded). Every family a real Pie Duo cartridge insert to full-screen playable with its own verb: Shalom Town golden-path neighbour quests, Journey 1 Alef-Tav 23 plus boss 24 Sparks and ally traits, Journey 2 grammar continuance Root Forge binyanim market speaking door, Gold Alone mansion contraptions chapters graphics step above, Bible study garden dual study in Pause references journal no generated scripture studied never a weapon, Museum exhibit worlds interactive honest Space preview labels, Storehouse spec and enquiry worlds honest labels enquiries only Pure Shekels in-game only, Learning Ren tutor worlds quiz teach progress saved. Pad clear v5.0 kept: buttons fire on press, Trap Gold only, slim grips, overlaps zero measured. Save version 51, v50 saves keep progress and exact place. Cache-bust ?v=510. Phone-unverified. " + "Pie Duo Office / Media Space v5.0 — separate project. Pad Clear Gold Brief build 2026-12-30 (Cohen phone screenshot: game pad crammed, buttons don't work, feels crammed or too far away; make the games better; Gold Alone master brief; use graphics better than Shalom Town). Pad clear: slim translucent blue crystal grips edges only, left stick only with D-pad toggle in Pause never both, Verse Glide gifts spaced no overlaps at phone portrait and landscape, Trap only Gold Alone, shoulders small top corners, buttons fire on press. Games denser vivid: neighbourhood houses lit windows hedges, no grey pyramid centre, cinematic colour script, governor DPR instancing phone smooth, honest phone-web not AAA. Gold Alone original cinematic cartridge: mansion rooms and neighbourhood, 11 chapters nights plus Dawn Finale, four non-lethal contraptions, prep Start Night stealth puzzle comedy beats, collectibles inventory achievements in Pause, co-op pass-and-play architecture honestly labelled no online claimed, independent cartridge save eject version, exactly two displays Dual Unified rotation. Save version 50, v49 saves keep progress and exact place. Cache-bust ?v=500. Phone-unverified. " + "Pie Duo Office / Media Space v4.9 \u2014 separate project. Golden Path Vivid build 2026-12-30 (Cohen: the town should be a bit more linear as to guide experience excitement and fun but still allow for free roaming; cinematic scenes set up for game play; the games themselves should be vivid and attractive intentionally and intellectually; build everything interactive 3D, expensive games and movies appeal and look). Shalom Town golden path plaza to school to chapel to storehouse to hangar to fountain to Golden Gate with glowing stepping stones, arches and lanterns, side alleys and secrets always open for free roam, guide arrow kept. Cinematic beats set up play: skippable camera sweep to control handoff, colour script dawn golden twilight night per scene, sound swell, no black bars. Vivid intentional palettes, awnings and banners, emissive only where meaningful. Interactive 3D props registry: fountain, doors, places, neighbours and letter allies answer when Cohen walks near and taps; office desk pen notebook cartridges kept interactive. Boss entity stands at the gate on boss levels; Gold Alone prep then Start Night. Gaming pad redesigned: translucent blue crystal grips both sides, inner board battery motor hints, ring sticks, crystal D-pad and shoulders, original verse glide trap pause buttons, centre clear. Appeal lessons only, original design and assets, no copied branding maps characters UI or music. Save version 49, v48 saves keep progress and exact place. Cache-bust ?v=490. Honest limit: polished browser 3D, not AAA or a film; Cohen phone is the proof. " + "Pie Duo Office / Media Space v4.8 — separate project. Gaming Pad Boss Cinematic build 2026-12-30 (Cohen: fix gaming pad mode for Pie Duo OS and its games; make games exciting and realistic; Shalom Town Alef-Tav and an extra boss level to complete the cinematic game; Journey 2 teaches Biblical Hebrew Grammar through a fun RPG free-roaming 3D continuance of the first game; Gold Alone futuristic Home Alone-type cinematic, immersive fun realistic; Gemini GPT might have ideas). Gaming pad fixed: radial deadzone sticks, multi-touch D-pad diagonals, per-cartridge labels, idle fade gentler and later, physical gamepad sticks and buttons in game and OS, centre clear, 52px targets. Shalom Town 11 quests with Town Boss finale; Alef-Bet Journey 23 levels Alef to Journey with Tav plus Level 24 Final Boss to complete the cinematic game, Cluster Pie Piece Card kept at Level 23; Journey 2 Grammar 12 levels continuance — companions earned in Journey 1 carry over; Gold Alone 10 nights plus Night 11 Dawn Finale, prep kind traps then night waves, lamp, hoverboard, bots home righteous. Cinematic title beats per flagship, original only, no copied assets or branding; GPT consult 2026-12-30 attributed ideas applied where fitting (three distinct games shared foundation, Static Architect / Corrupted Central Machine 3-phase boss, grammar as gameplay, Gold prep gadgets/robot types/Golden Intruder finale, cinematic camera beats, sound identities, consistent pad, phone performance) — not canon/code; Gemini consult 2026-12-30 attributed ideas applied where fitting (seat zoom chime, verse-light harmonic beam, Sparks, Static Architect boss phases, Root Forge/binyanim, kind gadgets/robot archetypes/Golden Core, elastic camera, pad arc, 30fps governor) — Cohen canon wins conflicts. v4.7 clear game, fallback, crystal cartridges, Notebook pen desk kept. Save version 48, v47 saves keep progress and exact place. Cache-bust ?v=480. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.7 — separate project. Clear Game Desk Pen Notebook build 2026-12-30 (Cohen: Library office media space and Pie Duo interactive, a desk and pen for the Pie Duo, Notebook on Pie Duo OS, fix and upgrade all, fix and upgrade Pie Duo OS; then scan code and logic for cohesiveness). Interactive desk in the Office: pick up the crystal-and-gold pen, it follows your finger with a hover glow, write and draw in the Notebook and on the screens, put it back on the desk; pen auto-returns when a cartridge game starts. Notebook is a Pie OS system tool reached from the desk, Office and Library — translucent colour-coded notebooks, sections and pages, pen ink colours and widths, highlighter, eraser, typed text, Hebrew letter stamps, checklists, search across pages, page thumbnails, undo and redo, autosave on this device only, copy or download export; Dual shows index and tools beside the page, Single spans the full length. Your old document, whiteboard, Bible journal and projects are copied into the first Notebook on migration and the originals stay where they were. Cohesion scan: one Duo parent, clean Pie OS only activates cartridges, one launch chain, one save truth, one cartridge registry and family colours, no duplicate nav, every door real or honestly planned. v4.6 clear-screen fix kept frozen: game layer on the body, first frame visible, no black screen, watchdog Retry. Save version 47, v46 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=470. Honest limit: polished browser 3D, local-only Notebook, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.6 — separate project. Clear Screen build 2026-12-30 (Cohen phone verdict: Shalom Town has a black screen on top of it so I can't see the game; larger and better ergonomics; gaming pad mode intuitively for cartridges; clean up the Pie Duo, clean up the code fix errors; correct games and cartridges functional 3D, build each cartridge; fix Pie Duo OS, gestures options behaviours appearance; theme this thing for Cohen Series). Audit found the black screen: the fixed game overlay lived inside the 3D-transformed Duo so it never reached the viewport and its dark background painted over both screens, the game canvas was opaque black until first render with no context-restored or tick-error recovery, the Duel cartridge got a dark fallback card by construction, letterbox bars were pure black, and overlays gaming-pad never hid. Now the game layer lives on the body outside the transformed Duo, first visible frame is the world (sky clear colour, transparent span, no letterbox, small title pill hides after first frame with timeout), tick errors and context loss show Retry/Exit and stop, Duel opens its arena first, gaming pad hides all chrome, larger 48px+ pad targets with no overlaps, HUD objective+Pause only, twist-to-handheld fixed. Save version 46, v45 saves keep pose, progress, cartridges, stamps, observance and RPG exact place. Cache-bust ?v=460. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
   "Pie Duo Office / Media Space v4.5 — separate project. Cartridge Showcase + Cinematic Sound + Colour Library build 2026-12-30 (Cohen: cartridges displayed and seen better when in the Pie Duo; sound effects like a premium phone, cinematic for cartridges; make sure cartridges work; better graphics; better Library colour coded Bible Learn Game Museum Storehouse; Bible, Shalom Town, Journey 1 and 2, Gold Alone perfect). Inserted cartridges show as a crystal portion in the slim slot rail and side slots — themed colour, Hebrew letter, title, gold contacts, light-pipe seat glow, Inserted/Running state — and stay seen in gaming-pad play as a top-edge showcase pill that opens Pause, without eating screen space. Original synthesized cinematic sound (no copied sounds or branding): seat click and chime, eject pop, select tick, activate swell, verse light, bot home, level clear, UI tap; on after Cohen asked, only after a user gesture, volume and mute in Customize, haptics paired where supported with honest iOS label. Library is colour-coded by family — chosen scheme reconciled from Gemini/GPT/Claude crew: Bible ivory cross, Learn sapphire letter tile, Game coral gem, Museum amethyst arch, Storehouse teal jar — gold stays the device, green stays the bots, glyph plus hue so colour is never the only signal — every one of 22 cartridges in exactly one family, filter chips and shelf bands in family colour, Space previews honestly in Museum, Storehouse enquiries only. Flagships: Bible world full screen with study dual in Pause, Shalom Town 10 place quests, Journey 1 Alef-Bet 23 levels to Cluster Pie Piece Card, Journey 2 Grammar 12 levels (count Cohen-confirmable), Gold Alone 10 nights. v4.4 same-tap full-screen chain kept and re-verified for all 22, never blank Retry/Exit. Save version 45, v44 saves keep pose, progress, cartridges, stamps, observance and RPG exact place; old shelf filters migrate to families. Cache-bust ?v=450. Honest limit: polished browser 3D, not AAA/Unreal/hardware; Cohen phone is the proof. " +
@@ -116,7 +116,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 57;
+export const SAVE_VERSION = 58;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
@@ -230,7 +230,7 @@ export interface Prefs {
   /* v4.6 black-screen fix + ergonomics + cleanup. */
   clear46: boolean;
   /* v4.7 desk + pen + Notebook + cohesion scan. */
-  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; town56: boolean; open57: boolean; secrets57: string[]; interiors57: string[]; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; backup56: string; backup57: string; penMode: boolean; penColor: string; penWidth: number;
+  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; town56: boolean; open57: boolean; town58: boolean; heroClass58: string; secrets57: string[]; interiors57: string[]; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; backup56: string; backup57: string; backup58: string; penMode: boolean; penColor: string; penWidth: number;
   notebook: NotebookState;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
@@ -454,15 +454,18 @@ export function sanitizePrefs(raw: unknown): Prefs {
      * 120k copies. Progress, cards, companions, encounters,
      * restoration, discoveries and dialogue all kept. */
     backup54: "",
-    spec55: true, town56: true, open57: true,
+    spec55: true, town56: true, open57: true, town58: true,
+    heroClass58: ["fire","water","earth","air","avatar"].includes(o.heroClass58 as string) ? String(o.heroClass58) : "avatar",
     secrets57: sanitizeIds54(o.secrets57, OPEN_WORLD_SECRETS57.map((x) => x.id)),
     interiors57: sanitizeIds54(o.interiors57, OPEN_WORLD_DISTRICTS57.map((x) => x.id)),
     dialogueSeen55: Array.isArray(o.dialogueSeen55)
-      ? [...new Set(o.dialogueSeen55.filter((x): x is string => typeof x === "string"))].slice(0, 64) : [],
-    backup55: "", backup56: "",
-    /* v5.7 audit: one backup only — backup57 replaces backup56. */
-    backup57: prevVersion >= 57 && typeof o.backup57 === "string" && o.backup57 ? o.backup57.slice(0, 120000)
-      : (prevVersion > 0 && prevVersion < 57 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
+      ? [...new Set(o.dialogueSeen55.filter((x): x is string => typeof x === "string"))].slice(0, 128) : [],
+    backup55: "", backup56: "", backup57: "",
+    /* v5.8 audit: one backup only — backup58 replaces backup57.
+     * Backup is kept before migration/import/reset; no restore
+     * claim is made in UI copy (deep audit P0). */
+    backup58: prevVersion >= 58 && typeof o.backup58 === "string" && o.backup58 ? o.backup58.slice(0, 120000)
+      : (prevVersion > 0 && prevVersion < 58 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
     penMode: o.penMode === true, penColor: NOTEBOOK_INKS.some((c) => c.id === o.penColor) ? String(o.penColor) : "sapphire", penWidth: [2,4,7,12].includes(o.penWidth as number) ? (o.penWidth as number) : 4,
     notebook: sanitizeNotebook(o.notebook, { doc: typeof o.officeDoc === "string" ? o.officeDoc : "", board: typeof o.officeBoard === "string" ? o.officeBoard : "", journal: typeof o.bibleNote === "string" ? o.bibleNote : "", projects: sanitizeOfficeProjects(o.officeProjects) }),
     rpg: sanitizeRpg(o.rpg),
@@ -3894,11 +3897,13 @@ export function rpgWorld(id: unknown): RpgWorld | null {
 }
 export interface RpgProgress { x: number; z: number; yaw: number; found: string[]; score: number; clears: number; home: number; botsHome: number[];
   level: number; unlocked: number; completed: number[]; companions: string[]; chosen: string[]; levelHomeStart: number; levelArmed: boolean;
-  stage: RpgStage; attempts: number; quizDone?: number[]; cards: string[]; visited?: string[]; met?: string[]; traps: { x: number; z: number; kind?: string; rot?: number }[]; lamp: number; mats?: number; tested?: number }
+  stage: RpgStage; attempts: number; quizDone?: number[]; cards: string[]; visited?: string[]; met?: string[]; traps: { x: number; z: number; kind?: string; rot?: number }[]; lamp: number; mats?: number; tested?: number;
+  letters58?: string[]; erie58?: { met: boolean; guide: boolean; clip: string } }
 export function rpgStart(world: RpgWorld): RpgProgress {
   return { x: 0, z: 15, yaw: Math.PI, found: [], score: 0, clears: 0, home: 0, botsHome: [],
     level: 1, unlocked: 1, completed: [], companions: [], chosen: [], levelHomeStart: 0, levelArmed: true,
-    stage: "meet", attempts: 0, cards: [], traps: [], lamp: 3, mats: 3, tested: 0, visited: [], met: [] };
+    stage: "meet", attempts: 0, cards: [], traps: [], lamp: 3, mats: 3, tested: 0, visited: [], met: [],
+    letters58: [], erie58: { met: false, guide: false, clip: "light-bridge" } };
 }
 const rpgNum = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === "number" && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
@@ -3943,7 +3948,7 @@ export function sanitizeRpg(raw: unknown): Record<string, RpgProgress> {
       levelArmed: r.levelArmed !== false,
       stage: (r.stage === "quiz" ? "trial" : ["meet", "trial", "gate"].includes(r.stage as string) ? r.stage : "meet") as RpgStage, // v5.2 legacy quiz migrates to action
       attempts: clampCount(r.attempts, 999), quizDone: Array.isArray(r.quizDone) ? [...new Set(r.quizDone.filter((n): n is number => typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= total))] : [],
-      cards: sanitizeIds(r.cards, rpgLevels(w).map((l) => l.card)),
+      cards: sanitizeIds(r.cards, [...rpgLevels(w).map((l) => l.card), ...LETTERS.map((l) => `card-${l.name.toLowerCase()}`)]), // v5.8 town letter cards survive sanitize (deep audit P0)
       traps: (Array.isArray(r.traps) ? r.traps : []).slice(0, 3)
         .filter((t): t is { x: number; z: number } => Boolean(t) && typeof t === "object")
         .map((t) => { const tt = t as {x:unknown;z:unknown;kind?:unknown;rot?:unknown};
@@ -3953,6 +3958,11 @@ export function sanitizeRpg(raw: unknown): Record<string, RpgProgress> {
       lamp: Math.max(0, Math.min(3, typeof r.lamp === "number" && Number.isFinite(r.lamp) ? Math.floor(r.lamp) : 3)),
       mats: Math.max(0, Math.min(9, typeof r.mats === "number" && Number.isFinite(r.mats) ? Math.floor(r.mats) : 3)),
       tested: clampCount(r.tested, 999),
+      letters58: sanitizeIds54(r.letters58, LETTERS.map((l) => l.name)),
+      erie58: { met: Boolean((r.erie58 as { met?: unknown } | undefined)?.met),
+        guide: Boolean((r.erie58 as { guide?: unknown } | undefined)?.guide),
+        clip: ["light-bridge","shield-bubble","rescue-hook","unity-steps"].includes((r.erie58 as { clip?: unknown } | undefined)?.clip as string)
+          ? String((r.erie58 as { clip?: unknown }).clip) : "light-bridge" },
       visited: sanitizeIds54(r.visited, w.places.map((pl) => pl.name)),
       met: sanitizeIds54(r.met, (RPG_NEIGHBOURS[w.id] ?? []).map((n) => n.name)),
     };
@@ -5274,7 +5284,7 @@ export function graphicsPlan53(): { lod: string; baked: string; instancing: stri
 export function sanitizeIds54(raw: unknown, allowed: string[]): string[] {
   if (!Array.isArray(raw)) return [];
   const ok = new Set(allowed);
-  return [...new Set(raw.filter((x): x is string => typeof x === "string" && ok.has(x)))].slice(0, 64);
+  return [...new Set(raw.filter((x): x is string => typeof x === "string" && ok.has(x)))].slice(0, 128);
 }
 /** 22 distinct meaning-derived abilities + personalities. */
 export const LETTER_ABILITIES54 = [
@@ -5452,9 +5462,9 @@ export function cartridgeManifest54(cartId: unknown) {
   const c = CARTRIDGES.find((x) => x.id === cartId) ?? null;
   if (!c) return null;
   const world = RPG_WORLDS.find((w) => w.cartId === c.id) ?? null;
-  return { id: c.id, version: "5.7.0", minOS: "5.7", saveSchema: SAVE_VERSION,
+  return { id: c.id, version: "5.8.0", minOS: "5.8", saveSchema: SAVE_VERSION,
     world: world ? world.id : "app", family: libraryFamily(c.id).id,
-    plain: `Manifest ${c.id} · v5.7.0 · min Pie OS 5.7 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
+    plain: `Manifest ${c.id} · v5.8.0 · min Pie OS 5.8 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
 }
 export function worldEnginePlan54() {
   const ids = RPG_WORLDS.map((w) => w.id);
@@ -5471,14 +5481,14 @@ export function osAreasPlan54() {
     plain: "Pie OS clean areas: Home · Library · Office · Settings · Saves · Updates. Device centre, crystal and gold, word-light. Updates and Saves live inside the Save door so the four clean doors stay clean." };
 }
 export function updatesPlan54() {
-  return { osVersion: "5.7.0", saveSchema: SAVE_VERSION, onlineCheck: false,
-    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "5.7.0" })),
-    plain: "Updates: Pie OS 5.7.0 on this device · cartridges 5.7.0 · save schema 57. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
+  return { osVersion: "5.8.0", saveSchema: SAVE_VERSION, onlineCheck: false,
+    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "5.8.0" })),
+    plain: "Updates: Pie OS 5.8.0 on this device · cartridges 5.8.0 · save schema 58. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
 }
 export function saveEnvelope54(prefs: unknown, exportedAt: unknown) {
   const body = JSON.stringify(prefs ?? {});
   let hash = 0; for (let i = 0; i < body.length; i++) hash = ((hash * 31) + body.charCodeAt(i)) >>> 0;
-  return { app: "pie-duo-office-media-space", build: "5.7.0", saveSchema: SAVE_VERSION,
+  return { app: "pie-duo-office-media-space", build: "5.8.0", saveSchema: SAVE_VERSION,
     exportedAt: typeof exportedAt === "string" ? exportedAt : "", checksum: hash.toString(16),
     prefs: prefs ?? {} };
 }
@@ -5497,7 +5507,7 @@ export function migrationPlan54(prev: unknown) {
   const v = typeof prev === "number" && Number.isFinite(prev) ? prev : 0;
   return { from: v, to: SAVE_VERSION, backup: v > 0 && v < SAVE_VERSION,
     plain: v >= SAVE_VERSION ? "Save already current — progress kept."
-      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup57, progress/cards/companions/stamps/encounters/restoration/secrets preserved, open-world fields start empty.` };
+      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup58, progress/cards/companions/stamps/encounters/restoration/secrets/letters preserved, town-22 fields start empty.` };
 }
 /** Cluster Dual Four-Card Reserve (canon). */
 export function clusterDualStart54(earned: unknown, seed: unknown) {
@@ -5858,11 +5868,11 @@ export function allCartridgeSpecs55() {
     && s.buildings.length >= 4 && s.interactive.sfx === "spec-wake").length;
   return { specs, total: specs.length, complete,
     flagship: specs.find((s) => s.flagship)?.cartId ?? null,
-    plain: `Cartridge specs v5.7: ${complete}/${specs.length} complete (CAD, design, story, characters, dialogue, sfx, behaviours, visuals, adventure, cinematic, companions, transport, buildings, interactive). Gold Alone flagship, futuristic Shalom Town flagship, then all cartridges.` };
+    plain: `Cartridge specs v5.8: ${complete}/${specs.length} complete (CAD, design, story, characters, dialogue, sfx, behaviours, visuals, adventure, cinematic, companions, transport, buildings, interactive). Gold Alone flagship, futuristic Shalom Town flagship, then all cartridges.` };
 }
 export function specDialogueStep55(seen: unknown, dialogueId: unknown) {
   const list = Array.isArray(seen)
-    ? [...new Set(seen.filter((x): x is string => typeof x === "string"))].slice(0, 64) : [];
+    ? [...new Set(seen.filter((x): x is string => typeof x === "string"))].slice(0, 128) : [];
   const id = typeof dialogueId === "string" && dialogueId ? dialogueId : "gold-open";
   const fresh = !list.includes(id);
   return { seen: fresh ? [...list, id] : list, fresh,
@@ -6290,7 +6300,7 @@ export function allCartridgeOpenWorld57() {
     rules: new Set(rows.map((r) => r.rule)).size,
     secrets: new Set(rows.map((r) => r.secret)).size,
     landmarks: new Set(rows.map((r) => r.landmark)).size,
-    plain: `Open-world registry v5.7: ${rows.length} cartridges, each one verb, one rule, one secret, one landmark — dense authored districts, not reskins.` };
+    plain: `Open-world registry v5.8: ${rows.length} cartridges, each one verb, one rule, one secret, one landmark — dense authored districts, not reskins.` };
 }
 export function openWorldPlan57(hour: unknown, restored: unknown, encounters: unknown, secrets: unknown, interiors: unknown) {
   const day = townDayPlan54(hour);
@@ -6307,4 +6317,150 @@ export function openWorldPlan57(hour: unknown, restored: unknown, encounters: un
       `secrets ${found.length}/${OPEN_WORLD_SECRETS57.length}, stations ${inside.length}/${OPEN_WORLD_DISTRICTS57.length}, ` +
       `${OPEN_WORLD_SHORTCUTS57.length} shortcuts, diegetic light/music/doves/wind. ` +
       `Small dense authored town — no big empty copy-paste. ${guide.plain}` };
+}
+
+/* ===== v5.8 Shalom Town 22 Play + 5th Captain Erie =====
+ * Cohen 2026-12-31: "More like shalom town 22 play" +
+ * "5th Captain Erie TrailBlazer" + "Dig deep to make this
+ * thing right". Parallel 22-resident system inside futuristic
+ * Shalom Town (11 quests + Town Boss kept, saves unbroken):
+ * every letter lives in town, home district, dialogue,
+ * ability trial Y, companion + Cluster card earned, progress
+ * Letters n/22 derived never stored as a count. Spots clear
+ * of phone-proven future spots/holo signs/monument/secrets/
+ * stations (deep audit distances, QA-executed). Erie is the
+ * 5th character beside the five Blessed hero classes, never
+ * a letter companion, Unity Pulse never counts toward two. */
+export const HERO_CLASSES58 = [
+  { id: "fire", name: "Blessed Fire", hero: "David", letter: "Shin", glyph: "ש", icon: "🔥", color: "#f97316",
+    plain: "Blessed Fire — David, Shin ש peace fire: courage that warms the town." },
+  { id: "water", name: "Blessed Water", hero: "Moses", letter: "Mem", glyph: "מ", icon: "💧", color: "#14b8a6",
+    plain: "Blessed Water — Moses, Mem מ living water: calm that refreshes neighbours." },
+  { id: "earth", name: "Blessed Earth", hero: "Ruth", letter: "Bet", glyph: "ב", icon: "🌍", color: "#a9744f",
+    plain: "Blessed Earth — Ruth, Bet ב house: loyalty that builds a home." },
+  { id: "air", name: "Blessed Air", hero: "Esther", letter: "He", glyph: "ה", icon: "🌬️", color: "#22c55e",
+    plain: "Blessed Air — Esther, He ה window: brave breath, behold and speak." },
+  { id: "avatar", name: "Blessed Avatar", hero: "Daniel", letter: "Alef", glyph: "א", icon: "🔥💧🌍🌬️", color: "#e8edf2",
+    plain: "Blessed Avatar — Daniel, Alef א beginning: fire water earth air in unity." },
+] as const;
+export function heroClass58(id: unknown) {
+  return HERO_CLASSES58.find((c) => c.id === id) ?? HERO_CLASSES58[4];
+}
+/** Captain Erie TrailBlazer — original Cohen character from
+ * his sketch spec. Unity Captain, Dalet Hangar trailhead,
+ * Seen-in-Light gift: watch, pray, materialize, do, fade.
+ * Only good works form; never copies a person, a letter
+ * companion or Scripture; Bible opened and studied. */
+export const ERIE58 = {
+  name: "5th Captain Erie TrailBlazer", title: "Unity Captain of the Christian spaceships",
+  icon: "🛸", x: -7.5, z: 10, home: "Dalet Hangar trailhead",
+  look: "short dark hair, wide translucent violet striped visor, white/navy/violet/gold Unity uniform, gold cross emblem, centre gold buttons, gadget belt and gauntlet (non-lethal verse-light tools), armored boots, clear-glass tech panels",
+  sidekick: "Unity Pulse — small violet/gold electric drone, gentle blue arcs, scout/light/helper; a tool companion, never counts toward the two letter companions",
+  personality: "calm, disciplined, joyful, protective; short clear lines for young and old",
+  dialogue: [
+    "Unity Captain Erie TrailBlazer. Ready to blaze a trail of light?",
+    "Stay together. Unity is our strength.",
+    "My goggles show me a clip of light. What I see materializes — then I do what I saw. A gift from God, so I pray first, every time.",
+    "Only good works form in the light: rescue, repair, shelter, unity. Anything harmful just fades.",
+    "We don't destroy bots. We send them home righteous.",
+    "Be a light. Be saved.",
+  ],
+  clips: [
+    { id: "light-bridge", name: "Light Bridge", letter: "Dalet", glyph: "ד",
+      plain: "Watch the bridge of light, pray, it materializes in clear glass-light with gold edges — Erie crosses, neighbours follow, then it fades." },
+    { id: "shield-bubble", name: "Shield Bubble", letter: "Chet", glyph: "ח",
+      plain: "Watch the shelter bubble, pray, it forms over the neighbours — bots calm outside it, sent home righteous, then it fades." },
+    { id: "rescue-hook", name: "Rescue Hook", letter: "Vav", glyph: "ו",
+      plain: "Watch the rescue hook, pray, it materializes — Erie hooks the lost lamp home, gentle and kind, then it fades." },
+    { id: "unity-steps", name: "Unity Steps", letter: "Lamed", glyph: "ל",
+      plain: "Watch the unity steps, pray, they form one by one — Erie climbs, teaching each step, then they return to light." },
+  ],
+  abilities: ["Seen-in-Light hologram materialization (watch 2.2s, materialize 1.2s, do 2.6s, fade 1.0s)",
+    "TrailBlazer Step — fast dash that opens blocked paths",
+    "Gadget Gauntlet — hook, light, repair, shield bubble, non-lethal only",
+    "Unity Pulse scout — reveals next letter trail, carries small items",
+    "Captain's Unity Call — rallies neighbours and righteous bots to help"],
+  plain: "5th Captain Erie TrailBlazer, Unity Captain at Dalet Hangar trailhead — trail guide to the next letter, Seen-in-Light clips, Unity Pulse drone. Fifth character beside the five Blessed hero classes; never a letter companion, never replaces Avatar.",
+} as const;
+export function erieClip58(id: unknown) {
+  return ERIE58.clips.find((c) => c.id === id) ?? ERIE58.clips[0];
+}
+export function erieAt58(x: unknown, z: unknown): boolean {
+  const px = typeof x === "number" && Number.isFinite(x) ? x : 999;
+  const pz = typeof z === "number" && Number.isFinite(z) ? z : 999;
+  return Math.hypot(ERIE58.x - px, ERIE58.z - pz) <= 2.4;
+}
+/** 22 letter residents. Coords QA-verified clear of proven
+ * future spots (>3.7), monument (>3.7), holo signs (>2.0),
+ * secrets (>2.7), district centres (>3.5), gate and Erie. */
+const LETTER_HOME58: [number, number, string][] = [
+  [-4.5, 5, "plaza"], [-8, 6, "hangar"], [-12, 0, "hangar"], [-11, 3.5, "hangar"],
+  [-8, -11, "chapel"], [-4, -4, "chapel"], [5, -2, "school"], [-5, -8, "chapel"],
+  [6, 6, "plaza"], [10, 0, "storehouse"], [15, 0, "storehouse"], [8, -2, "school"],
+  [0, 13, "cafe"], [-5, 12.5, "hangar"], [10, 11, "cafe"], [7, 11, "cafe"],
+  [16, -3, "storehouse"], [5, -13, "school"], [-1, -6, "chapel"], [12, -12, "school"],
+  [3, 9.5, "plaza"], [5, -16, "school"],
+];
+export const SHALOM_LETTERS58 = LETTERS.map((l, i) => {
+  const [x, z, district] = LETTER_HOME58[i];
+  const ab = letterAbility54(l.name);
+  const home = OPEN_WORLD_DISTRICTS57.find((d) => d.id === district) ?? OPEN_WORLD_DISTRICTS57[0];
+  return { id: `letter-${l.name.toLowerCase()}`, index: i, name: l.name, glyph: l.glyph,
+    sound: l.sound, meaning: l.meaning, value: l.value, word: l.word, translit: l.translit,
+    gloss: l.gloss, color: l.color, x, z, district, home: home.name,
+    ability: ab.ability, personality: ab.personality, effect: ab.effect,
+    card: `card-${l.name.toLowerCase()}`,
+    dialogue: `${l.glyph} ${l.name}: "Shalom, Cohen! I live by ${home.name}. ${l.word} ${l.translit} — ${l.gloss}. My gift: ${ab.ability}, ${ab.effect}."`,
+    trial: `Ability trial — ${ab.ability}: ${ab.effect}. ${l.name} is your ally, never attacked; verse light sends bots home righteous.`,
+    gate: i === 21 ? "Tav Final Gate — Alef to Tav complete in town; Town Boss Static Architect waits at Level 11."
+      : `Letter gate ${i + 1}/22 — next ${LETTERS[i + 1].glyph} ${LETTERS[i + 1].name} along the golden path, free roam always open.` };
+});
+export function letterSpot58(x: unknown, z: unknown): (typeof SHALOM_LETTERS58)[number] | null {
+  const px = typeof x === "number" && Number.isFinite(x) ? x : 999;
+  const pz = typeof z === "number" && Number.isFinite(z) ? z : 999;
+  let best: (typeof SHALOM_LETTERS58)[number] | null = null; let bestD = Infinity;
+  SHALOM_LETTERS58.forEach((sp) => {
+    const d = Math.hypot(sp.x - px, sp.z - pz);
+    if (d <= 2.4 && d < bestD) { best = sp; bestD = d; }
+  });
+  return best;
+}
+/** One Y: dialogue + ability trial + earn companion/card.
+ * Replay Y = dialogue only, no farming. Progress derived. */
+export function letterStep58(done: unknown, name: unknown) {
+  const list = sanitizeIds54(done, LETTERS.map((l) => l.name));
+  const spot = SHALOM_LETTERS58.find((sp) => sp.name === name) ?? null;
+  if (!spot) return { done: list, awarded: false, card: "", shekels: 0,
+    message: "No letter resident here — roam the golden path, Erie and Unity Pulse point the trail." };
+  if (list.includes(spot.name)) return { done: list, awarded: false, card: spot.card, shekels: 0,
+    message: `${spot.dialogue} Letters ${list.length}/22 — good memory, no farming.` };
+  const next = [...list, spot.name];
+  return { done: next, awarded: true, card: spot.card, shekels: 10,
+    message: `✦ ${spot.dialogue} ${spot.trial} Earned ${spot.name} companion option + ${spot.card} Cluster card. Letters ${next.length}/22. ${spot.gate}` };
+}
+export function nextLetter58(done: unknown) {
+  const list = sanitizeIds54(done, LETTERS.map((l) => l.name));
+  return SHALOM_LETTERS58.find((sp) => !list.includes(sp.name)) ?? null;
+}
+export function town22Plan58(done: unknown, restored: unknown, encounters: unknown) {
+  const list = sanitizeIds54(done, LETTERS.map((l) => l.name));
+  const next = nextLetter58(list);
+  const r = sanitizeIds54(restored, RESTORATION54.map((e) => e.id));
+  const e = sanitizeIds54(encounters, ENCOUNTERS54.map((x) => x.id));
+  return { letters: list.length, total: 22, next: next ? next.name : "",
+    districts: OPEN_WORLD_DISTRICTS57.length, restored: r.length, encounters: e.length,
+    boss: "Town Boss — Static Architect, Level 11, letters allies never attacked",
+    plain: `Shalom Town 22 play: Letters ${list.length}/22 living in town` +
+      (next ? ` · next ${next.glyph} ${next.name} by ${next.home} — Erie trail guide points the way` : " · Alef to Tav complete in town, courtyard celebration at the fountain") +
+      ` · districts relit ${r.length}/${RESTORATION54.length} · encounters ${e.length}/${ENCOUNTERS54.length} · golden path guided, free roam open, fun at all times. Be a light. Be saved.` };
+}
+export function captainPlan58(heroClass: unknown, erie: unknown, done: unknown) {
+  const cls = heroClass58(heroClass);
+  const e = (erie && typeof erie === "object") ? erie as { met?: unknown; guide?: unknown; clip?: unknown } : {};
+  const clip = erieClip58(e.clip);
+  const next = nextLetter58(done);
+  return { heroClass: cls.id, erieMet: Boolean(e.met), erieGuide: Boolean(e.guide), clip: clip.id,
+    cast: [...HERO_CLASSES58.map((c) => c.plain), ERIE58.plain],
+    plain: `${cls.plain} ${ERIE58.plain} Clip ready: ${clip.name} (${clip.glyph} ${clip.letter}) — ${clip.plain}` +
+      (next ? ` Trail guide: Unity Pulse points to ${next.glyph} ${next.name} by ${next.home}.` : " Trail complete — Alef to Tav in town.") };
 }

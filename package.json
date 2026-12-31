@@ -2,7 +2,7 @@
   "dependencies": {
     "three": "0.180.0"
   },
-  "description": "Separate project: Pie Duo Office / Media Space v5.7 \u2014 Open-World Lesson: six distinct Shalom districts, NPC routines reacting, building stations, detour secrets, diegetic doves/light/music, Gold authored encounters, all-22 verb/rule/secret/landmark registry, instant travel. Futuristic Shalom + Gold specs preserved, flying cars/holo signs/Sky Drive phone-proven v5.6 kept exactly. Save version 57.",
+  "description": "Separate project: Pie Duo Office / Media Space v5.8 \u2014 Shalom Town 22 Play + 5th Captain Erie TrailBlazer: 22 letter residents dialogue ability trial companion Cluster card, hero classes Fire Water Earth Air Avatar, Erie Unity Captain Seen-in-Light Unity Pulse trail guide, deep audit fixes Cluster town-earned card sanitize Y label mirror. Futuristic Shalom flying cars holo signs Sky Drive phone-proven preserved. Save version 58.",
   "devDependencies": {
     "@types/three": "0.180.0",
     "typescript": "5.6.3"
@@ -16,5 +16,5 @@
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler src/main.ts src/logic.ts"
   },
   "type": "module",
-  "version": "5.7.0"
+  "version": "5.8.0"
 }

@@ -1,4 +1,23 @@
-# Pie Duo — Office / Media Space v5.7 (Open-World Lesson)
+# Pie Duo — Office / Media Space v5.8 (Shalom Town 22 Play + Captain Erie)
+
+**v5.8** — Cohen: "More like shalom town 22 play" +
+"5th Captain Erie TrailBlazer" + "Dig deep to make this
+thing right". Shalom Town is a 22-letter play town: all 22
+letters live in town as allies (home district, dialogue,
+ability trial Y, companion + Cluster card earned, Letters
+n/22 in Pause, letter gates, golden path + free roam, Town
+Boss Static Architect kept). Captain Erie TrailBlazer,
+Unity Captain at Dalet Hangar trailhead — violet striped
+visor, Unity uniform, gold cross, Unity Pulse drone (never
+counts toward two letter companions), Seen-in-Light clips
+watch/pray/materialize/do/fade, trail guide to next letter.
+Hero classes Fire/Water/Earth/Air/Avatar preserved, Erie
+fifth character beside them. Deep audit fixes: Cluster Dual
+sees town-earned letters, letter cards survive sanitize, Y
+label mirrors Y outcome. Flying cars/holo signs/Sky Drive
+phone-proven preserved exactly. Dialogue text not voice;
+honest phone-web. Save 58, cache ?v=580, v57 backup kept.
+Phone-unverified v5.8.
 
 **v5.7** — Cohen chose Apply open-world lesson. L321 best
 open worlds lesson attributed, original code: dense reactive
