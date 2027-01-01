@@ -2516,3 +2516,9 @@ body.ar-live #device{transform:perspective(1600px) translate(calc(-50% + var(--a
  .rpg-stage.journey74 .rpg-teach-pill{left:8px;right:auto;top:164px;bottom:auto;width:min(300px,36vw);min-height:36px}
  .rpg-stage .rpg-shoulder{top:64px!important}
 }
+
+/* v7.8 12 graphics words toggles — Pause + Settings, thumb-size */
+.rpg-gfx78 .gfx78-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.rpg-gfx78 .gfx78-toggle{min-height:48px;text-align:left;white-space:normal;line-height:1.25}
+.rpg-gfx78 .gfx78-toggle[aria-pressed="true"]{outline:2px solid rgba(242,201,76,.75);outline-offset:1px}
+@media (max-height:400px){.rpg-gfx78 .gfx78-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.rpg-gfx78 .gfx78-toggle{min-height:44px}}

@@ -4,6 +4,7 @@
 // index.html, 3D room in try/catch — if WebGL fails, Pie OS on the
 // screens still works and the room is labelled paused.
 import * as THREE from "three";
+import { Reflector } from "three/examples/jsm/objects/Reflector.js"; // v7.8 planar reflection, lazy-built only when toggled on
 import {
   ACHIEVEMENTS, CINEMATIC_BRIEF, FIRST_DUO_CHALLENGES, FIRST_DUO_STEPS, AR_GLASSES, ASSET_QUALITIES, ASSET_SLOTS, BUILD_MODULES, COPILOT_PROMPT, CREW_ASSISTS, DESK_PROPS, PROOF_GESTURES, DEVICE_MM, PIE_DUO_SPECS, pieDuoSpecsSearch, HARDWARE_REFS, RENDER_MODES, SCHOLAR_VIEWS, AR_MODES, AR_SPECS, CAD_PARTS, CAD_VIEWS, DESIGN_PALETTES, DESIGN_TABS, GAME_SETUPS, LEVEL_TOOLS, LEVEL_W, POSTER_LAYOUTS, ROOM_PIECES, SPACE_CARTRIDGES, UNIVERSE_OBJECTIVES, BLUEPRINT_VIEWS, BOOKS, CARTRIDGES, CHARITY_ACTS, GALLERY_PANELS, GESTURE_GUIDE, GLASS_THEMES, FUN, GESTURES, GESTURE_MODES, HINGE_PRESETS, LETTERS, MEDIA_DOORS, MOVIE_PANELS, OBSERVANCE_CARDS, OFFICE_VIEWS, STORE_ITEMS, VERSES,
   IDLE_STYLES, ORIENTATIONS, PREFS_KEY, ROTATE_PRESETS, SCREEN_SIZES, SHELL_COLORS, SPACE, WALL_OPTIONS, blueprintView, cartBaySteps, cartridge, currentOrientation, idlePose, idleStyle, isLaptopMode, screenLayout, screenSize,
@@ -12,7 +13,7 @@ import {
   OFFICE_ZONES, officeZone, enterZonePlan, officeSearch, monthGrid, officeBoardStrokes, sanitizeOfficeBoard, type OfficeZoneId, 
   NOTEBOOK_INKS, DESK_OBJECTS, fallbackPlan, sanitizeNotebook, sanitizeNotebookInk, notebookStrokes, notebookActive, notebookSearch, notebookAdd, notebookExportText,
   GOLD_RIDES, GOLD_ROOMS, GOLD_TRAPS, goldAction, goldRide, goldRoom, goldSearch, goldStart, type GoldState,
-  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, TOWN_DOORS72, TOWN_WEATHER72, townDoor72, townTime72, townFountain72, townGuide72, townVr72, townPlan72, proof73Plan, proof73Objective, JOURNEY74_DOORS, JOURNEY74_CONTROLS, journey74Plan, journey74Geometry, journey74Shield, journey74WeatherNext, parts75Plan, parts75All, hardware76Plan, hardware76All, osDoors76, display76, journey76, cartridgePlay76, cad76, distinctStep76, buttons77, padLayout77, geometry77, museumRoute77, journey77, cartSliceSnapshot77, cartSliceRestore77, cartridgePlay77, roadmap77, perfection77, perfectionAll77, type RpgWorld,
+  GRAPHICS_WORDS, insertedShowcasePlan, blackScreenPlan, firstFramePlan, SOUND_CUES, soundPlan, libraryFamily, libraryFilter, flagshipCartridges, gameLaunchPlan, launchReconcile, worldSpansFullScreen, stageVisiblePlan, CART_TAP_PX, graphicsPlan, governorDpr, dampFactor, pinchTwistLock, rpgWorld, rpgMove, rpgAction, rpgBotPos, rpgStart, rpgSearch, rpgLevels, rpgLevel, rpgSelectLevel, rpgToggleCompanion, rpgUseCompanion, rpgAnswer, rpgLevelStep, rpgPlaceTrap, rpgTrapStep, rpgLevelLine, RPG_GATE, rpgFacing, rpgTurnToward, rpgGuide, RPG_NEIGHBOURS, rpgNeighbourPos, rpgNearestNeighbour, rpgCameraIntro, stickVector, padPlan48, gamepadPlan48, cinematicPlan, goldAlonePlan, bossPlan, goldenPathPlan, colourScriptPlan, cinematicBeatPlan, nearestPropPlan, goldNightPlan, padPlan49, goldBriefPlan, goldContraption, GOLD_CONTRAPTIONS, cartridgeUpgrade51, controllerPlan52, padLayout52, actionFirstPlan52, controllerPlan53, declutterPlan53, goldBuildPlan53, goldTrigger53, padDeadzone53, padSensitivity53, graphicsPlan53, letterAbility54, companionPlan54, townDayPlan54, missionsPlan54, encounterStep54, restorationStep54, hoverboardStep54, HOVER_RAMPS54, cameraPlan54, progressionPlan54, firstPlayablePlan54, grammarBridgeStep54, GRAMMAR_BRIDGE54, familyActionPlan54, cartridgeManifest54, worldEnginePlan54, osAreasPlan54, updatesPlan54, saveEnvelope54, validateImport54, migrationPlan54, clusterDualStart54, clusterDualStep54, neverBreakPlan54, padGeometry54, geniusPlan54, ENCOUNTERS54, RESTORATION54, cartridgeSpec55, allCartridgeSpecs55, goldDialogue55, goldBotBehaviour55, specDialogueStep55, SHALOM_SKY_LANES56, flyingCarStep56, SHALOM_BRIDGES56, SHALOM_HOLO_SIGNS56, shalomFutureSpot56, shalomFuturePlan56, shalomDialogue56, OPEN_WORLD_DISTRICTS57, residentRoutine57, interiorStep57, birdsStep57, diegeticGuide57, OPEN_WORLD_SECRETS57, secretAt57, secretStep57, traversalPlan57, instantTravel57, GOLD_AUTHORED57, goldAuthoredAt57, cartridgeOpenWorld57, allCartridgeOpenWorld57, openWorldPlan57, HERO_CLASSES58, heroClass58, ERIE58, erieClip58, erieAt58, SHALOM_LETTERS58, letterSpot58, letterStep58, nextLetter58, town22Plan58, captainPlan58, BIBLE_SECTIONS59, bibleColourPlan59, cartridgeColour59, colourCodePlan59, CAPSULES59, verseSection59, WORLD_PEACE59, GOLD_CITY60, goldCitySpot60, GOLD_MISSIONS60, goldTrapChain60, goldGlide60, goldVerse60, goldCityStep60, GOLD_STORY60, goldFuturePlan60, auroraPanel61, auroraPanelStep61, activityFeed61, progressChart61, pieDuoSpec61, auroraPlan61, padLayout62, distinct62, distinctPlan62, townCampaign62, jumpHeight62, journeyAction62, verseTool62, journey1Plan62, cardPlan62, graphicsPlan62, pillNav63, liquidGlassPlan64, foldShell64, perfPlan64, goldTactical64, goldLoadout64, goldBotStep64, goldScrap64, TOUR_PROPS65, TOUR_NEXT65, tourRooms65, tourSpot65, tourStep65, tourPlan65, titleCard65, communityNext65, GOLD_MINE66, sanitizeMine66, mineStart66, mineStep66, mineSpot66, mineCollect66, mineExit66, mineVerse66, mineBots66, minePlan66, cleanPlan67, companionRestore68, padLayout68, gamesPlan68, renderPlan69, cartLook70, cartLookPlan70, PIE_EDITIONS70, duoReference70, journeyMeaning71, journey1Plan71, journey2Plan71, FEAST_CARDS71, museumPlan71, giftEnquiry71, goldPerfect71, TOWN_DOORS72, TOWN_WEATHER72, townDoor72, townTime72, townFountain72, townGuide72, townVr72, townPlan72, proof73Plan, proof73Objective, JOURNEY74_DOORS, JOURNEY74_CONTROLS, journey74Plan, journey74Geometry, journey74Shield, journey74WeatherNext, parts75Plan, parts75All, hardware76Plan, hardware76All, osDoors76, display76, journey76, cartridgePlay76, cad76, distinctStep76, buttons77, padLayout77, geometry77, museumRoute77, journey77, cartSliceSnapshot77, cartSliceRestore77, cartridgePlay77, roadmap77, perfection77, perfectionAll77, GFX78_WORDS, sanitizeGfx78, toggleGfx78, gfx78Plan, noise78, motionBlur78, colorGrade78, graphics78Plan, type RpgWorld,
   MULTIPLAYER_SERVICES, DISPLAY_MODES, SHELF_FILTERS, displayMode, shelfFilter, cartStatusLabel, cartLaunchGate, isSystemApp, treeSearch, treeStatus, cartBayState, cartBaySummary, cartEjectPlan, cartInSlot, cartLoadPlan, cartLoadedIds, cartSlotId, cartSlotOf, cartridgeCase, cartridgeSearch, cartridgeFinish, cartridgeLabel, cartFaceSide, LAPTOP_KEYS, laptopKey, cartridgeProgressLine, recordCartOpen, duo3dFrame, sideSlotShowcase, INDIVIDUAL_CARTRIDGES, holdShelfDrop, holdFoldDeg, envShelfPose, envDropSlot, spanScreen, spanLayout, CLEAN_OS_DOORS, slotShowcase, slotStrip, screenReact, stageFov, orientationFit, FUNCTIONALITY_REVIEW, mirrorCartSave, removeCartridgeData, exactCartGate, librarySearch, REFERENCE_HOME, referenceHomeSearch, cartDragOutcome, cartNearBay, cohesiveSearch, handheldStart, handheldStep, hapticPattern, lockAllows, lockLabel, pickupPose, twistSideways, waterBubbles, type HapticKind, type PoseAction, type BlueprintViewId, type Cartridge, type GestureId, type LetterInfo, type OfficeViewId, type Prefs, type ProgressState, type ProofGestureId, type CartBayState, type CartSlotId,
 } from "./logic";
 
@@ -854,7 +855,7 @@ function renderGoldAlone(extra: HTMLElement) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   drawGold(canvas);
   if (!reduced) {
-    const tick = (t: number) => { if (currentApp !== "gold") return; drawGold(canvas, t); goldRaf = requestAnimationFrame(tick); };
+  const tick = (t: number) => { if (currentApp !== "gold") return; drawGold(canvas, t); goldRaf = requestAnimationFrame(tick); };
     goldRaf = requestAnimationFrame(tick);
   }
 }
@@ -1006,6 +1007,35 @@ async function startWebXrAr() {
  * one verse-light action. Progress on the cartridge + Duo OS.
  * Polished browser 3D — honest, not AAA/Unreal/a film. */
 let rpgCleanup: (() => void) | null = null;
+/* v7.8 12 graphics words: the running world registers its live
+ * applier here; Pause/Settings toggles flip prefs and call it.
+ * No world running = choice saved, applied on next insert. */
+let applyGfx78Live: (() => void) | null = null;
+function gfx78TogglePanel(onFlip: () => void): HTMLElement {
+  const box78 = document.createElement("details");
+  box78.className = "rpg-open57 rpg-gfx78";
+  const sum78 = document.createElement("summary");
+  const plan78 = graphics78Plan(prefs.gfx78);
+  sum78.textContent = `✨ Graphics 12 words v7.8 — ${plan78.on}/12 on · toggles + governor`;
+  box78.append(sum78, mkP(plan78.plain, "teach"),
+    mkP(`⚙️ ${gfx78Plan(prefs.gfx78, 16, window.matchMedia("(prefers-reduced-motion: reduce)").matches).plain}`, "teach"));
+  const grid78 = document.createElement("div"); grid78.className = "gfx78-grid";
+  GFX78_WORDS.forEach((w) => {
+    const on = sanitizeGfx78(prefs.gfx78)[w.id];
+    const b = mkBtn(`${on ? "✓" : "○"} ${w.word} — ${on ? "On" : "Off"}${w.kind === "approx" ? " (approx)" : ""}`, () => {
+      const r = toggleGfx78(prefs.gfx78, w.id);
+      prefs.gfx78 = r.state; save(); applyGfx78Live?.();
+      setStatus(`✨ ${r.plain}`); buzz(); onFlip();
+    }, "gfx78-toggle");
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", `${w.word} ${on ? "on" : "off"} — ${w.plain}`);
+    b.title = w.plain;
+    grid78.append(b);
+  });
+  box78.append(grid78,
+    mkP("Planar reflection and motion blur start off for phone heat — turn them on here and the governor sheds them first if frames dip. Approximations are labelled (approx), never claimed as the full technique.", "teach"));
+  return box78;
+}
 /* v4.7 one active WebGL context: room context is released
  * while a cartridge game runs, restored on exit. */
 let roomGlExt: { loseContext: () => void; restoreContext: () => void } | null = null;
@@ -2124,7 +2154,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     { const pf77 = document.createElement("details"); pf77.className = "rpg-open57 rpg-perfect77"; pf77.open = true;
       const pf77Sum = document.createElement("summary");
       const perfect77Plan = perfection77(world.cartId, prefs.cartLoaded, prefs.cartSlot2, prefs.hingeDeg);
-      pf77Sum.textContent = `✝️ Perfection v7.7 — Duo OS hardware cartridge play save pad pill · missing ${perfect77Plan.missing.length}`;
+      pf77Sum.textContent = `✝️ Perfection v7.8 — Duo OS hardware cartridge play save pad pill · missing ${perfect77Plan.missing.length}`;
       const mus77 = museumRoute77([...(prefs.rpg["alef-bet-journey"]?.cards ?? []), ...st.cards], prefs.feastAck71,
         [prefs.cartLoaded, prefs.cartSlot2].filter((x): x is string => Boolean(x)));
       pf77.append(pf77Sum, mkP(perfect77Plan.plain, "teach"),
@@ -2141,6 +2171,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
         mkP(`🗺️ ${roadmap77().plain}`, "teach"),
         mkP(perfectionAll77().plain, "teach"));
       levelsPanel.append(pf77); stage.dataset.perfect77 = perfect77Plan.plain; stage.dataset.roadmap77 = roadmap77().plain; stage.dataset.museum77 = mus77.plain; }
+    levelsPanel.append(gfx78TogglePanel(() => paintLevels())); // v7.8 12 words toggles in Pause, live-applied
     if (journey74) { const j74 = document.createElement("details"); j74.className = "rpg-open57 rpg-journey74";
       const j74Sum = document.createElement("summary");
       j74Sum.textContent = "🏰 Journey 1 is this game — screenshot layout in play";
@@ -2524,6 +2555,8 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const std = (color: string, rough = 0.75) =>
     new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: rough, metalness: 0.05,
       envMapIntensity: rough > 0.7 ? 0.45 : 0.9 }); // matte stays matte, gloss answers light
+  const aoBlobs78: THREE.Mesh[] = []; // v7.8 AO-lite contact discs, toggleable
+  const sssMats78: THREE.MeshStandardMaterial[] = []; // v7.8 subsurface-approx emissive mats
   const goldMat = new THREE.MeshStandardMaterial({ color: 0xf2c94c, roughness: 0.28, metalness: 0.75, emissive: 0x6b4e00, emissiveIntensity: 0.3, envMapIntensity: 1.25 });
   const box = (w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -2568,9 +2601,10 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const c = document.createElement("canvas"); c.width = 256; c.height = 256;
     const g = c.getContext("2d")!;
     g.fillStyle = world.ground; g.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 900; i++) {
-      g.fillStyle = i % 3 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.07)";
-      g.fillRect((Math.sin(i * 12.9898) * 0.5 + 0.5) * 256, (Math.cos(i * 7.233) * 0.5 + 0.5) * 256, 3, 3);
+    for (let y = 0; y < 256; y += 4) for (let x = 0; x < 256; x += 4) {
+      const n78 = noise78(78, x / 36, y / 36); // v7.8 procedural noise field, same function QA executes
+      g.fillStyle = n78 > 0.5 ? `rgba(255,255,255,${(n78 - 0.5) * 0.22})` : `rgba(0,0,0,${(0.5 - n78) * 0.26})`;
+      g.fillRect(x, y, 4, 4);
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(9, 9);
@@ -2599,7 +2633,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const grp = new THREE.Group(); grp.position.set(pl.x, 0, pl.z);
     const blob = new THREE.Mesh(new THREE.CircleGeometry(2.9, 20),
       new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: gfx.shadowMap > 0 ? 0.08 : 0.18, depthWrite: false })); // baked AO contact
-    blob.rotation.x = -Math.PI / 2; blob.position.set(0.5, 0.015, 0.5); grp.add(blob);
+    blob.rotation.x = -Math.PI / 2; blob.position.set(0.5, 0.015, 0.5); grp.add(blob); aoBlobs78.push(blob);
     const hall = box(3.4, pl.h, 3.4, std(pl.color, 0.85), 0, pl.h / 2, 0); // limestone matte
     hall.castShadow = gfx.shadowMap > 0; hall.receiveShadow = gfx.shadowMap > 0; grp.add(hall);
     const roof = new THREE.Mesh(new THREE.ConeGeometry(2.9, 1.5, 4), std(world.night ? "#1d3468" : "#8a5a2b"));
@@ -2607,7 +2641,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     roof.castShadow = gfx.shadowMap > 0; grp.add(roof);
     grp.add(box(0.14, 0.9, 0.14, goldMat, 0, pl.h + 1.8, 0), box(0.55, 0.14, 0.14, goldMat, 0, pl.h + 1.95, 0));
     grp.add(box(0.9, 1.5, 0.1, std("#3a2a18"), 0, 0.75, 1.73));
-    const winMat = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: world.night ? 1.4 : 0.55 });
+    const winMat = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2c94c, emissiveIntensity: world.night ? 1.4 : 0.55 }); sssMats78.push(winMat);
     [-1, 1].forEach((sx) => grp.add(box(0.55, 0.7, 0.08, winMat, sx, pl.h * 0.58, 1.73)));
     /* v4.9 vivid intentional: coloured awning + banner per
      * place, family palette cycle, readable silhouette. */
@@ -3156,7 +3190,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const grp = new THREE.Group();
     const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 16),
       new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false }));
-    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; grp.add(shadow);
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; grp.add(shadow); aoBlobs78.push(shadow);
     grp.add(box(0.46, 0.8, 0.34, std(n.color, 0.65), 0, 0.72, 0));
     const nHead = new THREE.Mesh(new THREE.SphereGeometry(0.29, 14, 14), std("#d9a066", 0.65));
     nHead.position.y = 1.42; grp.add(nHead);
@@ -3482,6 +3516,117 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
   ro?.observe(stage); resize();
   let frameEma = 16, frameCount = 0; // v4.3 FPS governor state
+    /* v7.8 12 graphics words live in this world. Every toggle
+   * changes real renderer/material/object state below; the
+   * governor re-plans from frame time and sheds costly words
+   * before heat. Approximations stay labelled in Pause. */
+  const reduced78 = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const noiseTex78 = (() => {
+    const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+    const g = c.getContext("2d")!;
+    for (let y = 0; y < 128; y += 2) for (let x = 0; x < 128; x += 2) {
+      const v = Math.round(190 + noise78(7, x / 18, y / 18) * 65);
+      g.fillStyle = `rgb(${v},${v - 12},${v - 42})`; g.fillRect(x, y, 2, 2);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(7, 7);
+    tex.colorSpace = THREE.SRGBColorSpace; return tex;
+  })();
+  const dustGeo78 = new THREE.BufferGeometry();
+  const dustPts78 = new Float32Array(420 * 3);
+  for (let i = 0; i < 420; i++) {
+    dustPts78[i * 3] = (noise78(11, i * 0.37, 1) - 0.5) * 42;
+    dustPts78[i * 3 + 1] = 0.4 + noise78(12, i * 0.53, 2) * 5.5;
+    dustPts78[i * 3 + 2] = (noise78(13, i * 0.71, 3) - 0.5) * 42;
+  }
+  dustGeo78.setAttribute("position", new THREE.BufferAttribute(dustPts78, 3));
+  const dust78 = new THREE.Points(dustGeo78,
+    new THREE.PointsMaterial({ color: 0xffe9a8, size: 0.09, transparent: true, opacity: 0.75, depthWrite: false }));
+  dust78.frustumCulled = false; scene.add(dust78); // particles: gold dust
+  const coneMat78 = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.13,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const cones78 = new THREE.Group(); // volumetric-light approx: additive cones/rays
+  [[0, 0, 1.9, 5.2], [-6.5, 0, 0.8, 3.2], [6.5, 0, 0.8, 3.2], [0, -6.5, 0.8, 3.2], [0, 6.5, 0.8, 3.2]]
+    .forEach(([x, z, r, h]) => {
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 18, 1, true), coneMat78);
+      cone.position.set(x, h / 2 + 0.4, z); cones78.add(cone);
+    });
+  scene.add(cones78);
+  const shardMat78 = new THREE.MeshPhysicalMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.62,
+    roughness: 0.18, metalness: 0.05, emissive: 0x1d6f8a, emissiveIntensity: 0.85,
+    sheen: 1, sheenColor: new THREE.Color(0xffe9a8), thickness: 0.8,
+    attenuationColor: new THREE.Color(0x38bdf8), attenuationDistance: 1.1, envMapIntensity: 1.3 });
+  const shards78 = new THREE.Group(); // subsurface approx: translucent crystal shards
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2;
+    const shard = new THREE.Mesh(new THREE.OctahedronGeometry(0.34), shardMat78);
+    shard.position.set(Math.cos(a) * 2.45, 0.55, Math.sin(a) * 2.45);
+    shard.scale.y = 1.9; shard.rotation.y = a; shards78.add(shard);
+  }
+  scene.add(shards78);
+  const ghost78 = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.85, 4, 10),
+    new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0, depthWrite: false }));
+  ghost78.visible = false; scene.add(ghost78); // motion-blur approx: afterimage trail
+  let reflector78: Reflector | null = null; // planar reflection, lazy: renders scene twice
+  let gfx78Tier = "";
+  let gfx78Current = gfx78Plan(prefs.gfx78, 16, reduced78);
+  const prevPlayer78 = { x: prefs.rpg[world.id].x, z: prefs.rpg[world.id].z };
+  function applyGfx78() {
+    const plan = gfx78Plan(prefs.gfx78, frameEma, reduced78);
+    gfx78Current = plan; gfx78Tier = plan.tier;
+    const e = plan.effective;
+    const groundMat78 = ground.material as THREE.MeshStandardMaterial;
+    groundMat78.map = e["procedural-noise"] ? groundTex : null;
+    groundMat78.normalMap = e["normal-maps"] ? groundNormal : null;
+    groundMat78.roughnessMap = e["roughness-map"] ? groundRough : null;
+    groundMat78.needsUpdate = true;
+    pathMat.map = e["procedural-noise"] ? noiseTex78 : null; pathMat.needsUpdate = true;
+    const riverMat78 = river.material as THREE.MeshStandardMaterial;
+    riverMat78.normalMap = e["normal-maps"] ? waterNormal : null; riverMat78.needsUpdate = true;
+    const fWaterMat78 = fWater.material as THREE.MeshStandardMaterial;
+    fWaterMat78.normalMap = e["normal-maps"] ? fountainNormal : null; fWaterMat78.needsUpdate = true;
+    aoBlobs78.forEach((b) => { b.visible = e["ambient-occlusion"]; });
+    playerShadow.visible = e["ambient-occlusion"];
+    scene.environment = e["hdri-sky"] ? (envTarget?.texture ?? null) : null; // PMREM sky, no HDRI file
+    const shadowsOn78 = e["soft-shadows"] && plan.shadowMap > 0;
+    if (renderer!.shadowMap.enabled !== shadowsOn78) {
+      renderer!.shadowMap.enabled = shadowsOn78;
+      renderer!.shadowMap.type = THREE.PCFSoftShadowMap;
+      sun.castShadow = shadowsOn78;
+      scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+        if (m) m.needsUpdate = true; });
+    }
+    if (shadowsOn78 && sun.shadow.mapSize.x !== plan.shadowMap) {
+      sun.shadow.mapSize.set(plan.shadowMap, plan.shadowMap);
+      sun.shadow.map?.dispose(); sun.shadow.map = null;
+    }
+    if (e["planar-reflection"] && !reflector78) {
+      reflector78 = new Reflector(new THREE.CircleGeometry(1.5, 22),
+        { clipBias: 0.003, textureWidth: 256, textureHeight: 256, color: 0x9fd8e8 });
+      reflector78.rotation.x = -Math.PI / 2; reflector78.position.y = 0.53;
+      scene.add(reflector78);
+    }
+    if (reflector78) reflector78.visible = e["planar-reflection"];
+    fWater.visible = !e["planar-reflection"];
+    shardMat78.emissiveIntensity = e["subsurface-scattering"] ? 0.85 : 0.06;
+    shardMat78.opacity = e["subsurface-scattering"] ? 0.62 : 0.95;
+    sssMats78.forEach((m) => { m.emissiveIntensity = e["subsurface-scattering"]
+      ? (world.night ? 1.4 : 0.55) : 0.05; });
+    dust78.visible = e["particles"];
+    dustGeo78.setDrawRange(0, plan.particleCount);
+    drops.visible = e["particles"];
+    cones78.visible = e["volumetric-light"];
+    coneMat78.opacity = plan.volumetricOpacity;
+    if (!e["motion-blur"]) ghost78.visible = false;
+    const grade78 = colorGrade78(e["color-grade"]);
+    renderer!.toneMapping = grade78.on ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+    renderer!.toneMappingExposure = grade78.on
+      ? Math.max(script49.exposure, grade78.exposure) : grade78.exposure;
+    renderer!.domElement.style.filter = grade78.filter;
+    stage.dataset.gfx78 = plan.plain; stage.dataset.gfx78Tier = plan.tier;
+  }
+  applyGfx78Live = applyGfx78;
+  applyGfx78();
   const tick = (t: number) => {
     if (!alive) return;
     raf = requestAnimationFrame(tick);
@@ -3495,9 +3640,12 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     const rawMs = t - last;
     const dt = Math.min(0.05, Math.max(0.001, rawMs / 1000)); last = t;
     if (rawMs > 0 && rawMs < 250) frameEma = frameEma * 0.92 + rawMs * 0.08;
-    if (++frameCount % 90 === 0) { // step resolution before heat, recover slowly
-      const next = governorDpr(gfxDpr, Math.min(window.devicePixelRatio || 1, gfx.dprCap), frameEma);
+    if (++frameCount % 90 === 0) { // governor: tier from live fps, shed before heat
+      const plan78 = gfx78Plan(prefs.gfx78, frameEma, reduced78);
+      const next = governorDpr(gfxDpr,
+        Math.min(window.devicePixelRatio || 1, gfx.dprCap, plan78.dprCap), frameEma);
       if (next !== gfxDpr) { gfxDpr = next; renderer!.setPixelRatio(gfxDpr); resize(); }
+      if (plan78.tier !== gfx78Tier) applyGfx78(); // tier change sheds/restores words
     }
     /* v5.3 physical gamepad polled every frame, dt-scaled look */
     const pad = navigator.getGamepads?.().find(Boolean);
@@ -3758,6 +3906,21 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
     if (birds57.length && !reduced) birds57.forEach((dove, bi) => { // v5.7 doves on game clock, Pause freezes
       const bp57 = birdsStep57(gt53, bi); dove.position.set(bp57.x, bp57.y, bp57.z); });
     if (snow60 && !reduced) { snow60.position.y = -((gt53 / 900) % 3); snow60.rotation.y = gt53 / 90000; } // v6.0 snowfall on game clock, Pause freezes
+    if (dust78.visible && !reduced) { dust78.rotation.y = gt53 / 24000; dust78.position.y = Math.sin(gt53 / 1600) * 0.18; } // v7.8 particles drift
+    if (cones78.visible && !reduced) cones78.rotation.y = gt53 / 30000; // v7.8 volumetric cones breathe
+    { const dx78 = cur.x - prevPlayer78.x, dz78 = cur.z - prevPlayer78.z;
+      const speed78 = Math.hypot(dx78, dz78) / Math.max(dt, 0.001);
+      const mb78 = motionBlur78(speed78, gfx78Current.effective["motion-blur"]);
+      ghost78.visible = mb78.active && !reduced;
+      if (ghost78.visible) {
+        const inv78 = 1 / Math.max(Math.hypot(dx78, dz78), 0.001);
+        ghost78.position.set(cur.x - dx78 * inv78 * mb78.stretch * 0.55, 1.1,
+          cur.z - dz78 * inv78 * mb78.stretch * 0.55);
+        ghost78.scale.set(1, 1, mb78.stretch);
+        ghost78.rotation.y = Math.atan2(dx78, dz78);
+        (ghost78.material as THREE.MeshBasicMaterial).opacity = mb78.opacity;
+      }
+      prevPlayer78.x = cur.x; prevPlayer78.z = cur.z; }
     glyphMeshes.forEach(({ g, grp, orb }, i) => {
       const got = cur.found.includes(g.id);
       grp.position.y = reduced ? 0 : Math.sin(t / 420 + i * 1.7) * 0.16;
@@ -3811,6 +3974,7 @@ function renderRpg(world: RpgWorld, extra: HTMLElement, fn?: { label: string; ru
   raf = requestAnimationFrame(tick);
   rpgCleanup = () => {
     alive = false; cancelAnimationFrame(raf); ro?.disconnect();
+    applyGfx78Live = null; reflector78?.getRenderTarget().dispose(); // v7.8 live applier rests
     save();
     scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
@@ -4813,7 +4977,7 @@ function renderApp(id: string, cartId?: string) {
           if (!window.confirm(`Import this Pie Duo save? ${valid54.reason} Current progress is backed up first.`)) return;
           const keepProof = prefs.gestureProof; // proof is this device only, never imported
           const backupBefore54 = JSON.stringify(prefs).slice(0, 120000);
-          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup77 = backupBefore54; // v7.7 one backup
+          prefs = sanitizePrefs(valid54.prefs); prefs.gestureProof = keepProof; prefs.backup78 = backupBefore54; // v7.8 one backup
           applyAllPrefs();
           notice("☁️ Save imported — progress restored");
           openInfo("home");
@@ -4824,7 +4988,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkBtn("🗑 Reset progress on this device", () => {
       if (window.confirm("Reset Pie Duo progress on this device? Cartridges, stamps, scores, Notebook pages, office documents, game progress, enquiries, profile, First Pie Duo challenges, display mode and shelf filter clear. Your observance card stays in your collection.")) {
         const backupReset54 = JSON.stringify(prefs).slice(0, 120000);
-        prefs = sanitizePrefs(null); prefs.backup77 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
+        prefs = sanitizePrefs(null); prefs.backup78 = backupReset54; applyAllPrefs(); openInfo("home"); // v5.7 backup before reset
       }
     }));
   }
@@ -5294,6 +5458,7 @@ function renderApp(id: string, cartId?: string) {
     extra.append(mkP(`◈ ${activityFeed61(prefs.notices, prefs.recents).plain} ${progressChart61(prefs.rpg["shalom-town"]?.letters58, prefs.goldCity60, prefs.goldMissions60, prefs.goldCollect60, prefs.restoredDistricts).plain} ${spec61.honest}`, "teach"));
     extra.append(appRow(mkBtn(prefs.glass === "aurora-crystal" ? "✓ ⬡ Aurora Crystal glass" : "⬡ Aurora Crystal glass", () => { applyGlass("aurora-crystal"); renderApp("settings"); }),
       mkBtn("📐 Full specs — Design Studio", () => openInfo("design"))));
+    extra.append(gfx78TogglePanel(() => renderApp("settings"))); // v7.8 12 words toggles in Settings
     extra.append(appRow(mkBtn("⚙️ Open Settings / Customize", () => setCustomize(true)),
       mkBtn("✋ Gestures guide", () => setCustomize(true, "gesture-guide")),
       mkBtn("🎮 Controller", () => setStatus(controllerStatus)), mkBtn("🥽 AR Glasses", () => openInfo("ar")), mkBtn("📐 Design Studio", () => openInfo("design")), mkBtn("🧩 Muse Spaces", () => openInfo("spaces"))));

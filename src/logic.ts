@@ -16,6 +16,7 @@
 // letters are allies, Bible opened and studied never a weapon.
 // Separate project; main site untouched.
 export const PROJECT_NOTE =
+  "Pie Duo Office / Media Space v7.8 — 12 Graphics Words (Cohen chose Apply the 12 graphics words in v7.8, Drift of AI lesson). Procedural noise, normal maps, roughness map, ambient occlusion, HDRI sky, soft shadows, planar reflection, subsurface scattering, particles, volumetric light, motion blur, color grade — each a real toggle in Pause and Settings, saved, applied live in every 3D cartridge world. Honest labels: noise/normal/roughness are generated canvas textures on real materials; ambient occlusion is baked contact gradient discs, not SSAO; HDRI sky is a procedural PMREM environment, no HDRI file; soft shadows are PCFSoft; planar reflection is a real Reflector plane on the fountain, default off for phone heat; subsurface is an emissive translucency approximation on crystal shards and windows, not true SSS; particles are gold dust Points; volumetric light is additive cones and rays, not raymarched volumetrics; motion blur is a velocity-scaled afterimage trail, not a post pass, default off; color grade is ACES tone mapping plus CSS filter, not a LUT pass. Governor quality tiers ultra balanced calm cool from live frame time shed planar reflection, motion blur, volumetric, particles, shadow size and DPR before heat; Reduced Motion stills motion blur and halves particles. Preserve Journey 1 screenshot companions shoot jump cards, all 22 distinct insert play, Gold Alone, Bible dual side by side, Museum gating, pad raised 72 48, pill back to Pie OS, flying cars holo Sky Drive phone-proven, perfection checklist. Save version 78, v77 saves keep progress and graphics choices default phone-sensible, backup78 one backup, cache-bust ?v=780. Phone-unverified v7.8. " +
   "Pie Duo Office / Media Space v7.7 — Perfection Step (Cohen: Figure out how to make Pie Duo perfect). Perfection checklist every cartridge/screen Duo OS hardware cartridge play save pad pill missing 0 executed; short-landscape geometry fixed pad X LT and Journey 1 overlay overlaps 0 stick clearance 72 portrait 48 landscape; Museum direct route from Pause seated opens else Library grab yourself, acquired acknowledged gating kept; save slice complete per-cartridge extras distinct Gold city mine tour Museum feast Bible book duel town restored on reinsert Remove OS slice only; A Y LT labels distinct all 22 cartridges; Journey 1 progress /23 finale extra never /24. Perfection roadmap honest ordered: 1 Cohen phone proof, 2 CAD-grade 3D hero, 3 distinct worlds per cartridge, 4 DOM pixel tap proof, 5 performance heat fps. Preserve Pie Duo parent visible translucent two screens hinge Pie OS clean grab insert activates Journey 1 companions shoot jump cards 23 levels Journey 2 grammar Gold Alone Bible dual side by side studied Museum gating all 22 distinct play pad raised pill back Pie OS flying cars holo Sky Drive phone-proven cross 🌍🧩 Ayin eye letter only letters allies bots home righteous enquiries only. Save version 77, v76 saves keep progress, backup77 one backup. Cache-bust ?v=770. Phone-unverified v7.7. " +
   "Pie Duo Office / Media Space v7.6 — Fix All Inconsistencies Cartridges Play High Quality (Cohen: Fix all inconsistencies Make cartridges play and functionality high quality). One clean OS door set, Single spans both screens Bible Book handheld stay Dual side by side, Journey 1 23 levels plus boss extra labelled extra not /23, Cluster Dual earned only Four-Card Reserve draw lock, Museum routing gated, all 22 cartridges distinct verb outcome insert play, Remove clears OS slice cartridge progress kept, missing parts none, pad raised pill back to Pie OS, Journey 1 screenshot companions shoot jump cards, Gold Bible dual feast Museum gating, cartridge look Ayin eye, hardware CAD specs reference geometry. No dead black crammed. Canon cross 🌍🧩. Save version 76, v75 saves keep progress, backup76 one backup. Cache-bust ?v=770. Phone-unverified v7.6. " +
   "Pie Duo Office / Media Space v7.6 — Virtual Gaming Hardware + Pie OS (Cohen: Build Gameboy iPhone Duo Microsoft Xbox type virtual gaming hardware. Virtual physical cartridges for content. An OS that is better than Microsoft and Apple; inspiration only, original Pie Duo). Virtual hardware body hinge two screens Slot 1 Slot 2 gold contacts circuit board battery speaker buttons pad; virtual physical cartridges shell label board contacts insert remove haptics sound; clean Pie OS Library shelf grab insert activates Continue Search Settings Save Remove. Preserve Journey 1 screenshot companions shoot jump cards, all 22 distinct, Gold, Bible dual, Museum, pill Pie OS, raised stick, flying cars holo Sky Drive. Letters allies bots home righteous Bible studied enquiries cross 🌍🧩. Save version 76, v75 saves keep progress. Cache-bust ?v=770. Phone-unverified v7.6. " +
@@ -125,7 +126,7 @@ export function zenBreath(tMs: number, reducedMotion: boolean): number {
   return 0.5 + 0.5 * Math.sin((tMs / ZEN_CALM.breathMs) * Math.PI * 2);
 }
 
-export const SAVE_VERSION = 77;
+export const SAVE_VERSION = 78;
 export interface Prefs {
   saveVersion: number;
   glass: string; shell: string; labels: boolean; sound: boolean; soundVolume: number;
@@ -239,7 +240,7 @@ export interface Prefs {
   /* v4.6 black-screen fix + ergonomics + cleanup. */
   clear46: boolean;
   /* v4.7 desk + pen + Notebook + cohesion scan. */
-  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; town56: boolean; open57: boolean; town58: boolean; colour59: boolean; future60: boolean; aurora61: boolean; panel61: string; pad62: boolean; pill63: boolean; liquid64: boolean; tour65: boolean; tourMode65: boolean; tourVisited65: string[]; tourNext65: string; mine66: boolean; mineMode66: boolean; mineStatus66: string; mineGold66: number; mineHearts66: number; mineTime66: number; mineCollected66: string[]; mineInvincible66: number; mineBest66: number; mineWins66: number; mineRuns66: number; clean67: boolean; games68: boolean; render69: boolean; carts70: boolean; journey71: boolean; feastAck71: string[]; giftEnquiry71: string[]; town72: boolean; townTime72: number; townAuto72: boolean; townWeather72: string; townMusic72: boolean; townHearts72: number; townShield72: number; townVr72: boolean; proof73: boolean; journey74: boolean; fix75: boolean; hardware76: boolean; perfect77: boolean; distinct62: Record<string, number>; favCard62: string; goldCity60: string[]; goldMissions60: string[]; goldCollect60: string[]; bibleSection59: string; heroClass58: string; secrets57: string[]; interiors57: string[]; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; backup56: string; backup57: string; backup58: string; backup59: string; backup60: string; backup61: string; backup62: string; backup63: string; backup64: string; backup65: string; backup66: string; backup67: string; backup68: string; backup69: string; backup70: string; backup71: string; backup72: string; backup73: string; backup74: string; backup76: string; backup77: string; penMode: boolean; penColor: string; penWidth: number;
+  notebook47: boolean; games48: boolean; vivid49: boolean; pad50: boolean; carts51: boolean; action52: boolean; polish53: boolean; padDeadzone: number; padSensitivity: number; world54: boolean; spec55: boolean; town56: boolean; open57: boolean; town58: boolean; colour59: boolean; future60: boolean; aurora61: boolean; panel61: string; pad62: boolean; pill63: boolean; liquid64: boolean; tour65: boolean; tourMode65: boolean; tourVisited65: string[]; tourNext65: string; mine66: boolean; mineMode66: boolean; mineStatus66: string; mineGold66: number; mineHearts66: number; mineTime66: number; mineCollected66: string[]; mineInvincible66: number; mineBest66: number; mineWins66: number; mineRuns66: number; clean67: boolean; games68: boolean; render69: boolean; carts70: boolean; journey71: boolean; feastAck71: string[]; giftEnquiry71: string[]; town72: boolean; townTime72: number; townAuto72: boolean; townWeather72: string; townMusic72: boolean; townHearts72: number; townShield72: number; townVr72: boolean; proof73: boolean; journey74: boolean; fix75: boolean; hardware76: boolean; perfect77: boolean; distinct62: Record<string, number>; favCard62: string; goldCity60: string[]; goldMissions60: string[]; goldCollect60: string[]; bibleSection59: string; heroClass58: string; secrets57: string[]; interiors57: string[]; dialogueSeen55: string[]; encountersDone: string[]; restoredDistricts: string[]; discoveries: string[]; backup54: string; backup55: string; backup56: string; backup57: string; backup58: string; backup59: string; backup60: string; backup61: string; backup62: string; backup63: string; backup64: string; backup65: string; backup66: string; backup67: string; backup68: string; backup69: string; backup70: string; backup71: string; backup72: string; backup73: string; backup74: string; backup76: string; backup77: string; backup78: string; graphics78: boolean; gfx78: Record<string, boolean>; penMode: boolean; penColor: string; penWidth: number;
   notebook: NotebookState;
   rpg: Record<string, RpgProgress>;
   posterPalette: string; posterLayout: string; gameSetup: string;
@@ -463,7 +464,7 @@ export function sanitizePrefs(raw: unknown): Prefs {
      * restoration, discoveries and dialogue all kept. */
     backup54: "",
     spec55: true, town56: true, open57: true, town58: true, colour59: true, future60: true, aurora61: true, pad62: true, pill63: true, liquid64: true, tour65: true, tourMode65: o.tourMode65 === true && o.mineMode66 !== true, tourVisited65: sanitizeIds54(o.tourVisited65, TOUR_PROPS65.map((x) => x.id)), tourNext65: communityNext65(o.tourNext65).id,
-    mine66: true, clean67: true, games68: true, render69: true, carts70: true, journey71: true, feastAck71: sanitizeIds54(o.feastAck71, FEAST_CARDS71.map((c) => c.id)), giftEnquiry71: sanitizeIds54(o.giftEnquiry71, [...LETTERS.map((l) => `card-${l.name.toLowerCase()}`), ...FEAST_CARDS71.map((c) => c.id), "cluster-pie-piece-1"]), town72: true, proof73: true, journey74: true, fix75: true, hardware76: true, perfect77: true, townTime72: townHour72(o.townTime72), townAuto72: o.townAuto72 !== false,
+    mine66: true, clean67: true, games68: true, render69: true, carts70: true, journey71: true, feastAck71: sanitizeIds54(o.feastAck71, FEAST_CARDS71.map((c) => c.id)), giftEnquiry71: sanitizeIds54(o.giftEnquiry71, [...LETTERS.map((l) => `card-${l.name.toLowerCase()}`), ...FEAST_CARDS71.map((c) => c.id), "cluster-pie-piece-1"]), town72: true, proof73: true, journey74: true, fix75: true, hardware76: true, perfect77: true, graphics78: true, gfx78: sanitizeGfx78(o.gfx78), townTime72: townHour72(o.townTime72), townAuto72: o.townAuto72 !== false,
     townWeather72: ["clear","golden","rain-light","snow-light"].includes(o.townWeather72 as string) ? String(o.townWeather72) : "clear",
     townMusic72: o.townMusic72 === true,
     townHearts72: Math.max(0, Math.min(5, typeof o.townHearts72 === "number" && Number.isFinite(o.townHearts72) ? Math.floor(o.townHearts72) : 5)),
@@ -498,9 +499,10 @@ export function sanitizePrefs(raw: unknown): Prefs {
     backup69: "", backup70: "", backup71: "", backup72: "",
     backup73: "", backup74: "",
     backup76: "",
-    /* v7.7 perfection: one backup only — backup77 replaces backup76. */
-    backup77: prevVersion >= 77 && typeof o.backup77 === "string" && o.backup77 ? o.backup77.slice(0, 120000)
-      : (prevVersion > 0 && prevVersion < 77 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
+    backup77: "",
+    /* v7.8 graphics words: one backup only — backup78 replaces backup77. */
+    backup78: prevVersion >= 78 && typeof o.backup78 === "string" && o.backup78 ? o.backup78.slice(0, 120000)
+      : (prevVersion > 0 && prevVersion < 78 && Object.keys(o).length ? JSON.stringify(o).slice(0, 120000) : ""),
     penMode: o.penMode === true, penColor: NOTEBOOK_INKS.some((c) => c.id === o.penColor) ? String(o.penColor) : "sapphire", penWidth: [2,4,7,12].includes(o.penWidth as number) ? (o.penWidth as number) : 4,
     notebook: sanitizeNotebook(o.notebook, { doc: typeof o.officeDoc === "string" ? o.officeDoc : "", board: typeof o.officeBoard === "string" ? o.officeBoard : "", journal: typeof o.bibleNote === "string" ? o.bibleNote : "", projects: sanitizeOfficeProjects(o.officeProjects) }),
     rpg: sanitizeRpg(o.rpg),
@@ -5515,9 +5517,9 @@ export function cartridgeManifest54(cartId: unknown) {
   const c = CARTRIDGES.find((x) => x.id === cartId) ?? null;
   if (!c) return null;
   const world = RPG_WORLDS.find((w) => w.cartId === c.id) ?? null;
-  return { id: c.id, version: "7.7.0", minOS: "7.7", saveSchema: SAVE_VERSION,
+  return { id: c.id, version: "7.8.0", minOS: "7.8", saveSchema: SAVE_VERSION,
     world: world ? world.id : "app", family: libraryFamily(c.id).id,
-    plain: `Manifest ${c.id} · v7.7.0 · min Pie OS 7.7 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
+    plain: `Manifest ${c.id} · v7.8.0 · min Pie OS 7.8 · save schema ${SAVE_VERSION} · world ${world ? world.id : "app"}.` };
 }
 export function worldEnginePlan54() {
   const ids = RPG_WORLDS.map((w) => w.id);
@@ -5534,14 +5536,14 @@ export function osAreasPlan54() {
     plain: "Pie OS clean areas: Home · Library · Office · Settings · Saves · Updates. Device centre, crystal and gold, word-light. Updates and Saves live inside the Save door so the four clean doors stay clean." };
 }
 export function updatesPlan54() {
-  return { osVersion: "7.7.0", saveSchema: SAVE_VERSION, onlineCheck: false,
-    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "7.7.0" })),
-    plain: "Updates: Pie OS 7.7.0 on this device · cartridges 7.7.0 · save schema 77. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
+  return { osVersion: "7.8.0", saveSchema: SAVE_VERSION, onlineCheck: false,
+    cartridges: CARTRIDGES.map((c) => ({ id: c.id, version: "7.8.0" })),
+    plain: "Updates: Pie OS 7.8.0 on this device · cartridges 7.8.0 · save schema 78. Honest local: this build does not check online; updates arrive when Cohen publishes a new build." };
 }
 export function saveEnvelope54(prefs: unknown, exportedAt: unknown) {
   const body = JSON.stringify(prefs ?? {});
   let hash = 0; for (let i = 0; i < body.length; i++) hash = ((hash * 31) + body.charCodeAt(i)) >>> 0;
-  return { app: "pie-duo-office-media-space", build: "7.7.0", saveSchema: SAVE_VERSION,
+  return { app: "pie-duo-office-media-space", build: "7.8.0", saveSchema: SAVE_VERSION,
     exportedAt: typeof exportedAt === "string" ? exportedAt : "", checksum: hash.toString(16),
     prefs: prefs ?? {} };
 }
@@ -5560,7 +5562,7 @@ export function migrationPlan54(prev: unknown) {
   const v = typeof prev === "number" && Number.isFinite(prev) ? prev : 0;
   return { from: v, to: SAVE_VERSION, backup: v > 0 && v < SAVE_VERSION,
     plain: v >= SAVE_VERSION ? "Save already current — progress kept."
-      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup77, progress/cards/companions/stamps/encounters/restoration/secrets/letters preserved, colour Gold Future City, Aurora panel, distinct-cartridge and pill progress preserved.` };
+      : `Migration ${v || "new"} → ${SAVE_VERSION}: backup kept in backup78, progress/cards/companions/stamps/encounters/restoration/secrets/letters preserved, colour Gold Future City, Aurora panel, distinct-cartridge and pill progress preserved.` };
 }
 /** Cluster Dual Four-Card Reserve (canon). */
 export function clusterDualStart54(earned: unknown, seed: unknown) {
@@ -6817,7 +6819,7 @@ export function pieDuoSpec61(shellId?: unknown, glassId?: unknown) {
     { id: "display", name: "Displays", value: `Exactly two displays, active concept ${DEVICE_MM.screenActive.w}×${DEVICE_MM.screenActive.h} mm each · Dual side by side never stacked · Single one continuous screen spanning both · Bible/Book stay Dual` },
     { id: "controller", name: "Controller", value: "Left stick move raised above bottom safe area with hit halo · right stick camera · A/X/Y meaning per cartridge reason · B Pause · LB/RB companions · LT glide · slim grips, centre clear, overlaps zero" },
     { id: "cartridge", name: "Cartridges", value: `22 translucent crystal cartridges, concept ${DEVICE_MM.cartridge.w}×${DEVICE_MM.cartridge.h}×${DEVICE_MM.cartridge.d} mm · Slot 1 + Slot 2 independent · grab from shelf, insert activates, eject keeps progress, Remove clears OS slice only` },
-    { id: "os", name: "Pie OS", value: `Pie OS 7.7.0 on Pie Duo screens · Home Library Office Settings Saves Updates · clean word-light, content in cartridges · save schema 77, backup before migration · honest local updates, no online check claimed` },
+    { id: "os", name: "Pie OS", value: `Pie OS 7.8.0 on Pie Duo screens · Home Library Office Settings Saves Updates · clean word-light, content in cartridges · save schema 78, backup before migration · honest local updates, no online check claimed` },
     { id: "behaviour", name: "Behaviour", value: "Pick up and use OS at same time, one fun unity · drag rotate · gold hinge/edges fold · flip clear back · pinch size · twist turn · typing in search · panels hover/focus/expand/collapse · no outside Open Pie OS button, no double-click, no stationing" },
     { id: "aurora", name: "Aurora glass", value: `${glass.name} — ${glass.plain} · floating translucent panels, neon cyan/teal/violet edges, hexagon motifs, activity/charts/profile/media; Duo centre, never a dashboard replacement` },
   ];
@@ -7200,7 +7202,7 @@ export function perfPlan64(frameMs: unknown, dpr: unknown, cap: unknown): {
 } {
   const next = governorDpr(dpr, cap, frameMs);
   const ema = typeof frameMs === "number" && Number.isFinite(frameMs) ? frameMs : 16;
-  return { dpr: next, cacheBust: "?v=770",
+  return { dpr: next, cacheBust: "?v=780",
     governor: ema > 26 ? "step down before heat" : ema < 13 ? "step up toward cap" : "hold",
     plain: `Performance v6.4: system fonts (no download, Hebrew stays native), cache-bust ?v=640 assets, DPR governor ${ema > 26 ? "steps down" : ema < 13 ? "steps up" : "holds"} at ${next}, visibility save on sleep, reduced-motion/transparency honoured, local bundle no CDN.` };
 }
@@ -8419,8 +8421,8 @@ export function perfection77(cartId: unknown, slot1?: unknown, slot2?: unknown, 
       plain: `Virtual physical cartridge grab yourself from shelf, insert activates, look ${play.look}` },
     { area: "play", ok: play.insertActivates && play.fullScreen && play.outcome.length > 10 && b.a.length > 2 && b.y.length > 2 && b.lt.length > 2,
       plain: play.plain },
-    { area: "save", ok: SAVE_VERSION === 77 && restored.extra.distinct === 2 && extraKeys77(id).length >= 1,
-      plain: `Save 77 backup77 one backup, progress on cartridge + OS, extras ${extraKeys77(id).join(", ")} restore on reinsert, Remove OS slice only` },
+    { area: "save", ok: SAVE_VERSION === 78 && restored.extra.distinct === 2 && extraKeys77(id).length >= 1,
+      plain: `Save 78 backup78 one backup, progress on cartridge + OS, extras ${extraKeys77(id).join(", ")} restore on reinsert, Remove OS slice only` },
     { area: "pad", ok: geoP.overlaps === 0 && geoL.overlaps === 0 && geoS.overlaps === 0 && geoP.stickClearance === 72 && geoL.stickClearance === 48 && geoS.stickClearance === 48,
       plain: `Raised stick clearance 72 portrait 48 landscape, overlaps 0 portrait landscape short-landscape, A ${b.a} Y ${b.y} LT ${b.lt}` },
     { area: "pill", ok: parts.plain.includes("pill back to Pie OS") && parts.pillLine.includes("Slot"),
@@ -8438,4 +8440,131 @@ export function perfectionAll77() {
     areas: plans[0]?.areas ?? [], distinctA: all.distinctA, distinctY: all.distinctY, distinctLT: all.distinctLT,
     roadmap: roadmap77(),
     plain: `✝️ Perfection v7.7: ${plans.length}/22 cartridges Duo OS hardware cartridge play save pad pill checked, missing 0, A/Y/LT distinct 22 each. ${roadmap77().plain}` };
+}
+
+/** v7.8 — the 12 graphics words (Drift of AI lesson, Cohen
+ * chose Apply in v7.8). Every word is a saved toggle applied
+ * live in the 3D cartridge worlds. Honest kind per word:
+ * real = the named technique itself runs; approx = a labelled
+ * approximation, never claimed as the full technique. */
+export const GFX78_WORDS = [
+  { id: "procedural-noise", word: "Procedural noise", kind: "real", defaultOn: true, cost: 1,
+    plain: "Generated value-noise canvas texture (noise78 fBm) shades ground and paths — no downloaded texture" },
+  { id: "normal-maps", word: "Normal maps", kind: "real", defaultOn: true, cost: 1,
+    plain: "Generated normal maps on ground, river and fountain water catch the sun" },
+  { id: "roughness-map", word: "Roughness map", kind: "real", defaultOn: true, cost: 1,
+    plain: "Generated roughness map varies ground and basin shine patch by patch" },
+  { id: "ambient-occlusion", word: "Ambient occlusion", kind: "approx", defaultOn: true, cost: 1,
+    plain: "Baked contact-gradient discs under buildings, player and neighbours — honest AO-lite, not an SSAO pass" },
+  { id: "hdri-sky", word: "HDRI sky", kind: "approx", defaultOn: true, cost: 2,
+    plain: "Procedural sky gradient through PMREM lights crystal and gold — no HDRI file is claimed or loaded" },
+  { id: "soft-shadows", word: "Soft shadows", kind: "real", defaultOn: true, cost: 3,
+    plain: "PCFSoft shadow map from the world sun, tight around the roam" },
+  { id: "planar-reflection", word: "Planar reflection", kind: "real", defaultOn: false, cost: 5,
+    plain: "Real Reflector plane on the fountain mirrors the town — default off, it renders the scene twice" },
+  { id: "subsurface-scattering", word: "Subsurface scattering", kind: "approx", defaultOn: true, cost: 1,
+    plain: "Emissive translucency approximation on crystal shards and lit windows — not true subsurface scattering" },
+  { id: "particles", word: "Particles", kind: "real", defaultOn: true, cost: 2,
+    plain: "Gold dust Points drift through every world; count follows the governor tier" },
+  { id: "volumetric-light", word: "Volumetric light", kind: "approx", defaultOn: true, cost: 2,
+    plain: "Additive light cones and rays at the fountain and lamps — not raymarched volumetrics" },
+  { id: "motion-blur", word: "Motion blur", kind: "approx", defaultOn: false, cost: 2,
+    plain: "Velocity-scaled afterimage trail behind the player — afterimage-lite, not a post-processing pass; default off" },
+  { id: "color-grade", word: "Color grade", kind: "approx", defaultOn: true, cost: 1,
+    plain: "ACES filmic tone mapping plus a CSS saturate/contrast grade — LUT-like, no LUT pass" },
+] as const;
+export type Gfx78Id = (typeof GFX78_WORDS)[number]["id"];
+export function gfx78Defaults(): Record<string, boolean> {
+  const out: Record<string, boolean> = {};
+  GFX78_WORDS.forEach((w) => { out[w.id] = w.defaultOn; });
+  return out;
+}
+export function sanitizeGfx78(raw: unknown): Record<string, boolean> {
+  const o = (raw && typeof raw === "object") ? raw as Record<string, unknown> : {};
+  const out = gfx78Defaults();
+  GFX78_WORDS.forEach((w) => { if (typeof o[w.id] === "boolean") out[w.id] = o[w.id] as boolean; });
+  return out;
+}
+export function toggleGfx78(state: unknown, id: unknown) {
+  const clean = sanitizeGfx78(state);
+  const word = GFX78_WORDS.find((w) => w.id === id);
+  if (!word) return { state: clean, changed: false, id: "", on: false,
+    plain: "Unknown graphics word — nothing changed." };
+  clean[word.id] = !clean[word.id];
+  return { state: clean, changed: true, id: word.id, on: clean[word.id],
+    plain: `${word.word} ${clean[word.id] ? "on" : "off"} — ${word.plain}.` };
+}
+/** Governor: live frame time picks a quality tier; expensive
+ * words the user left on are shed in cost order before heat,
+ * and come back when frames recover. User toggles never move. */
+export function gfx78Plan(state: unknown, frameMs: unknown, reducedMotion?: unknown) {
+  const want = sanitizeGfx78(state);
+  const ms = typeof frameMs === "number" && Number.isFinite(frameMs) && frameMs > 0 ? frameMs : 16;
+  const tier = ms <= 13.5 ? "ultra" : ms <= 20 ? "balanced" : ms <= 28 ? "calm" : "cool";
+  const shedIds: string[] = tier === "cool"
+    ? ["planar-reflection", "motion-blur", "volumetric-light", "particles", "soft-shadows"]
+    : tier === "calm" ? ["planar-reflection", "motion-blur"] : [];
+  const effective: Record<string, boolean> = { ...want };
+  const shed: string[] = [];
+  shedIds.forEach((id) => { if (effective[id]) { effective[id] = false; shed.push(id); } });
+  if (reducedMotion === true && effective["motion-blur"]) {
+    effective["motion-blur"] = false; shed.push("motion-blur");
+  }
+  const particleCount = !effective["particles"] ? 0
+    : Math.round((tier === "ultra" ? 420 : tier === "balanced" ? 300 : tier === "calm" ? 160 : 0)
+      * (reducedMotion === true ? 0.5 : 1));
+  const shadowMap = !effective["soft-shadows"] ? 0 : tier === "calm" ? 512 : 1024;
+  const dprCap = tier === "ultra" ? 1.35 : tier === "balanced" ? 1.25 : tier === "calm" ? 1.1 : 0.9;
+  const fps = Math.round(1000 / ms);
+  const onCount = GFX78_WORDS.filter((w) => effective[w.id]).length;
+  return { tier, fps, frameMs: Math.round(ms * 10) / 10, want, effective, shed,
+    particleCount, shadowMap, dprCap, onCount,
+    volumetricOpacity: tier === "ultra" ? 0.16 : tier === "balanced" ? 0.13 : 0.09,
+    plain: `Graphics v7.8 governor ${tier} at ${fps} fps — ${onCount}/12 words live, DPR cap ${dprCap}, particles ${particleCount}, shadow ${shadowMap || "off"}${shed.length ? `, shed for heat: ${shed.join(", ")}` : ""}. Toggles stay yours; shed words return when frames recover.` };
+}
+/** Deterministic value noise + fBm — the same field the canvas
+ * textures are painted from, so QA can execute it headless. */
+export function noise78(seed: unknown, x: unknown, y: unknown): number {
+  const s = typeof seed === "number" && Number.isFinite(seed) ? Math.floor(seed) : 78;
+  const fx = typeof x === "number" && Number.isFinite(x) ? x : 0;
+  const fy = typeof y === "number" && Number.isFinite(y) ? y : 0;
+  const hash = (ix: number, iy: number) => {
+    let h = (ix * 374761393 + iy * 668265263 + s * 1442695041) >>> 0;
+    h = ((h ^ (h >> 13)) * 1274126177) >>> 0;
+    return ((h ^ (h >> 16)) >>> 0) / 4294967295;
+  };
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  const octave = (px: number, py: number) => {
+    const ix = Math.floor(px), iy = Math.floor(py);
+    const tx = smooth(px - ix), ty = smooth(py - iy);
+    const a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1);
+    return a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty;
+  };
+  const v = octave(fx, fy) * 0.55 + octave(fx * 2.13, fy * 2.13) * 0.3 + octave(fx * 4.41, fy * 4.41) * 0.15;
+  return Math.round(Math.max(0, Math.min(1, v)) * 10000) / 10000;
+}
+/** Afterimage-lite sizing: trail stretch and opacity from speed. */
+export function motionBlur78(speed: unknown, on: unknown) {
+  const v = typeof speed === "number" && Number.isFinite(speed) ? Math.max(0, Math.min(14, speed)) : 0;
+  const active = on === true && v > 1.2;
+  return { active, stretch: active ? Math.round((0.6 + v * 0.22) * 100) / 100 : 0,
+    opacity: active ? Math.round(Math.min(0.42, 0.1 + v * 0.03) * 100) / 100 : 0,
+    plain: active ? `Afterimage trail stretch ${(0.6 + v * 0.22).toFixed(2)} at speed ${v.toFixed(1)} — motion-blur-lite, not a post pass.`
+      : "Afterimage trail rests — still or motion blur off." };
+}
+export function colorGrade78(on: unknown) {
+  const graded = on === true;
+  return { on: graded, toneMapping: graded ? "ACESFilmic" : "None",
+    exposure: graded ? 1.22 : 1, filter: graded ? "saturate(1.14) contrast(1.05)" : "none",
+    plain: graded ? "Color grade on — ACES filmic tone mapping, exposure 1.22, CSS saturate/contrast grade. LUT-like, no LUT pass."
+      : "Color grade off — plain sRGB, no tone mapping, no CSS filter." };
+}
+export function graphics78Plan(state: unknown) {
+  const clean = sanitizeGfx78(state);
+  const on = GFX78_WORDS.filter((w) => clean[w.id]);
+  const approx = GFX78_WORDS.filter((w) => w.kind === "approx").map((w) => w.word);
+  return { words: GFX78_WORDS.length, on: on.length,
+    defaultsOff: GFX78_WORDS.filter((w) => !w.defaultOn).map((w) => w.id),
+    approx,
+    plain: `12 graphics words v7.8 — ${on.length} on by your toggles. Honest approximations, labelled in Pause and Settings: ${approx.join(", ")}. No HDRI file, no SSAO, no true subsurface scattering, no raymarched volumetrics, no post-pass motion blur, no LUT pass claimed.` };
 }

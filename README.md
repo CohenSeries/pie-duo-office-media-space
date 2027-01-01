@@ -1,3 +1,26 @@
+# v7.8 — 12 Graphics Words
+
+Cohen chose: apply the 12 graphics words in v7.8 (Drift of AI lesson). Every word is a saved toggle in **Pause** and **Settings**, applied live in every 3D cartridge world; a frame-time governor (ultra / balanced / calm / cool) sheds costly words before heat and restores them when frames recover. User toggles never move on their own.
+
+| Word | What actually runs | Honest label |
+|---|---|---|
+| Procedural noise | Generated value-noise fBm canvas texture (`noise78`) shades ground + paths | Real |
+| Normal maps | Generated normal maps on ground, river, fountain water | Real |
+| Roughness map | Generated roughness map on ground (patchy shine) | Real |
+| Ambient occlusion | Baked contact-gradient discs under buildings, player, neighbours | Approx — AO-lite, **not SSAO** |
+| HDRI sky | Procedural sky gradient through PMREM environment lighting | Approx — **no HDRI file** loaded or claimed |
+| Soft shadows | PCFSoft shadow map from the world sun (1024, 512 in calm tier) | Real |
+| Planar reflection | Three.js `Reflector` plane on the fountain, mirrors the town | Real — default **off** (renders scene twice) |
+| Subsurface scattering | Emissive translucency on crystal shards + lit windows (sheen/thickness/attenuation, no transmission pass) | Approx — **not true SSS** |
+| Particles | Gold dust `Points`, 420/300/160/0 by governor tier, halved under Reduced Motion | Real |
+| Volumetric light | Additive light cones/rays at fountain + lamps | Approx — **not raymarched** volumetrics |
+| Motion blur | Velocity-scaled afterimage trail behind the player | Approx — afterimage-lite, **not a post pass**; default **off**, still under Reduced Motion |
+| Color grade | ACES filmic tone mapping + CSS saturate/contrast filter on the canvas | Approx — LUT-like, **no LUT pass** |
+
+Defaults are phone-sensible: 10/12 on, planar reflection + motion blur off until Cohen turns them on. Governor shed order: planar reflection → motion blur → volumetric light → particles → soft shadows, with DPR caps 1.35/1.25/1.1/0.9 by tier.
+
+Preserved canon: Pie Duo parent visible translucent two screens hinge, Pie OS clean on screens, grab/insert activates, Journey 1 screenshot game companions shoot/jump/cards 23 levels, Journey 2 grammar, Gold Alone, Bible dual side-by-side studied, Museum gating, all 22 distinct play, pad raised 72/48, pill back to Pie OS, flying cars/holo/Sky Drive phone-proven, perfection checklist missing 0, cross 🌍🧩, Ayin eye letter only, letters allies, bots home righteous, enquiries only. Save 78, v77 saves keep progress/cards/companions and graphics choices, backup78 one backup, cache ?v=780. Phone-unverified v7.8 — Cohen phone check is the proof. Not deployed from this package step.
+
 # v7.7 — Perfection Step · Figure Out How To Make Pie Duo Perfect
 
 Cohen: "Figure out how to make Pie Duo perfect." Perfection audit executed, highest-impact imperfections fixed in code, not just text:
